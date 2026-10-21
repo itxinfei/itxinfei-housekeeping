@@ -3,13 +3,16 @@
 > 更新：2026-10-21 ｜ 命名空间 **xinfei-jz「心飞家政」** 已创建，16 个配置已全部写入并验证
 > **二次更新**：Redis/RabbitMQ/XXL-Job/ES 真实凭据已确认并写入 Nacos（详见《中间件环境清单.md》）；网关 Redis 已切换 shared-redis-cluster
 > **三次更新**：Seata 服务端已部署（1.5.2，8199），新增 `seata.properties`（SEATA_GROUP）；publics 配置从 ali.oss 切换为 minio（enable: true）
+> **四次更新（2026-10-21 深夜）**：**Nacos 升级 3.1.1**（MySQL 独立库 `nacos_xinfei`，控制台 **18080**，旧 2.3.2 容器保留可回滚）；**16 条配置已按备份全部写回并验证（OK=16）**；Seata 服务端升级 2.5.0（见《中间件环境清单.md》）
 
 ## 一、命名空间与环境变量
 
 | 项 | 值 |
 |---|---|
+| Nacos 版本 | **3.1.1**（nacos-v3 容器，MySQL 库 nacos_xinfei；旧 2.3.2 容器 `nacos` 已 stop 保留） |
 | Nacos 地址 | 192.168.20.130:8848 |
-| 登录账号 | nacos / 123456（globalAdmin） |
+| 控制台 | **http://192.168.20.130:18080**（3.x 控制台独立 8080 服务映射宿主 18080；8848 的 /nacos/ 控制台已废弃） |
+| 登录账号 | nacos / 123456（globalAdmin，v3 认证 `POST /nacos/v3/auth/user/login`） |
 | 命名空间 ID | `xinfei-jz`（心飞家政 / 家政O2O微服务项目） |
 | 命名空间名 | 心飞家政 |
 
@@ -24,7 +27,7 @@ NACOS_NAMESPACE=xinfei-jz
 
 > 注意：服务器上另有「xinfei」命名空间（1cb93ce4-…，心飞TMS，14 个 xf-*.yml），那是 TMS 项目的区域，与本项目无关，勿混用。
 
-## 二、已写入的配置（15 个，DEFAULT_GROUP）
+## 二、已写入的配置（16 个 = 9 共享 + 6 服务专属 + 1 seata.properties）
 
 ### 共享配置（9 个）
 
@@ -57,7 +60,7 @@ NACOS_NAMESPACE=xinfei-jz
 - ✅ **RabbitMQ**：192.168.20.130:5672，账号 xinfei/123456（已写入 shared-rabbitmq.yaml）
 - ✅ **Elasticsearch**：192.168.20.130:9200，未开安全认证（已写入 shared-es.yaml）
 - ✅ **XXL-Job 调度中心**：http://192.168.20.130:8090/xxl-job-admin，accessToken 已写入 shared-xxl-job.yaml（executor.port 默认 9999，多服务同机部署时注意冲突）
-- ✅ **Seata**：服务端 1.5.2 已部署（192.168.20.130:8199，容器 seata-server），Nacos xinfei-jz 已注册（服务名 seata-server）；shared-spring-seata.yaml 已更新（registry.group=DEFAULT_GROUP、vgroup-mapping xinfei_tx_group->default），新增 seata.properties（SEATA_GROUP）
+- ✅ **Seata**：服务端 **2.5.0** 已部署（192.168.20.130:8199，容器 seata-server，HTTP 端口合并至 8091；旧 1.5.2 容器 seata-server-152 停用保留），Nacos xinfei-jz 已注册（服务名 seata-server，healthy ✓）；shared-spring-seata.yaml 已更新（registry.group=DEFAULT_GROUP、vgroup-mapping xinfei_tx_group->default），seata.properties（SEATA_GROUP）已写回
 - ✅ **OSS（MinIO）**：xinfei-publics.yaml 已切换 minio 配置（enable: true，endpoint http://192.168.20.130:9005，xinfei/12345678，bucket xinfei-oss）；微信/高德保持关闭
 
 ## 四、启动前检查清单
@@ -69,7 +72,7 @@ NACOS_NAMESPACE=xinfei-jz
 - [ ] 服务启动联调：启动 market/orders 验证 Seata 事务、启动 publics 验证 MinIO 上传
 - [ ] 网关 bootstrap.yml 已改：`shared-redis.yaml` → `shared-redis-cluster.yaml`（已提交，保证 sa-token 会话与业务服务同 Redis）
 - [ ] 服务启动环境变量（见第一节）注入完整
-- [ ] 网关与各服务 nacos 配置拉取正常（Nacos 控制台 → 配置管理 → 心飞家政区域可看到 15 条）
+- [ ] 网关与各服务 nacos 配置拉取正常（**Nacos 控制台 http://192.168.20.130:18080** → 配置管理 → 心飞家政区域可看到 16 条）
 
 ## 五、设计说明（可复核依据）
 

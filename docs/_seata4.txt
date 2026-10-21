@@ -1,0 +1,18 @@
+﻿===== stop old 1.5.2 =====
+seata-server-152
+stopped (rollback: docker start seata-server-152)
+===== start seata 2.5.0 =====
+ssh : docker: Error response from daemon: Conflict. The container name "/seata-server" is already in use by container "
+f377ec20f2cfb9b4d6ccf521b5758bcbe8a3ce18698a8277ba92457bab8e79fb". You have to remove (or rename) that container to be 
+able to reuse that name.
+所在位置 行:19 字符: 107
++ ... ytes($lf)); ssh -o ConnectTimeout=30 root@192.168.20.130 "echo $b64 | ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (docker: Error r...euse that name.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Run 'docker run --help' for more information
+===== container status =====
+===== logs: startup & register =====
+===== port check =====
