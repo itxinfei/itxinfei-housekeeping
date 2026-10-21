@@ -1,13 +1,15 @@
 package com.xinfei.gateway.filter;
 
 
+import cn.dev33.satoken.exception.NotLoginException;
+import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.IdUtil;
 import com.xinfei.common.constants.ErrorInfo;
 import com.xinfei.common.constants.HeaderConstants;
+import com.xinfei.common.constants.SaTokenConstants;
 import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.common.utils.Base64Utils;
 import com.xinfei.common.utils.JsonUtils;
-import com.xinfei.common.utils.JwtTool;
 import com.xinfei.common.utils.StringUtils;
 import com.xinfei.gateway.properties.ApplicationProperties;
 import com.xinfei.gateway.utils.GatewayWebUtils;
@@ -20,7 +22,7 @@ import reactor.core.publisher.Mono;
 
 
 /**
- * token解析过滤器
+ * token解析过滤器（sa-token）
  *
  * @author 86188
  */
@@ -57,42 +59,39 @@ public class TokenFilter implements GatewayFilter {
             return chain.filter(exchange);
         }
 
-        // 2.获取token解析工具JwtTool工具
-        // 2.1.获取token
+        // 2.获取token
         String token = GatewayWebUtils.getRequestHeader(exchange, HEADER_TOKEN);
         if (StringUtils.isEmpty(token)) {
             return GatewayWebUtils.toResponse(exchange,
                     HttpStatus.FORBIDDEN.value(),
                     ErrorInfo.Msg.REQUEST_FORBIDDEN);
         }
-        // 2.2.获取tokenKey
-        String tokenKey = applicationProperties.getTokenKey().get(JwtTool.getUserType(token) + "");
-        if (StringUtils.isEmpty(token)) {
+        // 3.sa-token登录校验
+        try {
+            StpUtil.checkLogin();
+        } catch (NotLoginException e) {
             return GatewayWebUtils.toResponse(exchange,
-                    HttpStatus.FORBIDDEN.value(),
-                    ErrorInfo.Msg.REQUEST_FORBIDDEN);
+                    HttpStatus.FORBIDDEN.value(), "登录过期或访问被拒绝");
         }
-        // 2.3.新建toekn解析工具对象jwtToken
-        JwtTool jwtTool = new JwtTool(tokenKey);
 
-        // 3.token解析
-        CurrentUserInfo currentUserInfo = jwtTool.parseToken(token);
+        // 4.从sa-token会话获取当前用户信息
+        CurrentUserInfo currentUserInfo = (CurrentUserInfo) StpUtil.getSession().get(SaTokenConstants.SESSION_USER_INFO_KEY);
         if (currentUserInfo == null) {
             return GatewayWebUtils.toResponse(exchange,
                     HttpStatus.FORBIDDEN.value(), "登录过期或访问被拒绝");
         }
-        // 4.用户id和用户类型向后传递
+        // 5.用户id和用户类型向后传递
         String userInfo = Base64Utils.encodeStr(JsonUtils.toJsonStr(currentUserInfo));
 
-        // 4.1.设置用户信息向下传递
+        // 5.1.设置用户信息向下传递
         GatewayWebUtils.setRequestHeader(exchange,
                 HeaderConstants.USER_INFO, userInfo);
-        // 4.2.设置用户类型向下传递
+        // 5.2.设置用户类型向下传递
         GatewayWebUtils.setRequestHeader(exchange,
                 HeaderConstants.USER_TYPE, currentUserInfo.getUserType() + "");
-        // 4.3.请求id
+        // 5.3.请求id
         GatewayWebUtils.setRequestHeader(exchange, HeaderConstants.REQUEST_ID, IdUtil.getSnowflakeNextIdStr());
-        // 4.请求放行
+        // 6.请求放行
         return chain.filter(exchange);
     }
 }

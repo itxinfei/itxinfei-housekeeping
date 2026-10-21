@@ -379,3 +379,61 @@ INSERT INTO `worker_certification` VALUES ('1695007144950132737', '服务人员0
 INSERT INTO `worker_certification` VALUES ('1696338624494202882', '服务人员02', '110101199307282602', 'https://yjy-xzbjzfw-oss.oss-cn-hangzhou.aliyuncs.com/e5ce7b4f-81a6-481c-b475-d35996188344.png', 'https://yjy-xzbjzfw-oss.oss-cn-hangzhou.aliyuncs.com/e5ce7b4f-81a6-481c-b475-d35996188344.png', 'https://yjy-xzbjzfw-oss.oss-cn-hangzhou.aliyuncs.com/e5ce7b4f-81a6-481c-b475-d35996188344.png', '2', '2023-09-06 20:18:50', '2023-09-06 20:18:49', '2023-09-06 20:18:49');
 INSERT INTO `worker_certification` VALUES ('1696462691331239937', '服务人员03', '110101199307282603', 'https://yjy-xzbjzfw-oss.oss-cn-hangzhou.aliyuncs.com/e5ce7b4f-81a6-481c-b475-d35996188344.png', 'https://yjy-xzbjzfw-oss.oss-cn-hangzhou.aliyuncs.com/e5ce7b4f-81a6-481c-b475-d35996188344.png', 'https://yjy-xzbjzfw-oss.oss-cn-hangzhou.aliyuncs.com/e5ce7b4f-81a6-481c-b475-d35996188344.png', '2', '2023-09-06 20:18:50', '2023-09-06 20:18:49', '2023-09-08 16:21:28');
 INSERT INTO `worker_certification` VALUES ('1716431678555406338', '小明', '101132323232233', 'https://xinfei-oss.oss-cn-hangzhou.aliyuncs.com/87463fcc-fcf7-4280-b8d7-6864b0fb4923.png', 'https://xinfei-oss.oss-cn-hangzhou.aliyuncs.com/488b6b41-5327-44f4-90b1-35b171b7a4a9.png', 'https://xinfei-oss.oss-cn-hangzhou.aliyuncs.com/b4fff08c-366f-458c-8e6e-d74f33f40002.png', '2', '2023-10-24 10:35:58', '2023-10-23 12:33:16', '2023-10-24 02:36:51');
+
+
+-- ----------------------------
+-- Table structure for evaluation
+-- ----------------------------
+CREATE TABLE `evaluation` (
+  `id` bigint NOT NULL COMMENT '主键id',
+  `target_type_id` varchar(32) DEFAULT NULL COMMENT '评价类型id，6：服务评价，7：师傅评价',
+  `target_id` varchar(64) DEFAULT NULL COMMENT '评价对象id，服务评价-服务项id，师傅评价-服务人员/机构id',
+  `target_name` varchar(128) DEFAULT NULL COMMENT '评价对象名称',
+  `relation_id` varchar(64) DEFAULT NULL COMMENT '关联id（订单id）',
+  `owner_id` varchar(64) DEFAULT NULL COMMENT '所属人id',
+  `evaluator_id` varchar(64) DEFAULT NULL COMMENT '评价人id',
+  `evaluator_name` varchar(64) DEFAULT NULL COMMENT '评价人昵称',
+  `evaluator_avatar` varchar(255) DEFAULT NULL COMMENT '评价人头像',
+  `is_anonymous` tinyint NOT NULL DEFAULT '1' COMMENT '是否匿名，0：不匿名，1：匿名',
+  `content` varchar(1000) DEFAULT NULL COMMENT '评价内容',
+  `picture_array` varchar(2000) DEFAULT NULL COMMENT '评价图片列表，逗号分隔',
+  `score_array` varchar(2000) DEFAULT NULL COMMENT '评分项列表（JSON）',
+  `total_score` double DEFAULT NULL COMMENT '总分',
+  `score_level` tinyint DEFAULT NULL COMMENT '评价等级，1：差评，2：中评，3：好评',
+  `like_number` int NOT NULL DEFAULT '0' COMMENT '点赞数',
+  `reply_number` int NOT NULL DEFAULT '0' COMMENT '回复数',
+  `is_deleted` int NOT NULL DEFAULT '0' COMMENT '是否已删除，0：未删除，1：已删除',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_target` (`target_type_id`,`target_id`) USING BTREE,
+  KEY `idx_relation` (`relation_id`) USING BTREE,
+  KEY `idx_evaluator` (`evaluator_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='评价表';
+
+-- ----------------------------
+-- Table structure for evaluation_like
+-- ----------------------------
+CREATE TABLE `evaluation_like` (
+  `id` bigint NOT NULL COMMENT '主键id',
+  `evaluation_id` varchar(64) NOT NULL COMMENT '评价id',
+  `user_id` varchar(64) NOT NULL COMMENT '点赞用户id',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_evaluation_user` (`evaluation_id`,`user_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='评价点赞表';
+
+-- ----------------------------
+-- Table structure for evaluation_report
+-- ----------------------------
+CREATE TABLE `evaluation_report` (
+  `id` bigint NOT NULL COMMENT '主键id',
+  `evaluation_id` varchar(64) NOT NULL COMMENT '评价id',
+  `report_user_id` varchar(64) NOT NULL COMMENT '举报人id',
+  `biz_type` tinyint DEFAULT '1' COMMENT '业务类型，1：评价，3：回复',
+  `reason` int DEFAULT NULL COMMENT '举报原因',
+  `status` tinyint NOT NULL DEFAULT '0' COMMENT '处理状态，0：待处理，1：已处理',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_evaluation` (`evaluation_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='评价举报表';

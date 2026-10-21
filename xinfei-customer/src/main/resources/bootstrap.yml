@@ -75,3 +75,13 @@ logging:
     org.mongodb.driver: info
 feign:
   enable: true
+
+#################     sa-token配置     #################
+sa-token:
+  token-name: Authorization
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: false
