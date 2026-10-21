@@ -16,7 +16,7 @@ import com.xinfei.trade.service.TradingService;
 import io.swagger.annotations.ApiModelProperty;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 
 /**

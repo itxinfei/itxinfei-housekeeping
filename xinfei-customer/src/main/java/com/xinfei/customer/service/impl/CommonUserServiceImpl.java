@@ -20,7 +20,7 @@ import com.xinfei.mvc.utils.UserContext;
 import com.xinfei.mysql.utils.PageUtils;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * <p>

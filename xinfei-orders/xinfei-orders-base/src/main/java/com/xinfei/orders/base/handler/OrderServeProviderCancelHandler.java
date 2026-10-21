@@ -10,7 +10,7 @@ import com.xinfei.statemachine.core.StatusChangeHandler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * 服务人员/机构取消订单处理器

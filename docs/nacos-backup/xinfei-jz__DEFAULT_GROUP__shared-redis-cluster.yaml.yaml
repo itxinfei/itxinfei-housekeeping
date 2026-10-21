@@ -1,0 +1,13 @@
+# Redis 配置（已确认：192.168.20.130 容器 redis:7，密码 123456）
+spring:
+  redis:
+    host: 192.168.20.130
+    port: 6379
+    password: "123456"
+    database: 0
+    timeout: 10000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0

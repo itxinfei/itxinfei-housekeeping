@@ -1,0 +1,4 @@
+﻿===== v3 login =====
+{"timestamp":"2026-10-21T14:14:29.390+00:00","status":403,"error":"Forbidden","message":"Access Denied","path":"/nacos/v3/auth/user/login"}
+===== v3 login with urlencode =====
+{"timestamp":"2026-10-21T14:14:29.425+00:00","status":403,"error":"Forbidden","message":"Access Denied","path":"/nacos/v3/auth/user/login"}

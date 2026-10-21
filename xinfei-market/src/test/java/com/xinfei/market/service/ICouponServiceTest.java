@@ -21,7 +21,7 @@
 //import org.springframework.data.redis.core.RedisTemplate;
 //import org.springframework.data.redis.core.script.DefaultRedisScript;
 //
-//import javax.annotation.Resource;
+//import jakarta.annotation.Resource;
 //
 //import java.math.BigDecimal;
 //import java.util.Arrays;

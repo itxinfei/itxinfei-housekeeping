@@ -3,7 +3,7 @@ package com.xinfei.trade.service;
 import com.xinfei.common.expcetions.CommonException;
 import com.wechat.pay.contrib.apache.httpclient.notification.NotificationRequest;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * 支付通知

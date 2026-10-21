@@ -3,7 +3,7 @@ package com.xinfei.orders.manager.model.dto.request;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * @author itcast

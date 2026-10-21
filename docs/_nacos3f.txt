@@ -1,0 +1,7 @@
+﻿===== rebuild nacos-v3 with compatibility enabled =====
+nacos-v3
+8fac580175c1abde6d5450189ebbb06010fa7fc04932ab167755d59367300ea1
+nacos-v3 rebuilt
+nacos-v3	Up About a minute
+===== login test v1 (compat mode) =====
+{"timestamp":"2026-10-21T14:08:55.755+00:00","status":500,"error":"Internal Server Error","message":"Handle API Compatibility failed, please see log for detail.","path":"/nacos/v1/auth/login"}

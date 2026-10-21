@@ -1,0 +1,15 @@
+# 心飞家政-公共服务（第三方对接，按需开启）
+tencent:
+  wechat:
+    enable: false # 启用微信小程序登录/支付时置true并填写
+    app-id: "" # TODO 小程序appId
+    secret: "" # TODO 小程序secret
+minio:
+  enable: true # MinIO 对象存储（192.168.20.130，xinfei/12345678）
+  endpoint: http://192.168.20.130:9005
+  access-key: xinfei
+  secret-key: "12345678"
+  bucket-name: xinfei-oss
+amap:
+  enable: false # 启用高德地图（地址编码/距离测算）时置true并填写
+  key: "" # TODO 高德Web服务Key

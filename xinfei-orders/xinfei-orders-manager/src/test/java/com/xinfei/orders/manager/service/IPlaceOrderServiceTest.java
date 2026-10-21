@@ -19,7 +19,7 @@
 //import org.springframework.boot.test.context.SpringBootTest;
 //import org.springframework.data.redis.core.RedisTemplate;
 //
-//import javax.annotation.Resource;
+//import jakarta.annotation.Resource;
 //import java.math.BigDecimal;
 //import java.time.LocalDateTime;
 //import java.util.ArrayList;

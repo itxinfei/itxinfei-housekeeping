@@ -1,0 +1,3 @@
+# 心飞家政-运营基础服务
+xinfei:
+  jwt-key: xinfei-foundations-jwt-key # TODO 生产环境请更换为随机密钥（JwtConfiguration校验用）

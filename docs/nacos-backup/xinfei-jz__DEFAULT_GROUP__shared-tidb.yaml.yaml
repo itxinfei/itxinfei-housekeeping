@@ -1,0 +1,7 @@
+# orders-history 数据源（当前指向MySQL中的 xinfei-orders-history 库；若用TiDB请改地址）
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.20.130:3306/xinfei-orders-history?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai&useSSL=false
+    username: xfjz
+    password: "123456"

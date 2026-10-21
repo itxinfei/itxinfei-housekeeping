@@ -28,7 +28,7 @@ import com.xinfei.customer.service.IServeProviderService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 @Service
 public class ILoginServiceImpl implements ILoginService {
