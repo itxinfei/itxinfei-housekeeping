@@ -14,7 +14,7 @@ spring:
         shared-configs: # 共享配置
           - data-id: shared-spring.yaml # 共享spring配置
             refresh: false
-          - data-id: shared-redis.yaml # 共享redis配置
+          - data-id: shared-redis-cluster.yaml # 共享redis配置（与业务服务一致，保证sa-token会话同一Redis）
             refresh: false
           - data-id: shared-logs.yaml # 共享日志配置
             refresh: false
