@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Build logs ###
+docs/_build.log
+docs/_tmp_*.txt
