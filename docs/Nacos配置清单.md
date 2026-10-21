@@ -63,7 +63,8 @@ NACOS_NAMESPACE=xinfei-jz
 ## 四、启动前检查清单
 
 - [ ] Redis / RabbitMQ / ES / XXL-Job / Seata 部署完成并填入上述配置
-- [ ] orders 分库数据源：`xinfei-orders\xinfei-orders-base\src\main\resources\shardingsphere-jdbc-dev.yml` 中 3 个分库地址仍指向 192.168.101.68，需改为 192.168.20.130
+- [x] orders 分库数据源：`xinfei-orders\xinfei-orders-base\src\main\resources\shardingsphere-jdbc-dev.yml` 3 个分库已改为 192.168.20.130:3306，账号 xfjz/123456（已提交）
+- [x] 各服务 bootstrap-dev.yml 的 Nacos 已统一改为 192.168.20.130:8848、账号 nacos/123456、命名空间 xinfei-jz（10 个服务全部提交，含 gateway/customer/foundations/publics/market/trade/orders×5；原黑马 75a593f5-... 命名空间与 192.168.101.68 已彻底清除）
 - [ ] Seata 生产模式：当前 file 存储，重启丢事务日志；生产建议改 db 模式
 - [ ] 服务启动联调：启动 market/orders 验证 Seata 事务、启动 publics 验证 MinIO 上传
 - [ ] 网关 bootstrap.yml 已改：`shared-redis.yaml` → `shared-redis-cluster.yaml`（已提交，保证 sa-token 会话与业务服务同 Redis）
