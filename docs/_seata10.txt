@@ -1,7 +1,0 @@
-﻿/ -> 404
-/console/ -> 404
-/console-fe/ -> 404
-/api/v1/health -> 404
-/actuator/health -> 404
-===== search console path in logs =====
- you can visit seata console UI on namingserver. 
