@@ -1,0 +1,24 @@
+﻿===== why 8199 occupied =====
+===== disable auto-restart on old 1.5.2 and stop =====
+seata-server-152
+restart policy disabled
+seata-server-152
+stopped
+===== cleanup leftover failed container =====
+seata-server
+leftover removed
+===== port free check =====
+(empty above = free)
+===== start seata 2.5.0 =====
+57f06dc0844fb47f97b3bc42dbbac7aa1c4f99fc3ad6086514df84ea10927404
+seata-server (2.5.0) started
+===== status =====
+seata-server	apache/seata-server:2.5.0	Up 50 seconds	7091/tcp, 0.0.0.0:8199->8091/tcp, [::]:8199->8091/tcp
+===== logs =====
+Affected JVM parameters: -Dlog.home=/root/logs/seata -server -Dloader.path=/lib -Xmx2048m -Xms2048m -Xss640k -XX:SurvivorRatio=10 -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=256m -XX:MaxDirectMemorySize=1024m -XX:-OmitStackTraceInFastThrow -XX:-UseAdaptiveSizePolicy -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/root/logs/seata/java_heapdump.hprof -XX:+DisableExplicitGC -Xloggc:/root/logs/seata/seata_gc.log -verbose:gc -XX:+PrintGCDetails  -XX:+PrintGCDateStamps -XX:+PrintGCTimeStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=10 -XX:GCLogFileSize=100M -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -Dio.netty.leakDetectionLevel=advanced -Dapp.name=seata-server -Dapp.home=/ -Dbasedir=/ 
+22:36:50.226  INFO --- [                     main] [seata.server.ServerApplication] [         logStarting]  [] : Starting ServerApplication using Java 1.8.0_422 on 57f06dc0844f with PID 1 (/seata-server/classes started by root in /seata-server)
+22:36:54.523  INFO --- [                     main] [seata.server.ServerApplication] [          logStarted]  [] : Started ServerApplication in 7.892 seconds (JVM running for 10.042)
+22:36:56.058  INFO --- [                     main] [rpc.netty.NettyServerBootstrap] [               start]  [] : Server started, service listen port: 8091
+22:36:58.911  INFO --- [                     main] [ache.seata.server.ServerRunner] [                 run]  [] : seata server started in 4377 millSeconds
+===== http probe (console merged 8091) =====
+console_fe=404

@@ -1,0 +1,6 @@
+﻿===== cleanup leftover container =====
+seata-server
+removed leftover
+===== start seata 2.5.0 =====
+0df1abe1d4cba603160f6cfc4ce1fdf89374f23eeba939b15dbc184a54bdeb18
+seata-server (2.5.0) started

@@ -1,0 +1,6 @@
+﻿===== check namingserver image on docker hub =====
+
+===== also check apache/seata-server tags (does 2.5.0 image include namingserver?) =====
+cluster
+---
+/seata-server/libs/seata-discovery-namingserver-2.5.0.jar

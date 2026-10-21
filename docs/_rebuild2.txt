@@ -1,0 +1,11 @@
+﻿===== firewall open 18080 =====
+iptables tcp 18080 OK
+iptables udp 18080 OK
+rules saved
+===== rebuild nacos-v3 with 18080:8080 =====
+nacos-v3
+025382ae8776487747dc97f5f47dbaf301a466f2efdb457502502c9f00430e63
+rebuilt with 18080:8080
+nacos-v3	Up About a minute	0.0.0.0:8848->8848/tcp, [::]:8848->8848/tcp, 0.0.0.0:9848-9849->9848-9849/tcp, [::]:9848-9849->9848-9849/tcp, 0.0.0.0:18080->8080/tcp, [::]:18080->8080/tcp
+===== console 18080 reachable =====
+{"timestamp":"2026-10-21T14:25:14.347+00:00","status":403,"error":"Forbidden","message":"Code: 401, Message: User not found! Please check user exist or password is right!.","path":"/v3/console/core/namespace/list"}
