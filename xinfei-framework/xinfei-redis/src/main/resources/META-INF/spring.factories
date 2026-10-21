@@ -1,0 +1,12 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  org.springframework.boot.autoconfigure.data.redis.JedisConnectionConfiguration, \
+  org.springframework.boot.autoconfigure.data.redis.LettuceConnectionConfiguration, \
+  com.xinfei.redis.config.RedisConfiguration, \
+  com.xinfei.redis.config.RedissonConfiguration, \
+  com.xinfei.redis.config.LockConfiguration, \
+  com.xinfei.redis.config.SpringCacheConfig, \
+  com.xinfei.redis.config.RedisQueueSyncConfiguration
+
+org.springframework.boot.autoconfigure.AutoConfigurationImportFilter=\
+com.xinfei.redis.filter.RedisAutoConfigurationImportFilter
+  

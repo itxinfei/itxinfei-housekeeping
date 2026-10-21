@@ -4,35 +4,35 @@
     <modelVersion>4.0.0</modelVersion>
     <packaging>pom</packaging>
 
-    <groupId>com.jzo2o</groupId>
-    <artifactId>jzo2o-parent</artifactId>
+    <groupId>com.xinfei</groupId>
+    <artifactId>xinfei-parent</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>jzo2o-parent</name>
+    <name>xinfei-parent</name>
     <description>家政o2o父项目，用于管理依赖版本</description>
 
     <modules>
-        <module>jzo2o-framework/jzo2o-common</module>
-        <module>jzo2o-framework/jzo2o-mysql</module>
-        <module>jzo2o-framework/jzo2o-knife4j-web</module>
-        <module>jzo2o-framework/jzo2o-xxl-job</module>
-        <module>jzo2o-framework/jzo2o-mvc</module>
-        <module>jzo2o-framework/jzo2o-redis</module>
-        <module>jzo2o-framework/jzo2o-thirdparty</module>
-        <module>jzo2o-framework/jzo2o-es</module>
-        <module>jzo2o-framework/jzo2o-rabbitmq</module>
-        <module>jzo2o-framework/jzo2o-statemachine</module>
-        <module>jzo2o-framework/jzo2o-shardingsphere-jdbc</module>
-        <module>jzo2o-framework/jzo2o-canal-sync</module>
-        <module>jzo2o-framework/jzo2o-seata</module>
-        <module>jzo2o-framework/jzo2o-sentinel</module>
-        <module>jzo2o-customer</module>
-        <module>jzo2o-foundations</module>
-        <module>jzo2o-publics</module>
-        <module>jzo2o-market</module>
-        <module>jzo2o-orders</module>
-        <module>jzo2o-trade</module>
-        <module>jzo2o-api</module>
-        <module>jzo2o-gateway</module>
+        <module>xinfei-framework/xinfei-common</module>
+        <module>xinfei-framework/xinfei-mysql</module>
+        <module>xinfei-framework/xinfei-knife4j-web</module>
+        <module>xinfei-framework/xinfei-xxl-job</module>
+        <module>xinfei-framework/xinfei-mvc</module>
+        <module>xinfei-framework/xinfei-redis</module>
+        <module>xinfei-framework/xinfei-thirdparty</module>
+        <module>xinfei-framework/xinfei-es</module>
+        <module>xinfei-framework/xinfei-rabbitmq</module>
+        <module>xinfei-framework/xinfei-statemachine</module>
+        <module>xinfei-framework/xinfei-shardingsphere-jdbc</module>
+        <module>xinfei-framework/xinfei-canal-sync</module>
+        <module>xinfei-framework/xinfei-seata</module>
+        <module>xinfei-framework/xinfei-sentinel</module>
+        <module>xinfei-customer</module>
+        <module>xinfei-foundations</module>
+        <module>xinfei-publics</module>
+        <module>xinfei-market</module>
+        <module>xinfei-orders</module>
+        <module>xinfei-trade</module>
+        <module>xinfei-api</module>
+        <module>xinfei-gateway</module>
     </modules>
 
     <properties>
@@ -42,7 +42,7 @@
         <!-- 编译时的编码 -->
         <maven.compiler.encoding>UTF-8</maven.compiler.encoding>
         <java.version>11</java.version>
-        <jzo2o.version>1.0-SNAPSHOT</jzo2o.version>
+        <xinfei.version>1.0-SNAPSHOT</xinfei.version>
         <lombok.version>1.18.26</lombok.version>
         <slf4j.version>1.7.30</slf4j.version>
         <hutool.version>5.7.18</hutool.version>
@@ -295,84 +295,84 @@
                 <version>${xxl-job.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-api</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-api</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-common</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-common</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-knife4j-web</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-knife4j-web</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-es</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-es</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-mvc</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-mvc</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-mysql</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-mysql</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-rabbitmq</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-rabbitmq</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-redis</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-redis</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-shardingsphere-jdbc</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-shardingsphere-jdbc</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-thirdparty</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-thirdparty</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-xxl-job</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-xxl-job</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-canal-sync</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-canal-sync</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-statemachine</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-statemachine</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-orders-base</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-orders-base</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <!--         <dependency>
-                         <groupId>com.jzo2o</groupId>
-                         <artifactId>jzo2o-knife4j-gateway</artifactId>
-                         <version>${jzo2o.version}</version>
+                         <groupId>com.xinfei</groupId>
+                         <artifactId>xinfei-knife4j-gateway</artifactId>
+                         <version>${xinfei.version}</version>
                      </dependency>-->
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-seata</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-seata</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.springframework.boot</groupId>
@@ -395,9 +395,9 @@
                 <version>${easyexcel.verison}</version>
             </dependency>
             <dependency>
-                <groupId>com.jzo2o</groupId>
-                <artifactId>jzo2o-sentinel</artifactId>
-                <version>${jzo2o.version}</version>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xinfei-sentinel</artifactId>
+                <version>${xinfei.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

@@ -1,0 +1,24 @@
+package com.xinfei.orders.history.mapper;
+
+import com.xinfei.orders.history.model.domain.HistoryOrdersSync;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.xinfei.orders.history.model.domain.StatDay;
+import com.xinfei.orders.history.model.domain.StatHour;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+
+/**
+ * <p>
+ * 订单统计
+ * </p>
+ *
+ * @author itcast
+ * @since 2023-09-21
+ */
+public interface HistoryOrdersSyncMapper extends BaseMapper<HistoryOrdersSync> {
+
+
+    List<StatHour> statForHour(@Param("queryDay") Integer queryDay);
+
+}

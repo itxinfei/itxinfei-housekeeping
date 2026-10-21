@@ -1,0 +1,18 @@
+package com.xinfei.trade.handler;
+
+import com.xinfei.trade.model.domain.Trading;
+
+/**
+ * jsapi下单处理
+ *
+ * @author itcast
+ */
+public interface JsapiPayHandler {
+
+    /**
+     * 创建交易
+     *
+     * @param tradingEntity 交易单
+     */
+    void createJsapiTrading(Trading tradingEntity);
+}

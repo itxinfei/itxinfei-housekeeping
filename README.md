@@ -1,15 +1,15 @@
 
 
-# jzo2o
+# 心飞家政
 
 ![](docs/images/logo.png)
 
-jzo2o 是一个家政 O2O 平台，包含用户端、机构端和服务人员端，支持家政服务的在线交易流程。
+心飞家政 是一个家政 O2O 平台，包含用户端、机构端和服务人员端，支持家政服务的在线交易流程。
 
 ## 一、项目介绍
 
 ### 1、项目背景
-jzo2o 项目旨在打造一个家政 O2O 平台，实现服务人员、机构与用户的高效对接，提供从服务上架到订单结算的完整交易闭环。
+心飞家政 项目旨在打造一个家政 O2O 平台，实现服务人员、机构与用户的高效对接，提供从服务上架到订单结算的完整交易闭环。
 
 ### 2、运营模式
 平台支持 B2B2C 与 C2B2C 两种运营模式：
@@ -29,23 +29,23 @@ jzo2o 项目旨在打造一个家政 O2O 平台，实现服务人员、机构与
 4. 服务完成后，订单结算，平台按比例抽成
 
 ### 4、项目演示
-后台管理：https://jzo2o-operation.itheima.net/#/dashboard/base  
-机构端：https://jzo2o-institution.itheima.net/#/dashboard/base  
+后台管理：https://xinfei-operation.itheima.net/#/dashboard/base  
+机构端：https://xinfei-institution.itheima.net/#/dashboard/base  
 
 ## 二、项目架构
 
 ### 1、项目业务模块
 | 模块            | 服务名称       | 功能说明                                  |
 |------------------|----------------|-------------------------------------------|
-| jzo2o-api        | 接口服务       | 微服务间远程调用接口                      |
-| jzo2o-customer   | 客户管理       | 用户管理、服务人员管理、机构管理            |
-| jzo2o-foundations| 基础服务       | 服务管理、区域管理                         |
-| jzo2o-orders     | 订单管理       | 订单生命周期管理、抢单、派单、历史订单    |
-| jzo2o-trade      | 交易服务       | 小程序支付、退款                           |
-| jzo2o-market     | 营销活动       | 优惠券、活动管理                           |
-| jzo2o-publics    | 通用服务       | 上传、定位等通用服务                       |
-| jzo2o-framework  | 系统架构基础   | 提供通用架构封装                          |
-| jzo2o-gateway    | 网关           | 请求过滤、负载均衡、路由转发                |
+| xinfei-api        | 接口服务       | 微服务间远程调用接口                      |
+| xinfei-customer   | 客户管理       | 用户管理、服务人员管理、机构管理            |
+| xinfei-foundations| 基础服务       | 服务管理、区域管理                         |
+| xinfei-orders     | 订单管理       | 订单生命周期管理、抢单、派单、历史订单    |
+| xinfei-trade      | 交易服务       | 小程序支付、退款                           |
+| xinfei-market     | 营销活动       | 优惠券、活动管理                           |
+| xinfei-publics    | 通用服务       | 上传、定位等通用服务                       |
+| xinfei-framework  | 系统架构基础   | 提供通用架构封装                          |
+| xinfei-gateway    | 网关           | 请求过滤、负载均衡、路由转发                |
 
 ### 2、项目架构
 项目基于 Spring Cloud Alibaba 构建，采用前后端分离架构。
@@ -79,12 +79,12 @@ jzo2o 项目旨在打造一个家政 O2O 平台，实现服务人员、机构与
 ## 三、核心功能演示
 
 ### 启动顺序
-1. 启动 jzo2o-gateway
-2. 启动 jzo2o-customer
-3. 启动 jzo2o-publics
-4. 启动 jzo2o-foundations
-5. 启动 jzo2o-orders-manager
-6. 启动 jzo2o-orders-seize
+1. 启动 xinfei-gateway
+2. 启动 xinfei-customer
+3. 启动 xinfei-publics
+4. 启动 xinfei-foundations
+5. 启动 xinfei-orders-manager
+6. 启动 xinfei-orders-seize
 7. 启动管理端（前端）
 8. 启动服务端（前端）
 9. 启动用户端（前端）
@@ -115,45 +115,45 @@ jzo2o 项目旨在打造一个家政 O2O 平台，实现服务人员、机构与
 
 ### 模块依赖关系
 ```
-jzo2o-customer
-├── jzo2o-api
-├── jzo2o-framework
-│   ├── jzo2o-common
-│   ├── jzo2o-mvc
-│   ├── jzo2o-rabbitmq
-│   ├── jzo2o-es
-│   ├── jzo2o-mysql
-│   └── jzo2o-redis
-├── jzo2o-orders
-│   ├── jzo2o-orders-manager
-│   ├── jzo2o-orders-seize
-│   └── jzo2o-orders-dispatch
-└── jzo2o-trade
+xinfei-customer
+├── xinfei-api
+├── xinfei-framework
+│   ├── xinfei-common
+│   ├── xinfei-mvc
+│   ├── xinfei-rabbitmq
+│   ├── xinfei-es
+│   ├── xinfei-mysql
+│   └── xinfei-redis
+├── xinfei-orders
+│   ├── xinfei-orders-manager
+│   ├── xinfei-orders-seize
+│   └── xinfei-orders-dispatch
+└── xinfei-trade
 ```
 
 ### 项目结构
 ```
-jzo2o/
+xinfei/
 ├── README.md
 ├── docs/
 │   └── images/
-├── jzo2o-api/
+├── xinfei-api/
 │   └── README.md
-├── jzo2o-customer/
+├── xinfei-customer/
 │   └── README.md
-├── jzo2o-foundations/
+├── xinfei-foundations/
 │   └── README.md
-├── jzo2o-gateway/
+├── xinfei-gateway/
 │   └── README.md
-├── jzo2o-market/
+├── xinfei-market/
 │   └── README.md
-├── jzo2o-orders/
-│   ├── jzo2o-orders-dispatch/
-│   ├── jzo2o-orders-history/
-│   └── jzo2o-orders-seize/
-├── jzo2o-publics/
+├── xinfei-orders/
+│   ├── xinfei-orders-dispatch/
+│   ├── xinfei-orders-history/
+│   └── xinfei-orders-seize/
+├── xinfei-publics/
 │   └── README.md
-└── jzo2o-trade/
+└── xinfei-trade/
     └── README.md
 ```
 
@@ -168,47 +168,47 @@ jzo2o/
 
 ### 2. 构建项目
 ```bash
-# 克隆项目
-git clone https://gitee.com/itxinfei/jzo2o.git
+# 心飞家政
+git clone https://gitee.com/itxinfei/xinfei.git
 
-# 进入项目目录
-cd jzo2o
+# 心飞家政
+cd xinfei
 
-# 构建所有模块
+# 心飞家政
 mvn clean install
 ```
 
 ### 3. 部署项目
 ```bash
-# 启动网关服务
-cd jzo2o-gateway && mvn spring-boot:run
+# 心飞家政
+cd xinfei-gateway && mvn spring-boot:run
 
-# 启动客户管理服务
-cd ../jzo2o-customer && mvn spring-boot:run
+# 心飞家政
+cd ../xinfei-customer && mvn spring-boot:run
 
-# 启动基础服务（区域、服务项管理）
-cd ../jzo2o-foundations && mvn spring-boot:run
+# 心飞家政
+cd ../xinfei-foundations && mvn spring-boot:run
 
-# 启动订单管理服务
-cd ../jzo2o-orders/jzo2o-orders-manager && mvn spring-boot:run
+# 心飞家政
+cd ../xinfei-orders/xinfei-orders-manager && mvn spring-boot:run
 
-# 启动抢单服务
-cd ../jzo2o-orders-seize && mvn spring-boot:run
+# 心飞家政
+cd ../xinfei-orders-seize && mvn spring-boot:run
 
-# 启动交易服务
-cd ../../jzo2o-trade && mvn spring-boot:run
+# 心飞家政
+cd ../../xinfei-trade && mvn spring-boot:run
 
-# 启动营销服务
-cd ../jzo2o-market && mvn spring-boot:run
+# 心飞家政
+cd ../xinfei-market && mvn spring-boot:run
 
-# 启动公共通用服务
-cd ../jzo2o-publics && mvn spring-boot:run
+# 心飞家政
+cd ../xinfei-publics && mvn spring-boot:run
 ```
 
 ### 4. 前端部署
-- 管理端：https://jzo2o-operation.itheima.net
-- 机构端：https://jzo2o-institution.itheima.net
-- 用户端：https://jzo2o-user.itheima.net
+- 管理端：https://xinfei-operation.itheima.net
+- 机构端：https://xinfei-institution.itheima.net
+- 用户端：https://xinfei-user.itheima.net
 
 ## 六、贡献指南
 
@@ -235,9 +235,9 @@ cd ../jzo2o-publics && mvn spring-boot:run
 - 交易服务：http://localhost:8084/doc.html
 
 ### 社区支持
-- Gitee 仓库：https://gitee.com/itxinfei/jzo2o
-- Issue 提交：https://gitee.com/itxinfei/jzo2o/issues
-- Wiki：https://gitee.com/itxinfei/jzo2o/wikis
+- Gitee 仓库：https://gitee.com/itxinfei/xinfei
+- Issue 提交：https://gitee.com/itxinfei/xinfei/issues
+- Wiki：https://gitee.com/itxinfei/xinfei/wikis
 - 交流群：请加入 Gitee 社区讨论组
 
 ## 八、许可证
@@ -249,7 +249,7 @@ cd ../jzo2o-publics && mvn spring-boot:run
 ## 十、联系方式
 - 邮箱：itxinfei@163.com
 - 微信：请查看项目 Wiki
-- Gitee：https://gitee.com/itxinfei/jzo2o
+- Gitee：https://gitee.com/itxinfei/xinfei
 
 ---
 **项目核心交互流程图**

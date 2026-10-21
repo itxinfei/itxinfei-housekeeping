@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.xinfei.statemachine.config.StateConfiguration
+
+  
