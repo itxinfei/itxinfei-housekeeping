@@ -35,3 +35,12 @@ build/
 ### Build logs ###
 docs/_build.log
 docs/_tmp_*.txt
+docs/_bak*.txt
+docs/_nacos*.txt
+docs/_prep*.txt
+docs/_probe*.txt
+docs/_rebuild*.txt
+docs/_restore*.txt
+docs/_ports.txt
+docs/_t*.txt
+docs/nacos-backup/</｜DSML｜parameter>
