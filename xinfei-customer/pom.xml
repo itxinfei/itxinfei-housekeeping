@@ -69,13 +69,17 @@
             <artifactId>xinfei-es</artifactId>
         </dependency>
         <dependency>
-            <groupId>cn.xiaozhibang</groupId>
-            <artifactId>evaluation-sdk</artifactId>
-            <version>1.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
             <groupId>com.xinfei</groupId>
             <artifactId>xinfei-xxl-job</artifactId>
+        </dependency>
+        <!--sa-token 权限认证-->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-redis-jackson</artifactId>
         </dependency>
     </dependencies>
 

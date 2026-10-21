@@ -5,29 +5,22 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 /**
+ * 评价配置
+ *
  * @author itcast
  */
-
 @Data
 @Configuration
 @ConfigurationProperties(prefix = "xinfei.evaluation")
 public class EvaluationProperties {
-    private String appId;
-    private String accessKeyId;
-    private String accessKeySecret;
 
     /**
-     * 域名或ip
+     * 服务项评价配置，默认评价类型id为6
      */
-    private String domain;
+    private EvaluationTargetProperties serveItem = new EvaluationTargetProperties("6");
 
     /**
-     * 服务项
+     * 师傅/机构评价配置，默认评价类型id为7
      */
-    private EvaluationTargetProperties serveItem;
-
-    /**
-     * 师傅
-     */
-    private EvaluationTargetProperties serveProvider;
+    private EvaluationTargetProperties serveProvider = new EvaluationTargetProperties("7");
 }

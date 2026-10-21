@@ -1,7 +1,5 @@
 package com.xinfei.customer.service;
 
-import com.xinfei.customer.model.dto.response.EvaluationResDTO;
-import com.xinfei.customer.model.dto.response.EvaluationSystemInfoResDTO;
 import com.xinfei.customer.properties.EvaluationProperties;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -22,11 +20,11 @@ class EvaluationServiceTest {
 
     @Test
     void test01(){
-        String appId = evaluationProperties.getAppId();
-        System.out.println(appId);
+        String serveItemTargetTypeId = evaluationProperties.getServeItem().getTargetTypeId();
+        System.out.println(serveItemTargetTypeId);
 
-        String targetTypeId = evaluationProperties.getServeItem().getTargetTypeId();
-        System.out.println(targetTypeId);
+        String serveProviderTargetTypeId = evaluationProperties.getServeProvider().getTargetTypeId();
+        System.out.println(serveProviderTargetTypeId);
     }
 
     @Test

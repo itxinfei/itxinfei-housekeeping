@@ -73,6 +73,7 @@
         <antlr.verison>3.5.3</antlr.verison>
         <easyexcel.verison>3.2.0</easyexcel.verison>
         <sentinel.version>1.8.5</sentinel.version>
+        <sa-token.version>1.37.0</sa-token.version>
     </properties>
 
     <parent>
@@ -398,6 +399,22 @@
                 <groupId>com.xinfei</groupId>
                 <artifactId>xinfei-sentinel</artifactId>
                 <version>${xinfei.version}</version>
+            </dependency>
+            <!--sa-token 权限认证-->
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-spring-boot-starter</artifactId>
+                <version>${sa-token.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-reactor-spring-boot-starter</artifactId>
+                <version>${sa-token.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-redis-jackson</artifactId>
+                <version>${sa-token.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

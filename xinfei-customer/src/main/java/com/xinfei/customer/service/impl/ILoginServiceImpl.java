@@ -1,5 +1,6 @@
 package com.xinfei.customer.service.impl;
 
+import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
@@ -9,11 +10,12 @@ import com.xinfei.api.publics.WechatApi;
 import com.xinfei.api.publics.dto.response.OpenIdResDTO;
 import com.xinfei.common.constants.CommonStatusConstants;
 import com.xinfei.common.constants.ErrorInfo;
+import com.xinfei.common.constants.SaTokenConstants;
 import com.xinfei.common.constants.UserType;
 import com.xinfei.common.enums.SmsBussinessTypeEnum;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.CommonException;
-import com.xinfei.common.utils.JwtTool;
+import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.common.utils.StringUtils;
 import com.xinfei.customer.model.domain.CommonUser;
 import com.xinfei.customer.model.domain.ServeProvider;
@@ -33,9 +35,6 @@ public class ILoginServiceImpl implements ILoginService {
 
     @Resource
     private ICommonUserService commonUserService;
-
-    @Resource
-    private JwtTool jwtTool;
 
     @Resource
     private PasswordEncoder passwordEncoder;
@@ -70,7 +69,7 @@ public class ILoginServiceImpl implements ILoginService {
 
 
         // 3.生成登录token
-        String token = jwtTool.createToken(serveProvider.getId(), serveProvider.getName(), serveProvider.getAvatar(), loginForWorkReqDTO.getUserType());
+        String token = login(serveProvider.getId(), serveProvider.getName(), serveProvider.getAvatar(), loginForWorkReqDTO.getUserType());
         return new LoginResDTO(token);
 
     }
@@ -100,7 +99,7 @@ public class ILoginServiceImpl implements ILoginService {
         }
 
         // 生成登录token
-        String token = jwtTool.createToken(serveProvider.getId(), serveProvider.getName(), serveProvider.getAvatar(), loginForWorkReqDTO.getUserType());
+        String token = login(serveProvider.getId(), serveProvider.getName(), serveProvider.getAvatar(), loginForWorkReqDTO.getUserType());
         return new LoginResDTO(token);
     }
 
@@ -127,7 +126,23 @@ public class ILoginServiceImpl implements ILoginService {
         }
 
         //构建token
-        String token = jwtTool.createToken(commonUser.getId(), commonUser.getNickname(), commonUser.getAvatar(), UserType.C_USER);
+        String token = login(commonUser.getId(), commonUser.getNickname(), commonUser.getAvatar(), UserType.C_USER);
         return new LoginResDTO(token);
+    }
+
+    /**
+     * sa-token登录并返回token
+     *
+     * @param id       用户id
+     * @param name     用户姓名/昵称
+     * @param avatar   头像
+     * @param userType 用户类型
+     * @return token
+     */
+    private String login(Long id, String name, String avatar, Integer userType) {
+        CurrentUserInfo currentUserInfo = new CurrentUserInfo(id, name, avatar, userType);
+        StpUtil.login(currentUserInfo.getUserType() + SaTokenConstants.LOGIN_ID_SEPARATOR + currentUserInfo.getId());
+        StpUtil.getSession().set(SaTokenConstants.SESSION_USER_INFO_KEY, currentUserInfo);
+        return StpUtil.getTokenValue();
     }
 }
