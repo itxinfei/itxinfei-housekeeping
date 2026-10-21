@@ -1,0 +1,31 @@
+package com.xinfei.mvc.handler;
+
+import cn.hutool.core.util.IdUtil;
+import com.xinfei.common.constants.HeaderConstants;
+import com.xinfei.common.handler.RequestIdHandler;
+import com.xinfei.common.model.CurrentUserInfo;
+import com.xinfei.common.utils.StringUtils;
+import com.xinfei.mvc.utils.RequestUtils;
+import com.xinfei.mvc.utils.UserContext;
+import org.springframework.stereotype.Component;
+
+/**
+ * @author itcast
+ */
+@Component
+public class RequestIdHandlerImpl implements RequestIdHandler {
+    @Override
+    public String getRequestId() {
+        // 从请求header头中获取请求id,获取不到id，生成新的请求id
+        CurrentUserInfo currentUserInfo = UserContext.currentUser();
+        if(currentUserInfo == null) {
+            return null;
+        }
+        String requestId = RequestUtils.getValueFromHeader(HeaderConstants.REQUEST_ID);
+        if (StringUtils.isEmpty(requestId)) {
+            return IdUtil.getSnowflakeNextIdStr();
+        } else {
+            return requestId;
+        }
+    }
+}
