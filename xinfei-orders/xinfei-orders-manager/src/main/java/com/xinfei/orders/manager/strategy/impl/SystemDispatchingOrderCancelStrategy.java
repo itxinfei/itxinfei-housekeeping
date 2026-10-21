@@ -13,7 +13,7 @@ import com.xinfei.orders.manager.service.IOrdersRefundService;
 import com.xinfei.orders.manager.strategy.OrderCancelStrategy;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
 
 /**

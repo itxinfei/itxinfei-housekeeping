@@ -1,0 +1,11 @@
+# XXL-Job 配置（已确认：192.168.20.130:8090/xxl-job-admin，accessToken 已填）
+xxl-job:
+  access-token: ab413956f90ea2fb23e478a1d1083e1556d197c26453791f1ea835869365cefd
+  admin:
+    address: http://192.168.20.130:8090/xxl-job-admin
+  executor:
+    app-name: ${spring.application.name}
+    ip: ""
+    port: 9999
+    log-path: /data/logs/xxl-job/${spring.application.name}/jobhandler/
+    log-retention-days: 30

@@ -1,0 +1,10 @@
+# 心飞家政-订单调度管理服务
+xinfei:
+  job:
+    auto-evaluate-count: 100
+    refund-order-count: 100
+    over-time-pay-order-count: 100
+    dispatch-over-time-order-count: 100
+  trade:
+    ali-enterprise-id: 0 # TODO 支付宝商户id
+    wechat-enterprise-id: 0 # TODO 微信支付商户id

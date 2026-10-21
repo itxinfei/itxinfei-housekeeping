@@ -12,7 +12,7 @@ import com.xinfei.orders.manager.service.IOrdersServeManagerService;
 import com.xinfei.orders.manager.service.IServeProviderSyncService;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
 

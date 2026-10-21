@@ -11,7 +11,7 @@ import com.xinfei.api.trade.enums.PayChannelEnum;
 import com.xinfei.trade.service.QRCodeService;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * @author itcast

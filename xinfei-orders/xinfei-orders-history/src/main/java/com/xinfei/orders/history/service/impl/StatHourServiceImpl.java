@@ -14,7 +14,7 @@ import com.xinfei.orders.history.model.domain.StatHour;
 import com.xinfei.orders.history.service.IStatHourService;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.List;
 

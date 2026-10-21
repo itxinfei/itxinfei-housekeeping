@@ -3,7 +3,7 @@ package com.xinfei.orders.manager.handler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 @SpringBootTest
 @Slf4j

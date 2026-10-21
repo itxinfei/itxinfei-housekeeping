@@ -7,7 +7,7 @@ import com.xinfei.orders.manager.service.ISeizeDispatchService;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.ORDERS_RESOURCE_STOCK;
 

@@ -13,7 +13,7 @@ import com.xinfei.statemachine.snapshot.BizSnapshotService;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.ORDERS;
 

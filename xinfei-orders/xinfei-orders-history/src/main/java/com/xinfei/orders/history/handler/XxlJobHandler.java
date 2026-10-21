@@ -7,7 +7,7 @@ import com.xinfei.orders.history.service.IStatHourService;
 import com.xxl.job.core.handler.annotation.XxlJob;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 @Component
 public class XxlJobHandler {

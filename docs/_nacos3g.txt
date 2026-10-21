@@ -1,0 +1,12 @@
+﻿===== compatibility error detail =====
+===== try v3 auth =====
+{"timestamp":"2026-10-21T14:09:47.658+00:00","status":404,"error":"Not Found","message":"No endpoint POST /nacos/v3/auth/login.","path":"/nacos/v3/auth/login"}
+===== try v1 auth with compat token check =====
+NACOS_CORE_API_COMPATIBILITY_CONSOLE_ENABLED=true
+===== application.properties compat keys =====
+### Enabled for open API compatibility
+# nacos.core.api.compatibility.client.enabled=true
+### Enabled for admin API compatibility
+# nacos.core.api.compatibility.admin.enabled=false
+### Enabled for console API compatibility
+# nacos.core.api.compatibility.console.enabled=false

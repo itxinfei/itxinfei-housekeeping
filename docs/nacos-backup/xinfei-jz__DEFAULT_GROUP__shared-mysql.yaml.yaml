@@ -1,0 +1,7 @@
+# 通用MySQL配置；库名从各服务bootstrap.yml的 mysql.db-name 自动拼接
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.20.130:3306/${mysql.db-name}?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai&useSSL=false
+    username: xfjz
+    password: "123456"

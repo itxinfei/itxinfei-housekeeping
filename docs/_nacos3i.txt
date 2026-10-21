@@ -1,0 +1,5 @@
+﻿===== compat failure stacktrace =====
+===== try nacos console login v1 =====
+{"timestamp":"2026-10-21T14:12:48.467+00:00","status":500,"error":"Internal Server Error","message":"Handle API Compatibility failed, please see log for detail.","path":"/nacos/v1/auth/users/login"}
+===== health v3 =====
+{"timestamp":"2026-10-21T14:12:48.519+00:00","status":404,"error":"Not Found","message":"No endpoint GET /nacos/v3/console/health/readiness.","path":"/nacos/v3/console/health/readiness"}
