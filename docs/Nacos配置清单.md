@@ -1,7 +1,8 @@
 # Nacos 配置清单（心飞家政 xinfei-jz）
 
-> 更新：2026-10-21 ｜ 命名空间 **xinfei-jz「心飞家政」** 已创建，15 个配置已全部写入并验证
+> 更新：2026-10-21 ｜ 命名空间 **xinfei-jz「心飞家政」** 已创建，16 个配置已全部写入并验证
 > **二次更新**：Redis/RabbitMQ/XXL-Job/ES 真实凭据已确认并写入 Nacos（详见《中间件环境清单.md》）；网关 Redis 已切换 shared-redis-cluster
+> **三次更新**：Seata 服务端已部署（1.5.2，8199），新增 `seata.properties`（SEATA_GROUP）；publics 配置从 ali.oss 切换为 minio（enable: true）
 
 ## 一、命名空间与环境变量
 
@@ -56,15 +57,15 @@ NACOS_NAMESPACE=xinfei-jz
 - ✅ **RabbitMQ**：192.168.20.130:5672，账号 xinfei/123456（已写入 shared-rabbitmq.yaml）
 - ✅ **Elasticsearch**：192.168.20.130:9200，未开安全认证（已写入 shared-es.yaml）
 - ✅ **XXL-Job 调度中心**：http://192.168.20.130:8090/xxl-job-admin，accessToken 已写入 shared-xxl-job.yaml（executor.port 默认 9999，多服务同机部署时注意冲突）
-- ⚠️ **Seata**：服务端未部署（192.168.20.130 无 seata-server 容器），shared-spring-seata.yaml 为占位配置，上线前需搭建或临时禁用
-- ⚠️ **OSS/微信/高德**：xinfei-publics.yaml 默认 enable: false；MinIO 已就绪（9005/9001，xinfei/12345678）但项目代码是阿里云 OSS SDK，对接需改代码
+- ✅ **Seata**：服务端 1.5.2 已部署（192.168.20.130:8199，容器 seata-server），Nacos xinfei-jz 已注册（服务名 seata-server）；shared-spring-seata.yaml 已更新（registry.group=DEFAULT_GROUP、vgroup-mapping xinfei_tx_group->default），新增 seata.properties（SEATA_GROUP）
+- ✅ **OSS（MinIO）**：xinfei-publics.yaml 已切换 minio 配置（enable: true，endpoint http://192.168.20.130:9005，xinfei/12345678，bucket xinfei-oss）；微信/高德保持关闭
 
 ## 四、启动前检查清单
 
 - [ ] Redis / RabbitMQ / ES / XXL-Job / Seata 部署完成并填入上述配置
 - [ ] orders 分库数据源：`xinfei-orders\xinfei-orders-base\src\main\resources\shardingsphere-jdbc-dev.yml` 中 3 个分库地址仍指向 192.168.101.68，需改为 192.168.20.130
-- [ ] Seata 服务端（未部署）或临时禁用 seata
-- [ ] xfjk-admin 容器端口映射修复（8180->8080，见《中间件环境清单.md》）
+- [ ] Seata 生产模式：当前 file 存储，重启丢事务日志；生产建议改 db 模式
+- [ ] 服务启动联调：启动 market/orders 验证 Seata 事务、启动 publics 验证 MinIO 上传
 - [ ] 网关 bootstrap.yml 已改：`shared-redis.yaml` → `shared-redis-cluster.yaml`（已提交，保证 sa-token 会话与业务服务同 Redis）
 - [ ] 服务启动环境变量（见第一节）注入完整
 - [ ] 网关与各服务 nacos 配置拉取正常（Nacos 控制台 → 配置管理 → 心飞家政区域可看到 15 条）
