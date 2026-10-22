@@ -1,0 +1,174 @@
+package com.xinfei.customer.controller.consumer;
+
+
+
+
+
+import cn.hutool.core.bean.BeanUtil;
+
+import com.xinfei.api.customer.dto.response.AddressBookResDTO;
+
+import com.xinfei.common.model.PageResult;
+
+import com.xinfei.customer.model.domain.AddressBook;
+
+import com.xinfei.customer.model.dto.request.AddressBookPageQueryReqDTO;
+
+import com.xinfei.customer.model.dto.request.AddressBookUpsertReqDTO;
+
+import com.xinfei.customer.service.IAddressBookService;
+
+import com.xinfei.mvc.utils.UserContext;
+
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import io.swagger.v3.oas.annotations.Parameter;
+
+import io.swagger.v3.oas.annotations.Parameters;
+
+import io.swagger.v3.oas.annotations.Operation;
+
+import org.springframework.web.bind.annotation.*;
+
+
+
+import jakarta.annotation.Resource;
+
+import jakarta.validation.constraints.NotNull;
+
+import java.util.List;
+
+
+
+/**
+
+ * <p>
+
+ * 地址薄 前端控制器
+
+ * </p>
+
+ *
+
+ * @author itcast
+
+ * @since 2023-07-06
+
+ */
+
+@RestController("consumerAddressBookController")
+
+@RequestMapping("/consumer/address-book")
+
+@Tag(name = "用户端 - 地址薄相关接口")
+
+public class AddressBookController {
+
+    @Resource
+
+    private IAddressBookService addressBookService;
+
+
+
+    @PostMapping
+
+    @Operation(summary = "地址薄新增")
+
+    public void add(@RequestBody AddressBookUpsertReqDTO addressBookUpsertReqDTO) {
+
+        addressBookService.add(addressBookUpsertReqDTO);
+
+    }
+
+
+
+    @PutMapping("/{id}")
+
+    @Operation(summary = "地址薄修改")
+
+    @Parameters({@Parameter(name = "id", description = "地址薄id", required = true)})
+
+    public void update(@NotNull(message = "id不能为空") @PathVariable("id") Long id,
+
+                       @RequestBody AddressBookUpsertReqDTO addressBookUpsertReqDTO) {
+
+        addressBookService.update(id, addressBookUpsertReqDTO);
+
+    }
+
+
+
+    @GetMapping("/{id}")
+
+    @Operation(summary = "地址薄详情")
+
+    @Parameters({@Parameter(name = "id", description = "地址薄id", required = true)})
+
+    public AddressBookResDTO detail(@NotNull(message = "id不能为空") @PathVariable("id") Long id) {
+
+        AddressBook addressBook = addressBookService.getById(id);
+
+        return BeanUtil.toBean(addressBook, AddressBookResDTO.class);
+
+    }
+
+
+
+    @PutMapping("/default")
+
+    @Operation(summary = "地址薄设为默认/取消默认")
+
+    @Parameters({@Parameter(name = "id", description = "地址薄id", required = true), @Parameter(name = "flag", description = "是否为默认地址，0：否，1：是", required = true)})
+
+    public void updateDefaultStatus(@NotNull(message = "id不能为空") @RequestParam("id") Long id,
+
+                                    @NotNull(message = "状态值不能为空") @RequestParam("flag") Integer flag) {
+
+        //当前登录用户id
+
+        Long userId = UserContext.currentUserId();
+
+        addressBookService.updateDefaultStatus(userId,id, flag);
+
+    }
+
+
+
+    @DeleteMapping("/batch")
+
+    @Operation(summary = "地址薄批量删除")
+
+    @Parameter(name = "ids", description = "地址薄id列表", required = true)
+
+    public void logicallyDelete(@NotNull(message = "id列表不能为空") @RequestBody List<Long> ids) {
+
+        addressBookService.removeByIds(ids);
+
+    }
+
+
+
+    @GetMapping("/page")
+
+    @Operation(summary = "地址薄分页查询")
+
+    public PageResult<AddressBookResDTO> page(AddressBookPageQueryReqDTO addressBookPageQueryReqDTO) {
+
+        return addressBookService.page(addressBookPageQueryReqDTO);
+
+    }
+
+
+
+    @GetMapping("/defaultAddress")
+
+    @Operation(summary = "获取默认地址")
+
+    public AddressBookResDTO defaultAddress() {
+
+        return addressBookService.defaultAddress();
+
+    }
+
+}
+

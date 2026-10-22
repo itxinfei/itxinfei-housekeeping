@@ -1,0 +1,22 @@
+﻿===== stop nacos-v3 (isolate) =====
+nacos-v3 stopped
+===== restore original nacos db (drop my imported empty tables only if they were not original) =====
+his_cnt
+0
+perm_cnt
+2
+===== create isolated db nacos_xinfei =====
+db nacos_xinfei ready
+mysql: [Warning] Using a password on the command line interface can be insecure.
+schema imported to nacos_xinfei
+Tables_in_nacos_xinfei
+config_info
+config_info_gray
+config_tags_relation
+group_capacity
+his_config_info
+permissions
+roles
+tenant_capacity
+tenant_info
+users

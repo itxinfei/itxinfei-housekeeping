@@ -1,0 +1,5 @@
+# Elasticsearch 配置（已确认：192.168.20.130:9200，容器 elasticsearch 9.4.5，当前未开启安全认证）
+xinfei:
+  es:
+    host: 192.168.20.130
+    port: 9200
