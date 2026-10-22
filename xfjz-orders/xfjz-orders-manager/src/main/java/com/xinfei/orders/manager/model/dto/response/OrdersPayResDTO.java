@@ -1,0 +1,59 @@
+package com.xinfei.orders.manager.model.dto.response;
+
+
+
+import com.xinfei.api.trade.enums.PayChannelEnum;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import lombok.Data;
+
+
+
+import jakarta.validation.constraints.NotNull;
+
+
+
+/**
+
+ * 订单支付响应体
+
+ *
+
+ * @author itcast
+
+ * @create 2023/9/4 10:00
+
+ **/
+
+@Data
+
+@Schema(description = "订单支付响应体")
+
+public class OrdersPayResDTO {
+
+
+
+    @Schema(description = "二维码base64数据")
+
+    private String qrCode;
+
+    @Schema(description = "业务系统订单号")
+
+    private Long productOrderNo;
+
+    @Schema(description = "交易系统订单号【对于三方来说：商户订单】")
+
+    private Long tradingOrderNo;
+
+    @Schema(description = "支付渠道【支付宝、微信、现金、免单挂账】")
+
+    private String tradingChannel;
+
+    @Schema(description = "支付状态 待支付或支付成功")
+
+    private int payStatus;
+
+}
+

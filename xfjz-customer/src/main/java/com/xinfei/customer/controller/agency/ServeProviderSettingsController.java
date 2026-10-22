@@ -1,0 +1,104 @@
+package com.xinfei.customer.controller.agency;
+
+
+
+import com.xinfei.customer.model.dto.request.ServePickUpReqDTO;
+
+import com.xinfei.customer.model.dto.request.ServeScopeSetReqDTO;
+
+import com.xinfei.customer.model.dto.response.ServeProviderSettingsGetResDTO;
+
+import com.xinfei.customer.model.dto.response.ServeSettingsStatusResDTO;
+
+import com.xinfei.customer.service.IServeProviderSettingsService;
+
+import com.xinfei.mvc.utils.UserContext;
+
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import io.swagger.v3.oas.annotations.Operation;
+
+import org.springframework.validation.annotation.Validated;
+
+import org.springframework.web.bind.annotation.*;
+
+
+
+import jakarta.annotation.Resource;
+
+
+
+/**
+
+ * @author 86188
+
+ */
+
+
+
+@RestController("agencyServeProviderSettingsController")
+
+@RequestMapping("/agency/serve-settings")
+
+@Tag(name = "机构端 - 服务设置相关接口")
+
+public class ServeProviderSettingsController {
+
+
+
+    @Resource
+
+    private IServeProviderSettingsService serveProviderSettingsService;
+
+
+
+    @PutMapping("/serve-scope")
+
+    @Operation(summary = "服务范围设置")
+
+    public void setServeScope(@RequestBody @Validated ServeScopeSetReqDTO serveScopeSetReqDTO) {
+
+        serveProviderSettingsService.setServeScope(serveScopeSetReqDTO);
+
+    }
+
+
+
+    @GetMapping
+
+    @Operation(summary = "获取设置")
+
+    public ServeProviderSettingsGetResDTO getServeScope() {
+
+        return serveProviderSettingsService.getServeScope();
+
+    }
+
+
+
+    @PutMapping("/pick-up")
+
+    @Operation(summary = "接单设置")
+
+    public void setPickUp(@RequestBody ServePickUpReqDTO servePickUpReqDTO) {
+
+//        serveProviderSettingsService.setPickUp(servePickUpReqDTO);
+
+        serveProviderSettingsService.setPickUp(UserContext.currentUserId(), servePickUpReqDTO.getCanPickUp());
+
+    }
+
+
+
+    @GetMapping("/status")
+
+    @Operation(summary = "获取所有设置状态")
+
+    public ServeSettingsStatusResDTO getStatus() {
+
+        return serveProviderSettingsService.getSettingStatus();
+
+    }
+
+}
+

@@ -5,34 +5,34 @@
     <packaging>pom</packaging>
 
     <groupId>com.xinfei</groupId>
-    <artifactId>xinfei-parent</artifactId>
+    <artifactId>xfjz-parent</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>xinfei-parent</name>
+    <name>xfjz-parent</name>
     <description>家政o2o父项目，用于管理依赖版本</description>
 
     <modules>
-        <module>xinfei-framework/xinfei-common</module>
-        <module>xinfei-framework/xinfei-mysql</module>
-        <module>xinfei-framework/xinfei-knife4j-web</module>
-        <module>xinfei-framework/xinfei-xxl-job</module>
-        <module>xinfei-framework/xinfei-mvc</module>
-        <module>xinfei-framework/xinfei-redis</module>
-        <module>xinfei-framework/xinfei-thirdparty</module>
-        <module>xinfei-framework/xinfei-es</module>
-        <module>xinfei-framework/xinfei-rabbitmq</module>
-        <module>xinfei-framework/xinfei-statemachine</module>
-        <module>xinfei-framework/xinfei-shardingsphere-jdbc</module>
-        <module>xinfei-framework/xinfei-canal-sync</module>
-        <module>xinfei-framework/xinfei-seata</module>
-        <module>xinfei-framework/xinfei-sentinel</module>
-        <module>xinfei-customer</module>
-        <module>xinfei-foundations</module>
-        <module>xinfei-publics</module>
-        <module>xinfei-market</module>
-        <module>xinfei-orders</module>
-        <module>xinfei-trade</module>
-        <module>xinfei-api</module>
-        <module>xinfei-gateway</module>
+        <module>xfjz-framework/xfjz-common</module>
+        <module>xfjz-framework/xfjz-mysql</module>
+        <module>xfjz-framework/xfjz-knife4j-web</module>
+        <module>xfjz-framework/xfjz-xxl-job</module>
+        <module>xfjz-framework/xfjz-mvc</module>
+        <module>xfjz-framework/xfjz-redis</module>
+        <module>xfjz-framework/xfjz-thirdparty</module>
+        <module>xfjz-framework/xfjz-es</module>
+        <module>xfjz-framework/xfjz-rabbitmq</module>
+        <module>xfjz-framework/xfjz-statemachine</module>
+        <module>xfjz-framework/xfjz-shardingsphere-jdbc</module>
+        <module>xfjz-framework/xfjz-canal-sync</module>
+        <module>xfjz-framework/xfjz-seata</module>
+        <module>xfjz-framework/xfjz-sentinel</module>
+        <module>xfjz-customer</module>
+        <module>xfjz-foundations</module>
+        <module>xfjz-publics</module>
+        <module>xfjz-market</module>
+        <module>xfjz-orders</module>
+        <module>xfjz-trade</module>
+        <module>xfjz-api</module>
+        <module>xfjz-gateway</module>
     </modules>
 
     <properties>
@@ -45,7 +45,7 @@
         <maven.compiler.target>25</maven.compiler.target>
         <xinfei.version>1.0-SNAPSHOT</xinfei.version>
         <!-- 工具库 -->
-        <lombok.version>1.18.34</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
         <hutool.version>5.8.35</hutool.version>
         <easyexcel.version>4.0.3</easyexcel.version>
         <aspectj.version>1.9.22.1</aspectj.version>
@@ -54,9 +54,9 @@
         <spring-cloud.version>2025.1.2</spring-cloud.version>
         <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
         <!-- 数据访问 -->
-        <mybatis-plus.version>3.5.16</mybatis-plus.version>
-        <shardingsphere-jdbc.version>5.5.2</shardingsphere-jdbc.version>
-        <seata.version>2.5.0</seata.version>
+        <mybatis-plus.version>3.5.17</mybatis-plus.version>
+        <shardingsphere-jdbc.version>5.4.0</shardingsphere-jdbc.version>
+        <seata.version>2.0.0</seata.version>
         <pagehelper.version>6.1.0</pagehelper.version>
         <!-- 缓存 / 消息 / 调度 -->
         <redisson.version>4.8.0</redisson.version>
@@ -66,7 +66,7 @@
         <es.version>9.4.5</es.version>
         <!-- 认证 / 文档 -->
         <sa-token.version>1.45.0</sa-token.version>
-        <knife4j.version>5.0.0</knife4j.version>
+        <knife4j.version>4.5.0</knife4j.version>
         <!-- 状态机 -->
         <statemachine-core.version>4.0.2</statemachine-core.version>
     </properties>
@@ -103,13 +103,17 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <!-- ShardingSphere BOM -->
+            <!-- SS 5.x 根 BOM 不管理子模块，直接依赖即可，无需 import -->
             <dependency>
                 <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>shardingsphere-jdbc</artifactId>
+                <artifactId>shardingsphere-jdbc-core</artifactId>
                 <version>${shardingsphere-jdbc.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
+            </dependency>
+            <!-- Jakarta EE 10 Annotation API — 强制覆盖 BOM 拉到的 1.3.5 -->
+            <dependency>
+                <groupId>jakarta.annotation</groupId>
+                <artifactId>jakarta.annotation-api</artifactId>
+                <version>2.1.1</version>
             </dependency>
             <!-- MyBatis-Plus SB4 starter（更名） -->
             <dependency>
@@ -127,10 +131,21 @@
                 <artifactId>mybatis-plus-extension</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
-            <!-- 网关（SC BOM 已管理，此处仅保留覆盖） -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <!-- 网关：SC 2025.1.2 更名为 server-webmvc/webflux -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-starter-gateway</artifactId>
+                <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
+                <version>5.0.3</version>
             </dependency>
             <!-- ES Java API Client（9.x） -->
             <dependency>
@@ -179,6 +194,23 @@
                 <groupId>com.github.pagehelper</groupId>
                 <artifactId>pagehelper-spring-boot-starter</artifactId>
                 <version>${pagehelper.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.pagehelper</groupId>
+                <artifactId>pagehelper</artifactId>
+                <version>${pagehelper.version}</version>
+            </dependency>
+            <!-- OpenAPI3 annotations（jakarta 版，代码已迁移 io.swagger.v3.oas） -->
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
+                <version>2.2.29</version>
+            </dependency>
+            <!-- ANTLR 3（未被 SB4 BOM 管理） -->
+            <dependency>
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr</artifactId>
+                <version>3.5.3</version>
             </dependency>
             <!-- Canal -->
             <dependency>
@@ -234,82 +266,82 @@
             <!-- 内部模块 -->
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-api</artifactId>
+                <artifactId>xfjz-api</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-common</artifactId>
+                <artifactId>xfjz-common</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-knife4j-web</artifactId>
+                <artifactId>xfjz-knife4j-web</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-es</artifactId>
+                <artifactId>xfjz-es</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-mvc</artifactId>
+                <artifactId>xfjz-mvc</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-mysql</artifactId>
+                <artifactId>xfjz-mysql</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-rabbitmq</artifactId>
+                <artifactId>xfjz-rabbitmq</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-redis</artifactId>
+                <artifactId>xfjz-redis</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-shardingsphere-jdbc</artifactId>
+                <artifactId>xfjz-shardingsphere-jdbc</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-thirdparty</artifactId>
+                <artifactId>xfjz-thirdparty</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-xxl-job</artifactId>
+                <artifactId>xfjz-xxl-job</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-canal-sync</artifactId>
+                <artifactId>xfjz-canal-sync</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-statemachine</artifactId>
+                <artifactId>xfjz-statemachine</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-seata</artifactId>
+                <artifactId>xfjz-seata</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-orders-base</artifactId>
+                <artifactId>xfjz-orders-base</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-sentinel</artifactId>
+                <artifactId>xfjz-sentinel</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <!-- EasyExcel -->
@@ -328,6 +360,25 @@
     </dependencyManagement>
 
     <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>25</source>
+                    <target>25</target>
+                    <encoding>UTF-8</encoding>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
         <pluginManagement>
             <plugins>
                 <plugin>
