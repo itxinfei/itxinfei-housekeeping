@@ -1,0 +1,95 @@
+﻿===== nacos env (mysql related) =====
+NACOS_AUTH_IDENTITY_VALUE=CC7V4HiFbbFkOela1luGseLHnXHdeaTuE3DoochVvXXXMitq
+PREFER_HOST_MODE=ip
+NACOS_AUTH_SERVER_IDENTITY_KEY=serverIdentity
+NACOS_AUTH_SERVER_IDENTITY_VALUE=CC7V4HiFbbFkOela1luGseLHnXHdeaTuE3DoochVvXXXMitq
+NACOS_AUTH_TOKEN=ugL1orTKAPanZOVxG1dIFmZRqdEY1vrGDsZ7/1xNu94CDhnET7h+uIcf5YXXoKJQ
+MODE=standalone
+FUNCTION_MODE=all
+NACOS_AUTH_ENABLE=true
+NACOS_AUTH_IDENTITY_KEY=yxEdSqH6jYhso9jj9jBgWfrTJ3fah9dl
+NACOS_USER=nacos
+NACOS_DEBUG=n
+===== /root/seata/application.yml =====
+server:
+  port: 7091
+
+spring:
+  application:
+    name: seata-server
+
+logging:
+  config: classpath:logback-spring.xml
+  file:
+    path: ${user.home}/logs/seata
+
+console:
+  user:
+    username: seata
+    password: seata
+
+seata:
+  config:
+    type: file
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server
+      server-addr: 192.168.20.130:8848
+      namespace: xinfei-jz
+      group: DEFAULT_GROUP
+      cluster: default
+      username: nacos
+      password: "123456"
+  store:
+    mode: file
+  security:
+    secretKey: SeataSecretKey0c382ef121d778043159209298fd40bf3850a017
+    tokenValidityInMilliseconds: 1800000
+    ignore:
+      urls: /,/**/*.css,/**/*.js,/**/*.html,/**/*.map,/**/*.svg,/**/*.png,/**/*.ico,/console-fe/public/**,/api/v1/auth/login===== /root/seata/registry.conf =====
+registry {
+  type = "nacos"
+  nacos {
+    application = "seata-server"
+    serverAddr = "192.168.20.130:8848"
+    namespace = "xinfei-jz"
+    group = "DEFAULT_GROUP"
+    cluster = "default"
+    username = "nacos"
+    password = "123456"
+  }
+}
+
+config {
+  type = "file"
+  file {
+    name = "file.conf"
+  }
+}===== nacos data volume =====
+total 32
+drwxr-xr-x  8 root root 4096 Oct 21 21:48 .
+drwxr-xr-x 25 root root 4096 Oct 15 20:31 ..
+drwxr-xr-x  2 root root 4096 Oct  9 14:17 connection
+drwxr-xr-x  5 root root 4096 Oct 21 21:47 derby-data
+===== mysql dbs (nacos) =====
+Database
+apolloconfigdb
+apolloportaldb
+information_schema
+mysql
+p2p_account
+p2p_bank_depository
+p2p_consumer
+p2p_depository_agent
+p2p_file
+p2p_reconciliation
+p2p_repayment
+p2p_transaction_0
+p2p_transaction_1
+p2p_uaa
+p2p_undo_log
+performance_schema
+sys
+xfjk
+xftt

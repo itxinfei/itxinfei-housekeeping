@@ -1,0 +1,14 @@
+﻿===== nacos-v3 status & log tail =====
+nacos-v3	Up About a minute
+2026-10-21 22:06:38,254 WARN Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-10-21 22:06:45,363 INFO Nacos started successfully in stand alone mode with external storage in 41348 ms
+2026-10-21 22:06:54,574 INFO Tomcat initialized with port 8848 (http)
+2026-10-21 22:06:59,405 INFO Tomcat started on port 8848 (http) with context path '/nacos'
+2026-10-21 22:06:59,559 INFO Nacos Server API started successfully in 14151 ms
+2026-10-21 22:07:03,622 INFO Tomcat initialized with port 8080 (http)
+2026-10-21 22:07:06,249 INFO Tomcat started on port 8080 (http) with context path '/'
+2026-10-21 22:07:06,347 INFO Nacos Console started successfully in 6699 ms
+===== login test v1 =====
+{"timestamp":"2026-10-21T14:07:06.878+00:00","status":500,"error":"Internal Server Error","message":"Handle API Compatibility failed, please see log for detail.","path":"/nacos/v1/auth/login"}
+===== health check =====
+{"timestamp":"2026-10-21T14:07:07.211+00:00","status":410,"error":"Gone","message":"{\"code\":40000,\"message\":\"Current API will be deprecated, please use API(s) `GET ${contextPath:nacos}/v3/console/health/readiness` instead, or set `nacos.core.api.compatibility.console.enabled=true` in applicatio

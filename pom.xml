@@ -5,115 +5,120 @@
     <packaging>pom</packaging>
 
     <groupId>com.xinfei</groupId>
-    <artifactId>xinfei-parent</artifactId>
+    <artifactId>xfjz-parent</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>xinfei-parent</name>
+    <name>xfjz-parent</name>
     <description>家政o2o父项目，用于管理依赖版本</description>
 
     <modules>
-        <module>xinfei-framework/xinfei-common</module>
-        <module>xinfei-framework/xinfei-mysql</module>
-        <module>xinfei-framework/xinfei-knife4j-web</module>
-        <module>xinfei-framework/xinfei-xxl-job</module>
-        <module>xinfei-framework/xinfei-mvc</module>
-        <module>xinfei-framework/xinfei-redis</module>
-        <module>xinfei-framework/xinfei-thirdparty</module>
-        <module>xinfei-framework/xinfei-es</module>
-        <module>xinfei-framework/xinfei-rabbitmq</module>
-        <module>xinfei-framework/xinfei-statemachine</module>
-        <module>xinfei-framework/xinfei-shardingsphere-jdbc</module>
-        <module>xinfei-framework/xinfei-canal-sync</module>
-        <module>xinfei-framework/xinfei-seata</module>
-        <module>xinfei-framework/xinfei-sentinel</module>
-        <module>xinfei-customer</module>
-        <module>xinfei-foundations</module>
-        <module>xinfei-publics</module>
-        <module>xinfei-market</module>
-        <module>xinfei-orders</module>
-        <module>xinfei-trade</module>
-        <module>xinfei-api</module>
-        <module>xinfei-gateway</module>
+        <module>xfjz-framework/xfjz-common</module>
+        <module>xfjz-framework/xfjz-mysql</module>
+        <module>xfjz-framework/xfjz-knife4j-web</module>
+        <module>xfjz-framework/xfjz-xxl-job</module>
+        <module>xfjz-framework/xfjz-mvc</module>
+        <module>xfjz-framework/xfjz-redis</module>
+        <module>xfjz-framework/xfjz-thirdparty</module>
+        <module>xfjz-framework/xfjz-es</module>
+        <module>xfjz-framework/xfjz-rabbitmq</module>
+        <module>xfjz-framework/xfjz-statemachine</module>
+        <module>xfjz-framework/xfjz-shardingsphere-jdbc</module>
+        <module>xfjz-framework/xfjz-canal-sync</module>
+        <module>xfjz-framework/xfjz-seata</module>
+        <module>xfjz-framework/xfjz-sentinel</module>
+        <module>xfjz-customer</module>
+        <module>xfjz-foundations</module>
+        <module>xfjz-publics</module>
+        <module>xfjz-market</module>
+        <module>xfjz-orders</module>
+        <module>xfjz-trade</module>
+        <module>xfjz-api</module>
+        <module>xfjz-gateway</module>
     </modules>
 
     <properties>
-        <!-- 文件拷贝时的编码 -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <!-- 编译时的编码 -->
         <maven.compiler.encoding>UTF-8</maven.compiler.encoding>
-        <java.version>11</java.version>
+        <!-- JDK 25 -->
+        <java.version>25</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
         <xinfei.version>1.0-SNAPSHOT</xinfei.version>
-        <lombok.version>1.18.34</lombok.version>
-        <slf4j.version>1.7.30</slf4j.version>
-        <hutool.version>5.7.18</hutool.version>
-        <mybatis-plus.version>3.4.3</mybatis-plus.version>
-        <spring-boot.version>2.7.10</spring-boot.version>
-        <gateway.version>3.1.1</gateway.version>
-        <spring-cloud.version>2021.0.4</spring-cloud.version>
-        <spring-cloud-alibaba.version>2021.0.1.0</spring-cloud-alibaba.version>
-        <swagger.version>3.0.3</swagger.version>
-        <swagger-annotations.version>1.5.22</swagger-annotations.version>
-        <reddsion.version>3.17.7</reddsion.version>
-        <aspectj.version>1.9.8.M1</aspectj.version>
-        <servlet-api.version>4.0.1</servlet-api.version>
-        <validator.version>6.0.18.Final</validator.version>
-        <!--        <validator.version>8.0.0.CR1</validator.version>-->
-        <es.version>7.17.7</es.version>
-        <jackson.version>2.14.2</jackson.version>
-        <jakarta.json-ai.version>2.0.1</jakarta.json-ai.version>
-        <pagehelper.version>5.1.11</pagehelper.version>
-        <canal.version>1.1.5</canal.version>
+        <!-- 工具库 -->
+        <lombok.version>1.18.48</lombok.version>
+        <hutool.version>5.8.35</hutool.version>
+        <easyexcel.version>4.0.3</easyexcel.version>
+        <aspectj.version>1.9.22.1</aspectj.version>
+        <!-- Spring 全家桶 -->
+        <spring-boot.version>4.1.1</spring-boot.version>
+        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
+        <!-- 数据访问 -->
+        <mybatis-plus.version>3.5.17</mybatis-plus.version>
         <shardingsphere-jdbc.version>5.4.0</shardingsphere-jdbc.version>
-        <snakeyaml.version>1.33</snakeyaml.version>
-        <statemachine-redis.version>1.2.14.RELEASE</statemachine-redis.version>
-        <statemachine-core.version>2.5.1</statemachine-core.version>
-        <xxl-job.version>2.3.0</xxl-job.version>
-        <knife4j-gateway.version>4.2.0</knife4j-gateway.version>
-        <seata-version>1.5.2</seata-version>
-        <antlr.verison>3.5.3</antlr.verison>
-        <easyexcel.verison>3.2.0</easyexcel.verison>
-        <sentinel.version>1.8.5</sentinel.version>
-        <sa-token.version>1.37.0</sa-token.version>
+        <seata.version>2.0.0</seata.version>
+        <pagehelper.version>6.1.0</pagehelper.version>
+        <!-- 缓存 / 消息 / 调度 -->
+        <redisson.version>4.8.0</redisson.version>
+        <xxl-job.version>2.4.1</xxl-job.version>
+        <canal.version>1.1.6</canal.version>
+        <!-- 搜索 -->
+        <es.version>9.4.5</es.version>
+        <!-- 认证 / 文档 -->
+        <sa-token.version>1.45.0</sa-token.version>
+        <knife4j.version>4.5.0</knife4j.version>
+        <!-- 状态机 -->
+        <statemachine-core.version>4.0.2</statemachine-core.version>
     </properties>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.10</version>
+        <version>4.1.1</version>
     </parent>
 
     <dependencies>
-        <!--lombok-->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
         </dependency>
-        <!--日志-->
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>${slf4j.version}</version>
-        </dependency>
     </dependencies>
 
     <dependencyManagement>
         <dependencies>
-            <!--alibaba 相关依赖-->
+            <!-- Spring Cloud BOM -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Spring Cloud Alibaba BOM -->
             <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-alibaba-dependencies</artifactId>
-                <version>2021.0.4.0</version>
+                <version>${spring-cloud-alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
+            <!-- SS 5.x 根 BOM 不管理子模块，直接依赖即可，无需 import -->
             <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-starter-alibaba-seata</artifactId>
-                <version>2021.0.4.0</version>
+                <groupId>org.apache.shardingsphere</groupId>
+                <artifactId>shardingsphere-jdbc-core</artifactId>
+                <version>${shardingsphere-jdbc.version}</version>
             </dependency>
-            <!--mybatis-plus 相关依赖-->
+            <!-- Jakarta EE 10 Annotation API — 强制覆盖 BOM 拉到的 1.3.5 -->
+            <dependency>
+                <groupId>jakarta.annotation</groupId>
+                <artifactId>jakarta.annotation-api</artifactId>
+                <version>2.1.1</version>
+            </dependency>
+            <!-- MyBatis-Plus SB4 starter（更名） -->
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
             <dependency>
@@ -126,117 +131,88 @@
                 <artifactId>mybatis-plus-extension</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
-            <!--spring-boot相关依赖-->
             <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-dependencies</artifactId>
-                <version>${spring-boot.version}</version>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus.version}</version>
             </dependency>
-            <!-- spring-cloud相关依赖 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <!-- 网关：SC 2025.1.2 更名为 server-webmvc/webflux -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-dependencies</artifactId>
-                <version>${spring-cloud.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
+                <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
+                <version>5.0.3</version>
             </dependency>
-            <!--spring cloud alibaba 服务注册-->
-            <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-                <version>${spring-cloud-alibaba.version}</version>
-            </dependency>
-            <!--spring cloud alibaba-->
-            <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
-                <version>${spring-cloud-alibaba.version}</version>
-            </dependency>
-            <!--swagger knife4j-->
-            <dependency>
-                <groupId>com.github.xiaoymin</groupId>
-                <artifactId>knife4j-spring-boot-starter</artifactId>
-                <version>${swagger.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.github.xiaoymin</groupId>
-                <artifactId>knife4j-gateway-spring-boot-starter</artifactId>
-                <version>${knife4j-gateway.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.swagger</groupId>
-                <artifactId>swagger-annotations</artifactId>
-                <version>${swagger-annotations.version}</version>
-            </dependency>
-            <!-- https://mvnrepository.com/artifact/org.redisson/redisson -->
-            <dependency>
-                <groupId>org.redisson</groupId>
-                <artifactId>redisson</artifactId>
-                <version>${reddsion.version}</version>
-            </dependency>
-            <!--es-->
-            <dependency>
-                <groupId>org.elasticsearch.client</groupId>
-                <artifactId>elasticsearch-rest-high-level-client</artifactId>
-                <version>${es.version}</version>
-            </dependency>
+            <!-- ES Java API Client（9.x） -->
             <dependency>
                 <groupId>co.elastic.clients</groupId>
                 <artifactId>elasticsearch-java</artifactId>
                 <version>${es.version}</version>
             </dependency>
+            <!-- Redisson SB4 -->
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redisson.version}</version>
+                <!-- 排除旧版 Spring Boot 自动配置 -->
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.springframework.boot</groupId>
+                        <artifactId>spring-boot-starter-web</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson</artifactId>
+                <version>${redisson.version}</version>
+            </dependency>
+            <!-- AspectJ -->
             <dependency>
                 <groupId>org.aspectj</groupId>
                 <artifactId>aspectjweaver</artifactId>
                 <version>${aspectj.version}</version>
             </dependency>
-            <dependency>
-                <groupId>javax.servlet</groupId>
-                <artifactId>servlet-api</artifactId>
-                <version>${servlet-api.version}</version>
-            </dependency>
+            <!-- Hibernate Validator（SB4 BOM 管理，保留覆盖） -->
             <dependency>
                 <groupId>org.hibernate.validator</groupId>
                 <artifactId>hibernate-validator</artifactId>
-                <version>${validator.version}</version>
+                <version>9.0.0.Final</version>
             </dependency>
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-web</artifactId>
-                <version>${spring-boot.version}</version>
-            </dependency>
-            <!--            <dependency>-->
-            <!--                <groupId>mysql</groupId>-->
-            <!--                <artifactId>mysql-connector-java</artifactId>-->
-            <!--                <version>${mysql.version}</version>-->
-            <!--            </dependency>-->
-            <dependency>
-                <groupId>com.mysql</groupId>
-                <artifactId>mysql-connector-j</artifactId>
-                <version>${mysql.version}</version>
-            </dependency>
-            <!--hutool工具-->
+            <!-- Hutool -->
             <dependency>
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
             </dependency>
+            <!-- PageHelper（SB4 适配版，需验证） -->
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.json</groupId>
-                <artifactId>jakarta.json-api</artifactId>
-                <version>${jakarta.json-ai.version}</version>
+                <groupId>com.github.pagehelper</groupId>
+                <artifactId>pagehelper-spring-boot-starter</artifactId>
+                <version>${pagehelper.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.github.pagehelper</groupId>
                 <artifactId>pagehelper</artifactId>
                 <version>${pagehelper.version}</version>
             </dependency>
+            <!-- OpenAPI3 annotations（jakarta 版，代码已迁移 io.swagger.v3.oas） -->
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
+                <version>2.2.29</version>
+            </dependency>
+            <!-- ANTLR 3（未被 SB4 BOM 管理） -->
+            <dependency>
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr</artifactId>
+                <version>3.5.3</version>
+            </dependency>
+            <!-- Canal -->
             <dependency>
                 <groupId>com.alibaba.otter</groupId>
                 <artifactId>canal.client</artifactId>
@@ -247,188 +223,172 @@
                 <artifactId>canal.protocol</artifactId>
                 <version>${canal.version}</version>
             </dependency>
-            <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>shardingsphere-jdbc-core</artifactId>
-                <version>${shardingsphere-jdbc.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>shardingsphere-cluster-mode-repository-nacos</artifactId>
-                <version>${shardingsphere-jdbc.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.yaml</groupId>
-                <artifactId>snakeyaml</artifactId>
-                <version>${snakeyaml.version}</version>
-            </dependency>
-            <!-- 状态机相关依赖  -->
-            <dependency>
-                <groupId>org.springframework.statemachine</groupId>
-                <artifactId>spring-statemachine-redis</artifactId>
-                <version>${statemachine-redis.version}</version>
-            </dependency>
+            <!-- 状态机（4.0.2 基于 Spring 7，待验证） -->
             <dependency>
                 <groupId>org.springframework.statemachine</groupId>
                 <artifactId>spring-statemachine-core</artifactId>
                 <version>${statemachine-core.version}</version>
             </dependency>
-            <!-- alibaba sentinel-->
+            <!-- Seata 2.5.0 -->
             <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
-                <version>${spring-cloud-alibaba.version}</version>
+                <groupId>io.seata</groupId>
+                <artifactId>seata-spring-boot-starter</artifactId>
+                <version>${seata.version}</version>
             </dependency>
-            <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-alibaba-sentinel-datasource</artifactId>
-                <version>${spring-cloud-alibaba.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alibaba.csp</groupId>
-                <artifactId>sentinel-datasource-nacos</artifactId>
-                <version>${sentinel.version}</version>
-            </dependency>
-            <!--xxl调度任务工具包-->
+            <!-- XXL-Job -->
             <dependency>
                 <groupId>com.xuxueli</groupId>
                 <artifactId>xxl-job-core</artifactId>
                 <version>${xxl-job.version}</version>
             </dependency>
+            <!-- Knife4j Next 5.x -->
             <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-api</artifactId>
-                <version>${xinfei.version}</version>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+                <version>${knife4j.version}</version>
             </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-common</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-knife4j-web</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-es</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-mvc</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-mysql</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-rabbitmq</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-redis</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-shardingsphere-jdbc</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-thirdparty</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-xxl-job</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-canal-sync</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-statemachine</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-orders-base</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <!--         <dependency>
-                         <groupId>com.xinfei</groupId>
-                         <artifactId>xinfei-knife4j-gateway</artifactId>
-                         <version>${xinfei.version}</version>
-                     </dependency>-->
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-seata</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-cache</artifactId>
-                <version>${spring-boot.version}</version>
-            </dependency>
-            <dependency>
-                <artifactId>seata-spring-boot-starter</artifactId>
-                <groupId>io.seata</groupId>
-                <version>${seata-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.antlr</groupId>
-                <artifactId>antlr</artifactId>
-                <version>${antlr.verison}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>easyexcel</artifactId>
-                <version>${easyexcel.verison}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xinfei</groupId>
-                <artifactId>xinfei-sentinel</artifactId>
-                <version>${xinfei.version}</version>
-            </dependency>
-            <!--sa-token 权限认证-->
+            <!-- Sa-Token SB4 starter -->
             <dependency>
                 <groupId>cn.dev33</groupId>
-                <artifactId>sa-token-spring-boot-starter</artifactId>
-                <version>${sa-token.version}</version>
+                <artifactId>sa-token-spring-boot4-starter</artifactId>
+                <version>1.45.0</version>
             </dependency>
             <dependency>
                 <groupId>cn.dev33</groupId>
-                <artifactId>sa-token-reactor-spring-boot-starter</artifactId>
-                <version>${sa-token.version}</version>
+                <artifactId>sa-token-reactor-spring-boot4-starter</artifactId>
+                <version>1.45.0</version>
             </dependency>
             <dependency>
                 <groupId>cn.dev33</groupId>
                 <artifactId>sa-token-redis-jackson</artifactId>
                 <version>${sa-token.version}</version>
             </dependency>
+            <!-- 内部模块 -->
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-api</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-common</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-knife4j-web</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-es</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-mvc</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-mysql</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-rabbitmq</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-redis</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-shardingsphere-jdbc</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-thirdparty</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-xxl-job</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-canal-sync</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-statemachine</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-seata</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-orders-base</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xinfei</groupId>
+                <artifactId>xfjz-sentinel</artifactId>
+                <version>${xinfei.version}</version>
+            </dependency>
+            <!-- EasyExcel -->
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>easyexcel</artifactId>
+                <version>${easyexcel.version}</version>
+            </dependency>
+            <!-- 状态机内部 DM（兼容） -->
+            <dependency>
+                <groupId>org.springframework.statemachine</groupId>
+                <artifactId>spring-statemachine-redis</artifactId>
+                <version>4.0.2</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
     <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>25</source>
+                    <target>25</target>
+                    <encoding>UTF-8</encoding>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
         <pluginManagement>
             <plugins>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.8.1</version>
+                    <version>3.13.0</version>
                     <configuration>
-                        <source>11</source>
-                        <target>11</target>
+                        <source>25</source>
+                        <target>25</target>
+                        <encoding>UTF-8</encoding>
                         <annotationProcessorPaths>
                             <path>
                                 <groupId>org.projectlombok</groupId>
@@ -438,7 +398,6 @@
                         </annotationProcessorPaths>
                     </configuration>
                 </plugin>
-                <!-- maven 打包时跳过测试 -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>

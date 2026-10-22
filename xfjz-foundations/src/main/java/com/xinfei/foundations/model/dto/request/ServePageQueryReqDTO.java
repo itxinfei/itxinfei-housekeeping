@@ -1,0 +1,37 @@
+package com.xinfei.foundations.model.dto.request;
+
+
+
+import com.xinfei.common.model.dto.PageQueryDTO;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import lombok.Data;
+
+
+
+/**
+
+ * 服务分页查询类
+
+ *
+
+ * @author itcast
+
+ * @create 2023/7/4 12:43
+
+ **/
+
+@Data
+
+@Schema(description = "服务分页查询类")
+
+public class ServePageQueryReqDTO extends PageQueryDTO {
+
+    @Schema(description = "区域id", requiredMode = Schema.RequiredMode.REQUIRED)
+
+    private Long regionId;
+
+}
+

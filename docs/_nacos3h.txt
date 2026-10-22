@@ -1,0 +1,14 @@
+﻿===== extract application.properties & enable compat =====
+192:# nacos.core.api.compatibility.client.enabled=true
+194:# nacos.core.api.compatibility.admin.enabled=false
+196:# nacos.core.api.compatibility.console.enabled=false
+--- after ---
+192:nacos.core.api.compatibility.client.enabled=true
+194:nacos.core.api.compatibility.admin.enabled=true
+196:nacos.core.api.compatibility.console.enabled=true
+===== rebuild with mounted app properties =====
+nacos-v3
+13fde45774e01070b4e6e8d70ed00dd26e94893c062640650f8360af9f8e034b
+rebuilt with compat
+===== login test =====
+{"timestamp":"2026-10-21T14:11:27.886+00:00","status":500,"error":"Internal Server Error","message":"Handle API Compatibility failed, please see log for detail.","path":"/nacos/v1/auth/login"}
