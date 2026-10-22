@@ -1,0 +1,108 @@
+package com.xinfei.orders.manager.controller.operation;
+
+
+
+import cn.hutool.core.bean.BeanUtil;
+
+import com.xinfei.api.orders.dto.request.OrderCancelReqDTO;
+
+import com.xinfei.api.orders.dto.response.OrderSimpleResDTO;
+
+import com.xinfei.common.model.CurrentUserInfo;
+
+import com.xinfei.common.model.PageResult;
+
+import com.xinfei.mvc.utils.UserContext;
+
+import com.xinfei.orders.manager.model.dto.request.OrderPageQueryReqDTO;
+
+import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
+
+import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
+
+import com.xinfei.orders.manager.service.IOrdersManagerService;
+
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import io.swagger.v3.oas.annotations.Parameter;
+
+import io.swagger.v3.oas.annotations.Parameters;
+
+import io.swagger.v3.oas.annotations.Operation;
+
+import org.springframework.web.bind.annotation.*;
+
+
+
+import jakarta.annotation.Resource;
+
+
+
+/**
+
+ * @author itcast
+
+ */
+
+@RestController("operationOrdersController")
+
+@Tag(name = "运营端-订单相关接口")
+
+@RequestMapping("/operation/orders")
+
+public class OperationOrdersController {
+
+    @Resource
+
+    private IOrdersManagerService ordersManagerService;
+
+
+
+    @GetMapping("/page")
+
+    @Operation(summary = "订单分页查询")
+
+    public PageResult<OrderSimpleResDTO> page(OrderPageQueryReqDTO orderPageQueryReqDTO) {
+
+        return ordersManagerService.operationPageQuery(orderPageQueryReqDTO);
+
+    }
+
+
+
+    @GetMapping("/aggregation/{id}")
+
+    @Operation(summary = "订单详情")
+
+    @Parameters({@Parameter(name = "id", description = "订单id", required = true)})
+
+    public OperationOrdersDetailResDTO aggregation(@PathVariable("id") Long id) {
+
+        return ordersManagerService.aggregation(id);
+
+    }
+
+
+
+    @PutMapping("/cancel")
+
+    @Operation(summary = "取消订单")
+
+    public void cancel(@RequestBody OrderCancelReqDTO orderCancelReqDTO) {
+
+        OrderCancelDTO orderCancelDTO = BeanUtil.toBean(orderCancelReqDTO, OrderCancelDTO.class);
+
+        CurrentUserInfo currentUserInfo = UserContext.currentUser();
+
+        orderCancelDTO.setCurrentUserId(currentUserInfo.getId());
+
+        orderCancelDTO.setCurrentUserName(currentUserInfo.getName());
+
+        orderCancelDTO.setCurrentUserType(currentUserInfo.getUserType());
+
+        ordersManagerService.cancel(orderCancelDTO);
+
+    }
+
+}
+
