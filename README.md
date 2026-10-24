@@ -1,4 +1,4 @@
-
+﻿
 
 # 心飞家政
 
@@ -37,15 +37,15 @@
 ### 1、项目业务模块
 | 模块            | 服务名称       | 功能说明                                  |
 |------------------|----------------|-------------------------------------------|
-| xinfei-api        | 接口服务       | 微服务间远程调用接口                      |
-| xinfei-customer   | 客户管理       | 用户管理、服务人员管理、机构管理            |
-| xinfei-foundations| 基础服务       | 服务管理、区域管理                         |
-| xinfei-orders     | 订单管理       | 订单生命周期管理、抢单、派单、历史订单    |
-| xinfei-trade      | 交易服务       | 小程序支付、退款                           |
-| xinfei-market     | 营销活动       | 优惠券、活动管理                           |
-| xinfei-publics    | 通用服务       | 上传、定位等通用服务                       |
-| xinfei-framework  | 系统架构基础   | 提供通用架构封装                          |
-| xinfei-gateway    | 网关           | 请求过滤、负载均衡、路由转发                |
+| xfjz-api        | 接口服务       | 微服务间远程调用接口                      |
+| xfjz-customer   | 客户管理       | 用户管理、服务人员管理、机构管理            |
+| xfjz-foundations| 基础服务       | 服务管理、区域管理                         |
+| xfjz-orders     | 订单管理       | 订单生命周期管理、抢单、派单、历史订单    |
+| xfjz-trade      | 交易服务       | 小程序支付、退款                           |
+| xfjz-market     | 营销活动       | 优惠券、活动管理                           |
+| xfjz-publics    | 通用服务       | 上传、定位等通用服务                       |
+| xfjz-framework  | 系统架构基础   | 提供通用架构封装                          |
+| xfjz-gateway    | 网关           | 请求过滤、负载均衡、路由转发                |
 
 ### 2、项目架构
 项目基于 Spring Cloud Alibaba 构建，采用前后端分离架构。
@@ -79,12 +79,12 @@
 ## 三、核心功能演示
 
 ### 启动顺序
-1. 启动 xinfei-gateway
-2. 启动 xinfei-customer
-3. 启动 xinfei-publics
-4. 启动 xinfei-foundations
-5. 启动 xinfei-orders-manager
-6. 启动 xinfei-orders-seize
+1. 启动 xfjz-gateway
+2. 启动 xfjz-customer
+3. 启动 xfjz-publics
+4. 启动 xfjz-foundations
+5. 启动 xfjz-orders-manager
+6. 启动 xfjz-orders-seize
 7. 启动管理端（前端）
 8. 启动服务端（前端）
 9. 启动用户端（前端）
@@ -115,45 +115,45 @@
 
 ### 模块依赖关系
 ```
-xinfei-customer
-├── xinfei-api
-├── xinfei-framework
-│   ├── xinfei-common
-│   ├── xinfei-mvc
-│   ├── xinfei-rabbitmq
-│   ├── xinfei-es
-│   ├── xinfei-mysql
-│   └── xinfei-redis
-├── xinfei-orders
-│   ├── xinfei-orders-manager
-│   ├── xinfei-orders-seize
-│   └── xinfei-orders-dispatch
-└── xinfei-trade
+xfjz-customer
+├── xfjz-api
+├── xfjz-framework
+│   ├── xfjz-common
+│   ├── xfjz-mvc
+│   ├── xfjz-rabbitmq
+│   ├── xfjz-es
+│   ├── xfjz-mysql
+│   └── xfjz-redis
+├── xfjz-orders
+│   ├── xfjz-orders-manager
+│   ├── xfjz-orders-seize
+│   └── xfjz-orders-dispatch
+└── xfjz-trade
 ```
 
 ### 项目结构
 ```
-xinfei/
+xfjz/
 ├── README.md
 ├── docs/
 │   └── images/
-├── xinfei-api/
+├── xfjz-api/
 │   └── README.md
-├── xinfei-customer/
+├── xfjz-customer/
 │   └── README.md
-├── xinfei-foundations/
+├── xfjz-foundations/
 │   └── README.md
-├── xinfei-gateway/
+├── xfjz-gateway/
 │   └── README.md
-├── xinfei-market/
+├── xfjz-market/
 │   └── README.md
-├── xinfei-orders/
-│   ├── xinfei-orders-dispatch/
-│   ├── xinfei-orders-history/
-│   └── xinfei-orders-seize/
-├── xinfei-publics/
+├── xfjz-orders/
+│   ├── xfjz-orders-dispatch/
+│   ├── xfjz-orders-history/
+│   └── xfjz-orders-seize/
+├── xfjz-publics/
 │   └── README.md
-└── xinfei-trade/
+└── xfjz-trade/
     └── README.md
 ```
 
@@ -169,10 +169,10 @@ xinfei/
 ### 2. 构建项目
 ```bash
 # 心飞家政
-git clone https://gitee.com/itxinfei/xinfei.git
+git clone https://gitee.com/itxinfei/xfjz.git
 
 # 心飞家政
-cd xinfei
+cd xfjz
 
 # 心飞家政
 mvn clean install
@@ -181,28 +181,28 @@ mvn clean install
 ### 3. 部署项目
 ```bash
 # 心飞家政
-cd xinfei-gateway && mvn spring-boot:run
+cd xfjz-gateway && mvn spring-boot:run
 
 # 心飞家政
-cd ../xinfei-customer && mvn spring-boot:run
+cd ../xfjz-customer && mvn spring-boot:run
 
 # 心飞家政
-cd ../xinfei-foundations && mvn spring-boot:run
+cd ../xfjz-foundations && mvn spring-boot:run
 
 # 心飞家政
-cd ../xinfei-orders/xinfei-orders-manager && mvn spring-boot:run
+cd ../xfjz-orders/xfjz-orders-manager && mvn spring-boot:run
 
 # 心飞家政
-cd ../xinfei-orders-seize && mvn spring-boot:run
+cd ../xfjz-orders-seize && mvn spring-boot:run
 
 # 心飞家政
-cd ../../xinfei-trade && mvn spring-boot:run
+cd ../../xfjz-trade && mvn spring-boot:run
 
 # 心飞家政
-cd ../xinfei-market && mvn spring-boot:run
+cd ../xfjz-market && mvn spring-boot:run
 
 # 心飞家政
-cd ../xinfei-publics && mvn spring-boot:run
+cd ../xfjz-publics && mvn spring-boot:run
 ```
 
 ### 4. 前端部署
@@ -235,9 +235,9 @@ cd ../xinfei-publics && mvn spring-boot:run
 - 交易服务：http://localhost:8084/doc.html
 
 ### 社区支持
-- Gitee 仓库：https://gitee.com/itxinfei/xinfei
-- Issue 提交：https://gitee.com/itxinfei/xinfei/issues
-- Wiki：https://gitee.com/itxinfei/xinfei/wikis
+- Gitee 仓库：https://gitee.com/itxinfei/xfjz
+- Issue 提交：https://gitee.com/itxinfei/xfjz/issues
+- Wiki：https://gitee.com/itxinfei/xfjz/wikis
 - 交流群：请加入 Gitee 社区讨论组
 
 ## 八、许可证
@@ -249,7 +249,7 @@ cd ../xinfei-publics && mvn spring-boot:run
 ## 十、联系方式
 - 邮箱：itxinfei@163.com
 - 微信：请查看项目 Wiki
-- Gitee：https://gitee.com/itxinfei/xinfei
+- Gitee：https://gitee.com/itxinfei/xfjz
 
 ---
 **项目核心交互流程图**
