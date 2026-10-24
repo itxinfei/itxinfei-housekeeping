@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@FeignClient(contextId = "xinfei-foundations", value = "xinfei-foundations", path = "/foundations/inner/serve")
+@FeignClient(contextId = "xfjz-foundations", value = "xfjz-foundations", path = "/foundations/inner/serve")
 public interface ServeApi {
 
     @GetMapping("/{id}")

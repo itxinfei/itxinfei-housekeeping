@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 /**
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-trade", value = "xinfei-trade", path = "/trade/inner/refund-record")
+@FeignClient(contextId = "xfjz-trade", value = "xfjz-trade", path = "/trade/inner/refund-record")
 public interface RefundRecordApi {
 
     /***

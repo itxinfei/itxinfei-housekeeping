@@ -28,7 +28,7 @@ import java.util.Map;
 
 
 
-@FeignClient(contextId = "xinfei-orders-manager", value = "xinfei-orders-manager", path = "/orders-manager/inner/orders-serve")
+@FeignClient(contextId = "xfjz-orders-manager", value = "xfjz-orders-manager", path = "/orders-manager/inner/orders-serve")
 
 public interface OrdersServeApi {
 

@@ -15,7 +15,7 @@ import java.util.Map;
  *
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-customer", value = "xinfei-customer", path = "/customer/inner/serve-provider", qualifiers = "customerServeProviderApi")
+@FeignClient(contextId = "xfjz-customer", value = "xfjz-customer", path = "/customer/inner/serve-provider", qualifiers = "customerServeProviderApi")
 public interface ServeProviderApi {
 
     @GetMapping("/{id}")

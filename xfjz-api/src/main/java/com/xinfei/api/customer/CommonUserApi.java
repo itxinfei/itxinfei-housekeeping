@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
  *
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-customer", value = "xinfei-customer", path = "/customer/inner/common-user")
+@FeignClient(contextId = "xfjz-customer", value = "xfjz-customer", path = "/customer/inner/common-user")
 public interface CommonUserApi {
 
     @GetMapping("/{id}")

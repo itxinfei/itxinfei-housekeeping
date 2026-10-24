@@ -7,4 +7,4 @@ call  mvn  package -DskipTests=true
 echo.
 echo [信息] 启动运营基础工程。
 echo.
-java -Dfile.encoding=utf-8 -Xmx256m -jar target/xinfei-foundations.jar
+java -Dfile.encoding=utf-8 -Xmx256m -jar target/xfjz-foundations.jar

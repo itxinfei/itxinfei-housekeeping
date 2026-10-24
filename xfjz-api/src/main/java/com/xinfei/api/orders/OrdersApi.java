@@ -15,7 +15,7 @@ import java.util.List;
  *
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-orders-manager", value = "xinfei-orders-manager", path = "/orders-manager/inner/orders", configuration = MyQueryMapEncoder.class)
+@FeignClient(contextId = "xfjz-orders-manager", value = "xfjz-orders-manager", path = "/orders-manager/inner/orders", configuration = MyQueryMapEncoder.class)
 public interface OrdersApi {
 
 
