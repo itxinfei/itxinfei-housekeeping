@@ -43,9 +43,9 @@
 //    private RedisTemplate redisTemplate;
 //
 //    @RabbitListener(bindings = @QueueBinding(
-//            value = @Queue(name = "canal-mq-xinfei-orders-provider"),
-//            exchange = @Exchange(name = "exchange.canal-xinfei", type = ExchangeTypes.TOPIC),
-//            key = "canal-mq-xinfei-orders-provider"),
+//            value = @Queue(name = "canal-mq-xfjz-orders-provider"),
+//            exchange = @Exchange(name = "exchange.canal-xfjz", type = ExchangeTypes.TOPIC),
+//            key = "canal-mq-xfjz-orders-provider"),
 //            concurrency = "1"
 //    )
 //    public void onMessage(Message message) throws Exception {

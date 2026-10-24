@@ -25,9 +25,9 @@ public class ServeCanalDataSyncHandler extends AbstractCanalRabbitMqMsgListener<
     private ElasticSearchTemplate elasticSearchTemplate;
 
     @RabbitListener(bindings = @QueueBinding(
-            value = @Queue(name = "canal-mq-xinfei-foundations"),
-            exchange = @Exchange(name = "exchange.canal-xinfei", type = ExchangeTypes.TOPIC),
-            key = "canal-mq-xinfei-foundations"),
+            value = @Queue(name = "canal-mq-xfjz-foundations"),
+            exchange = @Exchange(name = "exchange.canal-xfjz", type = ExchangeTypes.TOPIC),
+            key = "canal-mq-xfjz-foundations"),
             concurrency = "1"
     )
     public void onMessage(Message message) throws Exception {

@@ -33,9 +33,9 @@ public class OrdersDispatchSyncHandler extends AbstractCanalRabbitMqMsgListener<
 
 
     @RabbitListener(bindings = @QueueBinding(
-            value = @Queue(name = "canal-mq-xinfei-orders-dispatch"),
-            exchange = @Exchange(name = "exchange.canal-xinfei", type = ExchangeTypes.TOPIC),
-            key = "canal-mq-xinfei-orders-dispatch"),
+            value = @Queue(name = "canal-mq-xfjz-orders-dispatch"),
+            exchange = @Exchange(name = "exchange.canal-xfjz", type = ExchangeTypes.TOPIC),
+            key = "canal-mq-xfjz-orders-dispatch"),
             concurrency = "1"
     )
     public void onMessage(Message message) throws Exception {
