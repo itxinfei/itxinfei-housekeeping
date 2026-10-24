@@ -41,9 +41,9 @@ public class OrdersSeizeSyncHandler extends AbstractCanalRabbitMqMsgListener<Ord
 
 
     @RabbitListener(bindings = @QueueBinding(
-            value = @Queue(name = "canal-mq-xinfei-orders-seize"),
-            exchange = @Exchange(name = "exchange.canal-xinfei", type = ExchangeTypes.TOPIC),
-            key = "canal-mq-xinfei-orders-seize"),
+            value = @Queue(name = "canal-mq-xfjz-orders-seize"),
+            exchange = @Exchange(name = "exchange.canal-xfjz", type = ExchangeTypes.TOPIC),
+            key = "canal-mq-xfjz-orders-seize"),
             concurrency = "1"
     )
     public void onMessage(Message message) throws Exception {

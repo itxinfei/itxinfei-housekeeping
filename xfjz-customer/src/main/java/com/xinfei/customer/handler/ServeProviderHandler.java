@@ -34,9 +34,9 @@ public class ServeProviderHandler extends AbstractCanalRabbitMqMsgListener<Serve
     private ElasticSearchTemplate elasticSearchTemplate;
 
     @RabbitListener(bindings = @QueueBinding(
-            value = @Queue(name = "canal-mq-xinfei-customer-provider"),
-            exchange = @Exchange(name = "exchange.canal-xinfei", type = ExchangeTypes.TOPIC),
-            key = "canal-mq-xinfei-customer-provider"),
+            value = @Queue(name = "canal-mq-xfjz-customer-provider"),
+            exchange = @Exchange(name = "exchange.canal-xfjz", type = ExchangeTypes.TOPIC),
+            key = "canal-mq-xfjz-customer-provider"),
             concurrency = "1"
     )
     public void onMessage(Message message) throws Exception {

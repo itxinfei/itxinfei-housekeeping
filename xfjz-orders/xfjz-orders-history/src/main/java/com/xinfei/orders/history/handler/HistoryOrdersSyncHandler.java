@@ -21,9 +21,9 @@ public class HistoryOrdersSyncHandler extends AbstractCanalRabbitMqMsgListener<H
     private IHistoryOrdersSyncService historyOrdersSyncService;
 
     @RabbitListener(bindings = @QueueBinding(
-            value = @Queue(name = "canal-mq-xinfei-orders-history", durable = "true"),
-            exchange = @Exchange(name = "exchange.canal-xinfei", type = ExchangeTypes.TOPIC),
-            key = "canal-mq-xinfei-orders-history"),
+            value = @Queue(name = "canal-mq-xfjz-orders-history", durable = "true"),
+            exchange = @Exchange(name = "exchange.canal-xfjz", type = ExchangeTypes.TOPIC),
+            key = "canal-mq-xfjz-orders-history"),
             concurrency = "1"
     )
     public void onMessage(Message message) throws Exception {
