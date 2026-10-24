@@ -15,7 +15,7 @@ import java.util.List;
  *
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-foundations", value = "xinfei-foundations", path = "/foundations/inner/serve-item")
+@FeignClient(contextId = "xfjz-foundations", value = "xfjz-foundations", path = "/foundations/inner/serve-item")
 public interface ServeItemApi {
 
     @GetMapping("/{id}")

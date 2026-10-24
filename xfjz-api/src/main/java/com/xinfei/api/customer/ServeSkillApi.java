@@ -11,7 +11,7 @@ import java.util.List;
  *
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-customer", value = "xinfei-customer", path = "/customer/inner/serve-skill")
+@FeignClient(contextId = "xfjz-customer", value = "xfjz-customer", path = "/customer/inner/serve-skill")
 public interface ServeSkillApi {
 
     @GetMapping("/queryServeSkillListByServeProvider")

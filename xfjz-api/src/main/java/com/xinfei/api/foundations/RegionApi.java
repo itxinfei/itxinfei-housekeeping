@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-foundations", value = "xinfei-foundations", path = "/foundations/inner/region")
+@FeignClient(contextId = "xfjz-foundations", value = "xfjz-foundations", path = "/foundations/inner/region")
 public interface RegionApi {
 
     /**

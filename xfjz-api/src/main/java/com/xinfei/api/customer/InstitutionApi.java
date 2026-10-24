@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 /**
  * 机构相关列表
  */
-@FeignClient(contextId = "xinfei-customer", value = "xinfei-customer", path = "/customer/inner/institutions/user")
+@FeignClient(contextId = "xfjz-customer", value = "xfjz-customer", path = "/customer/inner/institutions/user")
 public interface InstitutionApi {
 
     /**

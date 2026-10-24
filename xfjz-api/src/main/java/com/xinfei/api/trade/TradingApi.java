@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 /**
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-trade", value = "xinfei-trade", path = "/trade/inner/tradings")
+@FeignClient(contextId = "xfjz-trade", value = "xfjz-trade", path = "/trade/inner/tradings")
 public interface TradingApi {
 
     /**

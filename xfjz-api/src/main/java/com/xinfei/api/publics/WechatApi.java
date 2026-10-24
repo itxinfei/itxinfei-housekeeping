@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 /**
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-publics", value = "xinfei-publics", path = "/publics/inner/wechat")
+@FeignClient(contextId = "xfjz-publics", value = "xfjz-publics", path = "/publics/inner/wechat")
 public interface WechatApi {
 
     @GetMapping("/getOpenId")

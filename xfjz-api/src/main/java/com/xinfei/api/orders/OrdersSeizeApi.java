@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@FeignClient(contextId = "xinfei-orders-seize", value = "xinfei-orders-seize", path = "/orders-seize/inner/seize")
+@FeignClient(contextId = "xfjz-orders-seize", value = "xfjz-orders-seize", path = "/orders-seize/inner/seize")
 public interface OrdersSeizeApi {
 
     /**

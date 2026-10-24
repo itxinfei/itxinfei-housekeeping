@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 /**
  * @author itcast
  */
-@FeignClient(contextId = "xinfei-publics", value = "xinfei-publics", path = "/publics/inner/map")
+@FeignClient(contextId = "xfjz-publics", value = "xfjz-publics", path = "/publics/inner/map")
 public interface MapApi {
 
     @GetMapping("/getLocationByAddress")

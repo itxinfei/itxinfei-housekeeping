@@ -1,7 +1,7 @@
 FROM openjdk:11-jdk
 LABEL maintainer="研究院研发组 <research-maint@itcast.cn>"
 RUN echo "Asia/Shanghai" > /etc/timezone
-ARG PACKAGE_PATH=./target/xinfei-orders-seize.jar
+ARG PACKAGE_PATH=./target/xfjz-orders-seize.jar
 
 ADD ${PACKAGE_PATH:-./} app.jar
 EXPOSE 8080

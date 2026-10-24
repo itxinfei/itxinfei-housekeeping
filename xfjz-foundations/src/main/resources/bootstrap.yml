@@ -52,7 +52,7 @@ spring:
 
 #################     项目独有配置     #################
 mysql:
-  db-name: xfjz-foundations
+  db-name: xinfei-foundations
 mybatis:
   mapper-locations: mapper/*.xml
   type-aliases-package: com.xinfei.foundations.mapper

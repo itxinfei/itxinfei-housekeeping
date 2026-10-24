@@ -53,7 +53,7 @@ spring:
 
 #################     项目独有配置     #################
 mysql:
-  db-name: xfjz-market
+  db-name: xinfei-market
 mybatis:
   mapper-locations: mapper/*.xml
   type-aliases-package: com.xinfei.market.mapper

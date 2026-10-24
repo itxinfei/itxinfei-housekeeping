@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@FeignClient(contextId = "xinfei-orders-history", value = "xinfei-orders-history", path = "/orders-history/inner/orders", configuration = MyQueryMapEncoder.class)
+@FeignClient(contextId = "xfjz-orders-history", value = "xfjz-orders-history", path = "/orders-history/inner/orders", configuration = MyQueryMapEncoder.class)
 public interface OrdersHistoryApi {
 
     /**
