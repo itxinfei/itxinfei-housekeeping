@@ -1,4 +1,4 @@
-﻿
+
 
 # 心飞家政
 
@@ -29,8 +29,8 @@
 4. 服务完成后，订单结算，平台按比例抽成
 
 ### 4、项目演示
-后台管理：https://xinfei-operation.itheima.net/#/dashboard/base  
-机构端：https://xinfei-institution.itheima.net/#/dashboard/base  
+本项目不提供公共演示环境，请按「五、本地启动」在本地部署后访问。
+
 
 ## 二、项目架构
 
@@ -206,9 +206,9 @@ cd ../xfjz-publics && mvn spring-boot:run
 ```
 
 ### 4. 前端部署
-- 管理端：https://xinfei-operation.itheima.net
-- 机构端：https://xinfei-institution.itheima.net
-- 用户端：https://xinfei-user.itheima.net
+- 前端工程随各 xfjz-* 目录发布，构建后在本地访问
+
+
 
 ## 六、贡献指南
 
@@ -240,8 +240,8 @@ cd ../xfjz-publics && mvn spring-boot:run
 - Wiki：https://gitee.com/itxinfei/xfjz/wikis
 - 交流群：请加入 Gitee 社区讨论组
 
-## 八、许可证
-本项目基于 [MIT License](LICENSE)，可自由用于商业用途，但需保留原始版权声明。
+## 八、来源与版权
+本项目基于公开课程项目二次开发，原始代码著作权归原课程机构所有。本仓库仅作个人学习与归档，不对任何第三方授予许可，请勿用于商业用途。
 
 ## 九、项目维护者
 项目由 [itxinfei](https://gitee.com/itxinfei) 维护，欢迎社区开发者参与贡献。
