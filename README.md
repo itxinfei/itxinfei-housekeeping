@@ -1,5 +1,7 @@
 # 心飞家政（xfjz）
 
+[![star](https://gitee.com/itxinfei/xfjz/badge/star.svg?theme=dark)](https://gitee.com/itxinfei/xfjz/stargazers) [![fork](https://gitee.com/itxinfei/xfjz/badge/fork.svg?theme=dark)](https://gitee.com/itxinfei/xfjz/members)
+
 家政 O2O 平台的服务端。用户下单、机构与阿姨接单、平台抽成，一条链路走完。
 
 ![logo](docs/images/logo.png)
