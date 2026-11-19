@@ -1,20 +1,54 @@
-# 心飞家政（xfjz）
+<h1 align="center">心飞家政 · xfjz</h1>
 
-[![star](https://gitee.com/itxinfei/xfjz/badge/star.svg?theme=dark)](https://gitee.com/itxinfei/xfjz/stargazers) [![fork](https://gitee.com/itxinfei/xfjz/badge/fork.svg?theme=dark)](https://gitee.com/itxinfei/xfjz/members)
+<h4 align="center">家政 O2O 平台的服务端 —— 用户下单、机构接单、平台抽成，一条链路走完</h4>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/xfjz/stargazers"><img src="https://gitee.com/itxinfei/xfjz/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/xfjz/members"><img src="https://gitee.com/itxinfei/xfjz/badge/fork.svg?theme=gvp" alt="fork"></a>
+  <img src="https://img.shields.io/badge/status-%E5%AD%A6%E4%B9%A0%E5%BD%92%E6%A1%A3-lightgrey.svg" alt="status">
+  <img src="https://img.shields.io/badge/%E4%B8%9A%E5%8A%A1-%E5%AE%B6%E6%94%BF%20O2O-important.svg" alt="business">
+  <img src="https://img.shields.io/badge/license-none%20%2F%20archive-red.svg" alt="license">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/JDK-11%2B-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
+  <img src="https://img.shields.io/badge/Spring%20Boot-2.x-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
+  <img src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2022.x-6DB33F.svg?logo=spring&logoColor=white" alt="sca">
+  <img src="https://img.shields.io/badge/Nacos-registry-2B6CB0.svg" alt="nacos">
+  <img src="https://img.shields.io/badge/Redis-cache-DC382D.svg?logo=redis&logoColor=white" alt="redis">
+  <img src="https://img.shields.io/badge/Elasticsearch-search-FEC514.svg?logo=elasticsearch&logoColor=white" alt="es">
+  <img src="https://img.shields.io/badge/ShardingSphere-sharding-2B6CB0.svg" alt="sharding">
+  <img src="https://img.shields.io/badge/Seata-distributed%20tx-2B6CB0.svg" alt="seata">
+  <img src="https://img.shields.io/badge/RabbitMQ-mq-FF6600.svg?logo=rabbitmq&logoColor=white" alt="mq">
+  <img src="https://img.shields.io/badge/XXL--JOB-schedule-2B6CB0.svg" alt="job">
+</p>
+
+<p align="center">
+  <a href="#一这是什么">这是什么</a> ·
+  <a href="#二三方角色">角色</a> ·
+  <a href="#三两种运营模式">模式</a> ·
+  <a href="#五服务拆分">拆分</a> ·
+  <a href="#六快速开始">快速开始</a> ·
+  <a href="#八来源与版权">版权</a>
+</p>
+
+---
+
+## 一、这是什么
 
 家政 O2O 平台的服务端。用户下单、机构与阿姨接单、平台抽成，一条链路走完。
 
 ![logo](docs/images/logo.png)
 
-## 三方角色
+## 二、三方角色
 
 平台上有三种人，各有各的界面和权限：
 
-- **用户**：在小程序里按定位找服务、下单、支付
-- **服务人员／机构**：设置服务范围和技能，抢单或接派单，上门干活
-- **运营方**：在运营区域上架服务、定价格、管区域、看结算
+- **用户** —— 在小程序里按定位找服务、下单、支付
+- **服务人员 / 机构** —— 设置服务范围和技能，抢单或接派单，上门干活
+- **运营方** —— 在运营区域上架服务、定价格、管区域、看结算
 
-## 两种运营模式
+## 三、两种运营模式
 
 **B2B2C**：机构挂服务，平台撮合抽成。适合有正规资质的保洁、维修公司。
 
@@ -24,7 +58,7 @@
 
 ![模式区别](docs/images/B2B2C与C2B2C的区别.png)
 
-## 业务闭环
+## 四、业务闭环
 
 1. 运营端在某区域上架家政服务（比如北京上架日常保洁、空调维修）
 2. 用户端按定位取到本区域的服务，选一项，下单支付
@@ -33,7 +67,7 @@
 
 ![核心流程](docs/images/项目核心业务流程.png)
 
-## 服务拆分
+## 五、服务拆分
 
 | 服务 | 职责 |
 |---|---|
@@ -51,7 +85,7 @@
 
 ![架构](docs/images/项目架构.png)
 
-技术栈：
+### 1、技术栈
 
 - Spring Boot 2.x + Spring Cloud Alibaba 2022.x
 - Nacos 注册与配置
@@ -62,9 +96,13 @@
 - 状态机驱动订单流转
 - Knife4j 接口文档
 
-## 跑起来
+## 六、快速开始
 
 环境：JDK 11+、Maven 3.6+、MySQL、Redis、Nacos、RabbitMQ、Elasticsearch、Canal、XXL-JOB。中间件不少，全起一遍对机器有要求。
+
+1. 拉代码并构建
+2. 按顺序起服务
+3. 访问接口文档
 
 ```bash
 git clone https://gitee.com/itxinfei/xfjz.git
@@ -85,7 +123,7 @@ cd ../xfjz-trade && mvn spring-boot:run
 cd ../xfjz-market && mvn spring-boot:run
 ```
 
-**Canal 有个坑**：起之前要先在 MySQL 执行 `reset master`，并删掉旧的 `meta.dat`，否则位点对不上，同步不生效。
+Canal 有个坑：起之前要先在 MySQL 执行 `reset master`，并删掉旧的 `meta.dat`，否则位点对不上，同步不生效。
 
 接口文档（Knife4j，服务起来后访问）：
 
@@ -101,17 +139,16 @@ cd ../xfjz-market && mvn spring-boot:run
 
 ![交互流程](docs/images/项目核心交互流程.jpg)
 
-## 贡献
+## 七、贡献
 
 提交前跑通本地测试、pull 最新代码、按 Conventional Commits 写信息、用中文注释。
 
 Issue 请写清是 bug、需求还是文档问题；提 PR 关联对应 issue。
 
-## 来源与版权
+## 八、来源与版权
 
 本项目基于公开课程项目二次开发，原始代码著作权归原课程机构所有。本仓库仅作个人学习与归档，不对任何第三方授予许可，请勿用于商业用途。
 
-## 联系
+## 九、联系
 
-维护者 [itxinfei](https://gitee.com/itxinfei)
-仓库 [gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz) ｜ 邮箱 itxinfei@163.com
+维护者 [itxinfei](https://gitee.com/itxinfei) ｜ 仓库 [gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz) ｜ 邮箱 itxinfei@163.com
