@@ -1,257 +1,115 @@
+# 心飞家政（xfjz）
 
+家政 O2O 平台的服务端。用户下单、机构与阿姨接单、平台抽成，一条链路走完。
 
-# 心飞家政
+![logo](docs/images/logo.png)
 
-![](docs/images/logo.png)
+## 三方角色
 
-心飞家政 是一个家政 O2O 平台，包含用户端、机构端和服务人员端，支持家政服务的在线交易流程。
+平台上有三种人，各有各的界面和权限：
 
-## 一、项目介绍
+- **用户**：在小程序里按定位找服务、下单、支付
+- **服务人员／机构**：设置服务范围和技能，抢单或接派单，上门干活
+- **运营方**：在运营区域上架服务、定价格、管区域、看结算
 
-### 1、项目背景
-心飞家政 项目旨在打造一个家政 O2O 平台，实现服务人员、机构与用户的高效对接，提供从服务上架到订单结算的完整交易闭环。
+## 两种运营模式
 
-### 2、运营模式
-平台支持 B2B2C 与 C2B2C 两种运营模式：
-- **B2B2C**：机构提供服务，平台负责撮合与抽成
-- **C2B2C**：用户发布需求，机构或服务人员接单
+**B2B2C**：机构挂服务，平台撮合抽成。适合有正规资质的保洁、维修公司。
 
-![](docs/images/B2B2C与C2B2C的区别.png)
+**C2B2C**：用户发需求，机构或个人接单。适合零散需求和非标服务。
 
-### 3、项目业务流程
-项目核心业务流程如下：
+两种模式共用同一套订单和结算模型，区别在服务是谁上架的。
 
-![](docs/images/项目核心业务流程.png)
+![模式区别](docs/images/B2B2C与C2B2C的区别.png)
 
-1. 运营端在运营区域上架家政服务
-2. 用户端通过定位区域获取当前区域的服务项目，选择家政服务，下单、支付
-3. 家政服务人员及机构通过平台抢单或派单
-4. 服务完成后，订单结算，平台按比例抽成
+## 业务闭环
 
-### 4、项目演示
-本项目不提供公共演示环境，请按「五、本地启动」在本地部署后访问。
+1. 运营端在某区域上架家政服务（比如北京上架日常保洁、空调维修）
+2. 用户端按定位取到本区域的服务，选一项，下单支付
+3. 订单进池，服务人员或机构抢单，或者系统派单
+4. 上门完成，订单结算，平台按比例抽成
 
+![核心流程](docs/images/项目核心业务流程.png)
 
-## 二、项目架构
+## 服务拆分
 
-### 1、项目业务模块
-| 模块            | 服务名称       | 功能说明                                  |
-|------------------|----------------|-------------------------------------------|
-| xfjz-api        | 接口服务       | 微服务间远程调用接口                      |
-| xfjz-customer   | 客户管理       | 用户管理、服务人员管理、机构管理            |
-| xfjz-foundations| 基础服务       | 服务管理、区域管理                         |
-| xfjz-orders     | 订单管理       | 订单生命周期管理、抢单、派单、历史订单    |
-| xfjz-trade      | 交易服务       | 小程序支付、退款                           |
-| xfjz-market     | 营销活动       | 优惠券、活动管理                           |
-| xfjz-publics    | 通用服务       | 上传、定位等通用服务                       |
-| xfjz-framework  | 系统架构基础   | 提供通用架构封装                          |
-| xfjz-gateway    | 网关           | 请求过滤、负载均衡、路由转发                |
+| 服务 | 职责 |
+|---|---|
+| `xfjz-api` | 微服务间远程调用接口 |
+| `xfjz-customer` | 用户、服务人员、机构管理 |
+| `xfjz-foundations` | 服务管理、区域管理 |
+| `xfjz-orders` | 订单生命周期、抢单、派单、历史 |
+| `xfjz-trade` | 小程序支付、退款 |
+| `xfjz-market` | 优惠券、活动 |
+| `xfjz-publics` | 上传、定位等通用能力 |
+| `xfjz-framework` | 架构封装（mvc / rabbitmq / es / mysql / redis） |
+| `xfjz-gateway` | 网关：过滤、负载、路由 |
 
-### 2、项目架构
-项目基于 Spring Cloud Alibaba 构建，采用前后端分离架构。
+订单这块拆成了三个工程：`orders-manager` 管生命周期，`orders-seize` 管抢单，`orders-dispatch` 管派单。分开是因为抢单的并发压力和普通订单管理完全不是一个量级，混在一起会被拖死。
 
-![](docs/images/项目架构.png)
+![架构](docs/images/项目架构.png)
 
-主要技术栈：
-- Spring Cloud Alibaba
-- Redis 缓存
-- Elasticsearch 搜索与地理定位
-- ShardingSphere 分库分表
-- Seata 分布式事务
+技术栈：
+
+- Spring Boot 2.x + Spring Cloud Alibaba 2022.x
+- Nacos 注册与配置
+- Redis 缓存，Elasticsearch 检索与地理定位
+- ShardingSphere 分库分表，Seata 分布式事务
 - Canal + RabbitMQ 异构数据同步
-- XXL-JOB 任务调度
-- 状态机引擎 流程控制
-
-### 3、学习收获
-通过本项目，开发者可以掌握：
-1. 项目需求分析与系统设计
-2. 微服务开发与调优（Spring Cloud Alibaba）
-3. Redis 缓存方案设计
-4. Canal + MQ 数据同步
-5. Elasticsearch 全文检索与地理搜索
-6. ShardingSphere 分库分表
-7. Seata 分布式事务控制
-8. XXL-JOB 调度与线程池管理
-9. 状态机流程设计
-10. 秒杀、派单调度、服务管理等业务系统设计
-11. 统计分析与看板系统开发
-
-## 三、核心功能演示
-
-### 启动顺序
-1. 启动 xfjz-gateway
-2. 启动 xfjz-customer
-3. 启动 xfjz-publics
-4. 启动 xfjz-foundations
-5. 启动 xfjz-orders-manager
-6. 启动 xfjz-orders-seize
-7. 启动管理端（前端）
-8. 启动服务端（前端）
-9. 启动用户端（前端）
-10. 启动 Canal 前需执行 `reset master` 并删除 `meta.dat`
-
-### 核心业务流程
-1. **服务管理**：运营端上架家政服务（如北京上架日常保洁、空调维修）
-2. **用户下单**：用户通过小程序查询服务，选择后下单并支付
-3. **抢单/派单**：服务人员或机构设置服务范围与技能后，通过抢单或系统派单获取订单
-4. **订单管理**：订单生命周期管理（创建、取消、完成等）
-5. **交易结算**：平台根据订单完成情况抽成
-
-![](docs/images/项目核心交互流程.jpg)
-
-## 四、部署与开发环境
-
-### 技术栈
-- Spring Boot 2.x
-- Spring Cloud Alibaba 2022.x
-- Nacos 服务注册与配置中心
-- Redis 缓存
-- Elasticsearch 全文检索与地理搜索
-- RabbitMQ 消息队列
-- MySQL 分库分表
-- Seata 分布式事务
-- XXL-JOB 任务调度
+- XXL-JOB 调度
+- 状态机驱动订单流转
 - Knife4j 接口文档
 
-### 模块依赖关系
-```
-xfjz-customer
-├── xfjz-api
-├── xfjz-framework
-│   ├── xfjz-common
-│   ├── xfjz-mvc
-│   ├── xfjz-rabbitmq
-│   ├── xfjz-es
-│   ├── xfjz-mysql
-│   └── xfjz-redis
-├── xfjz-orders
-│   ├── xfjz-orders-manager
-│   ├── xfjz-orders-seize
-│   └── xfjz-orders-dispatch
-└── xfjz-trade
-```
+## 跑起来
 
-### 项目结构
-```
-xfjz/
-├── README.md
-├── docs/
-│   └── images/
-├── xfjz-api/
-│   └── README.md
-├── xfjz-customer/
-│   └── README.md
-├── xfjz-foundations/
-│   └── README.md
-├── xfjz-gateway/
-│   └── README.md
-├── xfjz-market/
-│   └── README.md
-├── xfjz-orders/
-│   ├── xfjz-orders-dispatch/
-│   ├── xfjz-orders-history/
-│   └── xfjz-orders-seize/
-├── xfjz-publics/
-│   └── README.md
-└── xfjz-trade/
-    └── README.md
-```
+环境：JDK 11+、Maven 3.6+、MySQL、Redis、Nacos、RabbitMQ、Elasticsearch、Canal、XXL-JOB。中间件不少，全起一遍对机器有要求。
 
-## 五、开发与部署
-
-### 1. 开发环境
-- JDK 11+
-- Maven 3.6+
-- Git
-- IDE（IntelliJ IDEA / Eclipse）
-- Docker（可选）
-
-### 2. 构建项目
 ```bash
-# 心飞家政
 git clone https://gitee.com/itxinfei/xfjz.git
-
-# 心飞家政
 cd xfjz
-
-# 心飞家政
 mvn clean install
 ```
 
-### 3. 部署项目
+启动顺序有讲究，跟着来：
+
 ```bash
-# 心飞家政
 cd xfjz-gateway && mvn spring-boot:run
-
-# 心飞家政
 cd ../xfjz-customer && mvn spring-boot:run
-
-# 心飞家政
-cd ../xfjz-foundations && mvn spring-boot:run
-
-# 心飞家政
-cd ../xfjz-orders/xfjz-orders-manager && mvn spring-boot:run
-
-# 心飞家政
-cd ../xfjz-orders-seize && mvn spring-boot:run
-
-# 心飞家政
-cd ../../xfjz-trade && mvn spring-boot:run
-
-# 心飞家政
-cd ../xfjz-market && mvn spring-boot:run
-
-# 心飞家政
 cd ../xfjz-publics && mvn spring-boot:run
+cd ../xfjz-foundations && mvn spring-boot:run
+cd ../xfjz-orders/xfjz-orders-manager && mvn spring-boot:run
+cd ../xfjz-orders-seize && mvn spring-boot:run
+cd ../xfjz-trade && mvn spring-boot:run
+cd ../xfjz-market && mvn spring-boot:run
 ```
 
-### 4. 前端部署
-- 前端工程随各 xfjz-* 目录发布，构建后在本地访问
+**Canal 有个坑**：起之前要先在 MySQL 执行 `reset master`，并删掉旧的 `meta.dat`，否则位点对不上，同步不生效。
 
+接口文档（Knife4j，服务起来后访问）：
 
+| 服务 | 地址 |
+|---|---|
+| 客户管理 | `http://localhost:8080/doc.html` |
+| 订单 | `http://localhost:8081/doc.html` |
+| 基础 | `http://localhost:8082/doc.html` |
+| 营销 | `http://localhost:8083/doc.html` |
+| 交易 | `http://localhost:8084/doc.html` |
 
-## 六、贡献指南
+本项目没有公共演示环境，只能本地部署。
 
-### 提交规范
-1. 请确保提交前通过本地测试
-2. 提交前请 pull 最新代码并解决冲突
-3. 遵循 [Conventional Commits](https://www.conventionalcommits.org/) 规范
-4. 提交前请确保代码风格统一（使用 IDEA 默认格式）
-5. 请使用中文注释
+![交互流程](docs/images/项目核心交互流程.jpg)
 
-### Issue 管理
-- 请在 issue 中清晰描述 bug、需求或文档问题
-- 开发者可认领 issue 进行修复
-- 提交 PR 时请关联对应 issue
+## 贡献
 
-## 七、文档与社区
+提交前跑通本地测试、pull 最新代码、按 Conventional Commits 写信息、用中文注释。
 
-### 接口文档
-项目使用 Knife4j 提供接口文档支持，文档地址：
-- 客户管理服务：http://localhost:8080/doc.html
-- 订单服务：http://localhost:8081/doc.html
-- 基础服务：http://localhost:8082/doc.html
-- 营销服务：http://localhost:8083/doc.html
-- 交易服务：http://localhost:8084/doc.html
+Issue 请写清是 bug、需求还是文档问题；提 PR 关联对应 issue。
 
-### 社区支持
-- Gitee 仓库：https://gitee.com/itxinfei/xfjz
-- Issue 提交：https://gitee.com/itxinfei/xfjz/issues
-- Wiki：https://gitee.com/itxinfei/xfjz/wikis
-- 交流群：请加入 Gitee 社区讨论组
+## 来源与版权
 
-## 八、来源与版权
 本项目基于公开课程项目二次开发，原始代码著作权归原课程机构所有。本仓库仅作个人学习与归档，不对任何第三方授予许可，请勿用于商业用途。
 
-## 九、项目维护者
-项目由 [itxinfei](https://gitee.com/itxinfei) 维护，欢迎社区开发者参与贡献。
+## 联系
 
-## 十、联系方式
-- 邮箱：itxinfei@163.com
-- 微信：请查看项目 Wiki
-- Gitee：https://gitee.com/itxinfei/xfjz
-
----
-**项目核心交互流程图**
-
-![](docs/images/项目核心交互流程.jpg)
+维护者 [itxinfei](https://gitee.com/itxinfei)
+仓库 [gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz) ｜ 邮箱 itxinfei@163.com
