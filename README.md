@@ -7,7 +7,7 @@
   <a href="https://gitee.com/itxinfei/xfjz/members"><img src="https://gitee.com/itxinfei/xfjz/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/status-%E5%AD%A6%E4%B9%A0%E5%BD%92%E6%A1%A3-lightgrey.svg" alt="status">
   <img src="https://img.shields.io/badge/%E4%B8%9A%E5%8A%A1-%E5%AE%B6%E6%94%BF%20O2O-important.svg" alt="business">
-  <img src="https://img.shields.io/badge/license-none%20%2F%20archive-red.svg" alt="license">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
 </p>
 
 <p align="center">
@@ -147,7 +147,9 @@ Issue 请写清是 bug、需求还是文档问题；提 PR 关联对应 issue。
 
 ## 八、来源与版权
 
-本项目基于公开课程项目二次开发，原始代码著作权归原课程机构所有。本仓库仅作个人学习与归档，不对任何第三方授予许可，请勿用于商业用途。
+本项目基于公开的家政 O2O 课程项目二次开发，原始代码著作权归原课程机构所有。
+
+作者改造与新增的部分——服务拆分调整、品牌更名、文档、配置与部署脚本——以 **Apache-2.0** 授权，全文见 [LICENSE](LICENSE)。该授权不覆盖原始课程代码，也不构成对原始代码的再许可；完整归属说明见 [NOTICE](NOTICE)。
 
 ## 九、联系
 
