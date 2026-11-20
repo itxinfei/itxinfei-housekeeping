@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 服务同步表 服务类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-07-10
  */
 public interface IServeSyncService extends IService<ServeSync> {

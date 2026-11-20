@@ -42,7 +42,7 @@ CREATE TABLE `pay_channel` (
 -- Records of pay_channel
 -- ----------------------------
 INSERT INTO `pay_channel` VALUES ('1456996281682616322', '支付宝支付', 'ALI_PAY', 'openapi.alipay.com', '2021003141676135', 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhUnjdAKwZApwZEcfq+5L0pa77Vg3mqcoXv+th8RR0SYotkPsH1f2JkbS48ySaSCM6YNWSMNfqp5qdOla2zUJOBnJ/yaBg7s7fVD6V3M2mEog8kCDYGKt/3P4VII3xYl8lFYMQ3IcFRELkxCBBCA8JDKmf5z2R4F/Z/jFFEuOwxaJvp+7Ke9OzZHYdWGNnU6QP8YYLYUeX7VNZLHEuly34ExAw6A+yJkNDsYEho2Lu31QjT2pLh9g+88MlRfiI92iN25O9NVdeM4f5RcpvBPrBQZQs9tlFmALYSFS3prIf3FAobWM+W7iwxT6J25nFIhst1DdJQfIBpaeRUJVTkn99QIDAQAB', 'EXAMPLE_ALIPAY_PRIVATE_KEY_REMOVED', '111', 'EXAMPLE_AES_KEY_REMOVED', '支付宝支付', 'https://7769c5ef.r15.cpolar.top/trade/notify/alipay/2088241317544335', 'YES', '2088241317544335', '2021-11-06 14:45:58', '2022-01-12 02:31:24');
-INSERT INTO `pay_channel` VALUES ('1458124390586757121', '微信支付', 'WECHAT_PAY', 'api.mch.weixin.qq.com', 'wx6592a2db3f85ed25', '内部封装', 'EXAMPLE_WECHAT_PRIVATE_KEY_REMOVED', '{\"mchId\":\"EXAMPLE_MCH_ID\",\"mchSerialNo\":\"EXAMPLE_MCH_SERIAL_NO\",\"apiV3Key\":\"EXAMPLE_API_V3_KEY\"}', '内部封装', '微信支付', 'https://www.itcast.cn/', 'YES', '1561414331', '2021-11-09 17:28:40', '2021-11-10 16:27:43');
+INSERT INTO `pay_channel` VALUES ('1458124390586757121', '微信支付', 'WECHAT_PAY', 'api.mch.weixin.qq.com', 'wx6592a2db3f85ed25', '内部封装', 'EXAMPLE_WECHAT_PRIVATE_KEY_REMOVED', '{\"mchId\":\"EXAMPLE_MCH_ID\",\"mchSerialNo\":\"EXAMPLE_MCH_SERIAL_NO\",\"apiV3Key\":\"EXAMPLE_API_V3_KEY\"}', '内部封装', '微信支付', 'http://127.0.0.1:8080/pay/notify', 'YES', '1561414331', '2021-11-09 17:28:40', '2021-11-10 16:27:43');
 
 -- ----------------------------
 -- Table structure for refund_record

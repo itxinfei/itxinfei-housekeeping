@@ -19,7 +19,7 @@ import java.util.List;
  * 服务类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-07-03
  */
 public interface IServeService extends IService<Serve> {

@@ -3,7 +3,7 @@ package com.xinfei.foundations.constants;
 /**
  * redis相关常量
  *
- * @author itcast
+ * @author itxinfei
  * @create 2023/8/15 14:58
  **/
 public class RedisConstants {

@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 public interface DocumentOperations {
 

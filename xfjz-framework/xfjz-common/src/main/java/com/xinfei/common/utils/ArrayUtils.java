@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 /**
  * 数组工具类
  * @ClassName ArrayUtils
- * @author itheima
+ * @author itxinfei
  * @since 2022/7/10 12:02
  * @version 1.0.0
  **/

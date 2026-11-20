@@ -8,7 +8,7 @@ import com.xinfei.orders.base.model.domain.OrdersCanceled;
  *  订单取消服务类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-08-19
  */
 public interface IOrdersCanceledService extends IService<OrdersCanceled> {

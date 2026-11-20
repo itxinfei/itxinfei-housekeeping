@@ -10,7 +10,7 @@ import com.xinfei.mvc.utils.UserContext;
 import org.springframework.stereotype.Component;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Component
 public class RequestIdHandlerImpl implements RequestIdHandler {

@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * 内部接口 - 订单相关接口
  *
- * @author itcast
+ * @author itxinfei
  */
 @FeignClient(contextId = "xfjz-orders-manager", value = "xfjz-orders-manager", path = "/orders-manager/inner/orders", configuration = MyQueryMapEncoder.class)
 public interface OrdersApi {

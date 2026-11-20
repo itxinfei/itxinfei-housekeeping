@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @FeignClient(contextId = "xfjz-trade", value = "xfjz-trade", path = "/trade/inner/native")
 public interface NativePayApi {

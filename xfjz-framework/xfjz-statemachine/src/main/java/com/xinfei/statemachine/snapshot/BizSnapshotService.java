@@ -5,7 +5,7 @@ import com.xinfei.statemachine.core.StatusDefine;
 /**
  * 业务数据服务层
  *
- * @author itcast
+ * @author itxinfei
  * @create 2023/8/18 20:32
  **/
 public interface BizSnapshotService {

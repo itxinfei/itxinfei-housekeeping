@@ -75,7 +75,7 @@ import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.SERVE_PRO
  * 抢单池 服务实现类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-08-15
  */
 @Service

@@ -15,7 +15,7 @@ import java.util.List;
  * 抢单池 服务类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-08-15
  */
 @Service

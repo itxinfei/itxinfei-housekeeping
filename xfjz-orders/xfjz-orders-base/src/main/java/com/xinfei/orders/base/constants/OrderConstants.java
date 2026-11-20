@@ -3,7 +3,7 @@ package com.xinfei.orders.base.constants;
 /**
  * 订单常量
  *
- * @author itcast
+ * @author itxinfei
  * @create 2023/7/28 15:06
  **/
 public class OrderConstants {

@@ -9,7 +9,7 @@ import org.springframework.amqp.rabbit.connection.CorrelationData;
 import java.util.function.BiConsumer;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Builder
 public class RabbitMqListenableFutureCallback implements BiConsumer<CorrelationData.Confirm, Throwable> {

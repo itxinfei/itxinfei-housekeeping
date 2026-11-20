@@ -106,7 +106,7 @@ public class IHistoryOrdersServiceTest {
             historyOrder.setTotalAmount(new BigDecimal(100));
             historyOrder.setRealPayAmount(new BigDecimal(100));
             historyOrder.setDiscountAmount(BigDecimal.ZERO);
-            historyOrder.setServeAddress("北京北京市昌平区金燕龙黑马程序员");
+            historyOrder.setServeAddress("北京市昌平区回龙观东大街");
             historyOrder.setServeProviderStaffName(null);
             historyOrder.setServeProviderStaffPhone(null);
             historyOrder.setInstitutionName(null);

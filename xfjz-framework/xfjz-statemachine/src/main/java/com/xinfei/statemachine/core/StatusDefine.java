@@ -3,7 +3,7 @@ package com.xinfei.statemachine.core;
 /**
  * 状态抽象接口
  *
- * @author itcast
+ * @author itxinfei
  */
 public interface StatusDefine {
 

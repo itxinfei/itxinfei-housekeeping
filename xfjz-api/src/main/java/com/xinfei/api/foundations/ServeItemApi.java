@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * 内部接口 - 服务项相关接口
  *
- * @author itcast
+ * @author itxinfei
  */
 @FeignClient(contextId = "xfjz-foundations", value = "xfjz-foundations", path = "/foundations/inner/serve-item")
 public interface ServeItemApi {

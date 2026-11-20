@@ -5,7 +5,7 @@ import com.xinfei.trade.model.domain.Trading;
 /**
  * jsapi下单处理
  *
- * @author itcast
+ * @author itxinfei
  */
 public interface JsapiPayHandler {
 

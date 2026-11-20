@@ -51,6 +51,7 @@ import com.xinfei.orders.base.mapper.OrdersMapper;
 import com.xinfei.orders.base.model.domain.Orders;
 import com.xinfei.orders.base.model.domain.OrdersServe;
 import com.xinfei.orders.base.model.dto.OrderSnapshotDTO;
+import com.xinfei.orders.base.model.dto.RegionConfigSnapshotDTO;
 import com.xinfei.orders.base.service.IOrdersDiversionCommonService;
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 import com.xinfei.orders.manager.model.dto.request.OrderPageQueryReqDTO;
@@ -93,7 +94,7 @@ import static com.xinfei.orders.base.constants.RedisConstants.Ttl.ORDERS_PAGE_TT
  * 下单服务类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-07-10
  */
 @Slf4j
@@ -140,6 +141,15 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
 
     @Resource
     private CouponApi couponApi;
+
+    @Resource
+    private com.xinfei.api.foundations.SysConfigApi sysConfigApi;
+
+    @Resource
+    private com.xinfei.api.foundations.RegionApi regionApi;
+
+    @Resource
+    private com.xinfei.statemachine.snapshot.BizSnapshotService bizSnapshotService;
 
     /**
      * 生成订单id 格式：{yyMMdd}{13位id}
@@ -300,9 +310,19 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
      */
     @Override
     public List<Orders> queryOverTimePayOrdersListByCount(Integer count) {
+        // 待支付超时时长读参数中心 order.pay.timeoutMinutes（GAP-CFG-001，默认 15 分钟）
+        int payTimeoutMinutes = 15;
+        try {
+            String value = sysConfigApi.get("order.pay.timeoutMinutes", null);
+            if (value != null) {
+                payTimeoutMinutes = Integer.parseInt(value.trim());
+            }
+        } catch (Exception ignored) {
+            // 读配置失败按默认 15 分钟兜底
+        }
         LambdaQueryWrapper<Orders> queryWrapper = Wrappers.<Orders>lambdaQuery()
                 .eq(Orders::getOrdersStatus, OrderStatusEnum.NO_PAY.getStatus())
-                .lt(Orders::getCreateTime, LocalDateTime.now().minusMinutes(15))
+                .lt(Orders::getCreateTime, LocalDateTime.now().minusMinutes(payTimeoutMinutes))
                 .gt(Orders::getId, 0)
                 .gt(Orders::getUserId, 0)
                 .orderByAsc(Orders::getCreateTime)
@@ -344,8 +364,39 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
                 .payStatus(OrderPayStatusEnum.PAY_SUCCESS.getStatus())
                 .build();
         orderStateMachine.changeStatus(orders.getUserId(), String.valueOf(orders.getId()), OrderStatusChangeEventEnum.PAYED, orderSnapshotDTO);
+        // 区域调度参数快照（GAP-DISP-001，决策 3）：支付成功即固化 config_region 与 serve.price，
+        // 派单/退款/评价只读快照，在途订单不受后续配置变更影响
+        saveRegionConfigSnapshot(orders);
         // 订单分流
         ordersDiversionService.diversion(orders);
+    }
+
+    /**
+     * 支付成功时把区域调度参数与价格快照进 biz_snapshot（stateMachineName=orders_region_config）
+     */
+    private void saveRegionConfigSnapshot(Orders orders) {
+        try {
+            com.xinfei.api.foundations.dto.response.ConfigRegionInnerResDTO configRegion =
+                    regionApi.findConfigRegionByCityCode(orders.getCityCode());
+            RegionConfigSnapshotDTO snapshotDTO = RegionConfigSnapshotDTO.builder()
+                    .cityCode(orders.getCityCode())
+                    .staffReceiveOrderMax(configRegion == null ? null : configRegion.getStaffReceiveOrderMax())
+                    .institutionReceiveOrderMax(configRegion == null ? null : configRegion.getInstitutionReceiveOrderMax())
+                    .staffServeRadius(configRegion == null ? null : configRegion.getStaffServeRadius())
+                    .institutionServeRadius(configRegion == null ? null : configRegion.getInstitutionServeRadius())
+                    .diversionInterval(configRegion == null ? null : configRegion.getDiversionInterval())
+                    .seizeTimeoutInterval(configRegion == null ? null : configRegion.getSeizeTimeoutInterval())
+                    .dispatchStrategy(configRegion == null ? null : configRegion.getDispatchStrategy())
+                    .dispatchRoundIntervalSeconds(configRegion == null ? null : configRegion.getDispatchPerRoundInterval())
+                    .serveId(orders.getServeId())
+                    .servePrice(orders.getPrice())
+                    .build();
+            bizSnapshotService.save(null, "orders_region_config", String.valueOf(orders.getId()),
+                    OrderStatusEnum.DISPATCHING, JsonUtils.toJsonStr(snapshotDTO));
+        } catch (Exception e) {
+            // 快照失败不阻断支付主流程，派单侧会回退到实时读配置
+            log.warn("订单 {} 区域配置快照失败，派单将回退实时读配置", orders.getId(), e);
+        }
     }
 
 

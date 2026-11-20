@@ -5,7 +5,7 @@ import com.xinfei.foundations.model.dto.response.ServeSimpleResDTO;
 import java.util.List;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 public interface ServeAggregationService {
 

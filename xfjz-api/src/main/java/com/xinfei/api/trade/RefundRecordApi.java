@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.math.BigDecimal;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @FeignClient(contextId = "xfjz-trade", value = "xfjz-trade", path = "/trade/inner/refund-record")
 public interface RefundRecordApi {

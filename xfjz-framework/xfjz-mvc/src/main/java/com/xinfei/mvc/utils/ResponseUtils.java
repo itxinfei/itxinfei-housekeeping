@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * 响应工具
  *
- * @author itcast
+ * @author itxinfei
  */
 public class ResponseUtils {
 

@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 import jakarta.annotation.Resource;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Configuration
 public class JwtConfiguration {

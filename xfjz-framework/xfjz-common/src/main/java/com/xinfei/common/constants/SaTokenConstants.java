@@ -3,7 +3,7 @@ package com.xinfei.common.constants;
 /**
  * sa-token 相关常量
  *
- * @author itcast
+ * @author itxinfei
  */
 public class SaTokenConstants {
 

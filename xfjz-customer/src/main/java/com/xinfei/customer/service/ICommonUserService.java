@@ -12,7 +12,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 服务类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-07-04
  */
 public interface ICommonUserService extends IService<CommonUser> {

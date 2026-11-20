@@ -17,7 +17,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
  */import static com.xinfei.common.constants.HeaderConstants.*;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Slf4j
 @ConditionalOnBean(value = {UserInfoHandler.class, RequestIdHandler.class})

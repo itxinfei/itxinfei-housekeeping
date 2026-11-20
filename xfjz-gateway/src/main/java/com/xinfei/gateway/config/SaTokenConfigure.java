@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * sa-token 响应式网关配置
  *
- * @author itcast
+ * @author itxinfei
  */
 @Configuration
 public class SaTokenConfigure {

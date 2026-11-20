@@ -3,7 +3,7 @@ package com.xinfei.statemachine.persist;
 import com.xinfei.statemachine.core.StatusDefine;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 public interface StateMachinePersister {
 

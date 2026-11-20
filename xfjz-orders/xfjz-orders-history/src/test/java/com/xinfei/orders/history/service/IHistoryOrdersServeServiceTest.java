@@ -61,7 +61,7 @@ public class IHistoryOrdersServeServiceTest {
             historyOrdersServe.setServeProviderType(3);
             historyOrdersServe.setCityCode("010");
             historyOrdersServe.setServeItemImg("https://yjy-xzbjzfw-oss.oss-cn-hangzhou.aliyuncs.com/aa6489e5-cd92-42f0-837a-952c99653b8b.png");
-            historyOrdersServe.setServeAddress("北京北京市昌平区金燕龙黑马程序员");
+            historyOrdersServe.setServeAddress("北京市昌平区回龙观东大街");
             historyOrdersServe.setServeProviderStaffName("张三");
             historyOrdersServe.setServeProviderStaffPhone("18810966207");
             historyOrdersServe.setServeStartTime(DateUtils.now().plusHours(5));

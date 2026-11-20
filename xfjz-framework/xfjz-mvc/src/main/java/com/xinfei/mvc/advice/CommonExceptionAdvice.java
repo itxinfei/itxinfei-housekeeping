@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import static com.xinfei.mvc.constants.HeaderConstants.BODY_PROCESSED;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @RestControllerAdvice
 @Slf4j
