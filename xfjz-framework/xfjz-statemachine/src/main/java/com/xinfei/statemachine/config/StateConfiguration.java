@@ -7,7 +7,7 @@ import org.springframework.context.annotation.ComponentScan;
 /**
  * 状态机配置
  *
- * @author itcast
+ * @author itxinfei
  **/
 @ComponentScan(value = {"com.xinfei.statemachine"})
 public class StateConfiguration {

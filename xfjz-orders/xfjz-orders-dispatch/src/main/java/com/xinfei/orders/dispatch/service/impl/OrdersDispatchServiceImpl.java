@@ -6,6 +6,7 @@ import co.elastic.clients.elasticsearch.core.SearchResponse;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.foundations.RegionApi;
+import com.xinfei.api.foundations.SysConfigApi;
 import com.xinfei.api.foundations.dto.response.ConfigRegionInnerResDTO;
 import com.xinfei.api.orders.OrdersSeizeApi;
 import com.xinfei.api.orders.dto.request.OrderSeizeReqDTO;
@@ -39,7 +40,7 @@ import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.DISPATCH_
  * 派单池 服务实现类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-08-02
  */
 @Service
@@ -48,6 +49,9 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
 
     @Resource
     private RegionApi regionApi;
+
+    @Resource
+    private SysConfigApi sysConfigApi;
 
     @Resource
     private RedisTemplate redisTemplate;
@@ -61,6 +65,39 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
 
     @Resource
     private OrdersSeizeApi ordersSeizeApi;
+
+    @Resource
+    private com.xinfei.statemachine.snapshot.BizSnapshotService bizSnapshotService;
+
+    /**
+     * 区域调度配置：优先读支付时快照（GAP-DISP-001，决策 3），无快照回退实时读配置
+     */
+    private ConfigRegionInnerResDTO loadRegionConfigSnapshot(Long orderId, String cityCode) {
+        try {
+            String bizData = bizSnapshotService.findLastSnapshotByBizIdAndState(
+                    "orders_region_config", String.valueOf(orderId), null);
+            if (bizData != null) {
+                com.xinfei.orders.base.model.dto.RegionConfigSnapshotDTO snapshot =
+                        JsonUtils.toBean(bizData, com.xinfei.orders.base.model.dto.RegionConfigSnapshotDTO.class);
+                if (snapshot != null) {
+                    ConfigRegionInnerResDTO config = new ConfigRegionInnerResDTO();
+                    config.setCityCode(snapshot.getCityCode());
+                    config.setStaffReceiveOrderMax(snapshot.getStaffReceiveOrderMax());
+                    config.setInstitutionReceiveOrderMax(snapshot.getInstitutionReceiveOrderMax());
+                    config.setStaffServeRadius(snapshot.getStaffServeRadius());
+                    config.setInstitutionServeRadius(snapshot.getInstitutionServeRadius());
+                    config.setDiversionInterval(snapshot.getDiversionInterval());
+                    config.setSeizeTimeoutInterval(snapshot.getSeizeTimeoutInterval());
+                    config.setDispatchStrategy(snapshot.getDispatchStrategy());
+                    config.setDispatchPerRoundInterval(snapshot.getDispatchRoundIntervalSeconds());
+                    return config;
+                }
+            }
+        } catch (Exception e) {
+            log.warn("订单 {} 读取配置快照失败，回退实时读配置", orderId, e);
+        }
+        return regionApi.findConfigRegionByCityCode(cityCode);
+    }
 
 
 //    @Override
@@ -105,25 +142,37 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
 
         // 1.3.服务时间,格式yyyyMMddHH
         int serveTime = ServeTimeUtils.getServeTimeInt(ordersDispatch.getServeStartTime());
-        // 1.4.区域调度配置
-        ConfigRegionInnerResDTO configRegionInnerResDTO = regionApi.findConfigRegionByCityCode(ordersDispatch.getCityCode());
+        // 1.4.区域调度配置：优先读支付时快照（GAP-DISP-001），无快照回退实时读配置
+        ConfigRegionInnerResDTO configRegionInnerResDTO = loadRegionConfigSnapshot(id, ordersDispatch.getCityCode());
         // 1.5.获取派单规则
         DispatchStrategyEnum dispatchStrategyEnum = DispatchStrategyEnum.of(configRegionInnerResDTO.getDispatchStrategy());
 
 
-        // 2.修改下次执行时间(默认3分钟)，防止重复执行
-        ConfigRegionInnerResDTO configRegion = regionApi.findConfigRegionByCityCode(ordersDispatch.getCityCode());
-        redisTemplate.opsForZSet().incrementScore(DISPATCH_LIST, id, configRegion.getDispatchPerRoundInterval());
+        // 2.修改下次执行时间（派单轮间隔：快照优先，无快照读参数中心，单位秒，GAP-FD-003 统一单位），防止重复执行
+        String cityCode = ordersDispatch.getCityCode();
+        int roundIntervalSeconds = configRegionInnerResDTO.getDispatchPerRoundInterval() != null
+                ? configRegionInnerResDTO.getDispatchPerRoundInterval()
+                : getIntConfig("dispatch.roundIntervalSeconds", cityCode, 180);
+        redisTemplate.opsForZSet().incrementScore(DISPATCH_LIST, id, roundIntervalSeconds);
+        // 自动派单总开关：关闭后本轮不派单（读参数中心）
+        boolean autoEnabled = getBoolConfig("dispatch.autoEnabled", cityCode, true);
+        if (!autoEnabled) {
+            log.info("id:{} 自动派单开关已关闭，跳过本轮派单", id);
+            return;
+        }
         // 2.获取派单人员或机构
-        // 2.1.获取派单服务人员列表
-        List<ServeProviderDTO> serveProvidersOfServe = searchDispatchInfo(ordersDispatch.getCityCode(),
+        // 2.1.获取派单服务人员列表（检索硬半径、候选数、每轮派发人数均读参数中心，GAP-DISP-002/GAP-DISP-005）
+        int searchHardLimitKm = getIntConfig("dispatch.radius.searchHardLimitKm", cityCode, 100);
+        int candidateSize = getIntConfig("dispatch.candidateSize", cityCode, 30);
+        int perRoundCount = getIntConfig("dispatch.perRoundCount", cityCode, 1);
+        List<ServeProviderDTO> serveProvidersOfServe = searchDispatchInfo(cityCode,
                 ordersDispatch.getServeItemId(),
-                100,
+                searchHardLimitKm,
                 serveTime,
                 dispatchStrategyEnum,
                 ordersDispatch.getLon(),
                 ordersDispatch.getLat(),
-                10);
+                perRoundCount);
         // 2.3.机构和服务人员列表合并，如果为空当前派单失败
         log.info("派单筛选前数据,id:{},{}",id, serveProvidersOfServe);
         if (CollUtils.isEmpty(serveProvidersOfServe)) {
@@ -138,7 +187,12 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
         ServeProviderDTO serveProvider = dispatchStrategy.getPrecedenceServeProvider(serveProvidersOfServe);
         log.info("id:{},serveProvider : {}",id, JsonUtils.toJsonStr(serveProvider));
 
-//        // 4.机器抢单
+//        // 4.机器抢单（机器派单开关读参数中心）
+        boolean machineEnabled = getBoolConfig("seize.machineEnabled", cityCode, true);
+        if (!machineEnabled) {
+            log.info("id:{} 机器派单开关已关闭，跳过机器抢单", id);
+            return;
+        }
         OrderSeizeReqDTO orderSeizeReqDTO = new OrderSeizeReqDTO();
         orderSeizeReqDTO.setSeizeId(id);
         orderSeizeReqDTO.setServeProviderId(serveProvider.getId());
@@ -152,6 +206,27 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
 
     @Resource
     private ElasticSearchTemplate elasticSearchTemplate;
+
+    /** 参数中心读取：未命中时用显式兜底值（禁止静默用 0） */
+    private int getIntConfig(String key, String cityCode, int fallback) {
+        try {
+            String value = sysConfigApi.get(key, cityCode);
+            return value == null ? fallback : Integer.parseInt(value.trim());
+        } catch (Exception e) {
+            log.warn("读取配置失败，使用兜底值：key={}, fallback={}", key, fallback, e);
+            return fallback;
+        }
+    }
+
+    private boolean getBoolConfig(String key, String cityCode, boolean fallback) {
+        try {
+            String value = sysConfigApi.get(key, cityCode);
+            return value == null ? fallback : Boolean.parseBoolean(value.trim());
+        } catch (Exception e) {
+            log.warn("读取配置失败，使用兜底值：key={}, fallback={}", key, fallback, e);
+            return fallback;
+        }
+    }
 
     @Override
     public List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, double maxDistance, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit) {
@@ -187,8 +262,8 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
 
         // 3.目标字段
         builder.source(s -> s.filter(ss -> ss.includes(INCLUDE_FIELD_NAMES)));
-        // 4.查询数量限制
-        builder.size(30);
+        // 4.查询数量限制（读参数中心 dispatch.candidateSize，GAP-CFG-001）
+        builder.size(getIntConfig("dispatch.candidateSize", cityCode, 30));
 
         builder.index(SERVER_PROVIDER_INFO);
 

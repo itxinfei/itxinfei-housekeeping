@@ -4,7 +4,7 @@ import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.trade.model.domain.Trading;
 
 /**
- * @author itcast
+ * @author itxinfei
  * @ClassName NativePayHandler.java
  * @Description Native支付方式Handler：商户生成二维码，用户扫描支付
  */

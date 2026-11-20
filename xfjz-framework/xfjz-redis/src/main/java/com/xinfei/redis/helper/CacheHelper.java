@@ -14,7 +14,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Component
 public class CacheHelper {

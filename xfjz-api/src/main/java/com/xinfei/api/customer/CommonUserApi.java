@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 /**
  * 内部接口 - 普通用户相关接口
  *
- * @author itcast
+ * @author itxinfei
  */
 @FeignClient(contextId = "xfjz-customer", value = "xfjz-customer", path = "/customer/inner/common-user")
 public interface CommonUserApi {

@@ -29,7 +29,7 @@ import jakarta.annotation.Resource;
 import java.nio.charset.Charset;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Configuration
 @ConditionalOnProperty(prefix = "rabbit-mq", name = "enable", havingValue = "true")

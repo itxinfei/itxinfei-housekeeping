@@ -8,7 +8,7 @@ import com.xinfei.customer.model.domain.EvaluationReport;
  *  Mapper 接口
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-09-11
  */
 public interface EvaluationReportMapper extends BaseMapper<EvaluationReport> {

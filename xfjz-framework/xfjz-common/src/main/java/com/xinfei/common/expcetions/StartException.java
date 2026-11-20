@@ -2,7 +2,7 @@ package com.xinfei.common.expcetions;
 
 /**
  * 应用启动异常
- * @author itcast
+ * @author itxinfei
  */
 public class StartException extends CommonException{
 

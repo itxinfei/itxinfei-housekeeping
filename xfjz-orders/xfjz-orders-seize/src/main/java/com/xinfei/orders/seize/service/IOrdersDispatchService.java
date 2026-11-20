@@ -8,7 +8,7 @@ import com.xinfei.orders.base.model.domain.OrdersDispatch;
  * 订单表 服务类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-08-02
  */
 public interface IOrdersDispatchService extends IService<OrdersDispatch> {

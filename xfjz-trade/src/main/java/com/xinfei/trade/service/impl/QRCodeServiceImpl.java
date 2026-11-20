@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import jakarta.annotation.Resource;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Service
 public class QRCodeServiceImpl implements QRCodeService {

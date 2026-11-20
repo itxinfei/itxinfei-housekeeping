@@ -5,7 +5,7 @@ import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 /**
  * 订单取消策略类
  *
- * @author itcast
+ * @author itxinfei
  * @create 2023/8/7 17:05
  **/
 public interface OrderCancelStrategy {

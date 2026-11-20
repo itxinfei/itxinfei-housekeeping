@@ -19,7 +19,7 @@ import java.time.format.DateTimeFormatter;
 import static com.xinfei.common.utils.DateUtils.DEFAULT_DATE_TIME_FORMAT;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Configuration
 @ConditionalOnClass(ObjectMapper.class)

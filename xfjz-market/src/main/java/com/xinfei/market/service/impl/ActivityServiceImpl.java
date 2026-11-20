@@ -38,7 +38,7 @@ import static com.xinfei.market.enums.ActivityStatusEnum.*;
  * 服务实现类
  * </p>
  *
- * @author itcast
+ * @author itxinfei
  * @since 2023-09-16
  */
 @Service

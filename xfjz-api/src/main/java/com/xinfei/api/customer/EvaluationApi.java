@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.List;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @FeignClient(contextId = "xfjz-customer", value = "xfjz-customer", path = "/customer/inner/evaluation")
 public interface EvaluationApi {

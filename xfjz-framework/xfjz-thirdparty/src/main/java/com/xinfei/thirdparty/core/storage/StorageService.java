@@ -3,7 +3,7 @@ package com.xinfei.thirdparty.core.storage;
 import java.io.InputStream;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 public interface StorageService {
     /**

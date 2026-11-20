@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * 评价配置
  *
- * @author itcast
+ * @author itxinfei
  */
 @Data
 @Configuration

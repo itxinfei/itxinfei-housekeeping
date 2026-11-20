@@ -1,7 +1,7 @@
 package com.xinfei.canal.constants;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 public class OperateType {
     /**

@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Slf4j
 public class UserContextInteceptor implements HandlerInterceptor {

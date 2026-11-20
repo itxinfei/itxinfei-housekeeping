@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * 内部接口 - 机构下属服务人员相关接口
  *
- * @author itcast
+ * @author itxinfei
  */
 @FeignClient(contextId = "xfjz-customer", value = "xfjz-customer", path = "/customer/inner/institution-staff")
 public interface InstitutionStaffApi {

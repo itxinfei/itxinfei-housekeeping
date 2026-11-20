@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @Configuration
 @ConditionalOnClass(RedissonClient.class)

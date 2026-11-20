@@ -1,7 +1,7 @@
 package com.xinfei.common.expcetions;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 public class ElasticSearchException extends CommonException {
     public ElasticSearchException() {

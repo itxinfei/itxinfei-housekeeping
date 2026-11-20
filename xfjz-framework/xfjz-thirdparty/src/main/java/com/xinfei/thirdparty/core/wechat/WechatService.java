@@ -2,7 +2,7 @@ package com.xinfei.thirdparty.core.wechat;
 
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 public interface WechatService {
     /**

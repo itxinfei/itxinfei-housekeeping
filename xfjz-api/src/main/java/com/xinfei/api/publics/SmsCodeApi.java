@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
- * @author itcast
+ * @author itxinfei
  */
 @FeignClient(contextId = "xfjz-publics", value = "xfjz-publics", path = "/publics/inner/sms-code")
 public interface SmsCodeApi {
