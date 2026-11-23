@@ -138,6 +138,8 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     private CacheHelper cacheHelper;
     @Resource
     private OrdersManagerServiceImpl owner;
+    @Resource
+    private com.xinfei.orders.base.config.OrdersBaseConfigReader configReader;
 
 //    @Resource
 //    private CouponApi couponApi;
@@ -240,10 +242,10 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
      */
     @Override
     public List<Orders> queryOverTimeEvaluateOrdersList(Integer count) {
+        // 自动好评窗口读参数中心 order.evaluation.autoGoodDays（日，兜底 15）；完成后超过该天数未评价的订单纳入自动好评
+        int autoGoodDays = configReader.getInt("order.evaluation.autoGoodDays", null, 15);
         LambdaQueryWrapper<Orders> queryWrapper = Wrappers.<Orders>lambdaQuery().eq(Orders::getOrdersStatus, OrderStatusEnum.FINISHED.getStatus())
-                //TODO 需要测试，暂时改为半小时
-//                .lt(Orders::getUpdateTime, LocalDateTime.now().minusDays(15))
-                .lt(Orders::getUpdateTime, LocalDateTime.now().minusMinutes(30)).gt(Orders::getId, 0).gt(Orders::getUserId, 0).orderByAsc(Orders::getUpdateTime).last("LIMIT " + count);
+                .lt(Orders::getUpdateTime, LocalDateTime.now().minusDays(autoGoodDays)).gt(Orders::getId, 0).gt(Orders::getUserId, 0).orderByAsc(Orders::getUpdateTime).last("LIMIT " + count);
 
         List<Orders> ordersList = baseMapper.selectList(queryWrapper);
         if (ObjectUtil.isEmpty(ordersList)) {

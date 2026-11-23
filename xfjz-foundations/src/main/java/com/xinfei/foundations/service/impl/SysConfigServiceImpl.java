@@ -414,7 +414,7 @@ public class SysConfigServiceImpl implements ISysConfigService {
                 .oldValue(oldValue)
                 .newValue(newValue)
                 .operatorId(user == null ? null : user.getId())
-                .operatorName(user == null ? "system" : String.valueOf(user.getId()))
+                .operatorName(user == null || user.getName() == null || user.getName().isBlank() ? "system" : user.getName())
                 .reason(reason)
                 .clientIp(null)
                 .effectiveAt(now)

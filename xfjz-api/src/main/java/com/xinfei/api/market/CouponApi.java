@@ -28,4 +28,12 @@ public interface CouponApi {
      */
     @PostMapping("/use-back")
     void useBack(@RequestBody CouponUseBackReqDTO reqDTO);
+
+    /**
+     * 按订单号回退该单已核销的优惠券（订单取消/退款时调用，内部接口）
+     *
+     * @param ordersId 订单号
+     */
+    @PostMapping("/use-back/by-order")
+    void useBackByOrdersId(@org.springframework.web.bind.annotation.RequestParam("ordersId") Long ordersId);
 }

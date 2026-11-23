@@ -86,6 +86,13 @@ public interface ICouponService extends IService<Coupon> {
     void useBack(CouponUseBackReqDTO reqDTO);
 
     /**
+     * 按订单号回退该单已核销的优惠券（订单取消/退款时调用）
+     *
+     * @param ordersId 订单号
+     */
+    void useBackByOrdersId(Long ordersId);
+
+    /**
      * 用户领取活动券：Lua 预扣库存 + 写同步队列，异步落库（GAP-MK-002）
      *
      * @param activityId 活动id

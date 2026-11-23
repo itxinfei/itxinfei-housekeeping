@@ -295,6 +295,25 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
 
     @Override
     @Transactional(rollbackFor = Exception.class)
+    public void useBackByOrdersId(Long ordersId) {
+        if (ordersId == null) {
+            return;
+        }
+        List<Coupon> usedCoupons = lambdaQuery()
+                .eq(Coupon::getOrdersId, String.valueOf(ordersId))
+                .eq(Coupon::getStatus, CouponStatusEnum.USED.getStatus())
+                .list();
+        for (Coupon coupon : usedCoupons) {
+            CouponUseBackReqDTO backReq = new CouponUseBackReqDTO();
+            backReq.setId(coupon.getId());
+            backReq.setOrdersId(ordersId);
+            backReq.setUserId(coupon.getUserId());
+            useBack(backReq);
+        }
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
     public void useBack(CouponUseBackReqDTO reqDTO) {
         if (reqDTO == null || reqDTO.getId() == null) {
             throw new BadRequestException("优惠券信息缺失");

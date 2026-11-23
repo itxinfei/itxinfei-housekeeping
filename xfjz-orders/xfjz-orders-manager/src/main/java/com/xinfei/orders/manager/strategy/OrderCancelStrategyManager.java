@@ -2,6 +2,7 @@ package com.xinfei.orders.manager.strategy;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.extra.spring.SpringUtil;
+import com.xinfei.api.market.CouponApi;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.orders.base.enums.OrderStatusEnum;
 import com.xinfei.orders.base.model.domain.Orders;
@@ -24,6 +25,9 @@ import java.util.Map;
 public class OrderCancelStrategyManager {
     @Resource
     private IOrdersManagerService ordersManagerService;
+
+    @Resource
+    private CouponApi couponApi;
 
     //key格式：userType+":"+orderStatusEnum，例：1：NO_PAY
     private final Map<String, OrderCancelStrategy> strategyMap = new HashMap<>();
@@ -66,6 +70,12 @@ public class OrderCancelStrategyManager {
         orderCancelDTO.setTradingOrderNo(orders.getTradingOrderNo());
         orderCancelDTO.setRealServeEndTime(orders.getRealServeEndTime());
         strategy.cancel(orderCancelDTO);
+        // 取消成功后回退该单已核销的优惠券（券表按 ordersId 反查；失败仅告警，不回滚取消）
+        try {
+            couponApi.useBackByOrdersId(orders.getId());
+        } catch (Exception e) {
+            log.error("[券回退] 订单 {} 取消后回退优惠券失败，需人工兜底", orders.getId(), e);
+        }
     }
 
 }
