@@ -8,6 +8,11 @@ public class RedisConstants {
         public static final String SEIZE = "ORDERS:SEIZE_#{serveProviderId}";
 
         /**
+         * 抢单用户锁前缀（手动加锁拼接用），完整 key：ORDERS:SEIZE_{serveProviderId}
+         */
+        public static final String SEIZE_PREFIX = "ORDERS:SEIZE_";
+
+        /**
          * 派单锁模板，格式：ORDERS:DISPATCH_#{id}
          */
         public static final String DISPATCH = "ORDERS:DISPATCH_#{id}";

@@ -114,7 +114,7 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
     @Resource
     private EvaluationApi evaluationApi;
     @Resource
-    private com.xinfei.orders.manager.config.OrdersConfigReader configReader;
+    private com.xinfei.orders.base.config.OrdersBaseConfigReader configReader;
 
     @Override
     public PageResult<OrdersServeResDTO> queryForPage(Long currentUserId, Integer serveProviderType, OrdersServePageQueryReqDTO ordersServePageQueryReqDTO) {

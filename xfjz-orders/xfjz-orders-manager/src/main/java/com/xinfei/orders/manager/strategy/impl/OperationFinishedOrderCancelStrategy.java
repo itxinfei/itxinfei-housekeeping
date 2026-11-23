@@ -10,7 +10,7 @@ import com.xinfei.orders.base.enums.OrderStatusEnum;
 import com.xinfei.orders.base.model.domain.OrdersCanceled;
 import com.xinfei.orders.base.model.domain.OrdersRefund;
 import com.xinfei.orders.base.model.dto.OrderSnapshotDTO;
-import com.xinfei.orders.manager.config.OrdersConfigReader;
+import com.xinfei.orders.base.config.OrdersBaseConfigReader;
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 import com.xinfei.orders.manager.service.IOrdersCanceledService;
 import com.xinfei.orders.manager.service.IOrdersRefundService;
@@ -39,7 +39,7 @@ public class OperationFinishedOrderCancelStrategy implements OrderCancelStrategy
     @Resource
     private IOrdersRefundService ordersRefundService;
     @Resource
-    private OrdersConfigReader configReader;
+    private OrdersBaseConfigReader configReader;
 
     /**
      * 订单取消

@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@ComponentScan({"com.xinfei.orders.base.service","com.xinfei.orders.base.handler"})
+@ComponentScan({"com.xinfei.orders.base.service","com.xinfei.orders.base.handler","com.xinfei.orders.base.config"})
 @MapperScan("com.xinfei.orders.base.mapper")
 @Import({OrderStateMachine.class})
 @EnableConfigurationProperties({DispatchProperties.class, ExecutorProperties.class})
