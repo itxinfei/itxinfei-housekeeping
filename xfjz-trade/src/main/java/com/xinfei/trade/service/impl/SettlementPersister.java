@@ -34,4 +34,21 @@ public class SettlementPersister {
             settlementItemMapper.insert(item);
         }
     }
+
+    /**
+     * 同一事务内：更新结算单表头 + 追加人工调整明细。
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public void updateWithItem(Settlement settlement, SettlementItem adjustItem) {
+        settlementMapper.updateById(settlement);
+        settlementItemMapper.insert(adjustItem);
+    }
+
+    /**
+     * 同一事务内：仅更新结算单表头（确认/异议/打款/归档/异议回复）。
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public void update(Settlement settlement) {
+        settlementMapper.updateById(settlement);
+    }
 }

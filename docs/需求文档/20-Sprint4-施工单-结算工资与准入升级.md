@@ -306,6 +306,23 @@ ALTER TABLE biz_snapshot
 - 认错：调 `adjust` 后回到待确认；
 - 不认：写 `dispute_reason` 回复 + 附件，机构可再次确认或升级到客服。
 
+### 5.5 A4 本期落地状态（2026-11-23）
+
+**已落地（trade 三端控制器 + Service，离线全量编译 BUILD SUCCESS）：**
+
+- 机构端 `AgencySettlementController`：`GET /agency/settlement/list` 分页、`GET /agency/settlement/{id}` 表头+明细、`POST /agency/settlement/{id}/confirm` 确认、`POST /agency/settlement/{id}/dispute` 提异议；
+- 个体端 `WorkerSettlementController`：`GET /worker/settlement/list` 分页；
+- 运营端 `OperationSettlementController`：`GET /operation/settlement`（可按 `status`/`subjectType` 筛选）、`POST /operation/settlement/{id}/pay` 打款登记、`POST /operation/settlement/{id}/adjust` 人工调整、`POST /operation/settlement/{id}/archive` 归档、`POST /operation/settlement/{id}/dispute/resolve` 异议处理；
+- 状态机：待确认(2)/有异议(6) → 确认 → 已确认(3)；已确认 → 打款 → 已打款(4)；已打款 → 归档 → 已归档(5)；异议 6 → 运营认错回待确认(2)，不认保留 6 并写回复；
+- 校验红线：确认/详情/异议按登录主体 id+类型做归属校验，防越权；打款三必填（凭证号/时间/操作人）+ 金额等于 `net_amount`（差 1 分拒绝）+ 凭证号全表去重；异议必填 `reason` 且至少一条归属本单的明细；调整仅待确认/有异议单可做，生成 `item_type=4` 明细并回写 `adjust_amount`/`net_amount`，已确认及之后禁止改金额；归档仅已打款单；
+- 事务：表头更新与调整明细追加走独立事务组件 `SettlementPersister`，规避自调用 `@Transactional` 失效。
+
+**本期暂未接入：**
+
+- 异议附件上传（当前仅文本 `dispute_reason`）；运营 3 个工作日 SLA 超时提醒未做；
+- 个体端确认/异议/详情端点（施工单 §5.1 个体侧仅列列表；如需个体在线确认，随 F2 页面补）；
+- 打款资金通道与收款账户信息（本期做账不做钱，线下转账回填凭证）。
+
 ## 六、S4-A5 已结算后退款（负项）
 
 `07` 的退款成功后发事件，本域监听：
