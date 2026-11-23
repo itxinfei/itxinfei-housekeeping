@@ -34,6 +34,7 @@ import com.xinfei.orders.base.model.domain.OrdersCanceled;
 import com.xinfei.orders.base.model.domain.OrdersServe;
 import com.xinfei.orders.base.model.dto.OrderSnapshotDTO;
 import com.xinfei.orders.base.service.IOrdersDiversionCommonService;
+import com.xinfei.orders.base.utils.ServeTimeUtils;
 import com.xinfei.orders.manager.model.dto.request.*;
 import com.xinfei.orders.manager.model.dto.response.OrdersServeDetailResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersServeResDTO;
@@ -200,6 +201,18 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
         // 获取服务人员信息，获取到视为合法
         InstitutionStaffResDTO institutionStaffResDTO = institutionStaffApi.findByIdAndInstitutionId(institutionStaffId, serveProviderId);
         AssertUtils.isNotNull(institutionStaffResDTO, "操作失败");
+
+        // 1.4.时段冲突校验（GAP-OD-002）：同一员工在同机构下不能同时段被派两单
+        // 仅统计未终态服务单（待分配/待服务/服务中），取消/已完成不占时段；按小时粒度比对
+        int serveTime = ServeTimeUtils.getServeTimeInt(ordersServe.getServeStartTime());
+        LambdaQueryWrapper<OrdersServe> conflictWrapper = new LambdaQueryWrapper<>();
+        conflictWrapper.eq(OrdersServe::getServeProviderId, serveProviderId)
+                .eq(OrdersServe::getInstitutionStaffId, institutionStaffId)
+                .in(OrdersServe::getServeStatus, NO_ALLOCATION.getStatus(), NO_SERVED.getStatus(), SERVING.getStatus());
+        boolean timeConflict = this.list(conflictWrapper).stream()
+                .anyMatch(s -> s.getServeStartTime() != null
+                        && ServeTimeUtils.getServeTimeInt(s.getServeStartTime()) == serveTime);
+        AssertUtils.isFalse(timeConflict, "当前服务预约时间冲突，该员工已有同时段服务单");
 
         // 2.更新机构服务人员
         lambdaUpdate()
