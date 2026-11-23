@@ -47,6 +47,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.Resource;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -121,10 +122,19 @@ public class EvaluationServiceImpl implements EvaluationService {
      */
     @Override
     public BooleanResDTO submit(EvaluationSubmitReqDTO evaluationSubmitReqDTO) {
-        //校验订单状态
+        //校验订单状态：决策 B——无 400 待评价态，已完成(500)且未评价、且在完成后可评价窗口内才可评
         OrderResDTO orderResDTO = ordersApi.queryById(evaluationSubmitReqDTO.getOrdersId());
-        if (ObjectUtil.notEqual(orderResDTO.getOrdersStatus(), 400)) {
-            throw new ForbiddenOperationException("非待评价状态不可评价");
+        if (ObjectUtil.isNull(orderResDTO) || !ObjectUtil.equal(orderResDTO.getOrdersStatus(), 500)) {
+            throw new ForbiddenOperationException("订单未完成，不可评价");
+        }
+        if (ObjectUtil.equal(orderResDTO.getEvaluationStatus(), 1)) {
+            throw new ForbiddenOperationException("订单已评价，不可重复评价");
+        }
+        LocalDateTime finishTime = ObjectUtil.defaultIfNull(orderResDTO.getServeActualEndTime(), orderResDTO.getUpdateTime());
+        Integer windowDays = ObjectUtil.defaultIfNull(evaluationProperties.getEvaluationWindowDays(), 15);
+        if (ObjectUtil.isNotNull(finishTime)
+                && LocalDateTime.now().isAfter(finishTime.plusDays(windowDays))) {
+            throw new ForbiddenOperationException("已超过可评价期限");
         }
 
         CurrentUserInfo currentUserInfo = evaluationSubmitReqDTO.getCurrentUserInfo();
