@@ -1,4 +1,0 @@
-﻿===== init admin user =====
-{"code":409,"message":"have admin user cannot use it.","data":null}
-===== v3 login after init =====
-{"timestamp":"2026-10-21T14:16:25.282+00:00","status":403,"error":"Forbidden","message":"Access Denied","path":"/nacos/v3/auth/user/login"}

@@ -1,2 +1,0 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
- com.xinfei.knife4j.config.Knife4jConfiguration

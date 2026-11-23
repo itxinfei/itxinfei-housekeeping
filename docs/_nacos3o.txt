@@ -1,9 +1,0 @@
-﻿===== rebuild nacos-v3 -> nacos_xinfei =====
-nacos-v3
-08e83dc6afce36c8ece318583c8b4ef22d86dbdb8f1a82d9ccad72fe6441833d
-nacos-v3 rebuilt with nacos_xinfei
-nacos-v3	Up About a minute
-===== init admin user =====
-{"code":0,"message":"success","data":{"username":"nacos","password":"123456"}}
-===== v3 login =====
-{"accessToken":"eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc5MjYxMDQwOX0._evC3FlkqoCke0excyL8SMSH2wzb1H8c_v6QfsMCP-dWAu06XwRBjWykVD1gGt0O","tokenTtl":18000,"globalAdmin":true,"username":"nacos"}
