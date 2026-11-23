@@ -73,7 +73,7 @@ public class ConfigRegion implements Serializable {
     private Integer dispatchStrategy;
 
     /**
-     * 派单每轮时间间隔
+     * 派单每轮时间间隔，单位：秒
      */
     private Integer dispatchPerRoundInterval;
 

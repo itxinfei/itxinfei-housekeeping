@@ -22,6 +22,8 @@
                 inner JOIN serve_type AS type ON item.serve_type_id = type.id
         WHERE
             serve.region_id = #{regionId}
+            AND item.active_status = 2
+            AND type.active_status = 2
     </select>
 
     <select id="findHotServeListByRegionId" resultType="com.xinfei.foundations.model.dto.response.ServeAggregationSimpleResDTO">
@@ -41,6 +43,7 @@
             serve.is_hot = 1
           AND serve.sale_status = 2
           AND serve.region_id = #{regionId}
+          AND item.active_status = 2
         ORDER BY serve.update_time DESC
     </select>
 
@@ -56,6 +59,8 @@
         WHERE
             serve.region_id = #{regionId}
           AND serve.sale_status = 2
+          AND item.active_status = 2
+          AND type.active_status = 2
         GROUP BY
             type.id
         ORDER BY
@@ -81,6 +86,8 @@
         WHERE
             serve.region_id = #{regionId}
           AND serve.sale_status = 2
+          AND item.active_status = 2
+          AND type.active_status = 2
         ORDER BY
             type.sort_num,
             type.update_time desc,
@@ -136,6 +143,8 @@
                 inner JOIN serve_type AS type ON type.id = item.serve_type_id
         WHERE
             serve.id = #{id}
+            AND item.active_status = 2
+            AND type.active_status = 2
     </select>
 
 </mapper>
