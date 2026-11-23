@@ -11,11 +11,14 @@ import com.xinfei.api.foundations.dto.response.ConfigRegionInnerResDTO;
 import com.xinfei.api.orders.OrdersSeizeApi;
 import com.xinfei.api.orders.dto.request.OrderSeizeReqDTO;
 import com.xinfei.common.utils.*;
+import com.xinfei.common.utils.CollUtils;
 import com.xinfei.es.core.ElasticSearchTemplate;
 import com.xinfei.es.utils.SearchResponseUtils;
+import com.xinfei.orders.base.constants.RedisConstants;
 import com.xinfei.orders.base.mapper.OrdersDispatchMapper;
 import com.xinfei.orders.base.model.domain.OrdersDispatch;
 import com.xinfei.orders.base.model.domain.ServeProviderInfo;
+import com.xinfei.orders.base.utils.RedisUtils;
 import com.xinfei.orders.base.utils.ServeTimeUtils;
 import com.xinfei.orders.dispatch.enums.DispatchStrategyEnum;
 import com.xinfei.orders.dispatch.model.dto.ServeProviderDTO;
@@ -31,7 +34,12 @@ import jakarta.annotation.Resource;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
+import co.elastic.clients.elasticsearch._types.FieldValue;
 import static com.xinfei.orders.base.constants.EsIndexConstants.SERVER_PROVIDER_INFO;
 import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.DISPATCH_LIST;
 
@@ -165,6 +173,8 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
         int searchHardLimitKm = getIntConfig("dispatch.radius.searchHardLimitKm", cityCode, 100);
         int candidateSize = getIntConfig("dispatch.candidateSize", cityCode, 30);
         int perRoundCount = getIntConfig("dispatch.perRoundCount", cityCode, 1);
+        // 排除本轮已派过的服务者/机构（GAP-DISP-003）
+        Set<Long> triedProviderIds = getTriedProviderIds(id, cityCode);
         List<ServeProviderDTO> serveProvidersOfServe = searchDispatchInfo(cityCode,
                 ordersDispatch.getServeItemId(),
                 searchHardLimitKm,
@@ -172,11 +182,14 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
                 dispatchStrategyEnum,
                 ordersDispatch.getLon(),
                 ordersDispatch.getLat(),
-                perRoundCount);
+                perRoundCount,
+                triedProviderIds);
         // 2.3.机构和服务人员列表合并，如果为空当前派单失败
         log.info("派单筛选前数据,id:{},{}",id, serveProvidersOfServe);
         if (CollUtils.isEmpty(serveProvidersOfServe)) {
             log.info("id:{}匹配不到人",id);
+            // 候选为空：按轮累计失败次数，达阈值转人工（GAP-DISP-004）
+            onDispatchRoundFail(id, cityCode, null);
             return;
         }
 
@@ -197,7 +210,95 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
         orderSeizeReqDTO.setSeizeId(id);
         orderSeizeReqDTO.setServeProviderId(serveProvider.getId());
         orderSeizeReqDTO.setServeProviderType(serveProvider.getServeProviderType());
-        ordersSeizeApi.machineSeize(orderSeizeReqDTO);
+        try {
+            ordersSeizeApi.machineSeize(orderSeizeReqDTO);
+            // 抢单成功：清理失败计数与已派名单
+            clearDispatchFailState(id, cityCode);
+        } catch (Exception e) {
+            log.warn("id:{} 本轮机器派单失败，候选服务者={}, 原因={}", id, serveProvider.getId(), e.getMessage());
+            onDispatchRoundFail(id, cityCode, serveProvider);
+        }
+    }
+
+    /**
+     * 读取某订单本轮已尝试过的服务者/机构名单（GAP-DISP-003）
+     */
+    @SuppressWarnings("unchecked")
+    private Set<Long> getTriedProviderIds(Long dispatchId, String cityCode) {
+        String triedKey = triedProvidersKey(dispatchId, cityCode);
+        Set<Object> members = redisTemplate.opsForSet().members(triedKey);
+        if (CollUtils.isEmpty(members)) {
+            return java.util.Collections.emptySet();
+        }
+        return members.stream()
+                .map(Object::toString)
+                .map(s -> {
+                    try {
+                        return Long.valueOf(s);
+                    } catch (NumberFormatException ex) {
+                        return null;
+                    }
+                })
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+    }
+
+    /**
+     * 记录本轮已派过的候选；并累计连续失败次数，达阈值转人工（GAP-DISP-003/GAP-DISP-004）
+     *
+     * @param failedProvider 本轮失败的候选；候选为空时传 null（不计入已派名单）
+     */
+    private void onDispatchRoundFail(Long dispatchId, String cityCode, ServeProviderDTO failedProvider) {
+        // 1.候选写入已派名单，下一轮检索排除
+        if (failedProvider != null && failedProvider.getId() != null) {
+            String triedKey = triedProvidersKey(dispatchId, cityCode);
+            redisTemplate.opsForSet().add(triedKey, failedProvider.getId());
+            redisTemplate.expire(triedKey, 1, TimeUnit.DAYS);
+        }
+        // 2.累计连续失败次数
+        String failKey = failTimesKey(dispatchId, cityCode);
+        Long failTimes = redisTemplate.opsForValue().increment(failKey);
+        if (failTimes != null) {
+            redisTemplate.expire(failKey, 1, TimeUnit.DAYS);
+        }
+        int threshold = getIntConfig("dispatch.failTransferManualThreshold", cityCode, 3);
+        if (failTimes != null && failTimes >= threshold) {
+            transferToManual(dispatchId, cityCode, failTimes.intValue());
+        }
+    }
+
+    /**
+     * 转人工：派单池标记 isTransferManual=1、移出派单 ZSet、清理本轮临时状态并记录告警日志
+     */
+    private void transferToManual(Long dispatchId, String cityCode, int failTimes) {
+        try {
+            lambdaUpdate()
+                    .set(OrdersDispatch::getIsTransferManual, 1)
+                    .eq(OrdersDispatch::getId, dispatchId)
+                    .update();
+            redisTemplate.opsForZSet().remove(DISPATCH_LIST, dispatchId);
+            clearDispatchFailState(dispatchId, cityCode);
+            // 告警：运营在异常订单池/人工指派入口跟进（GAP-DISP-004，独立异常池界面属 Sprint2）
+            log.error("订单 {} 连续派单失败 {} 次，已转人工处理，cityCode={}", dispatchId, failTimes, cityCode);
+        } catch (Exception e) {
+            log.error("订单 {} 转人工失败", dispatchId, e);
+        }
+    }
+
+    /**
+     * 抢单成功后清理失败计数与已派名单
+     */
+    private void clearDispatchFailState(Long dispatchId, String cityCode) {
+        redisTemplate.delete(failTimesKey(dispatchId, cityCode));
+        redisTemplate.delete(triedProvidersKey(dispatchId, cityCode));
+    }
+
+    private String failTimesKey(Long dispatchId, String cityCode) {
+        return String.format(RedisConstants.RedisKey.ORDERS_DISPATCH_FAILD_TIMES, dispatchId, RedisUtils.getCityIndex(cityCode));
+    }
+
+    private String triedProvidersKey(Long dispatchId, String cityCode) {
+        return String.format(RedisConstants.RedisKey.ORDERS_DISPATCH_TRIED_PROVIDERS, dispatchId, RedisUtils.getCityIndex(cityCode));
     }
 
     private static final List<String> INCLUDE_FIELD_NAMES = Arrays.asList(
@@ -230,12 +331,24 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
 
     @Override
     public List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, double maxDistance, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit) {
+        return searchDispatchInfo(cityCode, serveItemId, maxDistance, serveTime, dispatchStrategyEnum, lon, lat, limit, java.util.Collections.emptySet());
+    }
+
+    @Override
+    public List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, double maxDistance, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit, Set<Long> excludeProviderIds) {
         SearchRequest.Builder builder = new SearchRequest.Builder();
         // 1.匹配
         builder.query(qb ->
                 qb.bool(b -> {
                     // 服务人员是有服务时间冲突
                     b.mustNot(mn -> mn.term(t -> t.field(LambdaUtils.getUnderLineFieldName(ServeProviderInfo::getServeTimes)).value(serveTime)));
+                    // 排除本轮已派过的服务者/机构（GAP-DISP-003）
+                    if (CollUtils.isNotEmpty(excludeProviderIds)) {
+                        List<FieldValue> excludeValues = excludeProviderIds.stream()
+                                .map(id -> FieldValue.of(String.valueOf(id)))
+                                .collect(Collectors.toList());
+                        b.mustNot(mn -> mn.terms(t -> t.field(LambdaUtils.getUnderLineFieldName(ServeProviderInfo::getId)).terms(tt -> tt.value(excludeValues))));
+                    }
                     // 开启接单
                     b.must(m -> m.term(t -> t.field(LambdaUtils.getUnderLineFieldName(ServeProviderInfo::getPickUp)).value(1)));
                     // 完成认证
