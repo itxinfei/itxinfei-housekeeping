@@ -17,6 +17,7 @@ import com.xinfei.api.foundations.ServeTypeApi;
 import com.xinfei.api.foundations.dto.response.ServeItemResDTO;
 import com.xinfei.api.foundations.dto.response.ServeItemSimpleResDTO;
 import com.xinfei.api.orders.dto.response.InstitutionStaffServeCountResDTO;
+import com.xinfei.api.orders.dto.response.PendingSettleServeResDTO;
 import com.xinfei.common.constants.UserType;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.common.model.PageResult;
@@ -711,5 +712,43 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
                 .gt(OrdersServe::getServeProviderId, 0);
         Long count = baseMapper.selectCount(queryWrapper);
         return new InstitutionStaffServeCountResDTO(count.intValue());
+    }
+
+    @Override
+    public List<PendingSettleServeResDTO> listPendingSettle(LocalDateTime saleDeadline, Integer limit) {
+        LambdaQueryWrapper<OrdersServe> queryWrapper = Wrappers.<OrdersServe>lambdaQuery()
+                .eq(OrdersServe::getServeStatus, SERVE_FINISHED.getStatus())
+                .ne(OrdersServe::getSettlementStatus, 2)
+                .le(OrdersServe::getRealServeEndTime, saleDeadline)
+                .gt(OrdersServe::getServeProviderId, 0)
+                .orderByAsc(OrdersServe::getRealServeEndTime)
+                .last(" limit " + Math.max(1, limit));
+        List<OrdersServe> serves = baseMapper.selectList(queryWrapper);
+        if (CollUtils.isEmpty(serves)) {
+            return Collections.emptyList();
+        }
+        return serves.stream().map(serve -> {
+            PendingSettleServeResDTO dto = new PendingSettleServeResDTO();
+            dto.setId(serve.getId());
+            dto.setOrdersId(serve.getOrdersId());
+            dto.setServeProviderId(serve.getServeProviderId());
+            dto.setServeProviderType(serve.getServeProviderType());
+            dto.setCityCode(serve.getCityCode());
+            dto.setOrdersAmount(serve.getOrdersAmount());
+            dto.setRealServeEndTime(serve.getRealServeEndTime());
+            return dto;
+        }).collect(Collectors.toList());
+    }
+
+    @Override
+    public void markSettled(List<Long> serveIds) {
+        if (CollUtils.isEmpty(serveIds)) {
+            return;
+        }
+        LambdaUpdateWrapper<OrdersServe> updateWrapper = Wrappers.<OrdersServe>lambdaUpdate()
+                .in(OrdersServe::getId, serveIds)
+                .ne(OrdersServe::getSettlementStatus, 2)
+                .set(OrdersServe::getSettlementStatus, 2);
+        baseMapper.update(null, updateWrapper);
     }
 }

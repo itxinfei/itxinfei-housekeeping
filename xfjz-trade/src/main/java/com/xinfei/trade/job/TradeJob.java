@@ -19,6 +19,7 @@ import com.xinfei.trade.model.dto.TradingDTO;
 import com.xinfei.trade.service.BasicPayService;
 import com.xinfei.trade.service.ReconciliationService;
 import com.xinfei.trade.service.RefundRecordService;
+import com.xinfei.trade.service.SettlementService;
 import com.xinfei.trade.service.TradingService;
 import com.xxl.job.core.context.XxlJobHelper;
 import com.xxl.job.core.handler.annotation.XxlJob;
@@ -55,6 +56,8 @@ public class TradeJob {
     private RabbitClient rabbitClient;
     @Resource
     private ReconciliationService reconciliationService;
+    @Resource
+    private SettlementService settlementService;
 
     /**
      * 分片广播方式查询支付状态
@@ -178,5 +181,15 @@ public class TradeJob {
     public void reconcileJob() {
         int diffCount = this.reconciliationService.reconcile(null);
         XxlJobHelper.log("日终对账完成，差异 {} 条", diffCount);
+    }
+
+    /**
+     * 结算生成（S4-A3，GAP-SET-001）：扫描已完成且过售后期的服务单，按主体聚合生成待确认结算单。
+     * 做账不做钱：本期不出自动代付；调度建议按结算周期（默认半月）执行。
+     */
+    @XxlJob("settlementJob")
+    public void settlementJob() {
+        int count = this.settlementService.generateSettlements();
+        XxlJobHelper.log("结算生成完成，新出结算单 {} 张", count);
     }
 }

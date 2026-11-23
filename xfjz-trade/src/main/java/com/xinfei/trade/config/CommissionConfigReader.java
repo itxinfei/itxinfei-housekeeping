@@ -30,6 +30,21 @@ public class CommissionConfigReader {
      */
     private static final BigDecimal INSTITUTION_RATE_FALLBACK = new BigDecimal("0.10");
 
+    /**
+     * 售后窗口（日）兜底
+     */
+    private static final int AFTER_SALE_DAYS_FALLBACK = 3;
+
+    /**
+     * 结算最低金额兜底（元）
+     */
+    private static final BigDecimal MIN_AMOUNT_FALLBACK = new BigDecimal("1.00");
+
+    /**
+     * 结算周期兜底
+     */
+    private static final String CYCLE_FALLBACK = "HALF_MONTH";
+
     @Resource
     private SysConfigApi sysConfigApi;
 
@@ -59,6 +74,66 @@ public class CommissionConfigReader {
         } catch (Exception e) {
             log.warn("读取佣金率失败，使用兜底：key={}, fallback={}", key, fallback, e);
             return fallback;
+        }
+    }
+
+    /**
+     * 读取售后窗口天数（完成后多久才计入结算，避开售后期退款）。
+     */
+    public int getAfterSaleDays() {
+        try {
+            String value = sysConfigApi.get("settle.afterSaleDays", null);
+            return value == null || value.trim().isEmpty() ? AFTER_SALE_DAYS_FALLBACK : Integer.parseInt(value.trim());
+        } catch (Exception e) {
+            log.warn("读取售后窗口失败，使用兜底：{}", AFTER_SALE_DAYS_FALLBACK, e);
+            return AFTER_SALE_DAYS_FALLBACK;
+        }
+    }
+
+    /**
+     * 读取结算最低金额（低于此额累积到下期）。
+     */
+    public BigDecimal getMinAmount() {
+        try {
+            String value = sysConfigApi.get("settle.minAmount", null);
+            return value == null || value.trim().isEmpty() ? MIN_AMOUNT_FALLBACK : new BigDecimal(value.trim());
+        } catch (Exception e) {
+            log.warn("读取结算最低金额失败，使用兜底：{}", MIN_AMOUNT_FALLBACK, e);
+            return MIN_AMOUNT_FALLBACK;
+        }
+    }
+
+    /**
+     * 结算开关：false 时 Job 直接跳过。
+     */
+    public boolean isSettleEnabled() {
+        try {
+            String value = sysConfigApi.get("settle.enabled", null);
+            return value == null || value.trim().isEmpty() || Boolean.parseBoolean(value.trim());
+        } catch (Exception e) {
+            log.warn("读取结算开关失败，按启用处理", e);
+            return true;
+        }
+    }
+
+    /**
+     * 结算周期：WEEK / HALF_MONTH / MONTH，未命中回退半月。
+     */
+    public String getCycle() {
+        try {
+            String value = sysConfigApi.get("settle.cycle", null);
+            if (value == null || value.trim().isEmpty()) {
+                return CYCLE_FALLBACK;
+            }
+            String cycle = value.trim();
+            if (cycle.equals("WEEK") || cycle.equals("HALF_MONTH") || cycle.equals("MONTH")) {
+                return cycle;
+            }
+            log.warn("结算周期配置非法，使用兜底：value={}, fallback={}", value, CYCLE_FALLBACK);
+            return CYCLE_FALLBACK;
+        } catch (Exception e) {
+            log.warn("读取结算周期失败，使用兜底：{}", CYCLE_FALLBACK, e);
+            return CYCLE_FALLBACK;
         }
     }
 }

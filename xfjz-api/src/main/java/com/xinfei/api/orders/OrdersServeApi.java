@@ -4,6 +4,7 @@ package com.xinfei.api.orders;
 
 import com.xinfei.api.orders.dto.response.InstitutionStaffServeCountResDTO;
 
+import com.xinfei.api.orders.dto.response.PendingSettleServeResDTO;
 import com.xinfei.api.orders.dto.response.ServeProviderIdResDTO;
 
 import io.swagger.v3.oas.annotations.Parameter;
@@ -12,13 +13,18 @@ import io.swagger.v3.oas.annotations.Parameters;
 
 import io.swagger.v3.oas.annotations.Operation;
 
+import com.xinfei.utils.MyQueryMapEncoder;
+
 import org.springframework.cloud.openfeign.FeignClient;
 
 import org.springframework.web.bind.annotation.GetMapping;
 
 import org.springframework.web.bind.annotation.PathVariable;
 
+import org.springframework.web.bind.annotation.PostMapping;
+
 import org.springframework.web.bind.annotation.RequestParam;
+import java.time.LocalDateTime;
 
 
 
@@ -28,7 +34,7 @@ import java.util.Map;
 
 
 
-@FeignClient(contextId = "xfjz-orders-manager", value = "xfjz-orders-manager", path = "/orders-manager/inner/orders-serve")
+@FeignClient(contextId = "xfjz-orders-manager", value = "xfjz-orders-manager", path = "/orders-manager/inner/orders-serve", configuration = MyQueryMapEncoder.class)
 
 public interface OrdersServeApi {
 
@@ -67,6 +73,25 @@ public interface OrdersServeApi {
     @GetMapping("/countByInstitutionStaffId")
 
     InstitutionStaffServeCountResDTO countByInstitutionStaffId(@RequestParam("institutionStaffId") Long institutionStaffId);
+
+    /**
+     * 扫描待结算服务单：服务完成、完结时间早于售后期截止线、尚未结算（S4-A3）
+     *
+     * @param saleDeadline 售后期截止线（完成时间早于该时间才计入）
+     * @param limit        单次上限
+     * @return 待结算服务单列表
+     */
+    @GetMapping("/pendingSettle")
+    List<PendingSettleServeResDTO> listPendingSettle(@RequestParam("saleDeadline") LocalDateTime saleDeadline,
+                                                      @RequestParam("limit") Integer limit);
+
+    /**
+     * 结算出单成功后批量回写服务单为已结算（settlementStatus=2，S4-A3 闭环）。
+     *
+     * @param serveIds 服务单 id 列表
+     */
+    @PostMapping("/markSettled")
+    void markSettled(@RequestParam("serveIds") List<Long> serveIds);
 
 }
 
