@@ -80,6 +80,17 @@ public class CommonUserResDTO {
     private String avatar;
 
 
+    /**
+
+     * 微信 openId（JSAPI 支付下单透传，内部接口返回）
+
+     */
+
+    @Schema(description = "微信 openId")
+
+    private String openId;
+
+
 
     /**
 

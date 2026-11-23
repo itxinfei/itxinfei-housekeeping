@@ -12,8 +12,10 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.customer.AddressBookApi;
+import com.xinfei.api.customer.CommonUserApi;
 import com.xinfei.api.customer.InstitutionStaffApi;
 import com.xinfei.api.customer.ServeProviderApi;
+import com.xinfei.api.customer.dto.response.CommonUserResDTO;
 import com.xinfei.api.customer.dto.response.AddressBookResDTO;
 import com.xinfei.api.customer.dto.response.InstitutionStaffResDTO;
 import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
@@ -28,7 +30,10 @@ import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.api.orders.dto.response.OrderSimpleResDTO;
 import com.xinfei.api.trade.NativePayApi;
 import com.xinfei.api.trade.TradingApi;
+import com.xinfei.api.trade.JsapiPayApi;
+import com.xinfei.api.trade.dto.request.JsapiPayReqDTO;
 import com.xinfei.api.trade.dto.request.NativePayReqDTO;
+import com.xinfei.api.trade.dto.response.JsapiPayResDTO;
 import com.xinfei.api.trade.dto.response.NativePayResDTO;
 import com.xinfei.api.trade.dto.response.TradingResDTO;
 import com.xinfei.api.trade.enums.PayChannelEnum;
@@ -43,6 +48,7 @@ import com.xinfei.common.utils.*;
 import com.xinfei.mvc.utils.UserContext;
 import com.xinfei.mysql.utils.PageUtils;
 import com.xinfei.orders.base.config.OrderStateMachine;
+import com.xinfei.orders.base.config.OrdersBaseConfigReader;
 import com.xinfei.orders.base.enums.OrderPayStatusEnum;
 import com.xinfei.orders.base.enums.OrderRefundStatusEnum;
 import com.xinfei.orders.base.enums.OrderStatusChangeEventEnum;
@@ -135,6 +141,12 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
     private TradeProperties tradeProperties;
     @Resource
     private NativePayApi nativePayApi;
+    @Resource
+    private JsapiPayApi jsapiPayApi;
+    @Resource
+    private CommonUserApi commonUserApi;
+    @Resource
+    private OrdersBaseConfigReader configReader;
     @Resource
     private CacheHelper cacheHelper;
 
@@ -549,13 +561,130 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
             BeanUtil.copyProperties(orders, ordersPayResDTO);
             ordersPayResDTO.setProductOrderNo(orders.getId());
             return ordersPayResDTO;
-        } else {
-            //生成二维码
-            NativePayResDTO nativePayResDTO = generatQrCode(orders, ordersPayReqDTO.getTradingChannel());
-            OrdersPayResDTO ordersPayResDTO = BeanUtil.toBean(nativePayResDTO, OrdersPayResDTO.class);
-            return ordersPayResDTO;
         }
 
+        PayChannelEnum channel = ordersPayReqDTO.getTradingChannel();
+
+        // GAP-PAY-001 支付开关：真实收款关闭时，仅沙箱白名单用户可免支付直通；其余拒绝发起支付
+        if (!realPayEnabled(orders.getCityCode())) {
+            if (isSandboxUser(orders.getUserId(), orders.getCityCode())) {
+                return sandboxPaySuccess(orders);
+            }
+            throw new CommonException(TRADE_FAILED, "当前为测试模式，未开放真实支付");
+        }
+
+        // 微信小程序/公众号场景走 JSAPI 预创建，返回调起支付参数；其余（含支付宝、扫码）走 Native 二维码
+        if (ObjectUtil.equal(PayChannelEnum.WECHAT_PAY, channel) && isJsapiScene()) {
+            return createJsapiPay(orders, channel, ordersPayReqDTO.getOpenId());
+        }
+        //生成二维码
+        NativePayResDTO nativePayResDTO = generatQrCode(orders, channel);
+        return BeanUtil.toBean(nativePayResDTO, OrdersPayResDTO.class);
+    }
+
+    /**
+     * 真实收款是否开启（参数中心 `pay.realEnabled`，默认 false 测试模式）。
+     */
+    private boolean realPayEnabled(String cityCode) {
+        return configReader.getBool("pay.realEnabled", cityCode, false);
+    }
+
+    /**
+     * 是否沙箱白名单用户（`pay.sandboxUserIds` 逗号分隔用户 ID）。
+     */
+    private boolean isSandboxUser(Long userId, String cityCode) {
+        if (userId == null) {
+            return false;
+        }
+        String whitelist = sysConfigApi.get("pay.sandboxUserIds", cityCode);
+        if (ObjectUtil.isEmpty(whitelist)) {
+            return false;
+        }
+        for (String item : whitelist.split(",")) {
+            if (String.valueOf(userId).trim().equals(item.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 沙箱直通：测试模式下白名单用户免支付直接置已付款，复用支付成功后的快照与分流逻辑。
+     * 标记交易渠道为 SANDBOX，无第三方交易号。
+     */
+    private OrdersPayResDTO sandboxPaySuccess(Orders orders) {
+        TradeStatusMsg sandboxMsg = TradeStatusMsg.builder()
+                .productOrderNo(orders.getId())
+                .tradingOrderNo(orders.getTradingOrderNo())
+                .tradingChannel("SANDBOX")
+                .statusCode(TradingStateEnum.YJS.getCode())
+                .transactionId("sandbox-" + orders.getId())
+                .build();
+        paySuccess(sandboxMsg);
+
+        OrdersPayResDTO resDTO = new OrdersPayResDTO();
+        resDTO.setProductOrderNo(orders.getId());
+        resDTO.setTradingOrderNo(orders.getTradingOrderNo());
+        resDTO.setTradingChannel("SANDBOX");
+        resDTO.setPayStatus(OrderPayStatusEnum.PAY_SUCCESS.getStatus());
+        return resDTO;
+    }
+
+    /**
+     * 是否 JSAPI 支付场景：小程序/公众号（微信内）。
+     * 预留按来源端判断；当前统一按微信渠道走 JSAPI，Native 二维码用于 PC/H5 扫码兜底。
+     */
+    private boolean isJsapiScene() {
+        return true;
+    }
+
+    /**
+     * JSAPI 预创建：取当前用户 openId，调 trade 侧 jsapi 下单，返回小程序调起支付参数。
+     *
+     * @param orders       订单
+     * @param channel      支付渠道
+     * @param reqOpenId    请求透传 openId（可空，为空时从用户信息取）
+     */
+    private OrdersPayResDTO createJsapiPay(Orders orders, PayChannelEnum channel, String reqOpenId) {
+        String openId = ObjectUtil.isNotEmpty(reqOpenId) ? reqOpenId : loadOpenId(orders.getUserId());
+        if (ObjectUtil.isEmpty(openId)) {
+            throw new CommonException(TRADE_FAILED, "当前微信环境缺少 openId，请重新进入小程序发起支付");
+        }
+
+        Long enterpriseId = tradeProperties.getWechatEnterpriseId();
+        JsapiPayReqDTO jsapiReqDTO = new JsapiPayReqDTO();
+        jsapiReqDTO.setProductOrderNo(orders.getId());
+        jsapiReqDTO.setProductAppId(PRODUCT_APP_ID);
+        jsapiReqDTO.setTradingChannel(channel);
+        jsapiReqDTO.setTradingAmount(orders.getRealPayAmount());
+        jsapiReqDTO.setEnterpriseId(enterpriseId);
+        jsapiReqDTO.setOpenId(openId);
+        jsapiReqDTO.setMemo("心飞家政订单 " + orders.getId());
+
+        JsapiPayResDTO jsapiResDTO = jsapiPayApi.createJsapiTrading(jsapiReqDTO);
+
+        //回写交易单号与渠道
+        LambdaUpdateWrapper<Orders> updateWrapper = Wrappers.<Orders>lambdaUpdate()
+                .eq(Orders::getId, orders.getId())
+                .gt(Orders::getUserId, 0)
+                .set(Orders::getTradingOrderNo, jsapiResDTO.getTradingOrderNo())
+                .set(Orders::getTradingChannel, jsapiResDTO.getTradingChannel());
+        super.update(updateWrapper);
+
+        OrdersPayResDTO resDTO = BeanUtil.toBean(jsapiResDTO, OrdersPayResDTO.class);
+        resDTO.setProductOrderNo(orders.getId());
+        return resDTO;
+    }
+
+    /**
+     * 按订单所属用户查询其微信 openId。
+     */
+    private String loadOpenId(Long userId) {
+        if (userId == null) {
+            return null;
+        }
+        CommonUserResDTO user = commonUserApi.findById(userId);
+        return user == null ? null : user.getOpenId();
     }
 
 

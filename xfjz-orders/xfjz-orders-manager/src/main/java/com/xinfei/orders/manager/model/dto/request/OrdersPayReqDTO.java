@@ -39,5 +39,9 @@ public class OrdersPayReqDTO {
 
     private PayChannelEnum tradingChannel;
 
+    @Schema(description = "微信 openId，JSAPI/小程序支付下单透传（Native 扫码可不传）")
+
+    private String openId;
+
 }
 

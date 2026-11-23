@@ -39,6 +39,14 @@ public class OrdersPayResDTO {
 
     private String qrCode;
 
+    @Schema(description = "JSAPI 预支付编号 prepay_id")
+
+    private String placeOrderMsg;
+
+    @Schema(description = "JSAPI 小程序调起支付参数（JSON，含 timeStamp/nonceStr/packages/paySign）")
+
+    private String placeOrderJson;
+
     @Schema(description = "业务系统订单号")
 
     private Long productOrderNo;
