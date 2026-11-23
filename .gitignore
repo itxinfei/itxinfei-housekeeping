@@ -50,4 +50,12 @@ node_modules/
 dist/
 unpackage/
 .hbuilderx/
+.vite/
+.vite-*
 *.local
+*.log
+
+### 本地备份/临时文件 ###
+*- 副本.*
+*.bak
+*.tmp
