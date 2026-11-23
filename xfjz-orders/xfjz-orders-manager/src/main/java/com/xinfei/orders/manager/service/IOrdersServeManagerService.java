@@ -192,4 +192,12 @@ public interface IOrdersServeManagerService extends IService<OrdersServe> {
      * @param serveIds 服务单 id 列表
      */
     void markSettled(List<Long> serveIds);
+
+    /**
+     * 按订单 id 查服务单主体（S4-A5 退款扣回定位结算主体用）。
+     *
+     * @param ordersId 订单 id
+     * @return 服务单，查不到返回 null
+     */
+    OrdersServe queryByOrdersId(Long ordersId);
 }

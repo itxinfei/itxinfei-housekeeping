@@ -93,5 +93,14 @@ public interface OrdersServeApi {
     @PostMapping("/markSettled")
     void markSettled(@RequestParam("serveIds") List<Long> serveIds);
 
+    /**
+     * 按订单 id 查服务单主体（S4-A5 退款扣回定位结算主体用）。
+     *
+     * @param ordersId 订单 id
+     * @return 主体信息，查不到返回 null
+     */
+    @GetMapping("/providerByOrdersId/{ordersId}")
+    ServeProviderIdResDTO queryProviderByOrdersId(@PathVariable("ordersId") Long ordersId);
+
 }
 

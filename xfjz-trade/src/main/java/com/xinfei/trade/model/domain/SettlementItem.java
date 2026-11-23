@@ -81,6 +81,11 @@ public class SettlementItem implements Serializable {
     private String remark;
 
     /**
+     * 扣回来源：退款扣回明细记录被扣回的原订单 id，用于幂等防重复入账；收入/调整等明细为空
+     */
+    private Long refundSourceOrderId;
+
+    /**
      * 创建时间
      */
     private LocalDateTime createTime;

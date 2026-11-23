@@ -191,5 +191,7 @@ public class TradeJob {
     public void settlementJob() {
         int count = this.settlementService.generateSettlements();
         XxlJobHelper.log("结算生成完成，新出结算单 {} 张", count);
+        // S4-A5：把已结算后退款登记的待扣回项聚合成下期负项明细
+        this.settlementService.applyPendingRefundDeductions();
     }
 }

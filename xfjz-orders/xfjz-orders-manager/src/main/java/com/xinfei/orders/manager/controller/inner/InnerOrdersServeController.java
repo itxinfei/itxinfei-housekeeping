@@ -100,5 +100,16 @@ public class InnerOrdersServeController implements OrdersServeApi {
         ordersServeManagerService.markSettled(serveIds);
     }
 
+    @Override
+    @GetMapping("/providerByOrdersId/{ordersId}")
+    @Operation(summary = "按订单id查服务单主体（S4-A5 退款扣回用）")
+    public ServeProviderIdResDTO queryProviderByOrdersId(@PathVariable("ordersId") Long ordersId) {
+        OrdersServe serve = ordersServeManagerService.queryByOrdersId(ordersId);
+        if (serve == null) {
+            return null;
+        }
+        return new ServeProviderIdResDTO(serve.getServeProviderId(), serve.getServeProviderType(), serve.getCityCode());
+    }
+
 }
 

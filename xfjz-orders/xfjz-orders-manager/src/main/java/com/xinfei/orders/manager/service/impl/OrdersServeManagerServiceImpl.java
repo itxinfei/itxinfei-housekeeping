@@ -316,8 +316,8 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
         OrdersServe ordersServe = queryById(id);
         // 未查询到服务单
         AssertUtils.isNotNull(ordersServe, "查询失败");
-        // 校验服务单是否属于当前服务人员或机构
-//        AssertUtils.equals(ordersServe.getServeProviderId(), serveProviderId, "查询失败");
+        // 校验服务单是否属于当前服务人员或机构（GAP-SEC-001）
+        AssertUtils.equals(ordersServe.getServeProviderId(), serveProviderId, "查询失败");
 
         // 订单信息
         Orders orders = ordersManagerService.queryById(ordersServe.getId());
@@ -633,6 +633,19 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
     public OrdersServe queryById(Long id) {
         List<OrdersServe> list = lambdaQuery()
                 .eq(OrdersServe::getId, id)
+                .ge(OrdersServe::getServeProviderId, 0)
+                .last(" limit 1")
+                .list();
+        return CollUtils.getFirst(list);
+    }
+
+    @Override
+    public OrdersServe queryByOrdersId(Long ordersId) {
+        if (ordersId == null) {
+            return null;
+        }
+        List<OrdersServe> list = lambdaQuery()
+                .eq(OrdersServe::getOrdersId, ordersId)
                 .ge(OrdersServe::getServeProviderId, 0)
                 .last(" limit 1")
                 .list();

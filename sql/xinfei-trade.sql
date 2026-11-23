@@ -253,11 +253,37 @@ CREATE TABLE `settlement_item` (
   `commission` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '佣金',
   `net` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '本明细净额',
   `remark` varchar(255) DEFAULT NULL COMMENT '备注',
+  `refund_source_order_id` bigint DEFAULT NULL COMMENT '扣回来源订单id（退款扣回明细幂等用）',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`) USING BTREE,
   KEY `idx_settlement` (`settlement_id`) USING BTREE,
-  KEY `idx_order` (`order_id`) USING BTREE
+  KEY `idx_order` (`order_id`) USING BTREE,
+  KEY `idx_refund_source` (`refund_source_order_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='结算单明细';
+
+-- ----------------------------
+-- Table structure for settlement_refund_hold（已结算退款待扣回登记，S4-A5）
+-- ----------------------------
+DROP TABLE IF EXISTS `settlement_refund_hold`;
+CREATE TABLE `settlement_refund_hold` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `order_id` bigint NOT NULL COMMENT '业务订单id',
+  `serve_id` bigint DEFAULT NULL COMMENT '服务单id',
+  `subject_id` bigint NOT NULL COMMENT '结算主体id',
+  `subject_type` tinyint NOT NULL COMMENT '主体类型：2 个体 / 3 机构',
+  `city_code` varchar(32) DEFAULT NULL COMMENT '城市编码',
+  `deduct_amount` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '扣回金额（正数表示扣，取原结算净额 net）',
+  `source_settlement_id` bigint DEFAULT NULL COMMENT '关联原结算单id',
+  `status` tinyint NOT NULL DEFAULT 0 COMMENT '处理状态：0 待扣回 1 已入下期结算单',
+  `refund_no` bigint DEFAULT NULL COMMENT '退款单号（幂等追溯）',
+  `remark` varchar(255) DEFAULT NULL COMMENT '备注',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_status` (`status`) USING BTREE,
+  KEY `idx_order` (`order_id`) USING BTREE,
+  KEY `idx_subject` (`subject_id`,`subject_type`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='已结算退款待扣回登记';
 
 -- ----------------------------
 -- Records of undo_log
