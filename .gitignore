@@ -68,3 +68,9 @@ project.private.config.json
 
 ### 本地打包产物 ###
 release/
+
+### 工具与内部产物（不公开）###
+.atomcode/
+.creative-design/
+docs/nacos-backup/
+docs/培训讲义/源盘讲义/

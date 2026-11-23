@@ -1,9 +1,0 @@
-# 心飞家政-交易服务
-xinfei:
-  qrcode:
-    margin: 2
-    fore-color: "#000000"
-    back-color: "#ffffff"
-    error-correction-level: M
-    width: 300
-    height: 300
