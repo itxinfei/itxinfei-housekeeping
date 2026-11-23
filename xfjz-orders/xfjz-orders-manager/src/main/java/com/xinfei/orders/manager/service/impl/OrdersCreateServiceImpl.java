@@ -176,6 +176,21 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
 
     @Override
     public PlaceOrderResDTO placeOrder(PlaceOrderReqDTO placeOrderReqDTO) {
+        // 0. 待支付订单上限 5 笔（CU-ORD-003）
+        Long userId = UserContext.currentUserId();
+        Long unpaid = baseMapper.selectCount(Wrappers.<Orders>lambdaQuery()
+                .eq(Orders::getUserId, userId)
+                .eq(Orders::getOrdersStatus, OrderStatusEnum.NO_PAY.getStatus()));
+        if (unpaid != null && unpaid >= 5) {
+            throw new BadRequestException("请先支付或取消已有订单");
+        }
+        // 0.1 防连点幂等：3 秒内同 serveId+预约时间+地址 只生成 1 单
+        String idemKey = "order:idem:" + userId + ":" + placeOrderReqDTO.getServeId()
+                + ":" + placeOrderReqDTO.getServeStartTime() + ":" + placeOrderReqDTO.getAddressBookId();
+        Boolean first = redisTemplate.opsForValue().setIfAbsent(idemKey, 1L, 3, java.util.concurrent.TimeUnit.SECONDS);
+        if (Boolean.FALSE.equals(first)) {
+            throw new BadRequestException("订单处理中，请勿重复提交");
+        }
         // 1.数据校验
         // 校验服务地址
         AddressBookResDTO detail = addressBookApi.detail(placeOrderReqDTO.getAddressBookId());

@@ -120,6 +120,11 @@ public class ActivitySaveReqDTO {
                 throw new BadRequestException("折扣金额请输入大于0的整数");
 
             }
+            // 有门槛时，优惠金额不得大于门槛金额（否则出现"满 50 减 100"）
+            if (ObjectUtils.isNotNull(amountCondition) && amountCondition.compareTo(BigDecimal.ZERO) > 0
+                    && discountAmount.compareTo(amountCondition) > 0) {
+                throw new BadRequestException("优惠金额不能大于门槛金额");
+            }
 
         }else if(ActivityTypeEnum.RATE_DISCOUNT.equals(type)) {
 
