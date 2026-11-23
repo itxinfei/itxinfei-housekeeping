@@ -17,6 +17,7 @@ import com.xinfei.market.model.dto.response.SeizeCouponInfoResDTO;
 import com.xinfei.market.service.IActivityService;
 import com.xinfei.market.service.ICouponService;
 import com.xinfei.market.service.ICouponWriteOffService;
+import com.xinfei.market.utils.ActivityScopeUtils;
 import com.xinfei.mysql.utils.PageUtils;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -91,6 +92,9 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
         // 4.核销量
         Integer writeOffNum = couponWriteOffService.countByActivityId(id);
         activityInfoResDTO.setWriteOffNum(NumberUtils.null2Zero(writeOffNum));
+        // 5.回填适用范围列表（GAP-MK-006）
+        activityInfoResDTO.setCityCodes(ActivityScopeUtils.split(activity.getCityCodes()));
+        activityInfoResDTO.setServeItemIds(ActivityScopeUtils.splitLong(activity.getServeItemIds()));
 
         //
         return activityInfoResDTO;
@@ -103,6 +107,9 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
         boolean isCreate = ObjectUtils.isNull(activitySaveReqDTO.getId());
         // 2.活动数据组装
         Activity activity = BeanUtils.toBean(activitySaveReqDTO, Activity.class);
+        // 适用范围：列表转逗号分隔串落库；空=全城/全服务项通用（GAP-MK-006）
+        activity.setCityCodes(ActivityScopeUtils.join(activitySaveReqDTO.getCityCodes()));
+        activity.setServeItemIds(ActivityScopeUtils.join(activitySaveReqDTO.getServeItemIds()));
 
         if (isCreate) {
             // 2.1.新增：状态待生效，库存等于发放总量
@@ -166,7 +173,7 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
     }
 
     @Override
-    public List<SeizeCouponInfoResDTO> queryAvailableList() {
+    public List<SeizeCouponInfoResDTO> queryAvailableList(String cityCode) {
         LocalDateTime now = DateUtils.now();
         LambdaQueryWrapper<Activity> wrapper = new LambdaQueryWrapper<>();
         // 待生效 / 进行中，且在发放时间窗口内；已失效、作废不展示
@@ -175,12 +182,16 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
                 .gt(Activity::getDistributeEndTime, now)
                 .orderByDesc(Activity::getId);
         List<Activity> activities = baseMapper.selectList(wrapper);
-        return activities.stream().map(activity -> {
-            SeizeCouponInfoResDTO dto = BeanUtils.toBean(activity, SeizeCouponInfoResDTO.class);
-            dto.setId(activity.getId());
-            dto.setRemainNum(NumberUtils.null2Zero(activity.getStockNum()));
-            return dto;
-        }).collect(Collectors.toList());
+        // 传入城市编码时按活动城市范围过滤；未传则全量展示（地址簿暂无 cityCode，见 GAP-MK-006 口径）
+        boolean filterByCity = StringUtils.isNotEmpty(cityCode);
+        return activities.stream()
+                .filter(a -> !filterByCity || ActivityScopeUtils.matchCity(a, cityCode))
+                .map(activity -> {
+                    SeizeCouponInfoResDTO dto = BeanUtils.toBean(activity, SeizeCouponInfoResDTO.class);
+                    dto.setId(activity.getId());
+                    dto.setRemainNum(NumberUtils.null2Zero(activity.getStockNum()));
+                    return dto;
+                }).collect(Collectors.toList());
     }
 
     @Override

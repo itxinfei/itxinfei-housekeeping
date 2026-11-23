@@ -33,8 +33,10 @@ public class InnerCouponController implements CouponApi {
 
     @Override
     @Operation(summary = "查询当前用户可用优惠券")
-    public List<AvailableCouponsResDTO> getAvailable(BigDecimal totalAmount) {
-        return couponService.getAvailable(totalAmount);
+    public List<AvailableCouponsResDTO> getAvailable(@org.springframework.web.bind.annotation.RequestParam("totalAmount") BigDecimal totalAmount,
+                                                    @org.springframework.web.bind.annotation.RequestParam(value = "cityCode", required = false) String cityCode,
+                                                    @org.springframework.web.bind.annotation.RequestParam(value = "serveItemId", required = false) Long serveItemId) {
+        return couponService.getAvailable(totalAmount, cityCode, serveItemId);
     }
 
     @Override

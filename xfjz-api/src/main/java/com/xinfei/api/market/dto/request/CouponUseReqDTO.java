@@ -31,5 +31,13 @@ public class CouponUseReqDTO {
 
     private BigDecimal totalAmount;
 
+    @Schema(description = "城市编码（活动适用范围兜底校验）")
+
+    private String cityCode;
+
+    @Schema(description = "服务项id（活动适用范围兜底校验）")
+
+    private Long serveItemId;
+
 }
 

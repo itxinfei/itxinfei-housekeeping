@@ -58,14 +58,15 @@ public class ActivityController {
 
     @Operation(summary = "可领活动列表")
     @GetMapping("/list")
-    public List<SeizeCouponInfoResDTO> list() {
-        return activityService.queryAvailableList();
+    public List<SeizeCouponInfoResDTO> list(@io.swagger.v3.oas.annotations.Parameter(name = "cityCode", description = "城市编码，可空；传入时按活动城市范围过滤")
+                                            @org.springframework.web.bind.annotation.RequestParam(value = "cityCode", required = false) String cityCode) {
+        return activityService.queryAvailableList(cityCode);
     }
 
     @Operation(summary = "领取活动券")
     @PostMapping("/seize")
     public void seize(@Validated @RequestBody SeizeCouponReqDTO reqDTO) {
-        couponService.seizeCoupon(reqDTO.getId());
+        couponService.seizeCoupon(reqDTO.getId(), reqDTO.getCityCode());
     }
 
 
