@@ -69,6 +69,8 @@ public class ServeProviderServiceImpl extends ServiceImpl<ServeProviderMapper, S
     private IAgencyCertificationService agencyCertificationService;
     @Resource
     private IWorkerCertificationService workerCertificationService;
+    @Resource
+    private IProviderCertMaterialService providerCertMaterialService;
 
     @Resource
     private IServeProviderService owner;
@@ -248,6 +250,12 @@ public class ServeProviderServiceImpl extends ServiceImpl<ServeProviderMapper, S
         //获取认证状态
         Integer certificationStatus = ObjectUtils.get(certificationStatusDTO,CertificationStatusDTO::getCertificationStatus);
         serveProviderResDTO.setVerifyStatus(certificationStatus);
+
+        // S4-B2 准入能力判定：材料驳回/过期停抢单（能力级，不改账号状态）；即将到期仅提醒不拦截
+        IProviderCertMaterialService.CertAccessDecision decision =
+                providerCertMaterialService.decideAccess(id, java.time.LocalDate.now());
+        serveProviderResDTO.setCanSeize(decision.isCanSeize());
+        serveProviderResDTO.setBlockReason(decision.getBlockReason());
 
         return serveProviderResDTO;
     }

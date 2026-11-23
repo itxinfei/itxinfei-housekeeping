@@ -200,4 +200,24 @@ public interface IOrdersServeManagerService extends IService<OrdersServe> {
      * @return 服务单，查不到返回 null
      */
     OrdersServe queryByOrdersId(Long ordersId);
+
+    /**
+     * 差评/抽检驳回转复核不过时，延长服务者新手期单数（S4-B4）。
+     *
+     * @param serveProviderId 服务者id
+     * @param cityCode        城市码，可为空
+     */
+    void extendNewbieStage(Long serveProviderId, String cityCode);
+
+    /**
+     * 运营端新手单抽检清单（is_newbie_order=1，S4-B4）。
+     *
+     * @param pageNo           页码
+     * @param pageSize         每页条数
+     * @param serveProviderId  服务者id，可空
+     * @param serveStatus      服务状态，可空
+     * @return 分页清单
+     */
+    PageResult<com.xinfei.orders.manager.model.dto.response.NewbieCheckResDTO> pageNewbieCheck(Long pageNo, Long pageSize,
+                                                                                               Long serveProviderId, Integer serveStatus);
 }

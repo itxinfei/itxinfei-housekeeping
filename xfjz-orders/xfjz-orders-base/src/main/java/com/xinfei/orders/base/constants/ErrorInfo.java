@@ -8,5 +8,7 @@ public class ErrorInfo {
 
         public static final String SEIZE_ORDERS_RECEIVE_CLOSED = "当前接单设置已关闭，如需抢单，需开启接单";
 
+        public static final String SEIZE_ORDERS_ACCESS_BLOCKED = "准入材料未通过或已过期，暂不可抢单";
+
     }
 }

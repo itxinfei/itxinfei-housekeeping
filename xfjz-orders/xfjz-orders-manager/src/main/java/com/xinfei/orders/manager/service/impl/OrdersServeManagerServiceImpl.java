@@ -115,6 +115,8 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
     @Resource
     private EvaluationApi evaluationApi;
     @Resource
+    private com.xinfei.orders.base.service.INewbieCheckService newbieCheckService;
+    @Resource
     private com.xinfei.orders.base.config.OrdersBaseConfigReader configReader;
 
     @Override
@@ -650,6 +652,40 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
                 .last(" limit 1")
                 .list();
         return CollUtils.getFirst(list);
+    }
+
+    @Override
+    public void extendNewbieStage(Long serveProviderId, String cityCode) {
+        newbieCheckService.extendNewbieStage(serveProviderId, cityCode);
+    }
+
+    @Override
+    public PageResult<com.xinfei.orders.manager.model.dto.response.NewbieCheckResDTO> pageNewbieCheck(Long pageNo, Long pageSize,
+                                                                                                  Long serveProviderId, Integer serveStatus) {
+        long size = pageSize == null ? 10 : pageSize;
+        Page<OrdersServe> page = new Page<>(pageNo == null ? 1 : pageNo, size);
+        LambdaQueryWrapper<OrdersServe> wrapper = Wrappers.<OrdersServe>lambdaQuery()
+                .eq(OrdersServe::getIsNewbieOrder, 1)
+                .eq(serveProviderId != null, OrdersServe::getServeProviderId, serveProviderId)
+                .eq(serveStatus != null, OrdersServe::getServeStatus, serveStatus)
+                .orderByDesc(OrdersServe::getRealServeEndTime);
+        Page<OrdersServe> result = page(page, wrapper);
+        if (ObjectUtils.isEmpty(result.getRecords())) {
+            return PageResult.of(java.util.Collections.emptyList(), (int) size, 0L, 0L);
+        }
+
+        List<Long> serveItemIds = result.getRecords().stream().map(OrdersServe::getServeItemId).distinct().collect(Collectors.toList());
+        Map<Long, String> serveItemMap = serveItemApi.listByIds(serveItemIds).stream()
+                .collect(Collectors.toMap(ServeItemSimpleResDTO::getId, ServeItemSimpleResDTO::getName));
+
+        List<com.xinfei.orders.manager.model.dto.response.NewbieCheckResDTO> list = result.getRecords().stream().map(o -> {
+            com.xinfei.orders.manager.model.dto.response.NewbieCheckResDTO dto =
+                    BeanUtils.toBean(o, com.xinfei.orders.manager.model.dto.response.NewbieCheckResDTO.class);
+            dto.setServeItemName(serveItemMap.get(o.getServeItemId()));
+            return dto;
+        }).collect(Collectors.toList());
+
+        return PageResult.of(list, (int) size, result.getPages(), result.getTotal());
     }
 
     @Override

@@ -102,5 +102,15 @@ public interface OrdersServeApi {
     @GetMapping("/providerByOrdersId/{ordersId}")
     ServeProviderIdResDTO queryProviderByOrdersId(@PathVariable("ordersId") Long ordersId);
 
+    /**
+     * 差评/抽检驳回转复核不过时，延长服务者新手期单数（S4-B4）。
+     *
+     * @param serveProviderId 服务者id
+     * @param cityCode        城市码，可为空
+     */
+    @PostMapping("/extendNewbieStage")
+    void extendNewbieStage(@RequestParam("serveProviderId") Long serveProviderId,
+                           @RequestParam(value = "cityCode", required = false) String cityCode);
+
 }
 

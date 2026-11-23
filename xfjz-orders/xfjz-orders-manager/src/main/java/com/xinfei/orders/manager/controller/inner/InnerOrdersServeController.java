@@ -111,5 +111,13 @@ public class InnerOrdersServeController implements OrdersServeApi {
         return new ServeProviderIdResDTO(serve.getServeProviderId(), serve.getServeProviderType(), serve.getCityCode());
     }
 
+    @Override
+    @PostMapping("/extendNewbieStage")
+    @Operation(summary = "延长服务者新手期单数（S4-B4）")
+    public void extendNewbieStage(@RequestParam("serveProviderId") Long serveProviderId,
+                                  @RequestParam(value = "cityCode", required = false) String cityCode) {
+        ordersServeManagerService.extendNewbieStage(serveProviderId, cityCode);
+    }
+
 }
 

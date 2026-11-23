@@ -257,6 +257,8 @@ public enum ConfigKeyDefinition {
     // ==================== 准入与证照 12.7 ====================
     CERT_NEWBIE_ORDER_COUNT("cert.newbieOrderCount", "INT", "3", "0", "20", "单",
             "新手单数量（100% 抽检）", "出现差评或抽检驳回则延长（21 P-10）"),
+    CERT_NEWBIE_EXTEND_COUNT("cert.newbieExtendCount", "INT", "3", "0", "20", "单",
+            "单次复核驳回延长的新手期单数", "差评/抽检驳回转复核不过时延长（S4-B4）"),
     CERT_MAX_ATTEMPT_PER_DAY("cert.maxAttemptPerDay", "INT", "3", "1", "10", "次",
             "单日考试次数上限", "单日考试次数上限"),
     CERT_REQUIRE_EXAM("cert.requireExam", "BOOL", "true", null, null, null,

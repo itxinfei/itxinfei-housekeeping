@@ -242,6 +242,8 @@ CREATE TABLE `serve_provider_settings` (
   `intention_scope` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '意向单范围',
   `have_skill` int DEFAULT '0' COMMENT '是否有技能',
   `can_pick_up` int DEFAULT '-1' COMMENT '是否可以接单，-0：关闭接单，1：开启接单',
+  `can_seize` tinyint NOT NULL DEFAULT 1 COMMENT '准入能力位：0 不可抢单（材料过期/驳回/复审），1 可抢单（S4-B2，能力级，不改账号状态）',
+  `block_reason` varchar(128) DEFAULT NULL COMMENT '停抢单原因（材料过期/驳回/复审等，能力级）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP,
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `is_deleted` int DEFAULT '0',
@@ -437,3 +439,81 @@ CREATE TABLE `evaluation_report` (
   PRIMARY KEY (`id`) USING BTREE,
   KEY `idx_evaluation` (`evaluation_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='评价举报表';
+-- ----------------------------
+-- Table structure for provider_cert_material（准入材料，S4-B1）
+-- ----------------------------
+DROP TABLE IF EXISTS `provider_cert_material`;
+CREATE TABLE `provider_cert_material` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `provider_id` bigint NOT NULL COMMENT '服务人员/机构id',
+  `provider_type` tinyint NOT NULL COMMENT '主体类型：2 个体 3 机构',
+  `cert_type` tinyint NOT NULL COMMENT '材料类型：1身份证 2健康证 3无犯罪承诺 4技能证书 5培训/考试合格',
+  `cert_no` varchar(64) DEFAULT NULL COMMENT '证件编号',
+  `file_key` varchar(512) DEFAULT NULL COMMENT '材料文件 OSS key/URL',
+  `valid_from` date DEFAULT NULL COMMENT '生效日期',
+  `expire_at` date DEFAULT NULL COMMENT '失效日期，NULL 表示长期有效',
+  `verify_status` tinyint NOT NULL DEFAULT 0 COMMENT '审核状态：0待审 1通过 2驳回',
+  `verify_by` varchar(64) DEFAULT NULL COMMENT '审核人',
+  `verify_at` datetime DEFAULT NULL COMMENT '审核时间',
+  `reject_reason` varchar(255) DEFAULT NULL COMMENT '驳回原因',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_provider_type` (`provider_id`,`cert_type`) USING BTREE,
+  KEY `idx_expire` (`expire_at`,`verify_status`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='准入材料';
+
+-- ----------------------------
+-- Table structure for cert_exam（准入考试考卷，S4-B1）
+-- ----------------------------
+DROP TABLE IF EXISTS `cert_exam`;
+CREATE TABLE `cert_exam` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `exam_type` tinyint NOT NULL COMMENT '考试类型：1入驻培训 2服务意识 3服务项SOP',
+  `serve_type_id` bigint DEFAULT NULL COMMENT 'SOP 考试按服务类型，其余考试为空',
+  `version` int NOT NULL DEFAULT 1 COMMENT '考卷版本',
+  `title` varchar(64) NOT NULL COMMENT '考卷标题',
+  `question_count` int NOT NULL DEFAULT 0 COMMENT '题目数',
+  `pass_score` int NOT NULL DEFAULT 80 COMMENT '通过分数',
+  `status` tinyint NOT NULL DEFAULT 1 COMMENT '状态：1启用 0停用',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_type_serve_ver` (`exam_type`,`serve_type_id`,`version`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='准入考试';
+
+-- ----------------------------
+-- Table structure for cert_exam_record（考试记录，S4-B1）
+-- ----------------------------
+DROP TABLE IF EXISTS `cert_exam_record`;
+CREATE TABLE `cert_exam_record` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `provider_id` bigint NOT NULL COMMENT '服务人员/机构id',
+  `exam_id` bigint NOT NULL COMMENT '考卷id',
+  `score` int NOT NULL DEFAULT 0 COMMENT '得分',
+  `passed` tinyint NOT NULL DEFAULT 0 COMMENT '是否通过：0否 1是',
+  `attempt_no` int NOT NULL DEFAULT 1 COMMENT '第几次作答',
+  `answers` json DEFAULT NULL COMMENT '答题记录（JSON）',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_provider` (`provider_id`,`exam_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='考试记录';
+
+-- ----------------------------
+-- Table structure for cert_exam_question（准入考试题目，S4-B3）
+-- ----------------------------
+DROP TABLE IF EXISTS `cert_exam_question`;
+CREATE TABLE `cert_exam_question` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `exam_id` bigint NOT NULL COMMENT '考卷id',
+  `question_type` tinyint NOT NULL DEFAULT 1 COMMENT '题型：1单选 2多选 3判断',
+  `stem` varchar(512) NOT NULL COMMENT '题干',
+  `options` json DEFAULT NULL COMMENT '选项（JSON：[{key,label}]）',
+  `answer` varchar(255) NOT NULL COMMENT '正确答案（选项 key 或判断 true/false，多选用逗号分隔）',
+  `score` int NOT NULL DEFAULT 10 COMMENT '本题分值',
+  `sort_no` int NOT NULL DEFAULT 0 COMMENT '排序号',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_exam` (`exam_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='准入考试题目';
