@@ -18,6 +18,7 @@ import com.xinfei.api.orders.OrdersServeApi;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.api.orders.dto.response.ServeProviderIdResDTO;
 import com.xinfei.common.constants.UserType;
+import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.customer.mapper.EvaluationLikeMapper;
@@ -30,6 +31,7 @@ import com.xinfei.customer.model.domain.EvaluationReport;
 import com.xinfei.customer.model.domain.ServeProvider;
 import com.xinfei.customer.model.dto.EvaluationSubmitDTO;
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationAppendReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
 import com.xinfei.customer.model.dto.request.LikeOrCancelReqDTO;
 import com.xinfei.customer.model.dto.response.AllEvaluationSystemInfoResDTO;
@@ -246,6 +248,12 @@ public class EvaluationServiceImpl implements EvaluationService {
         evaluation.setLikeNumber(0);
         evaluation.setReplyNumber(0);
         evaluation.setIsDeleted(NOT_DELETED);
+        // 内容安全：拦截手机号等联系方式（GAP-EVL-001）
+        String content = evaluationSubmitDTO.getContent();
+        if (cn.hutool.core.util.StrUtil.isNotBlank(content)
+                && java.util.regex.Pattern.compile("1[3-9]\\d{9}").matcher(content).find()) {
+            throw new com.xinfei.common.expcetions.BadRequestException("评价内容不能包含手机号等联系方式");
+        }
         evaluationMapper.insert(evaluation);
     }
 
@@ -554,6 +562,64 @@ public class EvaluationServiceImpl implements EvaluationService {
     }
 
     /**
+     * 追评（CU-EVL-002）：首评后追评窗口内可追加 1 次，追加内容单独展示，不改首评星级。
+     */
+    @Override
+    public BooleanResDTO append(EvaluationAppendReqDTO req) {
+        if (ObjectUtil.isNull(req) || ObjectUtil.isNull(req.getOrdersId())) {
+            throw new BadRequestException("订单信息缺失");
+        }
+        Long userId = UserContext.currentUserId();
+        if (ObjectUtil.isNull(userId)) {
+            throw new ForbiddenOperationException("请先登录");
+        }
+        String userIdStr = String.valueOf(userId);
+        // 查该订单当前用户的首评记录（服务项 + 师傅两条）
+        List<Evaluation> list = evaluationMapper.selectList(Wrappers.lambdaQuery(Evaluation.class)
+                .eq(Evaluation::getRelationId, String.valueOf(req.getOrdersId()))
+                .eq(Evaluation::getEvaluatorId, userIdStr)
+                .eq(Evaluation::getIsDeleted, NOT_DELETED));
+        if (CollUtil.isEmpty(list)) {
+            throw new ForbiddenOperationException("首评不存在，无法追评");
+        }
+        // 追评窗口：首评时间 + appendDays（配置 order.evaluation.appendDays，默认 7 日）
+        int appendDays = configReader.getInt("order.evaluation.appendDays", null, 7);
+        LocalDateTime now = LocalDateTime.now();
+        for (Evaluation evaluation : list) {
+            if (ObjectUtil.isNotNull(evaluation.getAppendTime())) {
+                throw new ForbiddenOperationException("已追评，不可重复追加");
+            }
+            if (ObjectUtil.isNotNull(evaluation.getCreateTime())
+                    && now.isAfter(evaluation.getCreateTime().plusDays(appendDays))) {
+                throw new ForbiddenOperationException("已超过追评期限");
+            }
+        }
+        // 内容/图片校验：二者不能全空，内容 ≤500 字，图片 ≤6 张
+        String content = StrUtil.trim(req.getAppendContent());
+        String[] pictures = req.getAppendPictureArray();
+        if (StrUtil.isBlank(content) && ArrayUtil.isEmpty(pictures)) {
+            throw new BadRequestException("追评内容或图片不能为空");
+        }
+        if (StrUtil.isNotBlank(content) && content.length() > 500) {
+            throw new BadRequestException("追评内容不能超过 500 字");
+        }
+        if (ArrayUtil.isNotEmpty(pictures) && pictures.length > 6) {
+            throw new BadRequestException("追评图片最多 6 张");
+        }
+        String pictureStr = ArrayUtil.isEmpty(pictures) ? null : String.join(",", pictures);
+        // 仅补追评字段，不动首评评分/等级，也不刷新服务者评分
+        for (Evaluation evaluation : list) {
+            Evaluation update = new Evaluation();
+            update.setId(evaluation.getId());
+            update.setAppendContent(StrUtil.isBlank(content) ? null : content);
+            update.setAppendPictureArray(pictureStr);
+            update.setAppendTime(now);
+            evaluationMapper.updateById(update);
+        }
+        return new BooleanResDTO(true);
+    }
+
+    /**
      * 构建评价配置信息
      *
      * @param targetTypeId    评价类型id
@@ -573,7 +639,8 @@ public class EvaluationServiceImpl implements EvaluationService {
         evaluationConfig.setCanUpdate(false);
         evaluationConfig.setCanDelete(true);
         evaluationConfig.setCanReport(true);
-        evaluationConfig.setCanAppend(false);
+        evaluationConfig.setCanAppend(true);
+        evaluationConfig.setAppendWordNum(500);
         evaluationConfig.setCanAddImg(true);
         evaluationConfig.setContentWordNum(500);
         evaluationConfig.setScoreConfigList(scoreConfigList(targetTypeId));
@@ -669,6 +736,9 @@ public class EvaluationServiceImpl implements EvaluationService {
         evaluationResDTO.setScoreLevel(evaluation.getScoreLevel());
         evaluationResDTO.setContent(evaluation.getContent());
         evaluationResDTO.setPictureArray(StrUtil.isBlank(evaluation.getPictureArray()) ? null : evaluation.getPictureArray().split(","));
+        evaluationResDTO.setAppendContent(evaluation.getAppendContent());
+        evaluationResDTO.setAppendPictureArray(StrUtil.isBlank(evaluation.getAppendPictureArray()) ? null : evaluation.getAppendPictureArray().split(","));
+        evaluationResDTO.setAppendTime(ObjectUtil.isNull(evaluation.getAppendTime()) ? null : DateUtil.date(evaluation.getAppendTime()));
         evaluationResDTO.setIsTop(0);
 
         EvaluationResDTO.HotIndexStatistics statistics = new EvaluationResDTO.HotIndexStatistics();
@@ -742,6 +812,9 @@ public class EvaluationServiceImpl implements EvaluationService {
             dto.setScoreLevel(e.getScoreLevel());
             dto.setContent(e.getContent());
             dto.setPictureArray(StrUtil.isBlank(e.getPictureArray()) ? null : e.getPictureArray().split(","));
+            dto.setAppendContent(e.getAppendContent());
+            dto.setAppendPictureArray(StrUtil.isBlank(e.getAppendPictureArray()) ? null : e.getAppendPictureArray().split(","));
+            dto.setAppendTime(ObjectUtil.isNull(e.getAppendTime()) ? null : DateUtil.date(e.getAppendTime()));
             dto.setCreateTime(DateUtil.date(e.getCreateTime()));
             dto.setUpdateTime(DateUtil.date(e.getUpdateTime()));
             dto.setIsLiked(isLiked(e.getId()));

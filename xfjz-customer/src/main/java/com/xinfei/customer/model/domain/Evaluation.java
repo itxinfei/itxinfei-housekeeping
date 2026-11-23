@@ -113,6 +113,21 @@ public class Evaluation implements Serializable {
     private Integer replyNumber;
 
     /**
+     * 追评内容（CU-EVL-002）
+     */
+    private String appendContent;
+
+    /**
+     * 追评图片列表，逗号分隔（CU-EVL-002）
+     */
+    private String appendPictureArray;
+
+    /**
+     * 追评时间（CU-EVL-002）
+     */
+    private LocalDateTime appendTime;
+
+    /**
      * 是否已删除，0：未删除，1：已删除
      */
     private Integer isDeleted;

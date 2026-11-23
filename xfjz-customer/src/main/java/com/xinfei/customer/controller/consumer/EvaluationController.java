@@ -6,6 +6,8 @@ import com.xinfei.api.customer.dto.request.EvaluationSubmitReqDTO;
 
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
 
+import com.xinfei.customer.model.dto.request.EvaluationAppendReqDTO;
+
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
 
 import com.xinfei.customer.model.dto.request.LikeOrCancelReqDTO;
@@ -67,14 +69,21 @@ public class EvaluationController {
 
 
     @PostMapping
-
     @Operation(summary = "发表评价")
-
     public BooleanResDTO submit(@RequestBody EvaluationSubmitReqDTO evaluationSubmitReqDTO) {
 
         evaluationSubmitReqDTO.setCurrentUserInfo(UserContext.currentUser());
 
         return evaluationService.submit(evaluationSubmitReqDTO);
+
+    }
+
+
+    @PostMapping("/append")
+    @Operation(summary = "追评（首评后 7 日内可追加 1 次）")
+    public BooleanResDTO append(@RequestBody EvaluationAppendReqDTO req) {
+
+        return evaluationService.append(req);
 
     }
 

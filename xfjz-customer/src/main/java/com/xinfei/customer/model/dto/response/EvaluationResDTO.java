@@ -105,6 +105,18 @@ public class EvaluationResDTO {
 
     private String[] pictureArray;
 
+    @Schema(description = "追评内容（CU-EVL-002）")
+
+    private String appendContent;
+
+    @Schema(description = "追评图片列表（CU-EVL-002）")
+
+    private String[] appendPictureArray;
+
+    @Schema(description = "追评时间（CU-EVL-002）")
+
+    private Date appendTime;
+
 
 
     @Schema(description = "是否置顶，0为取消置顶，1为置顶")
