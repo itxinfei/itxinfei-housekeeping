@@ -30,4 +30,13 @@ public interface ReconciliationService {
      * @return 差异记录
      */
     List<com.xinfei.trade.model.domain.ReconciliationDiff> listDiff(String handleStatus, Integer limit);
+
+    /**
+     * 处理对账差异：标记已处理/忽略并留存复核备注（GAP-PAY-003 闭环）
+     *
+     * @param id         差异记录 id
+     * @param handleStatus 目标处理状态：RESOLVED 已处理 / IGNORED 忽略
+     * @param remark     复核说明
+     */
+    void handleDiff(Long id, String handleStatus, String remark);
 }

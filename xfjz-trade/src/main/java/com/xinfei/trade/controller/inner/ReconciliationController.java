@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -32,5 +33,13 @@ public class ReconciliationController {
     public List<ReconciliationDiff> listDiff(@RequestParam(value = "handleStatus", required = false) String handleStatus,
                                              @RequestParam(value = "limit", required = false) Integer limit) {
         return reconciliationService.listDiff(handleStatus, limit);
+    }
+
+    @PostMapping("/diff/handle")
+    @Operation(summary = "处理对账差异", description = "标记已处理/忽略并留存复核备注")
+    public void handleDiff(@RequestParam("id") Long id,
+                           @RequestParam("handleStatus") String handleStatus,
+                           @RequestParam(value = "remark", required = false) String remark) {
+        reconciliationService.handleDiff(id, handleStatus, remark);
     }
 }
