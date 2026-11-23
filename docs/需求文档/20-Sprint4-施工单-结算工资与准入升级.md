@@ -189,7 +189,7 @@ commission = gross × commission_rate
 origin        = 服务费原价 + 上门费原价 + 加急费 + 材料费
 commission    = origin × commission_rate              // 不受券影响
 couponPaid    = 券实际抵扣额（不是券面额，门槛券可能只抵一部分）
-couponShare   = round(couponPaid × shareRate, 2)      // shareRate 取自支付时快照
+couponShare   = round(couponPaid × shareRate, 2, RoundingMode.DOWN)  // 向下取整到分（FZ-07）；shareRate 取自支付时快照
 couponShare   = min(couponShare, commission)          // capByCommission=true 时
 platformSubsidy = couponPaid - couponShare            // 平台实际承担的券
 net(服务者)   = origin - commission - 退款扣回 - 罚金 + 调整   // 与分摊无关，永远不变

@@ -99,8 +99,8 @@ CREATE TABLE provider_quality (
   provider_id     BIGINT PRIMARY KEY,
   provider_type   TINYINT      NOT NULL,
   city_code       VARCHAR(32)  NOT NULL,
-  score           DECIMAL(4,2) NOT NULL DEFAULT 5.00,
-  base_score      DECIMAL(4,2) NOT NULL DEFAULT 5.00 COMMENT '近100条评价均分',
+  score           DECIMAL(5,2) NOT NULL DEFAULT 100.00,
+  base_score      DECIMAL(5,2) NOT NULL DEFAULT 100.00 COMMENT '近100条评价均分（百分制）',
   deduct_total    DECIMAL(6,2) NOT NULL DEFAULT 0.00,
   eval_count      INT          NOT NULL DEFAULT 0,
   status          TINYINT      NOT NULL DEFAULT 1 COMMENT '1正常 2停单 3复审 4封禁',
@@ -115,7 +115,7 @@ CREATE TABLE quality_event (
   provider_type TINYINT      NOT NULL,
   city_code     VARCHAR(32)  NOT NULL,
   rule_code     VARCHAR(32)  NOT NULL COMMENT 'FAKE_CHECKIN/FAKE_FINISH/NO_SHOW/LATE/PRIVATE_DEAL/OVERCHARGE/INSULT/LEAK',
-  score_delta   DECIMAL(4,2) NOT NULL,
+  score_delta   DECIMAL(5,2) NOT NULL,
   fine_amount   DECIMAL(10,2) NOT NULL DEFAULT 0,
   biz_id        BIGINT       NULL COMMENT '订单/服务单id',
   evidence      JSON         NULL,
@@ -242,7 +242,7 @@ serve_proof:
 
 ```java
 // 伪代码，数值全部来自配置
-BigDecimal base = evalAvgLast100(providerId);      // 无评价 -> 5.00
+BigDecimal base = evalAvgLast100(providerId);      // 无评价 -> 100.00（百分制）
 BigDecimal deduct = sumScoreDelta(providerId, windowDays=quality.deductWindowDays);
 BigDecimal score = base.subtract(deduct);
 ```
@@ -259,6 +259,8 @@ BigDecimal score = base.subtract(deduct);
 | `score < 40` | `status=3`，人工复审队列 |
 | 严重违规累计 3 次 | `status=4`，封禁 + 黑名单 |
 | `stop_until` 到期且分数 ≥60 | `status=1` 自动恢复 |
+
+> 收敛：质量分统一为**百分制**（与 `21 P-03` 的准入 ≥85 / 停单 <60、`18 §9.1` 一致）；见 `23-需求文档审查报告.md` P0-14。
 
 ### 6.3 接口
 
