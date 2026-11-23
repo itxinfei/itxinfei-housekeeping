@@ -9,7 +9,7 @@ import lombok.Data;
 
 
 
-import jakarta.validation.constraints.Null;
+import jakarta.validation.constraints.NotNull;
 
 
 
@@ -19,7 +19,7 @@ public class SeizeCouponReqDTO {
 
     @Schema(description = "活动id")
 
-    @Null(message = "请求失败")
+    @NotNull(message = "请求失败")
 
     private Long id;
 

@@ -52,4 +52,14 @@ public interface IActivityService extends IService<Activity> {
      * 2.活动中产生的未使用的优惠券作废
      */
     void revoke(Long id);
+
+    /**
+     * 用户端可领活动列表（待生效、进行中，未作废/失效）
+     */
+    List<SeizeCouponInfoResDTO> queryAvailableList();
+
+    /**
+     * 活动库存预热：把进行中/待生效活动的剩余库存写入 Redis 库存 Hash（GAP-MK-002）
+     */
+    void preHeatStock();
 }

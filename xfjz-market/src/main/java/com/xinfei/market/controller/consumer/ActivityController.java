@@ -10,9 +10,12 @@ import com.xinfei.market.model.dto.request.ActivitySaveReqDTO;
 
 import com.xinfei.market.model.dto.response.ActivityInfoResDTO;
 
+import com.xinfei.market.model.dto.request.SeizeCouponReqDTO;
 import com.xinfei.market.model.dto.response.SeizeCouponInfoResDTO;
 
 import com.xinfei.market.service.IActivityService;
+
+import com.xinfei.market.service.ICouponService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -48,6 +51,22 @@ public class ActivityController {
 
     private IActivityService activityService;
 
+    @Resource
+
+    private ICouponService couponService;
+
+
+    @Operation(summary = "可领活动列表")
+    @GetMapping("/list")
+    public List<SeizeCouponInfoResDTO> list() {
+        return activityService.queryAvailableList();
+    }
+
+    @Operation(summary = "领取活动券")
+    @PostMapping("/seize")
+    public void seize(@Validated @RequestBody SeizeCouponReqDTO reqDTO) {
+        couponService.seizeCoupon(reqDTO.getId());
+    }
 
 
 }

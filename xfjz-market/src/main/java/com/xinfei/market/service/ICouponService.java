@@ -84,4 +84,19 @@ public interface ICouponService extends IService<Coupon> {
      * @param reqDTO 回退请求（券id、订单id、用户id）
      */
     void useBack(CouponUseBackReqDTO reqDTO);
+
+    /**
+     * 用户领取活动券：Lua 预扣库存 + 写同步队列，异步落库（GAP-MK-002）
+     *
+     * @param activityId 活动id
+     */
+    void seizeCoupon(Long activityId);
+
+    /**
+     * 抢券结果异步落库：为用户生成未使用优惠券（由同步队列处理器调用）
+     *
+     * @param activityId 活动id
+     * @param userId     用户id
+     */
+    void saveSeizedCoupon(Long activityId, Long userId);
 }

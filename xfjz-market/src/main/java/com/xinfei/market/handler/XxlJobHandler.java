@@ -19,13 +19,13 @@ import static com.xinfei.market.constants.RedisConstants.RedisKey.COUPON_SEIZE_S
 public class XxlJobHandler {
 
     @Resource
-    private SyncManager syncManager;
-
-    @Resource
     private IActivityService activityService;
 
     @Resource
     private ICouponService couponService;
+
+    @Resource
+    private SyncManager syncManager;
 
     /**
      * 活动状态修改，
@@ -52,6 +52,27 @@ public class XxlJobHandler {
         log.info("已领取优惠券自动过期任务...");
         try {
             couponService.processExpireCoupon();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * 抢券成功结果同步任务：消费同步队列，把待落库的券写入 DB
+     */
+    @XxlJob("couponSeizeSyncJob")
+    public void couponSeizeSyncJob() {
+        syncManager.start(COUPON_SEIZE_SYNC_QUEUE_NAME, RedisSyncQueueConstants.STORAGE_TYPE_HASH, RedisSyncQueueConstants.MODE_SINGLE);
+    }
+
+    /**
+     * 活动库存预热任务：待生效/进行中活动库存写入 Redis（不存在才写入）
+     */
+    @XxlJob("activityPreHeatStock")
+    public void activityPreHeatStock() {
+        log.info("活动库存预热任务...");
+        try {
+            activityService.preHeatStock();
         } catch (Exception e) {
             e.printStackTrace();
         }

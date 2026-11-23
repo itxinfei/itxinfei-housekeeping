@@ -166,4 +166,37 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
 
     }
 
+    @Override
+    public List<SeizeCouponInfoResDTO> queryAvailableList() {
+        LocalDateTime now = DateUtils.now();
+        LambdaQueryWrapper<Activity> wrapper = new LambdaQueryWrapper<>();
+        // 待生效 / 进行中，且在发放时间窗口内；已失效、作废不展示
+        wrapper.in(Activity::getStatus, NO_DISTRIBUTE.getStatus(), DISTRIBUTING.getStatus())
+                .le(Activity::getDistributeStartTime, now)
+                .gt(Activity::getDistributeEndTime, now)
+                .orderByDesc(Activity::getId);
+        List<Activity> activities = baseMapper.selectList(wrapper);
+        return activities.stream().map(activity -> {
+            SeizeCouponInfoResDTO dto = BeanUtils.toBean(activity, SeizeCouponInfoResDTO.class);
+            dto.setId(activity.getId());
+            dto.setRemainNum(NumberUtils.null2Zero(activity.getStockNum()));
+            return dto;
+        }).collect(Collectors.toList());
+    }
+
+    @Override
+    public void preHeatStock() {
+        LambdaQueryWrapper<Activity> wrapper = new LambdaQueryWrapper<>();
+        wrapper.in(Activity::getStatus, NO_DISTRIBUTE.getStatus(), DISTRIBUTING.getStatus());
+        List<Activity> activities = baseMapper.selectList(wrapper);
+        activities.forEach(activity -> {
+            int index = (int) (activity.getId() % 10);
+            String stockKey = String.format(COUPON_RESOURCE_STOCK, index);
+            // 库存不存在才写入，避免覆盖运行中已扣减的库存；无限量(totalNum=0)不预热库存
+            if (ObjectUtils.isNotNull(activity.getTotalNum()) && activity.getTotalNum() > 0) {
+                redisTemplate.opsForHash().putIfAbsent(stockKey, activity.getId(), NumberUtils.null2Zero(activity.getStockNum()));
+            }
+        });
+    }
+
 }
