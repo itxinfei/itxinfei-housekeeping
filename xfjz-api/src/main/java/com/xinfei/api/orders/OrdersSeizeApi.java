@@ -20,4 +20,12 @@ public interface OrdersSeizeApi {
     @PostMapping("")
     void machineSeize(@RequestBody OrderSeizeReqDTO orderSeizeReqDTO);
 
+    /**
+     * 运营人工指派服务者/机构（复用抢单核心校验与扣库存链路，来源标记为人工指派）
+     *
+     * @param orderSeizeReqDTO 抢单模型：seizeId=订单id，serveProviderId/serveProviderType 为被指派人
+     */
+    @PostMapping("/manual-assign")
+    void manualAssign(@RequestBody OrderSeizeReqDTO orderSeizeReqDTO);
+
 }

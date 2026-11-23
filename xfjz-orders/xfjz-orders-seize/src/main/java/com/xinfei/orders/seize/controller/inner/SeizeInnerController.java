@@ -58,5 +58,22 @@ public class SeizeInnerController implements OrdersSeizeApi {
 
     }
 
-}
 
+
+    @Override
+
+    @Operation(summary = "运营人工指派服务者接口")
+
+    @PostMapping("/manual-assign")
+
+    public void manualAssign(@RequestBody OrderSeizeReqDTO orderSeizeReqDTO) {
+
+        // 人工指派：走同一抢单核心校验（认证/准入/时段冲突/接单上限/Lua 扣库存），isMatchine=false 标记人工来源
+
+        ordersSeizeService.seize(orderSeizeReqDTO.getSeizeId(), orderSeizeReqDTO.getServeProviderId(), orderSeizeReqDTO.getServeProviderType(), false);
+
+    }
+
+
+
+}
