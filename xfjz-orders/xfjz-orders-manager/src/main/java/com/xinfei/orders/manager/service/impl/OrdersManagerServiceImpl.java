@@ -479,14 +479,13 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     }
 
     /**
-     * 取消订单
+     * 取消订单：按「用户类型 + 订单状态」路由到对应取消策略（GAP-ORD-002 取消后池一致性）
      *
      * @param orderCancelDTO 取消订单模型
      */
     @Override
     public void cancel(OrderCancelDTO orderCancelDTO) {
-
-
+        orderCancelStrategyManager.cancel(orderCancelDTO);
     }
 
 

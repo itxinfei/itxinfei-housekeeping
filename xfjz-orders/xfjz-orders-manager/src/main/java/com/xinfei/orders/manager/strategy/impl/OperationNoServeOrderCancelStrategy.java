@@ -12,6 +12,7 @@ import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 import com.xinfei.orders.manager.service.IOrdersCanceledService;
 import com.xinfei.orders.manager.service.IOrdersRefundService;
 import com.xinfei.orders.manager.service.IOrdersServeManagerService;
+import com.xinfei.orders.manager.service.ISeizeDispatchService;
 import com.xinfei.orders.manager.strategy.OrderCancelStrategy;
 import org.springframework.stereotype.Component;
 
@@ -34,6 +35,8 @@ public class OperationNoServeOrderCancelStrategy implements OrderCancelStrategy 
     private IOrdersCanceledService ordersCanceledService;
     @Resource
     private IOrdersRefundService ordersRefundService;
+    @Resource
+    private ISeizeDispatchService seizeDispatchService;
 
     /**
      * 订单取消
@@ -69,5 +72,8 @@ public class OperationNoServeOrderCancelStrategy implements OrderCancelStrategy 
         ordersRefund.setTradingOrderNo(orderCancelDTO.getTradingOrderNo());
         ordersRefund.setRealPayAmount(orderCancelDTO.getRealPayAmount());
         ordersRefundService.save(ordersRefund);
+
+        //6.清理抢派单池占用（GAP-ORD-002）
+        seizeDispatchService.clearSeizeDispatchPool(orderCancelDTO.getCityCode(), orderCancelDTO.getId());
     }
 }
