@@ -36,7 +36,7 @@ import jakarta.annotation.Resource;
 
 @RestController
 
-@RequestMapping("inner/common-user")
+@RequestMapping("/inner/common-user")
 
 @Tag(name = "内部接口 - 普通用户相关接口")
 

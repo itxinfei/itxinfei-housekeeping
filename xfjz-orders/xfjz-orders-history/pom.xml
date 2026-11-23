@@ -65,6 +65,10 @@
             <groupId>com.xinfei</groupId>
             <artifactId>xfjz-redis</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.xinfei</groupId>
+            <artifactId>xfjz-orders-base</artifactId>
+        </dependency>
 <!--        <dependency>-->
 <!--            <groupId>mysql</groupId>-->
 <!--            <artifactId>mysql-connector-java</artifactId>-->

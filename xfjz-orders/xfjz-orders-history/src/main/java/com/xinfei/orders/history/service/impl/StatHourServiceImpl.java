@@ -3,6 +3,7 @@ package com.xinfei.orders.history.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.xinfei.common.utils.DateUtils;
+import com.xinfei.orders.base.config.OrdersBaseConfigReader;
 import com.xinfei.orders.history.model.domain.StatDay;
 import com.xinfei.orders.history.model.domain.StatHour;
 import com.xinfei.orders.history.mapper.StatHourMapper;
@@ -28,8 +29,14 @@ import java.util.List;
  */
 @Service
 public class StatHourServiceImpl extends ServiceImpl<StatHourMapper, StatHour> implements IStatHourService {
+    /** 归档回看天数配置键（GAP-CFG-001），未命中兜底 90 天 */
+    private static final String ARCHIVE_AFTER_DAYS_KEY = "order.archive.afterDays";
+    private static final int ARCHIVE_AFTER_DAYS_FALLBACK = 90;
+
     @Resource
     private IHistoryOrdersSyncService historyOrdersSyncService;
+    @Resource
+    private OrdersBaseConfigReader configReader;
     /**
      * 根据id范围查询统计数据
      *
@@ -48,9 +55,9 @@ public class StatHourServiceImpl extends ServiceImpl<StatHourMapper, StatHour> i
 
     @Override
     public void statAndSaveData() {
-        // 1.数据统计
-        // 15天前时间
-        LocalDateTime statDayLocalDateTime = DateUtils.now().minusDays(15);
+        // 1.数据统计（回看天数走参数中心 order.archive.afterDays，GAP-CFG-001）
+        int afterDays = configReader.getInt(ARCHIVE_AFTER_DAYS_KEY, null, ARCHIVE_AFTER_DAYS_FALLBACK);
+        LocalDateTime statDayLocalDateTime = DateUtils.now().minusDays(afterDays);
         long statDayTime = DateUtils.getFormatDate(statDayLocalDateTime, "yyyMMdd");
         // 统计数据
         List<StatHour> statForHour = historyOrdersSyncService.statForHour((int) statDayTime);

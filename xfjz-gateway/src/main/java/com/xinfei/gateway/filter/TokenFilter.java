@@ -50,6 +50,13 @@ public class TokenFilter implements GatewayFilter {
         String uri = GatewayWebUtils.getUri(exchange);
         log.info("uri : {}", uri);
 
+        // 1.1.1 内部接口（/inner/**）仅供服务间 Feign 调用，外部经网关直访一律拒绝（GAP-API-003）
+        if (isInnerApi(uri)) {
+            return GatewayWebUtils.toResponse(exchange,
+                    HttpStatus.FORBIDDEN.value(),
+                    ErrorInfo.Msg.REQUEST_FORBIDDEN);
+        }
+
 
         if (applicationProperties.getAccessPathBlackList().contains(uri)) {
             return GatewayWebUtils.toResponse(exchange,
@@ -95,6 +102,14 @@ public class TokenFilter implements GatewayFilter {
         GatewayWebUtils.setRequestHeader(exchange, HeaderConstants.REQUEST_ID, IdUtil.getSnowflakeNextIdStr());
         // 6.请求放行
         return chain.filter(exchange);
+    }
+
+    /**
+     * 判断是否为内部接口路径（任意层级含 `/inner/` 段）。
+     * 内部接口仅服务间 Feign 调用可达，不对外暴露（GAP-API-003）。
+     */
+    private boolean isInnerApi(String uri) {
+        return uri != null && uri.matches(".*/inner(/.*)?");
     }
 
     /**
