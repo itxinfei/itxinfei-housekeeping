@@ -33,6 +33,7 @@ import com.xinfei.market.service.IActivityService;
 import com.xinfei.market.service.ICouponService;
 import com.xinfei.market.service.ICouponUseBackService;
 import com.xinfei.market.service.ICouponWriteOffService;
+import com.xinfei.market.utils.ActivityScopeUtils;
 import com.xinfei.market.utils.CouponUtils;
 import com.xinfei.mvc.utils.UserContext;
 import com.xinfei.mysql.utils.PageUtils;
@@ -50,7 +51,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.xinfei.common.constants.ErrorInfo.Code.SEIZE_COUPON_FAILD;
@@ -201,7 +204,7 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
     }
 
     @Override
-    public List<AvailableCouponsResDTO> getAvailable(BigDecimal totalAmount) {
+    public List<AvailableCouponsResDTO> getAvailable(BigDecimal totalAmount, String cityCode, Long serveItemId) {
         Long userId = UserContext.currentUserId();
         LocalDateTime now = DateUtils.now();
         // 未使用、在有效期内的券
@@ -210,8 +213,20 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
                 .eq(Coupon::getStatus, CouponStatusEnum.NO_USE.getStatus())
                 .gt(Coupon::getValidityTime, now);
         List<Coupon> coupons = baseMapper.selectList(wrapper);
+        // 批量加载活动适用范围，避免逐券查库（GAP-MK-006）
+        List<Long> activityIds = coupons.stream().map(Coupon::getActivityId).distinct().collect(Collectors.toList());
+        Map<Long, Activity> activityMap = new HashMap<>();
+        if (!activityIds.isEmpty()) {
+            activityMapper.selectBatchIds(activityIds)
+                    .forEach(a -> activityMap.put(a.getId(), a));
+        }
         List<AvailableCouponsResDTO> result = new ArrayList<>();
         for (Coupon coupon : coupons) {
+            Activity activity = activityMap.get(coupon.getActivityId());
+            // 活动不存在或不匹配当前城市/服务项范围的券不展示
+            if (activity == null || !ActivityScopeUtils.matchScope(activity, cityCode, serveItemId)) {
+                continue;
+            }
             BigDecimal discount = CouponUtils.calDiscountAmount(coupon, totalAmount);
             // 不满足门槛或无优惠金额的券不展示
             if (discount == null || discount.compareTo(BigDecimal.ZERO) <= 0) {
@@ -262,6 +277,11 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         BigDecimal realPay = totalAmount.subtract(discount);
         if (realPay.compareTo(new BigDecimal("1.00")) < 0) {
             throw new BadRequestException("优惠后实付金额不得低于 1 元");
+        }
+        // 活动适用范围兜底校验：城市/服务项不匹配则不可核销（GAP-MK-006）
+        Activity activity = activityMapper.selectById(coupon.getActivityId());
+        if (activity == null || !ActivityScopeUtils.matchScope(activity, reqDTO.getCityCode(), reqDTO.getServeItemId())) {
+            throw new BadRequestException("该优惠券不适用于当前城市或服务项");
         }
 
         // 状态 CAS 置为已使用，防止并发重复核销
@@ -349,7 +369,7 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
     }
 
     @Override
-    public void seizeCoupon(Long activityId) {
+    public void seizeCoupon(Long activityId, String cityCode) {
         if (ObjectUtils.isNull(activityId)) {
             throw new BadRequestException("活动信息缺失");
         }
@@ -372,6 +392,10 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         }
         if (activity.getDistributeEndTime() != null && now.isAfter(activity.getDistributeEndTime())) {
             throw new BadRequestException("活动已结束");
+        }
+        // 城市范围校验：传入城市编码时按活动城市范围过滤；未传则放行（地址簿暂无 cityCode，见 GAP-MK-006 口径）
+        if (StringUtils.isNotEmpty(cityCode) && !ActivityScopeUtils.matchCity(activity, cityCode)) {
+            throw new BadRequestException("该活动仅限指定城市参与");
         }
 
         // 2.Lua 预扣库存 + 防重复领取 + 写同步队列

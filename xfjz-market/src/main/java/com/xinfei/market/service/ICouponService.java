@@ -63,12 +63,14 @@ public interface ICouponService extends IService<Coupon> {
     void processExpireCoupon();
 
     /**
-     * 查询当前用户可使用的优惠券（未使用、在有效期内、满足门槛）
+     * 查询当前用户可使用的优惠券（未使用、在有效期内、满足门槛、活动适用范围匹配）
      *
      * @param totalAmount 订单总金额
+     * @param cityCode    下单城市编码，可空
+     * @param serveItemId 下单服务项id，可空
      * @return 可用券列表
      */
-    List<AvailableCouponsResDTO> getAvailable(BigDecimal totalAmount);
+    List<AvailableCouponsResDTO> getAvailable(BigDecimal totalAmount, String cityCode, Long serveItemId);
 
     /**
      * 核销优惠券：校验归属/状态/门槛后置为已使用并写核销记录
@@ -96,8 +98,9 @@ public interface ICouponService extends IService<Coupon> {
      * 用户领取活动券：Lua 预扣库存 + 写同步队列，异步落库（GAP-MK-002）
      *
      * @param activityId 活动id
+     * @param cityCode  当前用户城市编码，可空；传入时校验活动城市范围
      */
-    void seizeCoupon(Long activityId);
+    void seizeCoupon(Long activityId, String cityCode);
 
     /**
      * 抢券结果异步落库：为用户生成未使用优惠券（由同步队列处理器调用）

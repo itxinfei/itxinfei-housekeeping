@@ -114,5 +114,15 @@ public class Activity implements Serializable {
      */
     private Integer isDeleted;
 
+    /**
+     * 适用城市编码，逗号分隔；空表示全城通用（GAP-MK-006）
+     */
+    private String cityCodes;
+
+    /**
+     * 适用服务项id，逗号分隔；空表示全服务项通用（GAP-MK-006）
+     */
+    private String serveItemIds;
+
 
 }

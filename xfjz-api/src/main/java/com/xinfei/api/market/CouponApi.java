@@ -16,7 +16,9 @@ import java.util.List;
 public interface CouponApi {
 
     @GetMapping("/available")
-    List<AvailableCouponsResDTO> getAvailable(BigDecimal totalAmount);
+    List<AvailableCouponsResDTO> getAvailable(@org.springframework.web.bind.annotation.RequestParam("totalAmount") BigDecimal totalAmount,
+                                              @org.springframework.web.bind.annotation.RequestParam(value = "cityCode", required = false) String cityCode,
+                                              @org.springframework.web.bind.annotation.RequestParam(value = "serveItemId", required = false) Long serveItemId);
 
     @GetMapping("/use")
     CouponUseResDTO use(CouponUseReqDTO couponUseReqDTO);

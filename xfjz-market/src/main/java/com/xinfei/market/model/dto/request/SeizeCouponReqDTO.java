@@ -23,5 +23,9 @@ public class SeizeCouponReqDTO {
 
     private Long id;
 
+    @Schema(description = "当前用户城市编码，可空；传入时按活动城市范围校验")
+
+    private String cityCode;
+
 }
 

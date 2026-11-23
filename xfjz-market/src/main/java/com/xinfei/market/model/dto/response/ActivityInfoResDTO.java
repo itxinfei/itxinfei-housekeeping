@@ -81,5 +81,13 @@ public class ActivityInfoResDTO {
 
     private LocalDateTime updateTime;
 
+    @Schema(description = "适用城市编码列表，空=全城通用")
+
+    private java.util.List<String> cityCodes;
+
+    @Schema(description = "适用服务项id列表，空=全服务项通用")
+
+    private java.util.List<Long> serveItemIds;
+
 }
 

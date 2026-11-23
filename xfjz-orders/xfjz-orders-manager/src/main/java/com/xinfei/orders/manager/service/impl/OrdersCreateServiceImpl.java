@@ -186,8 +186,8 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         }
         // 2.计算订单总金额
         BigDecimal totalAmount = serveResDTO.getPrice().multiply(new BigDecimal(purNum));
-        // 3.获取可用优惠券,并返回优惠券列表
-        return couponApi.getAvailable(totalAmount);
+        // 3.获取可用优惠券,并返回优惠券列表；带上城市/服务项用于活动适用范围过滤（GAP-MK-006）
+        return couponApi.getAvailable(totalAmount, serveResDTO.getCityCode(), serveResDTO.getServeItemId());
         //return null;
     }
 
@@ -726,6 +726,9 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         couponUseReqDTO.setOrdersId(orders.getId());
         couponUseReqDTO.setId(couponId);
         couponUseReqDTO.setTotalAmount(orders.getTotalAmount());
+        // 带上城市/服务项，供活动适用范围兜底校验（GAP-MK-006）
+        couponUseReqDTO.setCityCode(orders.getCityCode());
+        couponUseReqDTO.setServeItemId(orders.getServeItemId());
         //优惠券核销（GAP-MK-001：恢复 Feign 核销，失败随全局事务回滚）
         CouponUseResDTO couponUseResDTO = couponApi.use(couponUseReqDTO);
         if (couponUseResDTO == null || couponUseResDTO.getDiscountAmount() == null) {
