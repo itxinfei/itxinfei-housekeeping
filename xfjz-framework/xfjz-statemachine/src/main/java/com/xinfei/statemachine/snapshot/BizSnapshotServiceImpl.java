@@ -37,7 +37,7 @@ public class BizSnapshotServiceImpl implements BizSnapshotService {
     }
 
     /**
-     * 新增业务快照
+     * 新增业务快照（GAP-ORD-003 幂等：同一状态机 + 业务 + 状态已有快照则跳过，避免重复回调/重试重复追加）
      *
      * @param dbShardId        分库键
      * @param stateMachineName 状态机名称
@@ -47,6 +47,19 @@ public class BizSnapshotServiceImpl implements BizSnapshotService {
      */
     @Override
     public void save(Long dbShardId, String stateMachineName, String bizId, StatusDefine statusDefine, String bizSnapshot) {
+        //幂等（GAP-ORD-003）：同状态机 + 业务 + 状态已有快照时，更新最新一条，避免重复回调/重试重复追加；
+        //真正的状态流转（目标状态不同）不受影响，仍会新增一条。
+        BizSnapshot exist = bizSnapshotMapper.selectOne(Wrappers.<BizSnapshot>lambdaQuery()
+                .eq(BizSnapshot::getStateMachineName, stateMachineName)
+                .eq(BizSnapshot::getBizId, bizId)
+                .eq(BizSnapshot::getState, statusDefine.getCode())
+                .orderByDesc(BizSnapshot::getCreateTime)
+                .last("limit 1"));
+        if (exist != null) {
+            exist.setBizData(bizSnapshot);
+            bizSnapshotMapper.updateById(exist);
+            return;
+        }
         BizSnapshot model = BizSnapshot.builder()
                 .id(IdUtil.getSnowflakeNextId())
                 .stateMachineName(stateMachineName)
