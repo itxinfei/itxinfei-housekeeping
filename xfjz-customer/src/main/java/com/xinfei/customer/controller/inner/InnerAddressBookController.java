@@ -48,7 +48,7 @@ import jakarta.annotation.Resource;
 
 @RestController
 
-@RequestMapping("inner/address-book")
+@RequestMapping("/inner/address-book")
 
 @Tag(name = "内部接口 - 地址薄相关接口")
 
