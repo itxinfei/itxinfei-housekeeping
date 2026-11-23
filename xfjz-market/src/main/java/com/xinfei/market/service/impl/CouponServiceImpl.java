@@ -8,6 +8,8 @@ import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
+import com.xinfei.api.customer.CommonUserApi;
+import com.xinfei.api.customer.dto.response.CommonUserResDTO;
 import com.xinfei.common.utils.IdUtils;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.CommonException;
@@ -17,6 +19,7 @@ import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.*;
 import com.xinfei.market.enums.ActivityStatusEnum;
 import com.xinfei.market.enums.CouponStatusEnum;
+import com.xinfei.market.mapper.ActivityMapper;
 import com.xinfei.market.mapper.CouponMapper;
 import com.xinfei.market.model.domain.Activity;
 import com.xinfei.market.model.domain.Coupon;
@@ -37,6 +40,7 @@ import com.xinfei.redis.utils.RedisSyncQueueUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
+import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -65,10 +69,16 @@ import static com.xinfei.market.constants.RedisConstants.RedisKey.*;
 public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> implements ICouponService {
 
     @Resource(name = "seizeCouponScript")
-    private DefaultRedisScript<String> seizeCouponScript;
+    private DefaultRedisScript<Integer> seizeCouponScript;
 
     @Resource
     private RedisTemplate redisTemplate;
+
+    @Resource
+    private ActivityMapper activityMapper;
+
+    @Resource
+    private CommonUserApi commonUserApi;
 
     @Resource
     private IActivityService activityService;
@@ -287,5 +297,113 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         useBack.setUseBackTime(now);
         useBack.setWriteOffTime(coupon.getUseTime());
         couponUseBackService.save(useBack);
+    }
+
+    @Override
+    public void seizeCoupon(Long activityId) {
+        if (ObjectUtils.isNull(activityId)) {
+            throw new BadRequestException("活动信息缺失");
+        }
+        Long userId = UserContext.currentUserId();
+        if (ObjectUtils.isNull(userId)) {
+            throw new ForbiddenOperationException("请先登录");
+        }
+        // 1.活动存在性 / 状态 / 发放窗口校验
+        Activity activity = activityMapper.selectById(activityId);
+        if (ObjectUtils.isNull(activity)) {
+            throw new BadRequestException("活动不存在");
+        }
+        if (!ActivityStatusEnum.DISTRIBUTING.equals(activity.getStatus())
+                && !ActivityStatusEnum.NO_DISTRIBUTE.equals(activity.getStatus())) {
+            throw new BadRequestException("活动已结束或已作废");
+        }
+        LocalDateTime now = DateUtils.now();
+        if (activity.getDistributeStartTime() != null && now.isBefore(activity.getDistributeStartTime())) {
+            throw new BadRequestException("活动尚未开始");
+        }
+        if (activity.getDistributeEndTime() != null && now.isAfter(activity.getDistributeEndTime())) {
+            throw new BadRequestException("活动已结束");
+        }
+
+        // 2.Lua 预扣库存 + 防重复领取 + 写同步队列
+        int index = (int) (activityId % 10);
+        String stockKey = String.format(COUPON_RESOURCE_STOCK, index);
+        String seizeListKey = String.format(COUPON_SEIZE_LIST, activityId, index);
+        String queueKey = RedisSyncQueueUtils.getQueueRedisKey(COUPON_SEIZE_SYNC_QUEUE_NAME, index);
+        // KEYS[1] 同步队列, KEYS[2] 库存 Hash, KEYS[3] 已领记录 Hash；ARGV[1]=活动id, ARGV[2]=用户id
+        Object execute = redisTemplate.execute(seizeCouponScript,
+                new GenericJackson2JsonRedisSerializer(), new GenericJackson2JsonRedisSerializer(),
+                Arrays.asList(queueKey, stockKey, seizeListKey),
+                String.valueOf(activityId), String.valueOf(userId));
+        if (execute == null) {
+            throw new CommonException(SEIZE_COUPON_FAILD, "抢券失败，请重试");
+        }
+        long result = NumberUtils.parseLong(execute.toString());
+        if (result == -1) {
+            throw new CommonException(SEIZE_COUPON_FAILD, "您已领取过该活动优惠券");
+        }
+        if (result == -2) {
+            throw new CommonException(SEIZE_COUPON_FAILD, "优惠券已被抢光");
+        }
+        if (result < 0) {
+            throw new CommonException(SEIZE_COUPON_FAILD, "抢券失败，请重试");
+        }
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void saveSeizedCoupon(Long activityId, Long userId) {
+        if (ObjectUtils.isNull(activityId) || ObjectUtils.isNull(userId)) {
+            log.warn("[抢券落库] 参数缺失 activityId={}, userId={}", activityId, userId);
+            return;
+        }
+        Activity activity = activityMapper.selectById(activityId);
+        if (ObjectUtils.isNull(activity)) {
+            log.warn("[抢券落库] 活动不存在 activityId={}", activityId);
+            return;
+        }
+        // 幂等：同人同活动仅落一张未使用券
+        long existed = lambdaQuery()
+                .eq(Coupon::getUserId, userId)
+                .eq(Coupon::getActivityId, activityId)
+                .count();
+        if (existed > 0) {
+            log.info("[抢券落库] 券已存在，幂等跳过 userId={}, activityId={}", userId, activityId);
+            return;
+        }
+        // 用户昵称/手机号：Feign 失败不阻断落库，仅留空
+        String nickname = null;
+        String phone = null;
+        try {
+            CommonUserResDTO userResDTO = commonUserApi.findById(userId);
+            if (ObjectUtils.isNotNull(userResDTO)) {
+                nickname = userResDTO.getNickname();
+                phone = userResDTO.getPhone();
+            }
+        } catch (Exception e) {
+            log.warn("[抢券落库] 查询用户信息失败，使用空昵称/手机号 userId={}, err={}", userId, e.getMessage());
+        }
+
+        LocalDateTime now = DateUtils.now();
+        LocalDateTime validityTime = now;
+        if (activity.getValidityDays() != null && activity.getValidityDays() > 0) {
+            validityTime = now.plusDays(activity.getValidityDays());
+        }
+        Coupon coupon = new Coupon();
+        coupon.setId(IdUtils.getSnowflakeNextId());
+        coupon.setName(activity.getName());
+        coupon.setUserId(userId);
+        coupon.setUserName(nickname);
+        coupon.setUserPhone(phone);
+        coupon.setActivityId(activityId);
+        coupon.setType(activity.getType());
+        coupon.setDiscountRate(activity.getDiscountRate());
+        coupon.setDiscountAmount(activity.getDiscountAmount());
+        coupon.setAmountCondition(activity.getAmountCondition());
+        coupon.setValidityTime(validityTime);
+        coupon.setStatus(CouponStatusEnum.NO_USE.getStatus());
+        coupon.setCreateTime(now);
+        coupon.setUpdateTime(now);
+        save(coupon);
     }
 }
