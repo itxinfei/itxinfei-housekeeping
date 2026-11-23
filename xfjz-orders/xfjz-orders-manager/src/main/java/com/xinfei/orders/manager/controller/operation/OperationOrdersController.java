@@ -16,7 +16,13 @@ import com.xinfei.mvc.utils.UserContext;
 
 import com.xinfei.orders.manager.model.dto.request.OrderPageQueryReqDTO;
 
+import com.xinfei.orders.manager.model.dto.request.OrderAssignReqDTO;
+
+import com.xinfei.orders.manager.model.dto.request.ExceptionOrderPageReqDTO;
+
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
+
+import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
 
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
 
@@ -101,6 +107,41 @@ public class OperationOrdersController {
         orderCancelDTO.setCurrentUserType(currentUserInfo.getUserType());
 
         ordersManagerService.cancel(orderCancelDTO);
+
+    }
+
+
+    @GetMapping("/exception/page")
+
+    @Operation(summary = "异常订单池分页（转人工订单）")
+
+    public PageResult<ExceptionOrderResDTO> exceptionPage(ExceptionOrderPageReqDTO reqDTO) {
+
+        return ordersManagerService.exceptionPage(reqDTO);
+
+    }
+
+
+    @PutMapping("/redispatch/{id}")
+
+    @Operation(summary = "异常池重新派单")
+
+    @Parameters({@Parameter(name = "id", description = "订单id", required = true)})
+
+    public void redispatch(@PathVariable("id") Long id) {
+
+        ordersManagerService.redispatch(id);
+
+    }
+
+
+    @PutMapping("/assign")
+
+    @Operation(summary = "人工指派服务者/机构")
+
+    public void assign(@RequestBody OrderAssignReqDTO reqDTO) {
+
+        ordersManagerService.assign(reqDTO);
 
     }
 

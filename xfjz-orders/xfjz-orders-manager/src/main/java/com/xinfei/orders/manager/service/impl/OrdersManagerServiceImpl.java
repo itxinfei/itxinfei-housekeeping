@@ -24,6 +24,8 @@ import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
+import com.xinfei.api.orders.OrdersSeizeApi;
+import com.xinfei.api.orders.dto.request.OrderSeizeReqDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.api.orders.dto.response.OrderSimpleResDTO;
 import com.xinfei.api.trade.NativePayApi;
@@ -49,15 +51,21 @@ import com.xinfei.orders.base.enums.EvaluationStatusEnum;
 import com.xinfei.orders.base.enums.OrderPayStatusEnum;
 import com.xinfei.orders.base.enums.OrderStatusChangeEventEnum;
 import com.xinfei.orders.base.enums.OrderStatusEnum;
+import com.xinfei.orders.base.mapper.OrdersDispatchMapper;
 import com.xinfei.orders.base.mapper.OrdersMapper;
 import com.xinfei.orders.base.model.domain.Orders;
+import com.xinfei.orders.base.model.domain.OrdersDispatch;
 import com.xinfei.orders.base.model.domain.OrdersServe;
 import com.xinfei.orders.base.model.dto.OrderSnapshotDTO;
 import com.xinfei.orders.base.service.IOrdersDiversionCommonService;
+import com.xinfei.orders.base.utils.RedisUtils;
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
+import com.xinfei.orders.manager.model.dto.request.OrderAssignReqDTO;
 import com.xinfei.orders.manager.model.dto.request.OrderPageQueryReqDTO;
 import com.xinfei.orders.manager.model.dto.request.OrdersPayReqDTO;
 import com.xinfei.orders.manager.model.dto.request.PlaceOrderReqDTO;
+import com.xinfei.orders.manager.model.dto.request.ExceptionOrderPageReqDTO;
+import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersPayResDTO;
 import com.xinfei.orders.manager.model.dto.response.PlaceOrderResDTO;
@@ -81,12 +89,16 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.xinfei.common.constants.ErrorInfo.Code.TRADE_FAILED;
 import static com.xinfei.orders.base.constants.FieldConstants.SORT_BY;
 import static com.xinfei.orders.base.constants.RedisConstants.Lock.ORDERS_SHARD_KEY_ID_GENERATOR;
+import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.DISPATCH_LIST;
 import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.ORDERS;
+import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.ORDERS_DISPATCH_FAILD_TIMES;
+import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.ORDERS_DISPATCH_TRIED_PROVIDERS;
 import static com.xinfei.orders.base.constants.RedisConstants.Ttl.ORDERS_PAGE_TTL;
 
 /**
@@ -140,6 +152,10 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     private OrdersManagerServiceImpl owner;
     @Resource
     private com.xinfei.orders.base.config.OrdersBaseConfigReader configReader;
+    @Resource
+    private OrdersDispatchMapper ordersDispatchMapper;
+    @Resource
+    private OrdersSeizeApi ordersSeizeApi;
 
 //    @Resource
 //    private CouponApi couponApi;
@@ -629,5 +645,129 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     public List<Orders> queryDispatchOverTimeOrdersList(Integer count) {
         LambdaQueryWrapper<Orders> queryWrapper = Wrappers.<Orders>lambdaQuery().eq(Orders::getOrdersStatus, OrderStatusEnum.DISPATCHING.getStatus()).lt(Orders::getServeStartTime, LocalDateTime.now()).gt(Orders::getId, 0).gt(Orders::getUserId, 0).orderByAsc(Orders::getUpdateTime).last("LIMIT " + count);
         return baseMapper.selectList(queryWrapper);
+    }
+
+    /**
+     * 异常订单池分页：派单连续失败转人工（isTransferManual=1）的订单
+     *
+     * @param reqDTO 分页查询条件
+     * @return 异常订单分页
+     */
+    @Override
+    public PageResult<ExceptionOrderResDTO> exceptionPage(ExceptionOrderPageReqDTO reqDTO) {
+        //1.分页查询派单池转人工记录
+        Page<OrdersDispatch> page = PageUtils.parsePageQuery(reqDTO, OrdersDispatch.class);
+        LambdaQueryWrapper<OrdersDispatch> wrapper = Wrappers.<OrdersDispatch>lambdaQuery()
+                .eq(OrdersDispatch::getIsTransferManual, 1)
+                .eq(ObjectUtil.isNotEmpty(reqDTO.getCityCode()), OrdersDispatch::getCityCode, reqDTO.getCityCode())
+                .like(ObjectUtil.isNotEmpty(reqDTO.getServeItemName()), OrdersDispatch::getServeItemName, reqDTO.getServeItemName())
+                .orderByDesc(OrdersDispatch::getUpdateTime);
+        Page<OrdersDispatch> dispatchPage = ordersDispatchMapper.selectPage(page, wrapper);
+
+        //2.空结果直接返回
+        if (ObjectUtil.isEmpty(dispatchPage.getRecords())) {
+            return PageResult.<ExceptionOrderResDTO>builder()
+                    .total(dispatchPage.getTotal()).pages(dispatchPage.getPages())
+                    .list(Collections.emptyList()).build();
+        }
+
+        //3.批量查询订单，组装异常池条目
+        List<Long> orderIds = dispatchPage.getRecords().stream().map(OrdersDispatch::getId).collect(Collectors.toList());
+        Map<Long, Orders> ordersMap = batchQuery(orderIds).stream()
+                .collect(Collectors.toMap(Orders::getId, o -> o, (a, b) -> a));
+        List<ExceptionOrderResDTO> list = dispatchPage.getRecords().stream().map(dispatch -> {
+            ExceptionOrderResDTO dto = new ExceptionOrderResDTO();
+            BeanUtil.copyProperties(dispatch, dto);
+            Orders orders = ordersMap.get(dispatch.getId());
+            if (orders != null) {
+                BeanUtil.copyProperties(orders, dto, "id", "serveItemId", "serveItemName", "serveItemImg",
+                        "serveStartTime", "serveAddress", "cityCode", "purNum");
+            }
+            dto.setTransferManualTime(dispatch.getUpdateTime());
+            return dto;
+        }).collect(Collectors.toList());
+
+        return PageResult.<ExceptionOrderResDTO>builder()
+                .total(dispatchPage.getTotal()).pages(dispatchPage.getPages()).list(list).build();
+    }
+
+    /**
+     * 异常池重新派单：复位转人工标记、清理失败计数与已派名单，重新放回派单 ZSet
+     *
+     * @param ordersId 订单id
+     */
+    @Override
+    @Transactional
+    public void redispatch(Long ordersId) {
+        //1.校验订单存在且处于派单中
+        Orders orders = this.getById(ordersId);
+        if (orders == null) {
+            throw new CommonException("订单不存在");
+        }
+        if (!OrderStatusEnum.DISPATCHING.getStatus().equals(orders.getOrdersStatus())) {
+            throw new ForbiddenOperationException("当前订单状态不可重新派单");
+        }
+        OrdersDispatch dispatch = ordersDispatchMapper.selectById(ordersId);
+        if (dispatch == null) {
+            throw new CommonException("订单不在派单池中");
+        }
+
+        //2.复位转人工标记
+        LambdaUpdateWrapper<OrdersDispatch> updateWrapper = Wrappers.<OrdersDispatch>lambdaUpdate()
+                .eq(OrdersDispatch::getId, ordersId)
+                .set(OrdersDispatch::getIsTransferManual, 0);
+        ordersDispatchMapper.update(null, updateWrapper);
+
+        //3.清理本轮失败计数与已派名单
+        String cityCode = dispatch.getCityCode();
+        redisTemplate.delete(failTimesKey(ordersId, cityCode));
+        redisTemplate.delete(triedProvidersKey(ordersId, cityCode));
+
+        //4.重新放回派单 ZSet，score 取当前秒级时间戳，下一轮可立即拉取
+        redisTemplate.opsForZSet().add(DISPATCH_LIST, ordersId, DateUtils.getCurrentTime());
+    }
+
+    /**
+     * 运营人工指派服务者/机构：复用抢单核心校验与扣库存链路
+     *
+     * @param reqDTO 指派入参
+     */
+    @Override
+    public void assign(OrderAssignReqDTO reqDTO) {
+        //1.校验订单存在且处于派单中
+        Orders orders = this.getById(reqDTO.getOrdersId());
+        if (orders == null) {
+            throw new CommonException("订单不存在");
+        }
+        if (!OrderStatusEnum.DISPATCHING.getStatus().equals(orders.getOrdersStatus())) {
+            throw new ForbiddenOperationException("当前订单状态不可人工指派");
+        }
+
+        //2.已生成服务单的订单不可重复指派
+        OrdersServe serve = ordersServeManagerService.queryByOrdersId(reqDTO.getOrdersId());
+        if (serve != null) {
+            throw new ForbiddenOperationException("订单已生成服务单，不可重复指派");
+        }
+
+        //3.校验服务者类型：仅服务人员或机构
+        Integer type = reqDTO.getServeProviderType();
+        if (type == null || (type != UserType.WORKER && type != UserType.INSTITUTION)) {
+            throw new BadRequestException("服务者类型非法，仅支持服务人员或机构");
+        }
+
+        //4.复用抢单核心链路（准入能力位/时段冲突/接单上限/Lua 扣库存/生成服务单/状态机）
+        OrderSeizeReqDTO seizeReqDTO = new OrderSeizeReqDTO();
+        seizeReqDTO.setSeizeId(reqDTO.getOrdersId());
+        seizeReqDTO.setServeProviderId(reqDTO.getServeProviderId());
+        seizeReqDTO.setServeProviderType(type);
+        ordersSeizeApi.manualAssign(seizeReqDTO);
+    }
+
+    private String failTimesKey(Long dispatchId, String cityCode) {
+        return String.format(ORDERS_DISPATCH_FAILD_TIMES, dispatchId, RedisUtils.getCityIndex(cityCode));
+    }
+
+    private String triedProvidersKey(Long dispatchId, String cityCode) {
+        return String.format(ORDERS_DISPATCH_TRIED_PROVIDERS, dispatchId, RedisUtils.getCityIndex(cityCode));
     }
 }

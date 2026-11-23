@@ -10,9 +10,12 @@ import com.xinfei.common.model.PageResult;
 import com.xinfei.common.model.msg.TradeStatusMsg;
 import com.xinfei.orders.base.model.domain.Orders;
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
+import com.xinfei.orders.manager.model.dto.request.OrderAssignReqDTO;
 import com.xinfei.orders.manager.model.dto.request.OrderPageQueryReqDTO;
 import com.xinfei.orders.manager.model.dto.request.OrdersPayReqDTO;
 import com.xinfei.orders.manager.model.dto.request.PlaceOrderReqDTO;
+import com.xinfei.orders.manager.model.dto.request.ExceptionOrderPageReqDTO;
+import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersPayResDTO;
 import com.xinfei.orders.manager.model.dto.response.PlaceOrderResDTO;
@@ -139,4 +142,26 @@ public interface IOrdersManagerService extends IService<Orders> {
      * @return 订单列表
      */
     List<Orders> queryDispatchOverTimeOrdersList(Integer count);
+
+    /**
+     * 异常订单池分页：派单连续失败转人工（isTransferManual=1）的订单
+     *
+     * @param reqDTO 分页查询条件
+     * @return 异常订单分页
+     */
+    PageResult<ExceptionOrderResDTO> exceptionPage(ExceptionOrderPageReqDTO reqDTO);
+
+    /**
+     * 异常池重新派单：复位转人工标记、清理失败计数与已派名单，重新放回派单 ZSet
+     *
+     * @param ordersId 订单id
+     */
+    void redispatch(Long ordersId);
+
+    /**
+     * 运营人工指派服务者/机构：复用抢单核心校验与扣库存链路
+     *
+     * @param reqDTO 指派入参
+     */
+    void assign(OrderAssignReqDTO reqDTO);
 }
