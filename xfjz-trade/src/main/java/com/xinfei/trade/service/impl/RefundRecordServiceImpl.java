@@ -9,6 +9,7 @@ import com.xinfei.trade.model.domain.RefundRecord;
 import com.xinfei.trade.service.RefundRecordService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -47,6 +48,18 @@ public class RefundRecordServiceImpl extends ServiceImpl<RefundRecordMapper, Ref
         count = NumberUtil.max(count, 10);
         LambdaQueryWrapper<RefundRecord> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(RefundRecord::getRefundStatus, refundStatus)
+                .orderByAsc(RefundRecord::getCreateTime)
+                .last("LIMIT " + count);
+        return list(queryWrapper);
+    }
+
+    @Override
+    public List<RefundRecord> findListByStatusAndCreateTime(RefundStatusEnum refundStatus, LocalDateTime start, LocalDateTime end, Integer count) {
+        count = NumberUtil.max(count, 10);
+        LambdaQueryWrapper<RefundRecord> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(RefundRecord::getRefundStatus, refundStatus)
+                .ge(RefundRecord::getCreateTime, start)
+                .lt(RefundRecord::getCreateTime, end)
                 .orderByAsc(RefundRecord::getCreateTime)
                 .last("LIMIT " + count);
         return list(queryWrapper);

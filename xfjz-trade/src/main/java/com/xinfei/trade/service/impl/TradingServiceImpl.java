@@ -36,6 +36,7 @@ import org.springframework.stereotype.Service;
 
 import jakarta.annotation.Resource;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 
@@ -190,6 +191,19 @@ public class TradingServiceImpl extends ServiceImpl<TradingMapper, Trading> impl
 
         return first;
 
+    }
+
+    @Override
+    public List<Trading> findListByStateAndCreateTime(TradingStateEnum tradingState, LocalDateTime start, LocalDateTime end, Integer count) {
+        count = NumberUtil.max(count, 10);
+        LambdaQueryWrapper<Trading> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(Trading::getTradingState, tradingState)
+                .eq(Trading::getEnableFlag, Constants.YES)
+                .ge(Trading::getCreateTime, start)
+                .lt(Trading::getCreateTime, end)
+                .orderByAsc(Trading::getCreateTime)
+                .last("LIMIT " + count);
+        return list(queryWrapper);
     }
 
 }

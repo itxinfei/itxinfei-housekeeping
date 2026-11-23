@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
 import com.xinfei.trade.enums.RefundStatusEnum;
 import com.xinfei.trade.model.domain.RefundRecord;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -44,4 +45,15 @@ public interface RefundRecordService extends IService<RefundRecord> {
      * @return 退款单数据列表
      */
     List<RefundRecord> findListByRefundStatus(RefundStatusEnum refundStatus, Integer count);
+
+    /**
+     * 按退款状态与创建时间区间扫描退款单（日终对账用，GAP-PAY-003）
+     *
+     * @param refundStatus 退款状态
+     * @param start 起始创建时间（含）
+     * @param end 截止创建时间（不含）
+     * @param count 上限
+     * @return 退款单列表
+     */
+    List<RefundRecord> findListByStatusAndCreateTime(RefundStatusEnum refundStatus, LocalDateTime start, LocalDateTime end, Integer count);
 }

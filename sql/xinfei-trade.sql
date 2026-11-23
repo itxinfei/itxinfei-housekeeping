@@ -159,6 +159,35 @@ INSERT INTO `trading` VALUES ('1720326429817978881', 'xinfei.orders', '231103000
 INSERT INTO `trading` VALUES ('1728962155918225409', 'health', '1728961337336836098', '1728962152038494209', '4200001973202311273981614609', 'WECHAT_PAY', 'FK', '4', null, null, null, null, '0.01', '0.01', 'YES', 'SUCCESS', '支付成功', '{\"amount\":{\"currency\":\"CNY\",\"payer_currency\":\"CNY\",\"payer_total\":1,\"total\":1},\"appid\":\"wx6592a2db3f85ed25\",\"attach\":\"\",\"bank_type\":\"OTHERS\",\"mchid\":\"1561414331\",\"out_trade_no\":\"1728962152038494209\",\"payer\":{\"openid\":\"otdlR4_yoPINKcnvtdPlSUnk2XAc\"},\"promotion_detail\":[],\"success_time\":\"2023-11-27T10:21:38+08:00\",\"trade_state\":\"SUCCESS\",\"trade_state_desc\":\"支付成功\",\"trade_type\":\"NATIVE\",\"transaction_id\":\"4200001973202311273981614609\"}', '200', 'weixin://wxpay/bizpayurl?pr=UBWHJOZzz', '{\"body\":\"{\\\"code_url\\\":\\\"weixin://wxpay/bizpayurl?pr=UBWHJOZzz\\\"}\",\"status\":200}', '1561414331', '入职体检套餐-含彩超', '', null, 'YES', '2023-11-27 10:22:06', '2023-11-27 10:22:06');
 
 -- ----------------------------
+-- Table structure for reconciliation_diff
+-- ----------------------------
+DROP TABLE IF EXISTS `reconciliation_diff`;
+CREATE TABLE `reconciliation_diff` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `reconcile_date` varchar(10) NOT NULL COMMENT '对账日期（T-1，yyyy-MM-dd）',
+  `biz_type` varchar(10) NOT NULL COMMENT '业务类型：TRADE 付款单 / REFUND 退款单',
+  `trading_order_no` bigint NOT NULL COMMENT '交易系统订单号',
+  `refund_no` bigint DEFAULT NULL COMMENT '退款订单号（退款单差异时填写）',
+  `product_order_no` bigint DEFAULT NULL COMMENT '业务系统订单号',
+  `product_app_id` varchar(50) DEFAULT NULL COMMENT '业务系统应用标识',
+  `trading_channel` varchar(32) DEFAULT NULL COMMENT '支付/退款渠道',
+  `diff_type` varchar(20) NOT NULL COMMENT '差异类型：LOCAL_ONLY/CHANNEL_ONLY/AMOUNT_MISMATCH/STATE_MISMATCH/STUCK',
+  `local_state` varchar(32) DEFAULT NULL COMMENT '本地记录状态码',
+  `channel_state` varchar(32) DEFAULT NULL COMMENT '渠道侧最新状态码',
+  `local_amount` decimal(12,2) DEFAULT NULL COMMENT '本地金额（元）',
+  `channel_amount` decimal(12,2) DEFAULT NULL COMMENT '渠道侧金额（元）',
+  `third_order_id` varchar(64) DEFAULT NULL COMMENT '第三方交易号/退款单号',
+  `handle_status` varchar(10) NOT NULL DEFAULT 'OPEN' COMMENT '处理状态：OPEN 待处理 / RESOLVED 已处理 / IGNORED 忽略',
+  `remark` varchar(500) DEFAULT NULL COMMENT '差异描述与复核说明',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_reconcile_date` (`reconcile_date`) USING BTREE,
+  KEY `idx_handle_status` (`handle_status`) USING BTREE,
+  KEY `idx_trading_order_no` (`trading_order_no`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='对账差异表';
+
+-- ----------------------------
 -- Table structure for undo_log
 -- ----------------------------
 DROP TABLE IF EXISTS `undo_log`;

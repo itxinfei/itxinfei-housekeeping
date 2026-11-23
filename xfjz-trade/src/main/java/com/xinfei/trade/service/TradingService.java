@@ -6,6 +6,7 @@ import com.xinfei.trade.enums.TradingStateEnum;
 import com.xinfei.trade.model.domain.Trading;
 import com.xinfei.trade.model.dto.TradingDTO;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -52,9 +53,21 @@ public interface TradingService extends IService<Trading> {
 
     /**
      * 根据订单id查询已付款的交易单
+     *
      * @param productAppId 业务系统标识
      * @param productOrderNo 订单id
      * @return 交易单
      */
     Trading findFinishedTrading(String productAppId,Long productOrderNo);
+
+    /**
+     * 按创建时间区间扫描指定状态的交易单（日终对账用，GAP-PAY-003）
+     *
+     * @param tradingState 状态
+     * @param start 起始创建时间（含）
+     * @param end 截止创建时间（不含）
+     * @param count 上限
+     * @return 交易单列表
+     */
+    List<Trading> findListByStateAndCreateTime(TradingStateEnum tradingState, LocalDateTime start, LocalDateTime end, Integer count);
 }
