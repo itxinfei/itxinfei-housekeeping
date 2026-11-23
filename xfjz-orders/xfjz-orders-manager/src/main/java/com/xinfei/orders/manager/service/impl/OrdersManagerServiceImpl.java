@@ -19,11 +19,6 @@ import com.xinfei.api.customer.dto.response.InstitutionStaffResDTO;
 import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
 import com.xinfei.api.foundations.ServeApi;
 import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
-import com.xinfei.api.market.CouponApi;
-import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
-import com.xinfei.api.market.dto.request.CouponUseReqDTO;
-import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
-import com.xinfei.api.market.dto.response.CouponUseResDTO;
 import com.xinfei.api.orders.OrdersSeizeApi;
 import com.xinfei.api.orders.dto.request.OrderSeizeReqDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
@@ -156,9 +151,6 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     private OrdersDispatchMapper ordersDispatchMapper;
     @Resource
     private OrdersSeizeApi ordersSeizeApi;
-
-//    @Resource
-//    private CouponApi couponApi;
 
 
     @Override
@@ -503,6 +495,7 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
      */
     @Override
     public void cancel(OrderCancelDTO orderCancelDTO) {
+        // 券回退由取消策略收口在 OrderCancelStrategyManager.cancel 内统一处理，此处不再重复调用
         orderCancelStrategyManager.cancel(orderCancelDTO);
     }
 
