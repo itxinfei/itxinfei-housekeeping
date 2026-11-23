@@ -101,18 +101,31 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
     public void save(ActivitySaveReqDTO activitySaveReqDTO) {
         // 1.逻辑校验
         activitySaveReqDTO.check();
+        boolean isCreate = ObjectUtils.isNull(activitySaveReqDTO.getId());
         // 2.活动数据组装
-        // 转换
         Activity activity = BeanUtils.toBean(activitySaveReqDTO, Activity.class);
-        // 状态
-        activity.setStatus(NO_DISTRIBUTE.getStatus());
-        //库存
-        activity.setStockNum(activitySaveReqDTO.getTotalNum());
-        if(activitySaveReqDTO.getId() == null) {
+
+        if (isCreate) {
+            // 2.1.新增：状态待生效，库存等于发放总量
             activity.setId(IdUtils.getSnowflakeNextId());
+            activity.setStatus(NO_DISTRIBUTE.getStatus());
+            activity.setStockNum(activitySaveReqDTO.getTotalNum());
+        } else {
+            // 2.2.修改：保留原状态与已发库存，不把进行中活动打回待生效、不虚增库存（GAP-MK-004）
+            Activity oldActivity = baseMapper.selectById(activitySaveReqDTO.getId());
+            if (ObjectUtils.isNull(oldActivity)) {
+                throw new BadRequestException("活动不存在");
+            }
+            activity.setStatus(oldActivity.getStatus());
+            activity.setCreateTime(oldActivity.getCreateTime());
+            // 已领取数量 = 总量 - 剩余库存；总量上调时差额补入库存，下调时库存不低于 0
+            Integer oldTotal = NumberUtils.null2Zero(oldActivity.getTotalNum());
+            Integer oldStock = NumberUtils.null2Zero(oldActivity.getStockNum());
+            Integer newTotal = NumberUtils.null2Zero(activitySaveReqDTO.getTotalNum());
+            int received = Math.max(oldTotal - oldStock, 0);
+            int newStock = Math.max(newTotal - received, 0);
+            activity.setStockNum(newStock);
         }
-        //排序字段
-//        long sortBy = DateUtils.toEpochMilli(activity.getDistributeStartTime()) * MILLION + activity.getId() % MILLION;
         // 3.保存
         saveOrUpdate(activity);
     }
