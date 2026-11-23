@@ -64,6 +64,11 @@ public interface MqConstants {
         String ORDERS_REFUND_UPDATE_STATUS = "xinfei.queue.orders.refund.update.Status";
 
         /**
+         * 结算微服务：已结算退款扣回登记（S4-A5）
+         */
+        String SETTLEMENT_REFUND_DEDUCT = "xinfei.queue.trade.settlement.refund.deduct";
+
+        /**
          * 订单微服务：更新支付状态
          */
         String SCORE_STATISTICS = "xinfei.queue.customer.score.statistics";

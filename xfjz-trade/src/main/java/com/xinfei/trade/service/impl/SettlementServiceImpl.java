@@ -8,6 +8,7 @@ import com.xinfei.api.orders.OrdersApi;
 import com.xinfei.api.orders.OrdersServeApi;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.api.orders.dto.response.PendingSettleServeResDTO;
+import com.xinfei.api.orders.dto.response.ServeProviderIdResDTO;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.model.dto.PageQueryDTO;
@@ -19,8 +20,10 @@ import com.xinfei.trade.enums.SettlementItemTypeEnum;
 import com.xinfei.trade.enums.SettlementStatusEnum;
 import com.xinfei.trade.mapper.SettlementItemMapper;
 import com.xinfei.trade.mapper.SettlementMapper;
+import com.xinfei.trade.mapper.SettlementRefundHoldMapper;
 import com.xinfei.trade.model.domain.Settlement;
 import com.xinfei.trade.model.domain.SettlementItem;
+import com.xinfei.trade.model.domain.SettlementRefundHold;
 import com.xinfei.trade.model.dto.request.SettlementAdjustReqDTO;
 import com.xinfei.trade.model.dto.request.SettlementDisputeReqDTO;
 import com.xinfei.trade.model.dto.request.SettlementPayReqDTO;
@@ -128,6 +131,8 @@ public class SettlementServiceImpl implements SettlementService {
     private RedissonClient redissonClient;
     @Resource
     private SettlementPersister persister;
+    @Resource
+    private SettlementRefundHoldMapper refundHoldMapper;
 
     @Override
     public int generateSettlements() {
@@ -651,5 +656,179 @@ public class SettlementServiceImpl implements SettlementService {
         }
         AssertUtils.equals(subjectId, settlement.getSubjectId(), "无权查看他人结算单");
         AssertUtils.equals(subjectType, settlement.getSubjectType(), "无权查看他人结算单");
+    }
+
+    // ============================== S4-A5 已结算退款负项 ==============================
+
+    /**
+     * 待扣回登记状态：待扣回
+     */
+    private static final int HOLD_STATUS_PENDING = 0;
+    /**
+     * 待扣回登记状态：已入下期结算单
+     */
+    private static final int HOLD_STATUS_DONE = 1;
+
+    @Override
+    public void registerSettledRefund(Long orderId, Long refundNo) {
+        if (orderId == null) {
+            return;
+        }
+        // 幂等：同订单已登记（待扣回/已扣回）则跳过，防退款回调重复入队
+        Long exist = refundHoldMapper.selectCount(new LambdaQueryWrapper<SettlementRefundHold>()
+                .eq(SettlementRefundHold::getOrderId, orderId));
+        if (exist != null && exist > 0) {
+            log.info("退款扣回已登记，跳过 orderId={}", orderId);
+            return;
+        }
+
+        // 定位原结算单：订单必须已进入历史结算单（状态 3/4/5）才扣回；未出单的退款由出单环节排除
+        SettlementItem sourceItem = findSettledIncomeItem(orderId);
+        if (sourceItem == null) {
+            log.info("订单未进入结算单，退款不登记扣回 orderId={}", orderId);
+            return;
+        }
+        Settlement source = settlementMapper.selectById(sourceItem.getSettlementId());
+        if (source == null) {
+            log.warn("扣回登记：原结算单缺失 itemId={}, orderId={}", sourceItem.getId(), orderId);
+            return;
+        }
+
+        // 扣回额 = 该单已结算 net（服务者实得部分），不是用户退款额；下限 0，不出现负扣回
+        BigDecimal deduct = sourceItem.getNet() == null ? BigDecimal.ZERO : sourceItem.getNet();
+        deduct = deduct.max(BigDecimal.ZERO).setScale(MONEY_SCALE, RoundingMode.DOWN);
+        if (deduct.compareTo(BigDecimal.ZERO) <= 0) {
+            log.info("原结算净额为 0，无需扣回 orderId={}", orderId);
+            return;
+        }
+
+        LocalDateTime now = LocalDateTime.now();
+        SettlementRefundHold hold = SettlementRefundHold.builder()
+                .orderId(orderId)
+                .serveId(sourceItem.getServeId())
+                .subjectId(source.getSubjectId())
+                .subjectType(source.getSubjectType())
+                .cityCode(source.getCityCode())
+                .deductAmount(deduct)
+                .sourceSettlementId(source.getId())
+                .status(HOLD_STATUS_PENDING)
+                .refundNo(refundNo)
+                .remark("已结算后退款，下期扣回")
+                .createTime(now)
+                .updateTime(now)
+                .build();
+        refundHoldMapper.insert(hold);
+        log.info("登记退款扣回 orderId={}, 主体={}/{}, 扣回额={}", orderId, source.getSubjectType(), source.getSubjectId(), deduct);
+    }
+
+    @Override
+    public void applyPendingRefundDeductions() {
+        List<SettlementRefundHold> pending = refundHoldMapper.selectList(
+                new LambdaQueryWrapper<SettlementRefundHold>()
+                        .eq(SettlementRefundHold::getStatus, HOLD_STATUS_PENDING)
+                        .orderByAsc(SettlementRefundHold::getCreateTime));
+        if (CollUtil.isEmpty(pending)) {
+            return;
+        }
+
+        // 按主体聚合到下期结算单
+        Map<String, List<SettlementRefundHold>> grouped = pending.stream()
+                .collect(Collectors.groupingBy(hold -> hold.getSubjectType() + ":" + hold.getSubjectId(),
+                        LinkedHashMap::new, Collectors.toList()));
+
+        for (Map.Entry<String, List<SettlementRefundHold>> entry : grouped.entrySet()) {
+            List<SettlementRefundHold> group = entry.getValue();
+            SettlementRefundHold first = group.get(0);
+            Long subjectId = first.getSubjectId();
+            Integer subjectType = first.getSubjectType();
+            String cityCode = first.getCityCode();
+
+            LocalDate anchor = LocalDate.now();
+            String cycle = configReader.getCycle();
+            LocalDate periodStart = periodStart(anchor, cycle);
+            LocalDate periodEnd = periodEnd(anchor, cycle);
+
+            // 幂等：同主体同周期已有结算单则把负项追加到该单；否则新建一张仅含负项的待确认单
+            Settlement settlement = findExisting(subjectId, subjectType, periodStart, periodEnd);
+            List<SettlementItem> items = new ArrayList<>();
+            for (SettlementRefundHold hold : group) {
+                SettlementItem item = SettlementItem.builder()
+                        .settlementId(null)
+                        .orderId(hold.getOrderId())
+                        .serveId(hold.getServeId())
+                        .itemType(SettlementItemTypeEnum.REFUND_DEDUCT.getCode())
+                        .gross(BigDecimal.ZERO)
+                        .commissionRate(BigDecimal.ZERO)
+                        .commission(BigDecimal.ZERO)
+                        .net(hold.getDeductAmount().negate().setScale(MONEY_SCALE, RoundingMode.DOWN))
+                        .remark("退款扣回，原结算单 #" + hold.getSourceSettlementId())
+                        .createTime(LocalDateTime.now())
+                        .build();
+                item.setRefundSourceOrderId(hold.getOrderId());
+                items.add(item);
+            }
+
+            if (settlement == null) {
+                BigDecimal gross = BigDecimal.ZERO;
+                BigDecimal commission = BigDecimal.ZERO;
+                BigDecimal net = items.stream().map(SettlementItem::getNet).reduce(BigDecimal.ZERO, BigDecimal::add);
+                settlement = buildSettlement(subjectId, subjectType, cityCode, periodStart, periodEnd,
+                        items.size(), gross, commission, net);
+                settlement.setRefundAmount(items.stream().map(SettlementItem::getNet).map(BigDecimal::abs)
+                        .reduce(BigDecimal.ZERO, BigDecimal::add));
+                persister.persist(settlement, items);
+            } else {
+                appendDeductionItems(settlement, items);
+            }
+
+            // 标记登记已入账
+            for (SettlementRefundHold hold : group) {
+                hold.setStatus(HOLD_STATUS_DONE);
+                hold.setUpdateTime(LocalDateTime.now());
+                refundHoldMapper.updateById(hold);
+            }
+            log.info("退款扣回已入下期结算单 subject={}/{}, 扣回明细 {} 条", subjectType, subjectId, items.size());
+        }
+    }
+
+    /**
+     * 查订单在历史结算单中的收入明细（item_type=1）。
+     */
+    private SettlementItem findSettledIncomeItem(Long orderId) {
+        LambdaQueryWrapper<SettlementItem> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(SettlementItem::getOrderId, orderId)
+                .eq(SettlementItem::getItemType, SettlementItemTypeEnum.ORDER_INCOME.getCode())
+                .orderByDesc(SettlementItem::getCreateTime)
+                .last(" limit 1");
+        return settlementItemMapper.selectOne(wrapper);
+    }
+
+    /**
+     * 追加负项明细到已有结算单，回写退款扣回合计与净额。
+     */
+    private void appendDeductionItems(Settlement settlement, List<SettlementItem> items) {
+        BigDecimal extraRefund = items.stream().map(SettlementItem::getNet).map(BigDecimal::abs)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal extraNet = items.stream().map(SettlementItem::getNet).reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        BigDecimal oldRefund = settlement.getRefundAmount() == null ? BigDecimal.ZERO : settlement.getRefundAmount();
+        BigDecimal oldNet = settlement.getNetAmount() == null ? BigDecimal.ZERO : settlement.getNetAmount();
+        settlement.setRefundAmount(oldRefund.add(extraRefund).setScale(MONEY_SCALE, RoundingMode.DOWN));
+        settlement.setNetAmount(oldNet.add(extraNet).setScale(MONEY_SCALE, RoundingMode.DOWN));
+        settlement.setUpdateTime(LocalDateTime.now());
+        persister.updateWithItems(settlement, items);
+    }
+
+    /**
+     * 查同主体同周期已有结算单。
+     */
+    private Settlement findExisting(Long subjectId, Integer subjectType, LocalDate periodStart, LocalDate periodEnd) {
+        LambdaQueryWrapper<Settlement> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Settlement::getSubjectId, subjectId)
+                .eq(Settlement::getSubjectType, subjectType)
+                .eq(Settlement::getPeriodStart, periodStart)
+                .eq(Settlement::getPeriodEnd, periodEnd)
+                .last(" limit 1");
+        return settlementMapper.selectOne(wrapper);
     }
 }

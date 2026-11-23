@@ -339,6 +339,14 @@ if (订单已进入某结算单 && 该结算单 status in (3,4,5)) {
 
 退款扣回额 = 该单已结算的 `net`（服务者实际拿到的部分），不是用户退款额（用户退款含平台佣金部分，佣金由平台退）。
 
+### 6.1 落地实现（S4-A5，GAP-SET-001）
+
+- **监听**：trade 侧独立队列 `xinfei.queue.trade.settlement.refund.deduct`，同订阅 `xinfei.exchange.topic.trade` 的 `REFUND_UPDATE_STATUS`；仅退款成功（code=2）触发，退款中/失败忽略；与 orders 侧回写队列互不影响。
+- **登记表** `settlement_refund_hold`：退款成功先登记，记录 `order_id/serve_id/subject_id/subject_type/city_code/deduct_amount/source_settlement_id/status/refund_no`；`status` 0 待扣回 / 1 已入下期结算单；同订单幂等，重复回调不重复入账。
+- **入账口径**：仅当订单在历史结算单中存在 `item_type=1` 收入明细、原结算单状态 ∈(3,4,5) 才登记；扣回额取原明细 `net`（下限 0）。未出单的退款由出单环节直接从 gross 排除，不进登记表。
+- **聚合**：结算 Job 出单后调 `applyPendingRefundDeductions()`，按主体聚合待扣回项：同主体同周期已有结算单则追加 `item_type=2` 负项并回写 `refund_amount/net_amount`；否则新建仅含负项的待确认单。**不回头改 3/4/5 原单**；明细 `refund_source_order_id` 记录来源订单做幂等防重。
+- **本轮阻塞（缺数据，未编造计算）**：券分摊 `item_type=6`、平台补贴 `item_type=5`、`biz_snapshot` 三快照字段（`coupon_paid/coupon_issuer/coupon_share_rate`）暂不接入；前置依赖券域补发行方字段、支付成功写券快照、trade/market Feign 查询，完成后再补计算链路。
+
 ## 七、S4-B1 准入三表
 
 ```sql

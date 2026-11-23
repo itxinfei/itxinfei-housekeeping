@@ -45,6 +45,18 @@ public class SettlementPersister {
     }
 
     /**
+     * 同一事务内：更新结算单表头 + 批量追加明细（S4-A5 退款扣回负项）。
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public void updateWithItems(Settlement settlement, List<SettlementItem> items) {
+        settlementMapper.updateById(settlement);
+        for (SettlementItem item : items) {
+            item.setSettlementId(settlement.getId());
+            settlementItemMapper.insert(item);
+        }
+    }
+
+    /**
      * 同一事务内：仅更新结算单表头（确认/异议/打款/归档/异议回复）。
      */
     @Transactional(rollbackFor = Exception.class)

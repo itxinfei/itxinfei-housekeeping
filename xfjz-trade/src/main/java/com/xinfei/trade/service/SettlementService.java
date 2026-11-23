@@ -126,4 +126,22 @@ public interface SettlementService {
      * @return 结算单实体
      */
     Settlement getRequired(Long id);
+
+    /**
+     * 登记一笔已结算后的退款扣回（S4-A5）。
+     *
+     * <p>仅当订单已进入历史结算单（状态 3/4/5）才登记；未出单的退款由出单环节直接排除，不进本表。
+     * 同一订单重复退款幂等：已存在待扣回/已扣回记录则跳过。</p>
+     *
+     * @param orderId  订单 id
+     * @param refundNo 退款单号
+     */
+    void registerSettledRefund(Long orderId, Long refundNo);
+
+    /**
+     * 把待扣回登记聚合成下期结算单的退款扣回明细（S4-A5），由结算生成 Job 调用。
+     *
+     * <p>已出单（3/4/5）不回头改原单；扣回额取原结算明细 net，生成 {@code item_type=2} 负项。</p>
+     */
+    void applyPendingRefundDeductions();
 }
