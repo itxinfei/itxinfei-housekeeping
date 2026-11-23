@@ -5,12 +5,13 @@
     <parent>
         <artifactId>xfjz-parent</artifactId>
         <groupId>com.xinfei</groupId>
-        <version>1.0-SNAPSHOT</version>
+        <version>1.0.0</version>
+        <relativePath>../../pom.xml</relativePath>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>xfjz-knife4j-web</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
    <!-- <version>${project.parent.version}</version>-->
 
     <packaging>jar</packaging>
