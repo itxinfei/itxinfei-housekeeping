@@ -23,4 +23,9 @@ public class EvaluationProperties {
      * 师傅/机构评价配置，默认评价类型id为7
      */
     private EvaluationTargetProperties serveProvider = new EvaluationTargetProperties("7");
+
+    /**
+     * 完成后可评价天数，超过窗口不可再评价（决策 B：500 完成态 + 时间窗）
+     */
+    private Integer evaluationWindowDays = 15;
 }

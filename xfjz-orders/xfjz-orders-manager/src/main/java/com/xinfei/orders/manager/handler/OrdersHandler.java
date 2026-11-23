@@ -14,7 +14,6 @@ import com.xinfei.common.constants.UserType;
 import com.xinfei.common.utils.NumberUtils;
 import com.xinfei.orders.base.config.OrderStateMachine;
 import com.xinfei.orders.base.enums.OrderRefundStatusEnum;
-import com.xinfei.orders.base.enums.OrderStatusChangeEventEnum;
 import com.xinfei.orders.base.enums.OrderStatusEnum;
 import com.xinfei.orders.base.model.domain.Orders;
 import com.xinfei.orders.base.model.domain.OrdersRefund;
@@ -25,7 +24,6 @@ import com.xinfei.orders.manager.porperties.OrdersJobProperties;
 import com.xinfei.orders.manager.service.IOrdersCreateService;
 import com.xinfei.orders.manager.service.IOrdersManagerService;
 import com.xinfei.orders.manager.service.IOrdersRefundService;
-import com.xinfei.orders.manager.service.SimulateService;
 import com.xxl.job.core.context.XxlJobHelper;
 import com.xxl.job.core.handler.annotation.XxlJob;
 import lombok.extern.slf4j.Slf4j;
@@ -62,9 +60,6 @@ public class OrdersHandler {
     private OrdersJobProperties ordersJobProperties;
     @Resource
     private EvaluationApi evaluationApi;
-
-//    @Resource
-//    private SimulateService simulateService;
 
     @Resource
     private IHistoryOrdersSyncCommonService historyOrdersSyncCommonService;
@@ -219,7 +214,6 @@ public class OrdersHandler {
         evaluationApi.autoEvaluate(evaluationSubmitReqDTO);
         //订单已评价
         ordersManagerService.evaluationOrder(orders.getId());
-//        orderStateMachine.changeStatus(orders.getUserId(), orders.getId().toString(), OrderStatusChangeEventEnum.EVALUATE);
     }
 
     /**
@@ -245,23 +239,4 @@ public class OrdersHandler {
         }
     }
 
-    /**
-     * 模拟交易完成记录
-     */
-//    @XxlJob(value = "simulateFinished")
-//    public void simulateFinished(String... params) {
-//        log.info("模拟订单完成任务开始执行，参数：{}", params);
-//        if (params == null || params.length <= 0) {
-//            simulateService.simulateFinished();
-//        } else {
-//            for (int count = 0; count < NumberUtils.parseInt(params[0]); count++) {
-//                try {
-//                    simulateService.simulateFinished();
-//                } catch (Exception e) {
-//                    log.error("模拟交易失败，e:", e);
-//                }
-//            }
-//        }
-//        log.info("模拟订单完成任务结束");
-//    }
 }

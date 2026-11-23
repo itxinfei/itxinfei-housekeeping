@@ -616,23 +616,6 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
         orderStateMachine.saveSnapshot(orderSnapshotDTO.getUserId(), orderSnapshotDTO.getId().toString(), OrderStatusEnum.FINISHED, orderSnapshotDTO);
 
 
-//        //更新订单评价状态为已评价
-//        lambdaUpdate()
-//                .set(Orders::getEvaluationStatus,1)
-//                .set(Orders::getEvaluationTime,LocalDateTime.now())
-//                .eq(Orders::getId,ordersId)
-//                .update();
-//
-//        //构建订单快照
-////        OrderSnapshotDTO orderSnapshotDTO = OrderSnapshotDTO.builder()
-////                .evaluationTime(LocalDateTime.now())
-////                .build();
-//
-//        //订单状态变更
-////        orderStateMachine.changeStatus(orders.getUserId(), orders.getId().toString(), OrderStatusChangeEventEnum.EVALUATE, orderSnapshotDTO);
-//
-
-
     }
 
     /**
