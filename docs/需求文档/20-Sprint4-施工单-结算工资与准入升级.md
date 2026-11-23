@@ -159,7 +159,7 @@ commission.settle.minAmount=1.00    # 低于此金额不生成结算单，累积
 ### 4.2 佣金基数（**必须定死，否则机构天天来吵**）
 
 ```
-gross = 折后小计 = 折后服务费 + 折后上门费 + 加急费 + 材料费
+gross = 原价小计 = 服务费原价 + 上门费原价 + 加急费 + 材料费   // 与 21 FZ-08 一致：佣金按原价
 commission = gross × commission_rate
 ```
 
