@@ -111,8 +111,8 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
     @Override
     public List<CouponInfoResDTO> queryForList(Long lastId, Long userId, Integer status) {
 
-        // 1.校验
-        if (status > 3 || status < 1) {
+        // 1.校验：状态 1 未使用 / 2 已使用 / 3 已失效 / 4 已作废
+        if (status == null || status > CouponStatusEnum.VOIDED.getStatus() || status < CouponStatusEnum.NO_USE.getStatus()) {
             throw new BadRequestException("请求状态不存在");
         }
         // 2.查询准备
@@ -163,11 +163,37 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
 
     @Override
     public void processExpireCoupon() {
-        lambdaUpdate()
-                .set(Coupon::getStatus, CouponStatusEnum.INVALID.getStatus())
-                .eq(Coupon::getStatus, CouponStatusEnum.NO_USE.getStatus())
-                .le(Coupon::getValidityTime, DateUtils.now())
-                .update();
+        // 分批更新，避免一次性全表 update 锁大表（GAP-MK-008）；每批 ≤1000 条，循环到无过期券为止
+        int batchSize = 1000;
+        LocalDateTime now = DateUtils.now();
+        int total = 0;
+        while (true) {
+            // 只取待过期券 id，按 id 升序分批，避免大结果集
+            LambdaQueryWrapper<Coupon> wrapper = new LambdaQueryWrapper<Coupon>()
+                    .select(Coupon::getId)
+                    .eq(Coupon::getStatus, CouponStatusEnum.NO_USE.getStatus())
+                    .le(Coupon::getValidityTime, now)
+                    .orderByAsc(Coupon::getId)
+                    .last(" limit " + batchSize);
+            List<Coupon> expired = baseMapper.selectList(wrapper);
+            if (CollUtils.isEmpty(expired)) {
+                break;
+            }
+            List<Long> ids = expired.stream().map(Coupon::getId).collect(Collectors.toList());
+            boolean updated = lambdaUpdate()
+                    .set(Coupon::getStatus, CouponStatusEnum.INVALID.getStatus())
+                    .eq(Coupon::getStatus, CouponStatusEnum.NO_USE.getStatus())
+                    .in(Coupon::getId, ids)
+                    .update();
+            if (updated) {
+                total += ids.size();
+            }
+            // 本批不足 batchSize，说明已无更多过期券
+            if (ids.size() < batchSize) {
+                break;
+            }
+        }
+        log.info("[券过期清理] 本次处理过期券 {} 张", total);
     }
 
     @Override

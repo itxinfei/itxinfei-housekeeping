@@ -85,10 +85,9 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
         ActivityInfoResDTO activityInfoResDTO = BeanUtils.toBean(activity, ActivityInfoResDTO.class);
         // 设置状态
 //        activityInfoResDTO.setStatus(getStatus(activity.getDistributeStartTime(), activity.getDistributeEndTime(), activity.getStatus()));
-        // 3.领取数量
-//        Integer receiveNum = couponService.countReceiveNumByActivityId(activity.getId());
-        Integer receiveNum = activity.getTotalNum()-activity.getStockNum();
-        activityInfoResDTO.setReceiveNum(receiveNum);
+        // 3.领取数量：按 coupon 表实际落库计数，不限量活动（totalNum=0）不再恒为 0（GAP-MK-007）
+        Integer receiveNum = couponService.countReceiveNumByActivityId(activity.getId());
+        activityInfoResDTO.setReceiveNum(NumberUtils.null2Zero(receiveNum));
         // 4.核销量
         Integer writeOffNum = couponWriteOffService.countByActivityId(id);
         activityInfoResDTO.setWriteOffNum(NumberUtils.null2Zero(writeOffNum));
