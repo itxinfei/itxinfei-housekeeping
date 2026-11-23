@@ -203,5 +203,62 @@ CREATE TABLE `undo_log` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC COMMENT='AT transaction mode undo table';
 
 -- ----------------------------
+-- Table structure for settlement（结算单，Sprint4 S4-A1 / GAP-SET-001）
+-- ----------------------------
+DROP TABLE IF EXISTS `settlement`;
+CREATE TABLE `settlement` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `settlement_no` varchar(32) NOT NULL COMMENT '结算单号：JS{主体类型}{主体id后6位}{周期开始yyyyMMdd}',
+  `subject_id` bigint NOT NULL COMMENT '结算主体id（服务者或机构id）',
+  `subject_type` tinyint NOT NULL COMMENT '主体类型：2 个体 / 3 机构',
+  `city_code` varchar(32) NOT NULL COMMENT '城市编码',
+  `period_start` date NOT NULL COMMENT '周期开始日期',
+  `period_end` date NOT NULL COMMENT '周期结束日期',
+  `order_count` int NOT NULL DEFAULT 0 COMMENT '计入结算的订单数',
+  `gross_amount` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '折后小计合计（佣金基数，按原价构成）',
+  `commission_amount` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '佣金合计',
+  `refund_amount` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '本期扣回的退款（正数表示扣）',
+  `penalty_amount` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '违规罚金',
+  `adjust_amount` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '人工调整（需原因，可为负）',
+  `net_amount` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '应结金额',
+  `platform_subsidy` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '平台承担的优惠额（券+权益+免上门费中平台承担部分）',
+  `coupon_share` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '本单机构承担的券分摊额合计',
+  `carry_forward` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '结转下期的负项（负值）',
+  `status` tinyint NOT NULL DEFAULT 1 COMMENT '状态：1 待生成 2 待确认 3 已确认 4 已打款 5 已归档 6 有异议',
+  `confirm_at` datetime DEFAULT NULL COMMENT '确认时间',
+  `confirm_by` varchar(64) DEFAULT NULL COMMENT '确认人',
+  `pay_at` datetime DEFAULT NULL COMMENT '打款时间',
+  `pay_voucher` varchar(128) DEFAULT NULL COMMENT '线下付款凭证号',
+  `pay_operator` varchar(64) DEFAULT NULL COMMENT '打款操作人',
+  `dispute_reason` varchar(512) DEFAULT NULL COMMENT '异议原因',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_subject_period` (`subject_id`,`subject_type`,`period_start`,`period_end`) USING BTREE,
+  KEY `idx_status` (`status`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='结算单';
+
+-- ----------------------------
+-- Table structure for settlement_item（结算单明细，对账唯一依据）
+-- ----------------------------
+DROP TABLE IF EXISTS `settlement_item`;
+CREATE TABLE `settlement_item` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `settlement_id` bigint NOT NULL COMMENT '所属结算单id',
+  `order_id` bigint NOT NULL COMMENT '业务订单id',
+  `serve_id` bigint DEFAULT NULL COMMENT '服务单id',
+  `item_type` tinyint NOT NULL COMMENT '明细类型：1 订单收入 2 退款扣回 3 罚金 4 人工调整 5 平台补贴 6 券分摊',
+  `gross` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '原价小计（佣金基数）',
+  `commission_rate` decimal(6,4) NOT NULL DEFAULT 0.0000 COMMENT '佣金率（小数，4 位）',
+  `commission` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '佣金',
+  `net` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '本明细净额',
+  `remark` varchar(255) DEFAULT NULL COMMENT '备注',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_settlement` (`settlement_id`) USING BTREE,
+  KEY `idx_order` (`order_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='结算单明细';
+
+-- ----------------------------
 -- Records of undo_log
 -- ----------------------------
