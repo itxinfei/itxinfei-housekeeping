@@ -1,4 +1,4 @@
-package com.xinfei.orders.manager.config;
+package com.xinfei.orders.base.config;
 
 import com.xinfei.api.foundations.SysConfigApi;
 import jakarta.annotation.Resource;
@@ -6,13 +6,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 /**
- * 参数中心读取辅助（GAP-CFG-001）：业务代码统一经此读配置，未命中/异常走显式兜底值，禁止静默用 0。
+ * 参数中心读取辅助（GAP-CFG-001）：orders 各子服务（manager/seize/dispatch/history）共享。
+ * 业务代码统一经此读配置，未命中/异常走显式兜底值，禁止静默用 0。
  *
  * @author itxinfei
  */
 @Slf4j
 @Component
-public class OrdersConfigReader {
+public class OrdersBaseConfigReader {
 
     @Resource
     private SysConfigApi sysConfigApi;

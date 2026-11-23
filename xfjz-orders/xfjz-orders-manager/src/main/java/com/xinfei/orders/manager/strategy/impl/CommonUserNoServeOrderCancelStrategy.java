@@ -11,7 +11,7 @@ import com.xinfei.orders.base.enums.OrderStatusEnum;
 import com.xinfei.orders.base.model.domain.OrdersCanceled;
 import com.xinfei.orders.base.model.domain.OrdersRefund;
 import com.xinfei.orders.base.model.dto.OrderSnapshotDTO;
-import com.xinfei.orders.manager.config.OrdersConfigReader;
+import com.xinfei.orders.base.config.OrdersBaseConfigReader;
 import com.xinfei.orders.manager.handler.OrdersHandler;
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 import com.xinfei.orders.manager.service.IOrdersCanceledService;
@@ -47,7 +47,7 @@ public class CommonUserNoServeOrderCancelStrategy implements OrderCancelStrategy
     @Resource
     private ISeizeDispatchService seizeDispatchService;
     @Resource
-    private OrdersConfigReader configReader;
+    private OrdersBaseConfigReader configReader;
     /**
      * 订单取消
      *

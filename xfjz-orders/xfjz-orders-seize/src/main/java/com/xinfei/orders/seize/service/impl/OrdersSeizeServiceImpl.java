@@ -45,10 +45,12 @@ import com.xinfei.orders.seize.service.IOrdersDispatchService;
 import com.xinfei.orders.seize.service.IOrdersSeizeService;
 import com.xinfei.orders.seize.service.IOrdersServeService;
 import com.xinfei.orders.seize.service.IServeProviderSyncService;
-import com.xinfei.redis.annotations.Lock;
+import com.xinfei.orders.base.config.OrdersBaseConfigReader;
 import com.xinfei.redis.helper.CacheHelper;
 import com.xinfei.redis.utils.RedisSyncQueueUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.redisson.api.RLock;
+import org.redisson.api.RedissonClient;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
@@ -62,6 +64,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static com.xinfei.orders.base.constants.ErrorInfo.Msg.*;
@@ -130,6 +133,18 @@ public class OrdersSeizeServiceImpl extends ServiceImpl<OrdersSeizeMapper, Order
 
     @Resource
     private OrdersDispatchMapper ordersDispatchMapper;
+
+    @Resource
+    private RedissonClient redissonClient;
+
+    @Resource
+    private OrdersBaseConfigReader configReader;
+
+    /**
+     * 抢单锁定时长配置键（GAP-CFG-001），默认 300 秒，区间 30–600 秒。
+     */
+    private static final String SEIZE_LOCK_SECONDS_KEY = "seize.lockSeconds";
+    private static final int SEIZE_LOCK_SECONDS_FALLBACK = 300;
 
     @Override
     public List<OrdersSeize> queryTimeoutSeizeOrders(String cityCode, Integer timeoutInterval) {
@@ -314,8 +329,35 @@ public class OrdersSeizeServiceImpl extends ServiceImpl<OrdersSeizeMapper, Order
     }
 
     @Override
-    @Lock(formatter = RedisConstants.RedisFormatter.SEIZE, time = 300)
     public void seize(Long id, Long serveProviderId, Integer serveProviderType, Boolean isMatchine) {
+        // 抢单锁定时长走参数中心 seize.lockSeconds（GAP-CFG-001），未命中/异常兜底 300 秒
+        int lockSeconds = configReader.getInt(SEIZE_LOCK_SECONDS_KEY, null, SEIZE_LOCK_SECONDS_FALLBACK);
+        String lockKey = RedisConstants.RedisFormatter.SEIZE_PREFIX + serveProviderId;
+        RLock rLock = redissonClient.getLock(lockKey);
+        // 不阻塞：抢不到说明同一服务者正在抢单，直接返回"操作频繁"（与原 @Lock block=false 一致）
+        boolean success;
+        try {
+            success = rLock.tryLock(0, lockSeconds, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new CommonException(ErrorInfo.Code.SEIZE_ORDERS_FAILD, ErrorInfo.Msg.REQUEST_OPERATE_FREQUENTLY);
+        }
+        if (!success) {
+            throw new CommonException(ErrorInfo.Code.SEIZE_ORDERS_FAILD, ErrorInfo.Msg.REQUEST_OPERATE_FREQUENTLY);
+        }
+        try {
+            doSeize(id, serveProviderId, serveProviderType, isMatchine);
+        } finally {
+            if (rLock.isHeldByCurrentThread()) {
+                rLock.unlock();
+            }
+        }
+    }
+
+    /**
+     * 抢单核心逻辑（持锁执行，锁时长由 {@link #seize} 统一控制）
+     */
+    private void doSeize(Long id, Long serveProviderId, Integer serveProviderType, Boolean isMatchine) {
 
         // 1.抢单校验
         // 1.1.校验是否可以查询（认证通过，开启抢单）
