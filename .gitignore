@@ -59,3 +59,6 @@ unpackage/
 *- 副本.*
 *.bak
 *.tmp
+
+### IDE / 工具私有配置 ###
+project.private.config.json

@@ -96,6 +96,31 @@
 - 状态机驱动订单流转
 - Knife4j 接口文档
 
+### 2、前端工程
+
+后端跑起来之后，前端两套工程都在仓库根目录。
+
+| 工程 | 面向 | 技术栈 | 本地端口 |
+|---|---|---|---|
+| `xfjz-admin-vue3` | 机构端 / 平台后台 | Vue 3 + TypeScript + TDesign + Vite + Pinia | 5173（Vite 默认） |
+| `xfjz-app-uniapp` | 家庭用户（H5 / 小程序 / App） | uni-app（Vue 3）+ Vite + uni-ui | 8080 |
+
+两套前端统一走 `/api` 前缀，由 Vite 代理到网关 `http://localhost:11500`，换后端地址只改代理一处：
+
+- `xfjz-admin-vue3/src/config/proxy.ts` 和 `vite.config.ts`
+- `xfjz-app-uniapp/vite.config.js`
+
+```bash
+cd xfjz-admin-vue3 && npm install && npm run dev
+```
+
+机构端 `npm run dev` 默认是 mock 模式，要连真实后端用 `npm run dev:pro`。用户端建议用 HBuilderX 导入后运行到 H5 或微信小程序。
+
+两个容易踩的点：
+
+- 机构端是 TypeScript 工程，`npm run build` 会先跑 `vue-tsc --noEmit`，类型不过就不出包。
+- 用户端 H5 浏览器定位不可靠，`utils/h5Data.js` 里有兜底坐标，拿不到定位也不会白屏。
+
 ## 六、快速开始
 
 环境：JDK 11+、Maven 3.6+、MySQL、Redis、Nacos、RabbitMQ、Elasticsearch、Canal、XXL-JOB。中间件不少，全起一遍对机器有要求。
