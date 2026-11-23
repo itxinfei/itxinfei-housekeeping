@@ -204,6 +204,12 @@ public class EvaluationServiceImpl implements EvaluationService {
 
         saveEvaluation(evaluationSubmitDTO, serveProviderTargetTypeId(), currentUserInfo);
 
+        // S4-B4：差评（scoreLevel=1）转人工复核，复核不过延长新手期单数；抽检驳回走运营复核后另行调用
+        double avgScore = calcAvgScore(evaluationSubmitReqDTO.getServeProviderScoreItems());
+        if (ObjectUtil.equal(1, calcScoreLevel(avgScore))) {
+            ordersServeApi.extendNewbieStage(serveProvider.getId(), serveProviderIdResDTO.getCityCode());
+        }
+
         //本地刷新师傅综合评分与好评率
         refreshServeProviderScore(serveProvider.getId());
     }

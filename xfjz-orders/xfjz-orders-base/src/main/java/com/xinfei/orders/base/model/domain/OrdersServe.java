@@ -174,5 +174,15 @@ public class OrdersServe implements Serializable {
      */
     private Long updateBy;
 
+    /**
+     * 是否新手单：1 是（前 N 单，100% 抽检），0 否（S4-B4）
+     */
+    private Integer isNewbieOrder;
+
+    /**
+     * 新手期延长单数（差评/抽检驳回转复核后延长，S4-B4）
+     */
+    private Integer newbieExtendCount;
+
 
 }

@@ -54,5 +54,15 @@ public class OperationOrdersServeController {
 
     }
 
+    @GetMapping("/newbieCheck")
+    @Operation(summary = "新手单抽检清单（S4-B4，前 N 单 100% 抽检）")
+    public PageResult<com.xinfei.orders.manager.model.dto.response.NewbieCheckResDTO> pageNewbieCheck(
+            @RequestParam(value = "pageNo", required = false) Long pageNo,
+            @RequestParam(value = "pageSize", required = false) Long pageSize,
+            @RequestParam(value = "serveProviderId", required = false) Long serveProviderId,
+            @RequestParam(value = "serveStatus", required = false) Integer serveStatus) {
+        return ordersServeManagerService.pageNewbieCheck(pageNo, pageSize, serveProviderId, serveStatus);
+    }
+
 }
 

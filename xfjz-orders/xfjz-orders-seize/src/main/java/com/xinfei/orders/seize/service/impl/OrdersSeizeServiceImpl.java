@@ -129,6 +129,9 @@ public class OrdersSeizeServiceImpl extends ServiceImpl<OrdersSeizeMapper, Order
     private OrderStateMachine orderStateMachine;
 
     @Resource
+    private INewbieCheckService newbieCheckService;
+
+    @Resource
     private RegionApi regionApi;
 
     @Resource
@@ -365,6 +368,12 @@ public class OrdersSeizeServiceImpl extends ServiceImpl<OrdersSeizeMapper, Order
         if (!detail.getCanPickUp() || detail.getSettingsStatus() != 1) {
             throw new CommonException(ErrorInfo.Code.SEIZE_ORDERS_FAILD, SEIZE_ORDERS_RECEIVE_CLOSED);
         }
+        // 1.1.1 准入能力位：材料驳回/过期停抢单（能力级，不改账号状态，S4-B2）；在途单不受影响
+        if (detail.getCanSeize() != null && !detail.getCanSeize()) {
+            String reason = ObjectUtils.isNotNull(detail.getBlockReason()) && StringUtils.isNotEmpty(detail.getBlockReason())
+                    ? detail.getBlockReason() : SEIZE_ORDERS_ACCESS_BLOCKED;
+            throw new CommonException(ErrorInfo.Code.SEIZE_ORDERS_FAILD, reason);
+        }
         // 1.2.校验抢单是否存在
         OrdersSeize ordersSeize = ordersSeizeService.getById(id);
         // 校验订单是否还存在，如果订单为空或id不存在，则认为订单已经不在
@@ -454,6 +463,8 @@ public class OrdersSeizeServiceImpl extends ServiceImpl<OrdersSeizeMapper, Order
         ordersServe.setServeStatus(serveStatus);
         ordersServe.setServeProviderId(serveProviderId);
         ordersServe.setServeProviderType(serveProviderType);
+        // S4-B4：前 N 单（含延长单数）标记新手单，100% 抽检证据链
+        newbieCheckService.markNewbieOrder(ordersServe, false);
         if(!ordersServeService.save(ordersServe)){
             return;
         }

@@ -54,4 +54,22 @@ public class CustomerConfigReader {
             return fallback;
         }
     }
+
+    /**
+     * 读取布尔配置
+     *
+     * @param key      配置键
+     * @param cityCode 城市码，可为空
+     * @param fallback 兜底值
+     * @return 配置值或兜底值
+     */
+    public boolean getBoolean(String key, String cityCode, boolean fallback) {
+        try {
+            String value = sysConfigApi.get(key, cityCode);
+            return value == null ? fallback : Boolean.parseBoolean(value.trim());
+        } catch (Exception e) {
+            log.warn("读取配置失败，使用兜底值：key={}, fallback={}", key, fallback, e);
+            return fallback;
+        }
+    }
 }

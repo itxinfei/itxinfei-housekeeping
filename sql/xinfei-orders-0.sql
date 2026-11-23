@@ -704,6 +704,8 @@ CREATE TABLE `orders_serve` (
   `sort_by` bigint DEFAULT NULL COMMENT '排序字段（serve_start_time（秒级时间戳）+订单id（后6位））',
   `display` int DEFAULT '1' COMMENT '服务端/机构端是否展示，1：展示，0：隐藏',
   `update_by` bigint DEFAULT NULL COMMENT '更新人',
+  `is_newbie_order` int NOT NULL DEFAULT 0 COMMENT '是否新手单：1是（前N单100%抽检），0否（S4-B4）',
+  `newbie_extend_count` int NOT NULL DEFAULT 0 COMMENT '新手期延长单数（差评/抽检驳回转复核后延长，S4-B4）'
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='服务单表';
 
@@ -744,6 +746,8 @@ CREATE TABLE `orders_serve_0` (
   `sort_by` bigint DEFAULT NULL COMMENT '排序字段（serve_start_time（秒级时间戳）+订单id（后6位））',
   `display` int DEFAULT '1' COMMENT '服务端/机构端是否展示，1：展示，0：隐藏',
   `update_by` bigint DEFAULT NULL COMMENT '更新人',
+  `is_newbie_order` int NOT NULL DEFAULT 0 COMMENT '是否新手单：1是（前N单100%抽检），0否（S4-B4）',
+  `newbie_extend_count` int NOT NULL DEFAULT 0 COMMENT '新手期延长单数（差评/抽检驳回转复核后延长，S4-B4）'
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='服务任务';
 
@@ -796,6 +800,8 @@ CREATE TABLE `orders_serve_1` (
   `sort_by` bigint DEFAULT NULL COMMENT '排序字段（serve_start_time（秒级时间戳）+订单id（后6位））',
   `display` int DEFAULT '1' COMMENT '服务端/机构端是否展示，1：展示，0：隐藏',
   `update_by` bigint DEFAULT NULL COMMENT '更新人',
+  `is_newbie_order` int NOT NULL DEFAULT 0 COMMENT '是否新手单：1是（前N单100%抽检），0否（S4-B4）',
+  `newbie_extend_count` int NOT NULL DEFAULT 0 COMMENT '新手期延长单数（差评/抽检驳回转复核后延长，S4-B4）'
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='服务任务';
 
@@ -836,6 +842,8 @@ CREATE TABLE `orders_serve_2` (
   `sort_by` bigint DEFAULT NULL COMMENT '排序字段（serve_start_time（秒级时间戳）+订单id（后6位））',
   `display` int DEFAULT '1' COMMENT '服务端/机构端是否展示，1：展示，0：隐藏',
   `update_by` bigint DEFAULT NULL COMMENT '更新人',
+  `is_newbie_order` int NOT NULL DEFAULT 0 COMMENT '是否新手单：1是（前N单100%抽检），0否（S4-B4）',
+  `newbie_extend_count` int NOT NULL DEFAULT 0 COMMENT '新手期延长单数（差评/抽检驳回转复核后延长，S4-B4）'
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='服务任务';
 

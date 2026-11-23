@@ -161,6 +161,18 @@ public class ServeProviderResDTO {
 
     private Boolean canPickUp;
 
+    /**
+     * 准入能力位：false 不可抢单（材料过期/驳回/复审），true 可抢单（S4-B2，能力级，不改账号状态）
+     */
+    @Schema(description = "准入能力位：是否可抢单（材料过期/驳回时为 false）")
+    private Boolean canSeize;
+
+    /**
+     * 停抢单原因（材料过期/驳回/复审等，能力级）
+     */
+    @Schema(description = "停抢单原因")
+    private String blockReason;
+
 
 
     /**

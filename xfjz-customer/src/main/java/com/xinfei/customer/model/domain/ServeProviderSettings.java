@@ -66,6 +66,16 @@ public class ServeProviderSettings implements Serializable {
      */
     private Integer canPickUp;
 
+    /**
+     * 准入能力位：0 不可抢单（材料过期/驳回/复审），1 可抢单（S4-B2，能力级，不改账号状态）
+     */
+    private Integer canSeize;
+
+    /**
+     * 停抢单原因（材料过期/驳回/复审等，能力级）
+     */
+    private String blockReason;
+
     private LocalDateTime createTime;
 
     private LocalDateTime updateTime;
