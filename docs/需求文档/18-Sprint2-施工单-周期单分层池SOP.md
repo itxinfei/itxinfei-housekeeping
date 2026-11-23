@@ -261,6 +261,8 @@ if (missing.notEmpty()) fail("必做步骤未完成：" + missing.map(title).joi
   **定死**：父单 `status` 固定为 `100`（派单中）在语义上不符；改用 **`orders.status = 0` 且 `pay_status = 0`，并在 `biz_type=2` 上约定"父单状态不参与流转"**。父单只在 `order_cycle_plan` 与 C 端展示中使用。
   
   > 若团队不接受"状态不流转"的表，可改为不落 orders，只用 `order_cycle_plan` 作合约表，子单 `parent_order_id` 指向 `plan.id`。**二选一，必须全项目统一**。本文档按"落 orders、状态不流转"写。
+  >
+  > 收敛：见 `22-矛盾对照表.md` #D5。`06 §七` 的 `cancelOverTimePayOrder` 已加 `biz_type != 2` 豁免，父单不会被超时任务误置 600；子单关闭用 `close_no_pay`（本单内部动作，不入 `06` 状态机事件集）。
 - 建首期子单：`biz_type=3`、`parent_order_id=父单id`、`cycle_index=1`、`status=0`、`pay_status=0`，价格快照完整继承。
 - 写 `order_cycle_plan`：`generated_periods=1`、`next_generate_time = 首期时间 + 频次天数 - aheadGenerateHours`。
 
