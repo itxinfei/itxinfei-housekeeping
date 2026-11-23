@@ -166,6 +166,18 @@ public class ServeController {
 
     }
 
+    @PutMapping("/toDraft/{id}")
+
+    @Operation(summary = "区域服务撤回草稿（下架态改回草稿）")
+
+    @Parameters({@Parameter(name = "id", description = "服务id", required = true)})
+
+    public void toDraft(@PathVariable("id") Long id) {
+
+        serveService.toDraft(id);
+
+    }
+
 
 
     @DeleteMapping("/{id}")

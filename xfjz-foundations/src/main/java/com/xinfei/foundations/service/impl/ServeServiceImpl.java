@@ -352,6 +352,36 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
     }
 
     /**
+     * 撤回草稿（GAP-FD-006）：下架态改回草稿；清理同步表与缓存，ES 文档随 Canal 删除。
+     * 上架态不可直接撤回，需先下架。
+     *
+     * @param id 服务id
+     * @return 服务
+     */
+    @Override
+    @Transactional
+    @CacheEvict(value = RedisConstants.CacheName.SERVE, key = "#id", beforeInvocation = true)
+    public Serve toDraft(Long id) {
+        Serve serve = baseMapper.selectById(id);
+        if (ObjectUtil.isNull(serve)) {
+            throw new ForbiddenOperationException("区域服务不存在");
+        }
+        Integer saleStatus = serve.getSaleStatus();
+        //仅下架状态方可撤回草稿；上架态需先下架
+        if (!(saleStatus == FoundationStatusEnum.DISABLE.getStatus())) {
+            throw new ForbiddenOperationException("仅下架状态方可撤回草稿，上架请先下架");
+        }
+        //更新为草稿状态
+        LambdaUpdateWrapper<Serve> updateWrapper = Wrappers.<Serve>lambdaUpdate()
+                .eq(Serve::getId, id)
+                .set(Serve::getSaleStatus, FoundationStatusEnum.INIT.getStatus());
+        update(updateWrapper);
+        //清理同步表（ES 随后删除文档）
+        serveSyncMapper.deleteById(id);
+        return baseMapper.selectById(id);
+    }
+
+    /**
      * 新增服务同步数据
      *
      * @param serveId 服务id

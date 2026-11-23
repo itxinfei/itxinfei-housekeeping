@@ -135,6 +135,15 @@ public interface IServeService extends IService<Serve> {
     Serve offSale(Long id);
 
     /**
+     * 撤回草稿（GAP-FD-006）：下架态服务改回草稿，清理同步表与缓存，ES 文档随 Canal 删除。
+     * 上架态不可直接撤回，需先下架。
+     *
+     * @param id 服务id
+     * @return 服务
+     */
+    Serve toDraft(Long id);
+
+    /**
      * 根据id查询详情
      *
      * @param id 服务id
