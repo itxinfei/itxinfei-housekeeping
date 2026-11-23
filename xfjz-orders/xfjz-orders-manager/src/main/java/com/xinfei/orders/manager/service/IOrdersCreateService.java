@@ -89,6 +89,13 @@ public interface IOrdersCreateService extends IService<Orders> {
     void paySuccess(TradeStatusMsg tradeStatusMsg);
 
     /**
+     * 支付取消/失败：待支付订单按取消处理（GAP-PAY-005 回调取消分支）
+     *
+     * @param tradeStatusMsg 交易状态消息
+     */
+    void payCancel(TradeStatusMsg tradeStatusMsg);
+
+    /**
      * 订单支付
      *
      * @param id              订单id

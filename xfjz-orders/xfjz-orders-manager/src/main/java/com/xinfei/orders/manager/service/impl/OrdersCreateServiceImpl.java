@@ -357,6 +357,30 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         ordersDiversionService.diversion(orders);
     }
 
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void payCancel(TradeStatusMsg tradeStatusMsg) {
+        Orders orders = baseMapper.selectById(tradeStatusMsg.getProductOrderNo());
+        if (orders == null) {
+            log.warn("支付取消通知订单不存在：productOrderNo={}", tradeStatusMsg.getProductOrderNo());
+            return;
+        }
+        // 仅待支付订单可按取消处理；已进入履约链路的订单不走本分支
+        if (!ObjectUtil.equal(OrderStatusEnum.NO_PAY.getStatus(), orders.getOrdersStatus())) {
+            log.info("订单 {} 非待支付状态（{}），忽略支付取消通知", orders.getId(), orders.getOrdersStatus());
+            return;
+        }
+        OrderSnapshotDTO orderSnapshotDTO = OrderSnapshotDTO.builder()
+                .tradingOrderNo(tradeStatusMsg.getTradingOrderNo())
+                .tradingChannel(tradeStatusMsg.getTradingChannel())
+                .thirdOrderId(tradeStatusMsg.getTransactionId())
+                .payStatus(OrderPayStatusEnum.NO_PAY.getStatus())
+                .build();
+        orderStateMachine.changeStatus(orders.getUserId(), String.valueOf(orders.getId()),
+                OrderStatusChangeEventEnum.CANCEL, orderSnapshotDTO);
+        log.info("订单 {} 支付取消/失败，已置为已取消，交易状态={}", orders.getId(), tradeStatusMsg.getStatusCode());
+    }
+
     /**
      * 支付成功时把区域调度参数与价格快照进 biz_snapshot（stateMachineName=orders_region_config）
      */
