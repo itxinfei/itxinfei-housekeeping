@@ -125,15 +125,16 @@ public class NotifyServiceImpl implements NotifyService {
                 trading.setResultJson(resultJson);
                 this.tradingService.saveOrUpdate(trading);
 
-                // 发消息通知其他系统
+                // 发消息通知其他系统（GAP-PAY-005：状态码取交易单实际状态，不再硬编码已付款；
+                // 取消/失败/成功等状态如实透传，由订单侧按状态分流处理）
                 TradeStatusMsg tradeStatusMsg = TradeStatusMsg.builder()
                         .tradingOrderNo(trading.getTradingOrderNo())
                         .productOrderNo(trading.getProductOrderNo())
                         .productAppId(trading.getProductAppId())
                         .transactionId(trading.getTransactionId())
                         .tradingChannel(trading.getTradingChannel())
-                        .statusCode(TradingStateEnum.YJS.getCode())
-                        .statusName(TradingStateEnum.YJS.name())
+                        .statusCode(trading.getTradingState().getCode())
+                        .statusName(trading.getTradingState().name())
                         .info(trading.getMemo())//备注信息
                         .build();
 

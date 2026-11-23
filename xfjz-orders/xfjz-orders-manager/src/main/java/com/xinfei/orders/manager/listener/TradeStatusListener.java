@@ -49,13 +49,23 @@ public class TradeStatusListener {
         List<TradeStatusMsg> tradeStatusMsgList = JSONUtil.toBean(msg, new TypeReference<List<TradeStatusMsg>>() {
         }, false);
 
-        // 只处理家政服务的订单且是支付成功的
-        List<TradeStatusMsg> msgList = tradeStatusMsgList.stream().filter(v -> v.getStatusCode().equals(TradingStateEnum.YJS.getCode()) && PRODUCT_APP_ID.equals(v.getProductAppId())).collect(Collectors.toList());
-        if (CollUtil.isEmpty(msgList)) {
+        // 只处理家政服务的订单；按交易状态分流：已付款走支付成功，取消订单/付款失败走取消分支
+        List<TradeStatusMsg> validMsgList = tradeStatusMsgList.stream()
+                .filter(v -> PRODUCT_APP_ID.equals(v.getProductAppId()))
+                .collect(Collectors.toList());
+        if (CollUtil.isEmpty(validMsgList)) {
             return;
         }
 
-        //修改订单状态
-        msgList.forEach(m -> ordersCreateService.paySuccess(m));
+        validMsgList.forEach(m -> {
+            if (TradingStateEnum.YJS.getCode().equals(m.getStatusCode())) {
+                ordersCreateService.paySuccess(m);
+            } else if (TradingStateEnum.QXDD.getCode().equals(m.getStatusCode())
+                    || TradingStateEnum.FKSB.getCode().equals(m.getStatusCode())) {
+                ordersCreateService.payCancel(m);
+            } else {
+                log.info("交易状态 {} 暂不处理，订单号={}", m.getStatusCode(), m.getProductOrderNo());
+            }
+        });
     }
 }

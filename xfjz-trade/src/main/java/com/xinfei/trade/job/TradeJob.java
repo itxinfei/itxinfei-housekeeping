@@ -8,10 +8,13 @@ import com.xinfei.common.constants.MqConstants;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.common.model.msg.TradeStatusMsg;
 import com.xinfei.rabbitmq.client.RabbitClient;
+import com.xinfei.trade.enums.RefundStatusEnum;
 import com.xinfei.trade.enums.TradingStateEnum;
 import com.xinfei.trade.handler.BasicPayHandler;
 import com.xinfei.trade.handler.HandlerFactory;
+import com.xinfei.trade.model.domain.RefundRecord;
 import com.xinfei.trade.model.domain.Trading;
+import com.xinfei.trade.model.dto.RefundRecordDTO;
 import com.xinfei.trade.model.dto.TradingDTO;
 import com.xinfei.trade.service.BasicPayService;
 import com.xinfei.trade.service.RefundRecordService;
@@ -113,51 +116,54 @@ public class TradeJob {
     }
 
     /**
-     * 分片广播方式查询退款状态
+     * 分片广播方式查询退款状态（GAP-PAY-003：退款重试/状态同步任务）
+     * 扫描退款中的记录，主动向支付渠道查询最新退款结果并回写；终态（成功/失败）通知订单侧。
      */
-//    @XxlJob("refundJob")
-//    public void refundJob() {
-//        // 分片参数
-//        int shardIndex = NumberUtil.max(XxlJobHelper.getShardIndex(), 0);
-//        int shardTotal = NumberUtil.max(XxlJobHelper.getShardTotal(), 1);
-//
-//        List<RefundRecordEntity> list = this.refundRecordService.findListByRefundStatus(RefundStatusEnum.SENDING, refundCount);
-//        if (CollUtil.isEmpty(list)) {
-//            XxlJobHelper.log("查询到退款单列表为空！shardIndex = {}, shardTotal = {}", shardIndex, shardTotal);
-//            return;
-//        }
-//
-//        //定义消息通知列表，只要是状态不为【退款中】就需要通知其他系统
-//        List<TradeStatusMsg> tradeMsgList = new ArrayList<>();
-//
-//        for (RefundRecordEntity refundRecord : list) {
-//            if (refundRecord.getRefundNo() % shardTotal != shardIndex) {
-//                continue;
-//            }
-//            try {
-//                //查询退款单
-//                RefundRecordDTO refundRecordDTO = this.basicPayService.queryRefundTrading(refundRecord.getRefundNo());
-//                if (RefundStatusEnum.SENDING != refundRecordDTO.getRefundStatus()) {
-//                    TradeStatusMsg tradeStatusMsg = TradeStatusMsg.builder()
-//                            .tradingOrderNo(refundRecord.getTradingOrderNo())
-//                            .productOrderNo(refundRecord.getProductOrderNo())
-//                            .refundNo(refundRecord.getRefundNo())
-//                            .statusCode(refundRecord.getRefundStatus().getCode())
-//                            .statusName(refundRecord.getRefundStatus().name())
-//                            .build();
-//                    tradeMsgList.add(tradeStatusMsg);
-//                }
-//            } catch (Exception e) {
-//                XxlJobHelper.log("查询退款单出错！shardIndex = {}, shardTotal = {}, refundRecord = {}", shardIndex, shardTotal, refundRecord, e);
-//            }
-//        }
-//
-//        if (CollUtil.isEmpty(tradeMsgList)) {
-//            return;
-//        }
-//
-//        //发送消息通知其他系统
-//        String msg = JSONUtil.toJsonStr(tradeMsgList);
-//        this.mqFeign.sendMsg(Constants.MQ.Exchanges.TRADE, Constants.MQ.RoutingKeys.REFUND_UPDATE_STATUS, msg);
-//    }
+    @XxlJob("refundJob")
+    public void refundJob() {
+        // 分片参数
+        int shardIndex = NumberUtil.max(XxlJobHelper.getShardIndex(), 0);
+        int shardTotal = NumberUtil.max(XxlJobHelper.getShardTotal(), 1);
+
+        List<RefundRecord> list = this.refundRecordService.findListByRefundStatus(RefundStatusEnum.SENDING, refundCount);
+        if (CollUtil.isEmpty(list)) {
+            XxlJobHelper.log("查询到退款单列表为空！shardIndex = {}, shardTotal = {}", shardIndex, shardTotal);
+            return;
+        }
+
+        // 定义消息通知列表，只要是状态不为【退款中】就需要通知其他系统
+        List<TradeStatusMsg> tradeMsgList = new ArrayList<>();
+
+        for (RefundRecord refundRecord : list) {
+            if (refundRecord.getRefundNo() % shardTotal != shardIndex) {
+                continue;
+            }
+            try {
+                // 查询退款单最新状态并回写
+                RefundRecordDTO refundRecordDTO = this.basicPayService.queryRefundTrading(refundRecord.getRefundNo());
+                if (RefundStatusEnum.SENDING != refundRecordDTO.getRefundStatus()) {
+                    TradeStatusMsg tradeStatusMsg = TradeStatusMsg.builder()
+                            .tradingOrderNo(refundRecord.getTradingOrderNo())
+                            .productOrderNo(refundRecord.getProductOrderNo())
+                            .productAppId(refundRecord.getProductAppId())
+                            .refundNo(refundRecord.getRefundNo())
+                            .statusCode(refundRecordDTO.getRefundStatus().getCode())
+                            .statusName(refundRecordDTO.getRefundStatus().name())
+                            .info(refundRecordDTO.getRefundMsg())
+                            .build();
+                    tradeMsgList.add(tradeStatusMsg);
+                }
+            } catch (Exception e) {
+                XxlJobHelper.log("查询退款单出错！shardIndex = {}, shardTotal = {}, refundRecord = {}", shardIndex, shardTotal, refundRecord, e);
+            }
+        }
+
+        if (CollUtil.isEmpty(tradeMsgList)) {
+            return;
+        }
+
+        // 发送消息通知其他系统
+        String msg = JSONUtil.toJsonStr(tradeMsgList);
+        rabbitClient.sendMsg(MqConstants.Exchanges.TRADE, MqConstants.RoutingKeys.REFUND_UPDATE_STATUS, msg);
+    }
 }

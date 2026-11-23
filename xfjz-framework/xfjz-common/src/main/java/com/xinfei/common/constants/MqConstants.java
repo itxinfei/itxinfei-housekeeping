@@ -59,6 +59,11 @@ public interface MqConstants {
         String ORDERS_TRADE_UPDATE_STATUS = "xinfei.queue.orders.trade.update.Status";
 
         /**
+         * 订单微服务：更新退款状态
+         */
+        String ORDERS_REFUND_UPDATE_STATUS = "xinfei.queue.orders.refund.update.Status";
+
+        /**
          * 订单微服务：更新支付状态
          */
         String SCORE_STATISTICS = "xinfei.queue.customer.score.statistics";
@@ -73,6 +78,11 @@ public interface MqConstants {
          * 更新支付状态
          */
         String TRADE_UPDATE_STATUS = "UPDATE_STATUS";
+
+        /**
+         * 更新退款状态
+         */
+        String REFUND_UPDATE_STATUS = "REFUND_UPDATE_STATUS";
 
         /**
          * 分数统计
