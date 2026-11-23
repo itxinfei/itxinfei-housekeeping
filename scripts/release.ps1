@@ -158,7 +158,8 @@ if ($existing) {
         -ContentType 'application/json; charset=utf-8' -Body $bytes -TimeoutSec 30
 }
 
-Write-Ok "发行版：$($result.html_url)"
+$releaseUrl = if ($result.html_url) { $result.html_url } else { "https://gitee.com/$owner/$repo/releases/tag/$Tag" }
+Write-Ok "发行版：$releaseUrl"
 Write-Ok "标签 $($result.tag_name) / 目标 $($result.target_commitish)"
 
 # ---------- 8. 可选附件 ----------
@@ -177,4 +178,4 @@ foreach ($file in $Upload) {
 }
 
 Write-Step '完成'
-Write-Host "发行版页面：$($result.html_url)" -ForegroundColor Green
+Write-Host "发行版页面：$releaseUrl" -ForegroundColor Green
