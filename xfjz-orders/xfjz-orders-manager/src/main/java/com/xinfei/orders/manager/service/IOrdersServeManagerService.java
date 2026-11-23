@@ -2,6 +2,7 @@ package com.xinfei.orders.manager.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.xinfei.api.orders.dto.response.InstitutionStaffServeCountResDTO;
+import com.xinfei.api.orders.dto.response.PendingSettleServeResDTO;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.orders.base.model.domain.OrdersServe;
 import com.xinfei.orders.manager.model.dto.request.*;
@@ -175,4 +176,20 @@ public interface IOrdersServeManagerService extends IService<OrdersServe> {
      * @return 服务数量
      */
     InstitutionStaffServeCountResDTO countByInstitutionStaffId(Long institutionStaffId);
+
+    /**
+     * 扫描待结算服务单（S4-A3）：服务完成、完结时间早于售后期截止线、尚未结算
+     *
+     * @param saleDeadline 售后期截止线
+     * @param limit        单次上限
+     * @return 待结算服务单列表
+     */
+    List<PendingSettleServeResDTO> listPendingSettle(java.time.LocalDateTime saleDeadline, Integer limit);
+
+    /**
+     * 结算出单成功后批量回写服务单为已结算（S4-A3 闭环）。
+     *
+     * @param serveIds 服务单 id 列表
+     */
+    void markSettled(List<Long> serveIds);
 }

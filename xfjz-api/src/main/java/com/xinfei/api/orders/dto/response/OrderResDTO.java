@@ -70,6 +70,17 @@ public class OrderResDTO {
     private Long serveTypeId;
 
 
+    /**
+
+     * 城市编码
+
+     */
+
+    @Schema(description = "城市编码")
+
+    private String cityCode;
+
+
 
     /**
 
@@ -196,6 +207,17 @@ public class OrderResDTO {
     @Schema(description = "购买数量")
 
     private Integer purNum;
+
+
+    /**
+
+     * 原价小计（单价 × 数量，佣金基数）
+
+     */
+
+    @Schema(description = "原价小计（单价 × 数量）")
+
+    private BigDecimal totalAmount;
 
 
 

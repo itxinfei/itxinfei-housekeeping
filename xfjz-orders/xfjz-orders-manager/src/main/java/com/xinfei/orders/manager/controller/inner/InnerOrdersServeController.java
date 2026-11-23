@@ -8,6 +8,8 @@ import com.xinfei.api.orders.OrdersServeApi;
 
 import com.xinfei.api.orders.dto.response.InstitutionStaffServeCountResDTO;
 
+import com.xinfei.api.orders.dto.response.PendingSettleServeResDTO;
+
 import com.xinfei.api.orders.dto.response.ServeProviderIdResDTO;
 
 import com.xinfei.orders.base.model.domain.OrdersServe;
@@ -28,6 +30,7 @@ import org.springframework.web.bind.annotation.*;
 
 import jakarta.annotation.Resource;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import java.util.Map;
@@ -80,6 +83,21 @@ public class InnerOrdersServeController implements OrdersServeApi {
 
         return ordersServeManagerService.countByInstitutionStaffId(institutionStaffId);
 
+    }
+
+    @Override
+    @GetMapping("/pendingSettle")
+    @Operation(summary = "扫描待结算服务单（S4-A3）")
+    public List<PendingSettleServeResDTO> listPendingSettle(@RequestParam("saleDeadline") LocalDateTime saleDeadline,
+                                                            @RequestParam("limit") Integer limit) {
+        return ordersServeManagerService.listPendingSettle(saleDeadline, limit);
+    }
+
+    @Override
+    @PostMapping("/markSettled")
+    @Operation(summary = "批量回写服务单为已结算（S4-A3 闭环）")
+    public void markSettled(@RequestParam("serveIds") List<Long> serveIds) {
+        ordersServeManagerService.markSettled(serveIds);
     }
 
 }

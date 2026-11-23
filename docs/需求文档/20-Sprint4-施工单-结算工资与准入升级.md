@@ -251,6 +251,24 @@ ALTER TABLE biz_snapshot
 
 > **`biz_snapshot` 是分片表**（`db_shard_id % 3`），一条 `ALTER` 只改命中库的物理表，必须按 `actual-data-nodes` 逐库执行（同 `16` S1-A1 的红线）。漏一个库，该库订单结算时读不到 `coupon_share_rate`，会按 0 分摊——静默算错，查账时才发现。
 
+### 4.6 A3 本期落地状态（2026-11-23）
+
+**已落地（trade + orders 链路，离线全量编译 BUILD SUCCESS）：**
+
+- orders 侧扫描：`GET /inner/orders-serve/pendingSettle`，口径 `serve_status=3 服务完成`、`settlement_status≠2`、`real_serve_end_time ≤ now−afterSaleDays`、`serve_provider_id>0`，按完结时间升序分批；
+- trade 侧 `SettlementService.generateSettlements()`：开关 `settle.enabled` 关闭即跳过；批量回查订单过滤 `orders_status=500`、`refund_status≠1 退款中`；按主体（id+类型）聚合，周期读 `settle.cycle`（WEEK / HALF_MONTH / MONTH，默认半月）；
+- 计算：`gross` 取订单原价小计 `totalAmount`（缺失回退单价×数量，再缺失回退服务单金额）；`commission=gross×rate`（佣金率读参数中心，>1 拦截回退兜底）；`net=gross−commission`；
+- 幂等：唯一键 `uk_subject_period` 前置查重 + Redis 公平锁 `settle:{subjectId}:{period}`（TTL 30 分钟），拿锁后二次查重；
+- 红线复算：结算单 `gross/commission/net` 必须与明细求和一致（误差 0），对不上抛异常拒绝出单；
+- 低于 `settle.minAmount`（默认 1.00）累积下期；出单同事务落 `settlement` + `settlement_item`；成功后 Feign 回写服务单 `settlement_status=2`（回写失败仅告警，待补偿兜底）；
+- Job 入口：`TradeJob.settlementJob`（`@XxlJob("settlementJob")`）。
+
+**本期暂未接入（留 A5 / 后续，代码中负项字段置 0）：**
+
+- 券分摊（`item_type=6`）、平台补贴（`item_type=5`）、退款扣回（`item_type=2`）、罚金（`item_type=3`）、人工调整（`item_type=4`）；
+- `biz_snapshot` 三快照字段（`coupon_paid`/`coupon_issuer`/`coupon_share_rate`）DDL 与读取未补，故本期佣金基数不做券分摊追溯；
+- 已归档历史订单（orders-history 库）当前回查不到时跳过并告警，未做跨库兜底。
+
 ## 五、S4-A4 确认 / 异议 / 打款登记
 
 ### 5.1 接口
