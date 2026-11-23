@@ -1,5 +1,6 @@
 package com.xinfei.orders.manager.service.impl;
 
+import com.xinfei.common.utils.ObjectUtils;
 import com.xinfei.orders.base.mapper.OrdersDispatchMapper;
 import com.xinfei.orders.base.mapper.OrdersSeizeMapper;
 import com.xinfei.orders.base.utils.RedisUtils;
@@ -27,10 +28,19 @@ public class SeizeDispatchServiceImpl implements ISeizeDispatchService {
 
     @Override
     public void clearSeizeDispatchPool(String cityCode, Long id) {
-        String resourceStockRedisKey = String.format(ORDERS_RESOURCE_STOCK, RedisUtils.getCityIndex(cityCode));
+        // 1.清理抢单/派单库记录
         ordersDispatchMapper.deleteById(id);
         ordersSeizeMapper.deleteById(id);
-        redisTemplate.opsForHash().delete(resourceStockRedisKey, id);
+        // 2.释放 Redis 可抢占位；cityCode 为空时遍历各分片 Hash 删除该订单占用（GAP-ORD-002）
+        if (ObjectUtils.isNotEmpty(cityCode)) {
+            String resourceStockRedisKey = String.format(ORDERS_RESOURCE_STOCK, RedisUtils.getCityIndex(cityCode));
+            redisTemplate.opsForHash().delete(resourceStockRedisKey, id);
+        } else {
+            for (int index = 0; index < 10; index++) {
+                String resourceStockRedisKey = String.format(ORDERS_RESOURCE_STOCK, index);
+                redisTemplate.opsForHash().delete(resourceStockRedisKey, id);
+            }
+        }
     }
 
 }
