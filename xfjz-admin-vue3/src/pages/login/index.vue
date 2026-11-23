@@ -53,7 +53,7 @@ const type = ref('login')
     width: 100%;
     height: 100%;
     background: var(--color-bk10);
-    background-image: url(@/assets/img_denglu-bg@2x.png);
+    background-image: url(@/assets/img_denglu-bg@2x.webp);
     // 撑满父元素
     background-size: cover;
     background-repeat: no-repeat;
