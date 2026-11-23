@@ -128,8 +128,9 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         lambdaQueryWrapper.select(Coupon::getId);
         // 排序
         lambdaQueryWrapper.orderByDesc(Coupon::getId);
-        // 查询条数限制
-        lambdaQueryWrapper.last(" limit 10 ");
+        // 查询条数限制：C 端滚动分页每页条数读参数中心 common.page.listSize，兜底 10
+        int listSize = configReader.getInt("common.page.listSize", null, 10);
+        lambdaQueryWrapper.last(" limit " + listSize + " ");
         // 3.查询数据(数据中只含id)
         List<Coupon> couponsOnlyId = baseMapper.selectList(lambdaQueryWrapper);
         //判空
