@@ -8,12 +8,13 @@
   <img src="https://img.shields.io/badge/status-%E5%AD%A6%E4%B9%A0%E5%BD%92%E6%A1%A3-lightgrey.svg" alt="status">
   <img src="https://img.shields.io/badge/%E4%B8%9A%E5%8A%A1-%E5%AE%B6%E6%94%BF%20O2O-important.svg" alt="business">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
+  <a href="https://gitee.com/itxinfei/xfjz/releases"><img src="https://img.shields.io/badge/release-v1.0.0-2563eb.svg" alt="release"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/JDK-11%2B-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
-  <img src="https://img.shields.io/badge/Spring%20Boot-2.x-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
-  <img src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2022.x-6DB33F.svg?logo=spring&logoColor=white" alt="sca">
+  <img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.1-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
+  <img src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2025.1.2-6DB33F.svg?logo=spring&logoColor=white" alt="sca">
   <img src="https://img.shields.io/badge/Nacos-registry-2B6CB0.svg" alt="nacos">
   <img src="https://img.shields.io/badge/Redis-cache-DC382D.svg?logo=redis&logoColor=white" alt="redis">
   <img src="https://img.shields.io/badge/Elasticsearch-search-FEC514.svg?logo=elasticsearch&logoColor=white" alt="es">
@@ -29,6 +30,7 @@
   <a href="#三两种运营模式">模式</a> ·
   <a href="#五服务拆分">拆分</a> ·
   <a href="#六快速开始">快速开始</a> ·
+  <a href="#九版本与发行">版本与发行</a> ·
   <a href="#八来源与版权">版权</a>
 </p>
 
@@ -87,7 +89,7 @@
 
 ### 1、技术栈
 
-- Spring Boot 2.x + Spring Cloud Alibaba 2022.x
+- Spring Boot 4.1.1 + Spring Cloud 2025.1.2 + Spring Cloud Alibaba 2025.1.2（JDK 25）
 - Nacos 注册与配置
 - Redis 缓存，Elasticsearch 检索与地理定位
 - ShardingSphere 分库分表，Seata 分布式事务
@@ -123,7 +125,7 @@ cd xfjz-admin-vue3 && npm install && npm run dev
 
 ## 六、快速开始
 
-环境：JDK 11+、Maven 3.6+、MySQL、Redis、Nacos、RabbitMQ、Elasticsearch、Canal、XXL-JOB。中间件不少，全起一遍对机器有要求。
+环境：JDK 25、Maven 3.9+、MySQL、Redis、Nacos、RabbitMQ、Elasticsearch、Canal、XXL-JOB。中间件不少，全起一遍对机器有要求。
 
 1. 拉代码并构建
 2. 按顺序起服务
@@ -176,6 +178,23 @@ Issue 请写清是 bug、需求还是文档问题；提 PR 关联对应 issue。
 
 作者改造与新增的部分——服务拆分调整、品牌更名、文档、配置与部署脚本——以 **Apache-2.0** 授权，全文见 [LICENSE](LICENSE)。该授权不覆盖原始课程代码，也不构成对原始代码的再许可；完整归属说明见 [NOTICE](NOTICE)。
 
-## 九、联系
+## 九、版本与发行
+
+当前版本 **v1.0.0**，版本号唯一真源是根 `pom.xml` 的 `<version>`，标签格式 `v<主>.<次>.<修订>`。
+
+发行版在 [Gitee Releases](https://gitee.com/itxinfei/xfjz/releases) 查看，每个版本附发行说明与升级注意；变更历史见 [CHANGELOG.md](CHANGELOG.md)。
+
+构建与打包（10 个服务 JAR + 外置配置 + 管理端静态产物 + SQL + 启停脚本）：
+
+```powershell
+.\scripts\build.ps1 -JdkHome "C:\Program Files\Java\jdk-25"
+.\scripts\package.ps1 -Version 1.0.0 -SkipBuild
+```
+
+产物落在 `release/xfjz-1.0.0.zip`，`release/` 已被忽略，不进仓库。
+
+发版动作、检查清单、发行说明模板与回滚约定见 [发版与发行流程](docs/发版与发行流程.md)；参与方式与提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 十、联系
 
 维护者 [itxinfei](https://gitee.com/itxinfei) ｜ 仓库 [gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz) ｜ 邮箱 itxinfei@163.com
