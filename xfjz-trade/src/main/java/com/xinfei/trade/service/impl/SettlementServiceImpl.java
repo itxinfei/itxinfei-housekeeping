@@ -3,10 +3,17 @@ package com.xinfei.trade.service.impl;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xinfei.api.orders.OrdersApi;
 import com.xinfei.api.orders.OrdersServeApi;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.api.orders.dto.response.PendingSettleServeResDTO;
+import com.xinfei.common.expcetions.BadRequestException;
+import com.xinfei.common.model.PageResult;
+import com.xinfei.common.model.dto.PageQueryDTO;
+import com.xinfei.common.utils.AssertUtils;
+import com.xinfei.common.utils.BeanUtils;
+import com.xinfei.mysql.utils.PageUtils;
 import com.xinfei.trade.config.CommissionConfigReader;
 import com.xinfei.trade.enums.SettlementItemTypeEnum;
 import com.xinfei.trade.enums.SettlementStatusEnum;
@@ -14,6 +21,12 @@ import com.xinfei.trade.mapper.SettlementItemMapper;
 import com.xinfei.trade.mapper.SettlementMapper;
 import com.xinfei.trade.model.domain.Settlement;
 import com.xinfei.trade.model.domain.SettlementItem;
+import com.xinfei.trade.model.dto.request.SettlementAdjustReqDTO;
+import com.xinfei.trade.model.dto.request.SettlementDisputeReqDTO;
+import com.xinfei.trade.model.dto.request.SettlementPayReqDTO;
+import com.xinfei.trade.model.dto.response.SettlementDetailResDTO;
+import com.xinfei.trade.model.dto.response.SettlementItemResDTO;
+import com.xinfei.trade.model.dto.response.SettlementResDTO;
 import com.xinfei.trade.service.SettlementService;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RLock;
@@ -436,5 +449,207 @@ public class SettlementServiceImpl implements SettlementService {
             default:
                 return anchor.getDayOfMonth() <= 15 ? ym.atDay(15) : ym.atEndOfMonth();
         }
+    }
+
+    // ============================== S4-A4 确认 / 异议 / 打款 / 调整 / 归档 ==============================
+
+    @Override
+    public PageResult<SettlementResDTO> pageSubjectSettlements(PageQueryDTO query, Long subjectId, Integer subjectType) {
+        AssertUtils.isNotNull(subjectId, "登录主体缺失");
+        AssertUtils.isNotNull(subjectType, "登录主体类型缺失");
+        LambdaQueryWrapper<Settlement> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Settlement::getSubjectId, subjectId)
+                .eq(Settlement::getSubjectType, subjectType)
+                .orderByDesc(Settlement::getId);
+        Page<Settlement> page = PageUtils.parsePageQuery(query, Settlement.class);
+        Page<Settlement> result = settlementMapper.selectPage(page, wrapper);
+        return PageUtils.toPage(result, SettlementResDTO.class);
+    }
+
+    @Override
+    public PageResult<SettlementResDTO> pageOperationSettlements(PageQueryDTO query, Integer status, Integer subjectType) {
+        LambdaQueryWrapper<Settlement> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(status != null, Settlement::getStatus, status)
+                .eq(subjectType != null, Settlement::getSubjectType, subjectType)
+                .orderByDesc(Settlement::getId);
+        Page<Settlement> page = PageUtils.parsePageQuery(query, Settlement.class);
+        Page<Settlement> result = settlementMapper.selectPage(page, wrapper);
+        return PageUtils.toPage(result, SettlementResDTO.class);
+    }
+
+    @Override
+    public SettlementDetailResDTO detail(Long id, Long subjectId, Integer subjectType) {
+        Settlement settlement = getRequired(id);
+        assertOwned(settlement, subjectId, subjectType);
+        LambdaQueryWrapper<SettlementItem> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(SettlementItem::getSettlementId, id)
+                .orderByAsc(SettlementItem::getId);
+        List<SettlementItem> items = settlementItemMapper.selectList(wrapper);
+        SettlementDetailResDTO detail = new SettlementDetailResDTO();
+        detail.setSettlement(BeanUtils.copyBean(settlement, SettlementResDTO.class));
+        detail.setItems(BeanUtils.copyToList(items, SettlementItemResDTO.class));
+        return detail;
+    }
+
+    @Override
+    public void confirm(Long id, Long subjectId, Integer subjectType, String operator) {
+        Settlement settlement = getRequired(id);
+        assertOwned(settlement, subjectId, subjectType);
+        AssertUtils.in(settlement.getStatus(), "当前状态不可确认",
+                SettlementStatusEnum.WAIT_CONFIRM.getCode(), SettlementStatusEnum.DISPUTED.getCode());
+        LocalDateTime now = LocalDateTime.now();
+        settlement.setStatus(SettlementStatusEnum.CONFIRMED.getCode());
+        settlement.setConfirmAt(now);
+        settlement.setConfirmBy(operator);
+        settlement.setUpdateTime(now);
+        persister.update(settlement);
+    }
+
+    @Override
+    public void dispute(Long id, Long subjectId, Integer subjectType, SettlementDisputeReqDTO req) {
+        AssertUtils.isNotNull(req, "异议请求不能为空");
+        AssertUtils.isNotBlank(req.getReason(), "异议原因必填");
+        AssertUtils.isNotEmpty(req.getItemIds(), "至少选择一条争议明细");
+        Settlement settlement = getRequired(id);
+        assertOwned(settlement, subjectId, subjectType);
+        AssertUtils.in(settlement.getStatus(), "当前状态不可提异议",
+                SettlementStatusEnum.WAIT_CONFIRM.getCode());
+        // 校验争议明细归属本结算单
+        List<SettlementItem> items = listItems(id);
+        List<Long> ownedIds = items.stream().map(SettlementItem::getId).collect(Collectors.toList());
+        for (Long itemId : req.getItemIds()) {
+            AssertUtils.isTrue(ownedIds.contains(itemId), "争议明细不属于本结算单：" + itemId);
+        }
+        LocalDateTime now = LocalDateTime.now();
+        settlement.setStatus(SettlementStatusEnum.DISPUTED.getCode());
+        settlement.setDisputeReason(req.getReason());
+        settlement.setUpdateTime(now);
+        persister.update(settlement);
+    }
+
+    @Override
+    public void registerPay(Long id, SettlementPayReqDTO req) {
+        AssertUtils.isNotNull(req, "打款请求不能为空");
+        AssertUtils.isNotBlank(req.getPayVoucher(), "付款凭证号必填");
+        AssertUtils.isNotNull(req.getPayAt(), "打款时间必填");
+        AssertUtils.isNotBlank(req.getPayOperator(), "打款操作人必填");
+        AssertUtils.isNotNull(req.getPayAmount(), "打款金额必填");
+
+        Settlement settlement = getRequired(id);
+        AssertUtils.isTrue(SettlementStatusEnum.CONFIRMED.getCode().equals(settlement.getStatus()),
+                "仅已确认结算单可打款");
+
+        // 凭证号去重：一张凭证不可核销多单
+        Long voucherCount = settlementMapper.selectCount(new LambdaQueryWrapper<Settlement>()
+                .eq(Settlement::getPayVoucher, req.getPayVoucher())
+                .ne(Settlement::getId, id));
+        AssertUtils.isTrue(voucherCount == null || voucherCount == 0, "付款凭证号已被使用：" + req.getPayVoucher());
+
+        // 打款金额必须等于应结净额，差 1 分拒绝
+        AssertUtils.equals(req.getPayAmount().setScale(MONEY_SCALE, RoundingMode.DOWN),
+                settlement.getNetAmount().setScale(MONEY_SCALE, RoundingMode.DOWN),
+                "打款金额与应结净额不一致，拒绝打款");
+
+        LocalDateTime now = LocalDateTime.now();
+        settlement.setStatus(SettlementStatusEnum.PAID.getCode());
+        settlement.setPayAt(req.getPayAt());
+        settlement.setPayVoucher(req.getPayVoucher());
+        settlement.setPayOperator(req.getPayOperator());
+        settlement.setUpdateTime(now);
+        persister.update(settlement);
+    }
+
+    @Override
+    public void adjust(Long id, SettlementAdjustReqDTO req) {
+        AssertUtils.isNotNull(req, "调整请求不能为空");
+        AssertUtils.isNotBlank(req.getReason(), "调整原因必填");
+        AssertUtils.isNotNull(req.getAdjustAmount(), "调整金额必填");
+        Settlement settlement = getRequired(id);
+        // 已确认及之后金额不可改，只能走异议流程
+        AssertUtils.in(settlement.getStatus(), "当前状态不可人工调整",
+                SettlementStatusEnum.WAIT_CONFIRM.getCode(), SettlementStatusEnum.DISPUTED.getCode());
+
+        BigDecimal adjustAmount = req.getAdjustAmount().setScale(MONEY_SCALE, RoundingMode.DOWN);
+        LocalDateTime now = LocalDateTime.now();
+
+        SettlementItem adjustItem = SettlementItem.builder()
+                .settlementId(id)
+                .orderId(null)
+                .serveId(null)
+                .itemType(SettlementItemTypeEnum.ADJUST.getCode())
+                .gross(BigDecimal.ZERO)
+                .commissionRate(BigDecimal.ZERO)
+                .commission(BigDecimal.ZERO)
+                .net(adjustAmount)
+                .remark(req.getReason())
+                .createTime(now)
+                .build();
+
+        BigDecimal oldAdjust = settlement.getAdjustAmount() == null ? BigDecimal.ZERO : settlement.getAdjustAmount();
+        BigDecimal oldNet = settlement.getNetAmount() == null ? BigDecimal.ZERO : settlement.getNetAmount();
+        settlement.setAdjustAmount(oldAdjust.add(adjustAmount).setScale(MONEY_SCALE, RoundingMode.DOWN));
+        settlement.setNetAmount(oldNet.add(adjustAmount).setScale(MONEY_SCALE, RoundingMode.DOWN));
+        settlement.setUpdateTime(now);
+        persister.updateWithItem(settlement, adjustItem);
+    }
+
+    @Override
+    public void archive(Long id) {
+        Settlement settlement = getRequired(id);
+        AssertUtils.isTrue(SettlementStatusEnum.PAID.getCode().equals(settlement.getStatus()),
+                "仅已打款结算单可归档");
+        LocalDateTime now = LocalDateTime.now();
+        settlement.setStatus(SettlementStatusEnum.ARCHIVED.getCode());
+        settlement.setUpdateTime(now);
+        persister.update(settlement);
+    }
+
+    @Override
+    public void resolveDispute(Long id, String reply, boolean accepted) {
+        AssertUtils.isNotBlank(reply, "处理结论必填");
+        Settlement settlement = getRequired(id);
+        AssertUtils.isTrue(SettlementStatusEnum.DISPUTED.getCode().equals(settlement.getStatus()),
+                "仅有异议结算单可处理");
+        LocalDateTime now = LocalDateTime.now();
+        if (accepted) {
+            // 认错：经人工调整后回到待确认，等待主体重新确认
+            settlement.setStatus(SettlementStatusEnum.WAIT_CONFIRM.getCode());
+            settlement.setDisputeReason(reply);
+        } else {
+            // 不认：保留有异议状态，写入回复
+            settlement.setDisputeReason(reply);
+        }
+        settlement.setUpdateTime(now);
+        persister.update(settlement);
+    }
+
+    @Override
+    public Settlement getRequired(Long id) {
+        AssertUtils.isNotNull(id, "结算单 id 必填");
+        Settlement settlement = settlementMapper.selectById(id);
+        if (settlement == null) {
+            throw new BadRequestException("结算单不存在：" + id);
+        }
+        return settlement;
+    }
+
+    /**
+     * 查结算单全部明细。
+     */
+    private List<SettlementItem> listItems(Long settlementId) {
+        LambdaQueryWrapper<SettlementItem> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(SettlementItem::getSettlementId, settlementId);
+        return settlementItemMapper.selectList(wrapper);
+    }
+
+    /**
+     * 主体归属校验：subjectId/subjectType 为空（运营视角）跳过；否则必须与结算单主体一致，防越权。
+     */
+    private void assertOwned(Settlement settlement, Long subjectId, Integer subjectType) {
+        if (subjectId == null || subjectType == null) {
+            return;
+        }
+        AssertUtils.equals(subjectId, settlement.getSubjectId(), "无权查看他人结算单");
+        AssertUtils.equals(subjectType, settlement.getSubjectType(), "无权查看他人结算单");
     }
 }
