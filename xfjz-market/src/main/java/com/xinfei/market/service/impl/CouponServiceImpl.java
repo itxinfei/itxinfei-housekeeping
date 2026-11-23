@@ -89,6 +89,9 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
     @Resource
     private ICouponWriteOffService couponWriteOffService;
 
+    @Resource
+    private com.xinfei.market.config.MarketConfigReader configReader;
+
     @Override
     public PageResult<CouponInfoResDTO> queryForPageOfOperation(CouponOperationPageQueryReqDTO couponOperationPageQueryReqDTO) {
         // 1.数据校验
@@ -163,8 +166,8 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
 
     @Override
     public void processExpireCoupon() {
-        // 分批更新，避免一次性全表 update 锁大表（GAP-MK-008）；每批 ≤1000 条，循环到无过期券为止
-        int batchSize = 1000;
+        // 分批更新，避免一次性全表 update 锁大表（GAP-MK-008）；每批条数读参数中心 marketing.coupon.expireScanBatch，默认 1000
+        int batchSize = configReader.getInt("marketing.coupon.expireScanBatch", null, 1000);
         LocalDateTime now = DateUtils.now();
         int total = 0;
         while (true) {

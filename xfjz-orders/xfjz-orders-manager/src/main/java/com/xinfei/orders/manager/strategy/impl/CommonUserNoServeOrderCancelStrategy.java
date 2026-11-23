@@ -11,6 +11,7 @@ import com.xinfei.orders.base.enums.OrderStatusEnum;
 import com.xinfei.orders.base.model.domain.OrdersCanceled;
 import com.xinfei.orders.base.model.domain.OrdersRefund;
 import com.xinfei.orders.base.model.dto.OrderSnapshotDTO;
+import com.xinfei.orders.manager.config.OrdersConfigReader;
 import com.xinfei.orders.manager.handler.OrdersHandler;
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 import com.xinfei.orders.manager.service.IOrdersCanceledService;
@@ -45,6 +46,8 @@ public class CommonUserNoServeOrderCancelStrategy implements OrderCancelStrategy
     private OrdersHandler ordersHandler;
     @Resource
     private ISeizeDispatchService seizeDispatchService;
+    @Resource
+    private OrdersConfigReader configReader;
     /**
      * 订单取消
      *
@@ -58,10 +61,11 @@ public class CommonUserNoServeOrderCancelStrategy implements OrderCancelStrategy
             throw new ForbiddenOperationException("非本人操作");
         }
 
-        //2.校验当前时间距预约时间是否满120分钟
+        //2.校验当前时间距预约时间是否满足免费取消截止时长（读参数中心 order.cancel.userFreeBeforeMinutes，默认 120 分钟）
+        int freeBeforeMinutes = configReader.getInt("order.cancel.userFreeBeforeMinutes", orderCancelDTO.getCityCode(), 120);
         long between = LocalDateTimeUtil.between(LocalDateTime.now(), orderCancelDTO.getServeStartTime(), ChronoUnit.MINUTES);
-        if (between < 120) {
-            throw new ForbiddenOperationException("离预约时间不足120分钟，请联系客服取消");
+        if (between < freeBeforeMinutes) {
+            throw new ForbiddenOperationException("离预约时间不足" + freeBeforeMinutes + "分钟，请联系客服取消");
         }
 
         //3.状态机更新订单状态

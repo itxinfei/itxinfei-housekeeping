@@ -10,6 +10,7 @@ import com.xinfei.orders.base.enums.OrderStatusEnum;
 import com.xinfei.orders.base.model.domain.OrdersCanceled;
 import com.xinfei.orders.base.model.domain.OrdersRefund;
 import com.xinfei.orders.base.model.dto.OrderSnapshotDTO;
+import com.xinfei.orders.manager.config.OrdersConfigReader;
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 import com.xinfei.orders.manager.service.IOrdersCanceledService;
 import com.xinfei.orders.manager.service.IOrdersRefundService;
@@ -37,6 +38,8 @@ public class OperationFinishedOrderCancelStrategy implements OrderCancelStrategy
     private IOrdersCanceledService ordersCanceledService;
     @Resource
     private IOrdersRefundService ordersRefundService;
+    @Resource
+    private OrdersConfigReader configReader;
 
     /**
      * 订单取消
@@ -45,9 +48,11 @@ public class OperationFinishedOrderCancelStrategy implements OrderCancelStrategy
      */
     @Override
     public void cancel(OrderCancelDTO orderCancelDTO) {
+        // 退款操作窗口读参数中心 order.refund.operationWindowDays，默认 15 日
+        int windowDays = configReader.getInt("order.refund.operationWindowDays", orderCancelDTO.getCityCode(), 15);
         long between = LocalDateTimeUtil.between(orderCancelDTO.getRealServeEndTime(), LocalDateTime.now(), ChronoUnit.DAYS);
-        if(between>=15){
-            throw new CommonException("服务完成超时15日，不可退款");
+        if(between >= windowDays){
+            throw new CommonException("服务完成超时" + windowDays + "日，不可退款");
         }
         //1.状态机更新订单状态
         OrderSnapshotDTO orderSnapshotDTO = OrderSnapshotDTO.builder()

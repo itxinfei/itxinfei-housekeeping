@@ -47,6 +47,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.Resource;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -79,6 +80,8 @@ public class EvaluationServiceImpl implements EvaluationService {
     private IServeProviderService serveProviderService;
     @Resource
     private ICommonUserService commonUserService;
+    @Resource
+    private com.xinfei.customer.config.CustomerConfigReader configReader;
 
     /**
      * 默认评价内容
@@ -96,12 +99,7 @@ public class EvaluationServiceImpl implements EvaluationService {
     private static final String ANONYMOUS_NICKNAME = "匿名用户";
 
     /**
-     * 好评分界值
-     */
-    private static final double GOOD_LEVEL_THRESHOLD = 4.5;
-
-    /**
-     * 中评分界值
+     * 中评分界值（未登记配置，保留默认）
      */
     private static final double MIDDLE_LEVEL_THRESHOLD = 3.0;
 
@@ -131,7 +129,9 @@ public class EvaluationServiceImpl implements EvaluationService {
             throw new ForbiddenOperationException("订单已评价，不可重复评价");
         }
         LocalDateTime finishTime = ObjectUtil.defaultIfNull(orderResDTO.getServeActualEndTime(), orderResDTO.getUpdateTime());
-        Integer windowDays = ObjectUtil.defaultIfNull(evaluationProperties.getEvaluationWindowDays(), 15);
+        // 可评价窗口优先读参数中心 order.evaluation.autoGoodDays，未命中回退 Nacos 配置 evaluationWindowDays，再兜底 15 日
+        int fallbackWindow = ObjectUtil.defaultIfNull(evaluationProperties.getEvaluationWindowDays(), 15);
+        Integer windowDays = configReader.getInt("order.evaluation.autoGoodDays", null, fallbackWindow);
         if (ObjectUtil.isNotNull(finishTime)
                 && LocalDateTime.now().isAfter(finishTime.plusDays(windowDays))) {
             throw new ForbiddenOperationException("已超过可评价期限");
@@ -269,7 +269,9 @@ public class EvaluationServiceImpl implements EvaluationService {
      * @return 评价等级
      */
     private Integer calcScoreLevel(double avgScore) {
-        if (avgScore >= GOOD_LEVEL_THRESHOLD) {
+        // 好评阈值读参数中心 evaluation.goodScoreThreshold，默认 4.5
+        double goodThreshold = configReader.getDecimal("evaluation.goodScoreThreshold", null, BigDecimal.valueOf(4.5)).doubleValue();
+        if (avgScore >= goodThreshold) {
             return 3;
         }
         if (avgScore >= MIDDLE_LEVEL_THRESHOLD) {
