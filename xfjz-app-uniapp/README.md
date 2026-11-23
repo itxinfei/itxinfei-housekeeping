@@ -1,60 +1,42 @@
-<p align="center">
-	<img width="200" src="./README/img/logo.png" alt="Vue logo">
-</p>
-<p align="center">
-  <a href="./README/ADMIN.md">管理后台</a> | <a href="./README/YONGHU.md">用户端</a> | <a href="./README/KUAIDIYUAN.md">快递员端</a> |<a href="./README/SIJI.md">司机端</a>
-</p>
+# 心飞家政 xfjz · 用户端（uni-app）
 
-#### 项目简介
-> 物流项目体系包含四个端：管理后台、用户端、司机端以及快递员端
+家政 O2O 的用户端工程，用户在这里选服务、填地址、下单、支付、评价，也能注册成服务人员接单。
 
-#### 项目展示
-<img width="406" src="./README/img/admin.gif" alt="Vue logo">
-<img width="100" src="./README/img/siji.gif" alt="Vue logo">
-<img width="100" src="./README/img/kuaidiyuan.gif" alt="Vue logo">
-<img width="100" src="./README/img/yonghuduan.gif" alt="Vue logo">
+## 技术栈
 
-#### 产品原型及设计
+- uni-app（`vueVersion: 3`）+ Vue 3 + Vite
+- uni-ui 组件库（`uni_modules/uni-ui`）
+- 高德地图定位与地图选点
+- 目标端：H5、微信小程序、App
 
-- 管理后台 ：
-	- [原型 吕珊：](https://codesign.qq.com/s/QmlyZwQxAQ9WRA1/preview/prototype/XMx86jzWVE9brz3)
-	- [设计图 王静：](https://codesign.qq.com/s/QmlyZwQxAQ9WRA1/JMwy0bRnNRq0O6L/inspect)
+## 目录结构
 
-- 用户端：
-	- [原型 李芳华](https://codesign.qq.com/app/design/zm5q0XPwgM0RBb6/axure/O6ym7ZRM8K0AYED)
-	- [设计图 李芳华](https://codesign.qq.com/s/gRxnjPPr4EjLmqr/18zdZAgr4WM9nRK/inspect)
-- 司机端
-	- [原型 李芳华](https://codesign.qq.com/s/7VXl9Obbb8j8WRA/preview/prototype/3JG2mj7B74ZVKdM)
-	- [设计图 李芳华](https://codesign.qq.com/s/7VXl9Obbb8j8WRA/zKaDZdEGYokj2GP/inspect)
-- 快递员端  
-	- [原型 转转](https://codesign.qq.com/app/design/1JyMjoK6MJjLbAV/axure/qwKrMZeQxLZk1md)
-	- [设计图 转转](https://codesign.qq.com/app/design/1JyMjoK6MJjLbAV/board)
+```
+├── pages/            页面：登录、首页、城市选择、服务技能、服务范围、下单、订单详情、评价、历史、我的等
+├── components/       业务组件
+├── api/              接口封装
+├── utils/            请求封装、地址库、H5 定位数据等
+├── static/           图片等静态资源
+├── uni_modules/      uni-ui 组件库
+├── manifest.json     应用配置（App 打包、小程序 appid、H5 配置）
+├── pages.json        页面路由与导航配置
+└── vite.config.js    开发服务器与接口代理
+```
 
-	
-- 研发 - 前端
-	- 快递员端 git - 娄江华: http://git.itcast.cn/development/project-wl-kuaidiyuan-uniapp-vue3
-	
-	- 司机端 git - 李小刚：http://git.itcast.cn/development/project-wl-siji-uniapp-vue3
-	
-	- 用户端 git - 司文强: http://git.itcast.cn/development/project-wl-yonghuduan-uniapp-vue3
-	
-	- 管理后台 git - 司文强： http://git.itcast.cn/development/project-pdwl-admin-vue/tree/siwenqiang-0609
-- 后端java： 张志军、张家乐、王小兵
-	- 网关git: http://git.itcast.cn/sl-express/sl-express-gateway
+## 本地运行
 
-	- 快递员端 git - 张家乐：http://git.itcast.cn/sl-express/sl-express-ms-web/sl-express-ms-web-courier
+1. 用 HBuilderX 导入本目录（推荐）。
+2. 先把 `xfjz-gateway` 起起来，网关默认端口 `11500`。
+3. 确认 `vite.config.js` 里的代理目标指向你的后端网关。
+4. HBuilderX 菜单「运行」选择 H5 或微信小程序。
 
-	- 司机端 git - 张家乐： http://git.itcast.cn/sl-express/sl-express-ms-web/sl-express-ms-web-driver
+H5 开发服务器端口固定 `8080`，接口统一走 `/api` 前缀，由 Vite 代理转发到网关。
 
-	- 用户端 git -王小兵： http://git.itcast.cn/sl-express/sl-express-ms-web/sl-express-ms-web-customer
+## 定位数据说明
 
-	- 管理后台 git - 管理后台：王小兵 http://git.itcast.cn/sl-express/sl-express-ms-web/sl-express-ms-web-manager
+H5 端浏览器定位不可靠，`utils/h5Data.js` 里放了一份默认经纬度与城市信息，H5 调试时用它兜底；真机（小程序 / App）走系统定位。
 
-	- 后端全部微服务 git：http://git.itcast.cn/sl-express
+## 相关工程
 
-#### 访问地址
-- 管理后台：http://slwl-admin-t.itheima.net
-- 用户端：小程序
-- 管理端：git库提供.apk 文件下载安装
-- 司机端：git库提供.apk 文件下载安装
-- apk路径：unpackage/release/apk/xxx.apk
+- 服务端：仓库根目录的 Java 微服务
+- 机构端 / 管理后台：`xfjz-admin-vue3`
