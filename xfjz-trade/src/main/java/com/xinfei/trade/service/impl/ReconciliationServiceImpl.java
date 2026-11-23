@@ -292,4 +292,20 @@ public class ReconciliationServiceImpl implements ReconciliationService {
                 .last("LIMIT " + (limit == null || limit <= 0 ? 100 : limit));
         return reconciliationDiffMapper.selectList(wrapper);
     }
+
+    @Override
+    public void handleDiff(Long id, String handleStatus, String remark) {
+        ReconciliationDiff diff = reconciliationDiffMapper.selectById(id);
+        if (diff == null) {
+            throw new com.xinfei.common.expcetions.BadRequestException("对账差异记录不存在");
+        }
+        if (!ReconcileHandleStatusEnum.RESOLVED.getCode().equals(handleStatus)
+                && !ReconcileHandleStatusEnum.IGNORED.getCode().equals(handleStatus)) {
+            throw new com.xinfei.common.expcetions.BadRequestException("处理状态仅支持 RESOLVED/IGNORED");
+        }
+        diff.setHandleStatus(handleStatus);
+        diff.setRemark(remark);
+        diff.setUpdateTime(LocalDateTime.now());
+        reconciliationDiffMapper.updateById(diff);
+    }
 }
