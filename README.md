@@ -193,6 +193,14 @@ Issue 请写清是 bug、需求还是文档问题；提 PR 关联对应 issue。
 
 产物落在 `release/xfjz-1.0.0.zip`，`release/` 已被忽略，不进仓库。
 
+发行版不需要手点网页，脚本按 `CHANGELOG.md` 自动组装说明并调用 Gitee OpenAPI（已发布则更新，重复执行安全）：
+
+```powershell
+$env:GITEE_TOKEN = "<Gitee 私人令牌>"   # 或写入 .gitee/token，已在 .gitignore 忽略
+.\scripts\release.ps1 -DryRun           # 先看将要提交的内容
+.\scripts\release.ps1                   # 创建 v1.0.0 发行版
+```
+
 发版动作、检查清单、发行说明模板与回滚约定见 [发版与发行流程](docs/发版与发行流程.md)；参与方式与提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 十、联系
