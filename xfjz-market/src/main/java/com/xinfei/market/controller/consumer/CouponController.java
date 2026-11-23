@@ -50,7 +50,7 @@ public class CouponController {
 
     @Operation(summary = "我的优惠券列表")
 
-    @Parameters({@Parameter(name = "lastId", description = "上一次查询最后一张优惠券id"), @Parameter(name = "status", description = "优惠券状态，1:未使用，2:已使用，3:已过期", required = true)})
+    @Parameters({@Parameter(name = "lastId", description = "上一次查询最后一张优惠券id"), @Parameter(name = "status", description = "优惠券状态，1:未使用，2:已使用，3:已过期，4:已作废", required = true)})
 
     public List<CouponInfoResDTO> queryMyCouponForPage(@RequestParam(value = "lastId", required = false) Long lastId,
 
