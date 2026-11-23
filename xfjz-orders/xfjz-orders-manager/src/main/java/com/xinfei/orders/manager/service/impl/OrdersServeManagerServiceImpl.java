@@ -113,6 +113,8 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
     private IBreachRecordService breachRecordService;
     @Resource
     private EvaluationApi evaluationApi;
+    @Resource
+    private com.xinfei.orders.manager.config.OrdersConfigReader configReader;
 
     @Override
     public PageResult<OrdersServeResDTO> queryForPage(Long currentUserId, Integer serveProviderType, OrdersServePageQueryReqDTO ordersServePageQueryReqDTO) {
@@ -370,7 +372,9 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
         AssertUtils.equals(serveProviderId, ordersServe.getServeProviderId(), "只允许取消自己的服务订单");
         // 1.2.校验状态
         AssertUtils.in(ordersServe.getServeStatus(), "当前不可自行取消订单，如需取消需拨打客服热线", ServeStatusEnum.NO_ALLOCATION.getStatus(), ServeStatusEnum.NO_SERVED.getStatus());
-        if (DateUtils.between(DateUtils.now(), ordersServe.getServeStartTime()).toMinutes() < 120) {
+        // 服务者/机构取消截止时长读参数中心 order.cancel.providerDeadlineMinutes，默认 120 分钟
+        int providerDeadlineMinutes = configReader.getInt("order.cancel.providerDeadlineMinutes", null, 120);
+        if (DateUtils.between(DateUtils.now(), ordersServe.getServeStartTime()).toMinutes() < providerDeadlineMinutes) {
             throw new CommonException(ORDERS_CANCEL, "当前不可自行取消订单，如需取消需拨打客服热线");
         }
         // 1.3.校验取消次数
