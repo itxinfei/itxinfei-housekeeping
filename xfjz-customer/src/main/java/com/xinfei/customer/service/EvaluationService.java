@@ -3,6 +3,7 @@ package com.xinfei.customer.service;
 import com.xinfei.api.customer.dto.request.EvaluationSubmitReqDTO;
 import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationAppendReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
 import com.xinfei.customer.model.dto.request.LikeOrCancelReqDTO;
 import com.xinfei.customer.model.dto.response.*;
@@ -107,4 +108,11 @@ public interface EvaluationService {
      * @param evaluationSubmitReqDTO 评价信息
      */
     void autoEvaluate(EvaluationSubmitReqDTO evaluationSubmitReqDTO);
+
+    /**
+     * 追评（CU-EVL-002）：首评后追评窗口内可追加 1 次，不改首评星级。
+     *
+     * @param req 追评请求（订单id、追评内容、图片）
+     */
+    BooleanResDTO append(EvaluationAppendReqDTO req);
 }

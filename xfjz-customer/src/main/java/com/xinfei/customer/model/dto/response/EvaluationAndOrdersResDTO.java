@@ -93,6 +93,18 @@ public class EvaluationAndOrdersResDTO {
 
     private String[] pictureArray;
 
+    @Schema(description = "追评内容（CU-EVL-002）")
+
+    private String appendContent;
+
+    @Schema(description = "追评图片列表（CU-EVL-002）")
+
+    private String[] appendPictureArray;
+
+    @Schema(description = "追评时间（CU-EVL-002）")
+
+    private Date appendTime;
+
 
 
     @Schema(description = "创建时间")
