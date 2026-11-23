@@ -97,7 +97,7 @@ public class RegionServiceImpl extends ServiceImpl<RegionMapper, Region> impleme
     }
 
     /**
-     * 区域删除
+     * 区域删除（逻辑删除：置 is_deleted=1，不物理删除，可恢复）
      *
      * @param id 区域id
      */
@@ -106,13 +106,16 @@ public class RegionServiceImpl extends ServiceImpl<RegionMapper, Region> impleme
     public void deleteById(Long id) {
         //区域信息
         Region region = baseMapper.selectById(id);
+        if (region == null) {
+            throw new ForbiddenOperationException("区域不存在");
+        }
         //启用状态
         Integer activeStatus = region.getActiveStatus();
         //草稿状态方可删除
         if (!(FoundationStatusEnum.INIT.getStatus() == activeStatus)) {
             throw new ForbiddenOperationException("草稿状态方可删除");
         }
-        //删除
+        //逻辑删除（@TableLogic 自动转为 update set is_deleted=1）
         baseMapper.deleteById(id);
 
     }
