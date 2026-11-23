@@ -143,6 +143,8 @@ commission.settle.minAmount=1.00    # 低于此金额不生成结算单，累积
 
 ### 3.2 迁移与下线
 
+> **落地进度（2026-11-23）**：第 2~4 项已完成——trade 侧 `CommissionConfigReader` 经 `SysConfigApi` 读 `commission.staff.rate`/`commission.institution.rate`（小数，误配 >1 回退兜底并告警）；`RegionUtils.calculateCommissionRate` 与两个遗留 DTO 的百分数字段已标 `@Deprecated`。第 1 项（百分数→小数迁移脚本）与第 5 项（上线后 20 城比对）随上线前数据迁移执行。
+
 1. 新增配置项，把现有 DTO 里的百分数（如 `15`）转成小数（`0.15`）写入 `sys_config`；
 2. 业务代码改读 `ConfigService.getDecimal("commission.staff.rate", cityCode)`；
 3. `RegionUtils.calculateCommissionRate` 标记 `@Deprecated`，**只允许迁移脚本调用**；
