@@ -1,7 +1,21 @@
 # 20 Sprint 4 施工单（结算工资 · 准入升级）
 
-> 版本：v1.0｜更新：2026-11-10｜配套：`15` 九/十、`13`（参数中心）、`09`（区域配置）
+> 版本：v1.1｜更新：2026-11-23｜配套：`15` 九/十、`13`（参数中心）、`09`（区域配置）
 > **本施工单包含两个必须先定死的口径**：结算"做账不做钱"、佣金率"只有一处真源且存小数"。这两条错了，后面全是返工。
+
+## 〇·补、现状盘点（2026-11-23 代码实测，立项基线）
+
+| 项 | 现状 | 落地动作 |
+|---|---|---|
+| 结算单/明细 | 代码与 SQL 均无 `settlement`、`settlement_item`；仅 `orders_serve.settlement_status` 旧字段（0 不可结算/1 待结算/2 完成） | S4-A1 建两表（归 `xinfei-trade`），旧 `settlement_status` 由新流程接管 |
+| 佣金率配置 | `ConfigKeyDefinition` 已登记 `commission.staff.rate`(0.15)、`commission.institution.rate`(0.10)、`commission.useNewSource`；券分摊 4 项 key 本轮补登记 | S4-A2 业务代码改读配置；遗留 DTO 百分数字段下线 |
+| 券分摊参数 | `commission.couponShare.platformCouponRate/institutionCouponRate/capByCommission/carryForward` 已入枚举（2026-11-23） | 结算 Job 读支付时快照，不读当前配置 |
+| 遗留 DTO | `RegionServeInfoResDTO`/`RegionBusinessSettingReqDTO` 的 `Double institutionStaffCommissionRate/serveStaffCommissionRate` 仍在；`RegionUtils.calculateCommissionRate` 做 `/100` 折算 | S4-A2 标 `@Deprecated`，仅迁移脚本调用；业务代码禁读 |
+| 快照字段 | `biz_snapshot` 尚无 `coupon_paid`/`coupon_issuer`/`coupon_share_rate` | S4-A3 前先按分片库逐库 ALTER（见 4.5 红线） |
+| 收款账户/发票 | 未开始（`21 C-2`）；本期线下转账 + 回填凭证，不做自动代付 | 上线前由财务补账户与发票规则；不阻塞做账流程开发 |
+| 提现/多级分销/跨主体分账 | 无，本期不做 | 后续独立立项 |
+
+**落地顺序建议**：A1 建表 → A2 佣金率配置接入 + 遗留字段下线 → A3 生成 Job（含快照字段补丁）→ A4 确认/异议/打款接口 → A5 已结算退款负项钩子。准入 B 组与结算 A 组可并行。
 
 ## 〇、范围与口径
 
