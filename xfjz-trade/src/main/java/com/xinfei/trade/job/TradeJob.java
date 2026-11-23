@@ -17,6 +17,7 @@ import com.xinfei.trade.model.domain.Trading;
 import com.xinfei.trade.model.dto.RefundRecordDTO;
 import com.xinfei.trade.model.dto.TradingDTO;
 import com.xinfei.trade.service.BasicPayService;
+import com.xinfei.trade.service.ReconciliationService;
 import com.xinfei.trade.service.RefundRecordService;
 import com.xinfei.trade.service.TradingService;
 import com.xxl.job.core.context.XxlJobHelper;
@@ -52,6 +53,8 @@ public class TradeJob {
     private BasicPayService basicPayService;
     @Resource
     private RabbitClient rabbitClient;
+    @Resource
+    private ReconciliationService reconciliationService;
 
     /**
      * 分片广播方式查询支付状态
@@ -165,5 +168,15 @@ public class TradeJob {
         // 发送消息通知其他系统
         String msg = JSONUtil.toJsonStr(tradeMsgList);
         rabbitClient.sendMsg(MqConstants.Exchanges.TRADE, MqConstants.RoutingKeys.REFUND_UPDATE_STATUS, msg);
+    }
+
+    /**
+     * 日终对账（GAP-PAY-003）：T+1 复核对账日的付款单/退款单，僵死单向渠道复核回写并补偿通知，差异落对账差异表。
+     * 调度建议：每日凌晨执行，分片单节点即可。
+     */
+    @XxlJob("reconcileJob")
+    public void reconcileJob() {
+        int diffCount = this.reconciliationService.reconcile(null);
+        XxlJobHelper.log("日终对账完成，差异 {} 条", diffCount);
     }
 }
