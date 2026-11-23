@@ -32,8 +32,7 @@ import com.xinfei.api.trade.dto.request.NativePayReqDTO;
 import com.xinfei.api.trade.dto.response.NativePayResDTO;
 import com.xinfei.api.trade.dto.response.TradingResDTO;
 import com.xinfei.api.trade.enums.PayChannelEnum;
-import com.xinfei.api.trade.enums.TradingStateEnum;
-import com.xinfei.common.constants.UserType;
+import com.xinfei.api.trade.enums.TradingStateEnum;import com.xinfei.common.constants.UserType;
 import com.xinfei.common.enums.EnableStatusEnum;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.CommonException;
@@ -45,10 +44,12 @@ import com.xinfei.mvc.utils.UserContext;
 import com.xinfei.mysql.utils.PageUtils;
 import com.xinfei.orders.base.config.OrderStateMachine;
 import com.xinfei.orders.base.enums.OrderPayStatusEnum;
+import com.xinfei.orders.base.enums.OrderRefundStatusEnum;
 import com.xinfei.orders.base.enums.OrderStatusChangeEventEnum;
 import com.xinfei.orders.base.enums.OrderStatusEnum;
 import com.xinfei.orders.base.mapper.OrdersMapper;
 import com.xinfei.orders.base.model.domain.Orders;
+import com.xinfei.orders.base.model.domain.OrdersRefund;
 import com.xinfei.orders.base.model.domain.OrdersServe;
 import com.xinfei.orders.base.model.dto.OrderSnapshotDTO;
 import com.xinfei.orders.base.model.dto.RegionConfigSnapshotDTO;
@@ -63,6 +64,7 @@ import com.xinfei.orders.manager.model.dto.response.PlaceOrderResDTO;
 import com.xinfei.orders.manager.porperties.TradeProperties;
 import com.xinfei.orders.manager.service.IOrdersCreateService;
 import com.xinfei.orders.manager.service.IOrdersManagerService;
+import com.xinfei.orders.manager.service.IOrdersRefundService;
 import com.xinfei.orders.manager.service.IOrdersServeManagerService;
 import com.xinfei.orders.manager.strategy.OrderCancelStrategyManager;
 import com.xinfei.redis.helper.CacheHelper;
@@ -147,6 +149,9 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
 
     @Resource
     private com.xinfei.statemachine.snapshot.BizSnapshotService bizSnapshotService;
+
+    @Resource
+    private IOrdersRefundService ordersRefundService;
 
     /**
      * 生成订单id 格式：{yyMMdd}{13位id}
@@ -346,14 +351,27 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
     public void paySuccess(TradeStatusMsg tradeStatusMsg) {
         //查询订单
         Orders orders = baseMapper.selectById(tradeStatusMsg.getProductOrderNo());
-        if (ObjectUtil.notEqual(OrderStatusEnum.NO_PAY.getStatus(), orders.getOrdersStatus())) {
-            log.info("当前订单：{}，不是待支付状态", orders.getId());
+        if (orders == null) {
+            log.warn("支付成功通知订单不存在：productOrderNo={}", tradeStatusMsg.getProductOrderNo());
             return;
         }
 
         //第三方支付单号校验
         if (ObjectUtil.isEmpty(tradeStatusMsg.getTransactionId())) {
             throw new CommonException("支付成功通知缺少第三方支付单号");
+        }
+
+        // GAP-PAY-005：订单已取消/已关闭后才收到支付成功回调（超时关单与到款竞态），
+        // 不再进入履约链路；按实付金额登记退款单，交由现有退款 Job 兜底原路退回，退款终态由回调回写。
+        if (ObjectUtil.equal(OrderStatusEnum.CANCELED.getStatus(), orders.getOrdersStatus())
+                || ObjectUtil.equal(OrderStatusEnum.CLOSED.getStatus(), orders.getOrdersStatus())) {
+            refundClosedOrder(orders, tradeStatusMsg);
+            return;
+        }
+
+        if (ObjectUtil.notEqual(OrderStatusEnum.NO_PAY.getStatus(), orders.getOrdersStatus())) {
+            log.info("当前订单：{}，不是待支付状态，忽略支付成功通知", orders.getId());
+            return;
         }
 
         // 修改订单状态和支付状态
@@ -370,6 +388,46 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         saveRegionConfigSnapshot(orders);
         // 订单分流
         ordersDiversionService.diversion(orders);
+    }
+
+    /**
+     * 已取消/已关闭订单收到支付成功后的退款登记（GAP-PAY-005）。
+     * 幂等：已有待处理退款单则不重复登记；金额为 0 或无交易单号时仅告警，不发起退款。
+     *
+     * @param orders          订单
+     * @param tradeStatusMsg  支付成功消息
+     */
+    private void refundClosedOrder(Orders orders, TradeStatusMsg tradeStatusMsg) {
+        Long tradingOrderNo = tradeStatusMsg.getTradingOrderNo() == null
+                ? orders.getTradingOrderNo() : tradeStatusMsg.getTradingOrderNo();
+        BigDecimal realPayAmount = orders.getRealPayAmount();
+
+        if (tradingOrderNo == null || realPayAmount == null
+                || realPayAmount.compareTo(BigDecimal.ZERO) <= 0) {
+            log.error("已取消/关闭订单到款但缺少交易单号或金额，需人工退款：orderId={}, tradingOrderNo={}, amount={}",
+                    orders.getId(), tradingOrderNo, realPayAmount);
+            return;
+        }
+
+        // 幂等：按订单号（退款单主键即订单号）判断是否已登记退款
+        Long existRefund = ordersRefundService.lambdaQuery()
+                .eq(OrdersRefund::getId, orders.getId())
+                .count();
+        if (existRefund != null && existRefund > 0) {
+            log.info("订单 {} 退款已登记，不重复处理重复支付成功回调", orders.getId());
+            return;
+        }
+
+        OrdersRefund ordersRefund = new OrdersRefund();
+        ordersRefund.setId(orders.getId());
+        ordersRefund.setTradingOrderNo(tradingOrderNo);
+        ordersRefund.setRealPayAmount(realPayAmount);
+        ordersRefundService.save(ordersRefund);
+
+        // 订单退款状态置为退款中；退款终态由 TradeRefundStatusListener 回写
+        updateRefundStatus(orders.getId(), OrderRefundStatusEnum.REFUNDING.getStatus(), null, null);
+        log.warn("已取消/关闭订单 {} 收到支付成功，已登记全额退款 {}，交易单号={}",
+                orders.getId(), realPayAmount, tradingOrderNo);
     }
 
     @Override

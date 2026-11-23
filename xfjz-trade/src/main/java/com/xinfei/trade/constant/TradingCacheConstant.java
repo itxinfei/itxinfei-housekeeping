@@ -36,6 +36,9 @@ public class TradingCacheConstant {
     //创建退款加锁
     public static final String CLOSE_PAY = LOCK_PREFIX + "close_pay";
 
+    //支付回调通知加锁（GAP-PAY-002：串行化回调，避免重复回调并发落库/发MQ）
+    public static final String NOTIFY_PAY = LOCK_PREFIX + "notify_pay";
+
 
     //page分页
     public static final String PAGE = PREFIX + "page";
