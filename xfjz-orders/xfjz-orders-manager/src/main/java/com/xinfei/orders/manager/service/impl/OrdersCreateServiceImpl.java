@@ -136,9 +136,6 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
     @Resource
     private CacheHelper cacheHelper;
 
-    @Value("${xinfei.openPay}")
-    private Boolean openPay;
-
     @Resource
     private CouponApi couponApi;
 
@@ -253,17 +250,6 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
             // 无优惠券下单，走本地事务
             owner.add(orders);
         }
-        //TODO 暂时不需要支付
-//        if (Boolean.FALSE.equals(openPay)) {
-//            TradeStatusMsg msg = TradeStatusMsg.builder()
-//                    .productOrderNo(orders.getId())
-//                    .tradingChannel("WECHAT_PAY")
-//                    .statusCode(TradingStateEnum.YJS.getCode())
-//                    .tradingOrderNo(IdUtil.getSnowflakeNextId())
-//                    .transactionId(IdUtils.getSnowflakeNextIdStr())
-//                    .build();
-//            paySuccess(msg);
-//        }
         log.info(orders.toString());
         return new PlaceOrderResDTO(orders.getId());
     }
@@ -514,9 +500,11 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         couponUseReqDTO.setOrdersId(orders.getId());
         couponUseReqDTO.setId(couponId);
         couponUseReqDTO.setTotalAmount(orders.getTotalAmount());
-        //优惠券核销
-        //CouponUseResDTO couponUseResDTO = couponApi.use(couponUseReqDTO);
-        CouponUseResDTO couponUseResDTO = null;
+        //优惠券核销（GAP-MK-001：恢复 Feign 核销，失败随全局事务回滚）
+        CouponUseResDTO couponUseResDTO = couponApi.use(couponUseReqDTO);
+        if (couponUseResDTO == null || couponUseResDTO.getDiscountAmount() == null) {
+            throw new CommonException("优惠券核销失败，请重试");
+        }
         // 设置优惠金额
         orders.setDiscountAmount(couponUseResDTO.getDiscountAmount());
         // 计算实付金额

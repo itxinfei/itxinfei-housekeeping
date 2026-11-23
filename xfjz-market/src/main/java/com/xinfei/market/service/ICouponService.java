@@ -61,4 +61,27 @@ public interface ICouponService extends IService<Coupon> {
      * 过期优惠券处理
      */
     void processExpireCoupon();
+
+    /**
+     * 查询当前用户可使用的优惠券（未使用、在有效期内、满足门槛）
+     *
+     * @param totalAmount 订单总金额
+     * @return 可用券列表
+     */
+    List<AvailableCouponsResDTO> getAvailable(BigDecimal totalAmount);
+
+    /**
+     * 核销优惠券：校验归属/状态/门槛后置为已使用并写核销记录
+     *
+     * @param reqDTO 核销请求（券id、订单id、总金额）
+     * @return 优惠金额
+     */
+    CouponUseResDTO use(CouponUseReqDTO reqDTO);
+
+    /**
+     * 优惠券使用回退：订单取消/退款时把已核销券退回为未使用，写回退记录
+     *
+     * @param reqDTO 回退请求（券id、订单id、用户id）
+     */
+    void useBack(CouponUseBackReqDTO reqDTO);
 }

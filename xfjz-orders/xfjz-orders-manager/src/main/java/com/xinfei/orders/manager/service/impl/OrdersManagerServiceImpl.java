@@ -138,8 +138,6 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     private CacheHelper cacheHelper;
     @Resource
     private OrdersManagerServiceImpl owner;
-    @Value("${xinfei.openPay}")
-    private Boolean openPay;
 
 //    @Resource
 //    private CouponApi couponApi;
@@ -266,6 +264,13 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
         //从快照中查询订单数据
         String jsonResult = orderStateMachine.getCurrentSnapshotCache(String.valueOf(id));
         OrderSnapshotDTO orderSnapshotDTO = JSONUtil.toBean(jsonResult, OrderSnapshotDTO.class);
+        //二层鉴权：C 端只能查看本人订单（GAP-SEC-001，修复归属校验被注释导致的越权）
+        Long currentUserId = UserContext.currentUserId();
+        if (ObjectUtil.equal(UserType.C_USER, UserContext.currentUser().getUserType())
+                && ObjectUtil.isNotNull(orderSnapshotDTO.getUserId())
+                && ObjectUtil.notEqual(currentUserId, orderSnapshotDTO.getUserId())) {
+            throw new ForbiddenOperationException("无权查看他人订单");
+        }
         //如果未支付则判断是否超时并取消订单
         if (orderSnapshotDTO.getPayStatus() == OrderPayStatusEnum.NO_PAY.getStatus()) {
             orderSnapshotDTO = canalIfPayOvertime(orderSnapshotDTO);

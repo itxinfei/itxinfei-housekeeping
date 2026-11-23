@@ -15,10 +15,14 @@ if dispatchFaildTimes ~= false and tonumber(dispatchFaildTimes) > 3
 then
     return "-2";
 end
---当前抢单派单数量
+--当前抢单派单数量（GAP-DISP-005 修复：原条件 ordersNum ~= false 前半恒真，上限校验失效；
+-- hget 取不到返回 false 按 0 处理，仅当已接单量达到上限 ARGV[4] 时拒绝派单）
 local ordersNum = redis.call("HGET", KEYS[5], ARGV[2])
--- hget 获取不到数据返回false而不是nil
-if ordersNum ~= false or  (ordersNum == true and tonumber(ordersNum) >= tonumber(ARGV[4]))
+local currentNum = 0
+if ordersNum ~= false and ordersNum ~= nil then
+    currentNum = tonumber(ordersNum) or 0
+end
+if currentNum >= tonumber(ARGV[4])
 then
     return "-3";
 end
