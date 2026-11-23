@@ -293,6 +293,10 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
         if(ObjectUtil.isNull(serve)){
             throw new ForbiddenOperationException("区域服务不存在");
         }
+        // 价格必须大于 0 方可上架（GAP-FD-001）
+        if (serve.getPrice() == null || serve.getPrice().compareTo(java.math.BigDecimal.ZERO) <= 0) {
+            throw new ForbiddenOperationException("服务价格必须大于 0 方可上架");
+        }
         //上架状态
         Integer saleStatus = serve.getSaleStatus();
         //草稿或下架状态方可上架

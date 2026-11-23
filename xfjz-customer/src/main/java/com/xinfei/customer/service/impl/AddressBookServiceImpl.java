@@ -10,6 +10,7 @@ import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.customer.dto.response.AddressBookResDTO;
 import com.xinfei.api.publics.MapApi;
 import com.xinfei.api.publics.dto.response.LocationResDTO;
+import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.BeanUtils;
 import com.xinfei.common.utils.CollUtils;
@@ -94,6 +95,11 @@ public class AddressBookServiceImpl extends ServiceImpl<AddressBookMapper, Addre
     @Override
     @Transactional
     public void update(Long id, AddressBookUpsertReqDTO addressBookUpsertReqDTO) {
+        // 归属校验：只能改自己的地址（GAP-SEC-001）
+        AddressBook exist = addressBookMapper.selectById(id);
+        if (ObjectUtil.isNull(exist) || !ObjectUtil.equal(exist.getUserId(), UserContext.currentUserId())) {
+            throw new ForbiddenOperationException("地址不存在");
+        }
         if (1 == addressBookUpsertReqDTO.getIsDefault()) {
             cancelDefault(UserContext.currentUserId());
         }
