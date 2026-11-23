@@ -25,7 +25,8 @@ public class RegionBusinessSettingReqDTO {
 
      */
 
-    @Schema(description = "机构佣金人员比例")
+    @Deprecated
+    @Schema(description = "机构佣金人员比例（已废弃，见参数中心 commission.institution.rate）")
 
     private Double institutionStaffCommissionRate;
 
@@ -37,7 +38,8 @@ public class RegionBusinessSettingReqDTO {
 
      */
 
-    @Schema(description = "服务人员佣金比例")
+    @Deprecated
+    @Schema(description = "服务人员佣金比例（已废弃，见参数中心 commission.staff.rate）")
 
     private Double serveStaffCommissionRate;
 
