@@ -260,7 +260,7 @@ if (missing.notEmpty()) fail("必做步骤未完成：" + missing.map(title).joi
   
   **定死**：父单 `status` 固定为 `100`（派单中）在语义上不符；改用 **`orders.status = 0` 且 `pay_status = 0`，并在 `biz_type=2` 上约定"父单状态不参与流转"**。父单只在 `order_cycle_plan` 与 C 端展示中使用。
   
-  > 若团队不接受"状态不流转"的表，可改为不落 orders，只用 `order_cycle_plan` 作合约表，子单 `parent_order_id` 指向 `plan.id`。**二选一，必须全项目统一**。本文档按"落 orders、状态不流转"写。
+  > **已定：落 `orders`、父单状态不流转**（`status=0` 不参与 `06 §七` 超时扫描，已加 `biz_type != 2` 豁免）。不得再采用"不落 orders"方案。
   >
   > 收敛：见 `22-矛盾对照表.md` #D5。`06 §七` 的 `cancelOverTimePayOrder` 已加 `biz_type != 2` 豁免，父单不会被超时任务误置 600；子单关闭用 `close_no_pay`（本单内部动作，不入 `06` 状态机事件集）。
 - 建首期子单：`biz_type=3`、`parent_order_id=父单id`、`cycle_index=1`、`status=0`、`pay_status=0`，价格快照完整继承。
@@ -286,7 +286,7 @@ if (missing.notEmpty()) fail("必做步骤未完成：" + missing.map(title).joi
   查 order_cycle_plan where status=1 and next_generate_time <= now()
   对每条：
     if (generated_periods >= periods) { status=2; continue; }
-    if (存在未支付的上一期子单) { 跳过本次，避免叠单 }
+    if (存在未支付的上一期子单) { 将该期 close_no_pay → 600，推进 next_generate_time 后继续（不跳过本期） }
     if (serve 已下架) { 通知用户改约或换服务；不生成；fail_periods++ ; continue; }
     if (用户有进行中的退款单) { 跳过 }
     生成子单 cycle_index = generated_periods + 1
