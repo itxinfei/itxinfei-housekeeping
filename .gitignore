@@ -63,5 +63,8 @@ unpackage/
 ### IDE / 工具私有配置 ###
 project.private.config.json
 
+### 发版令牌（本地专用，切勿提交）###
+.gitee/token
+
 ### 本地打包产物 ###
 release/
