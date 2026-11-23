@@ -6,6 +6,7 @@ import com.xinfei.orders.dispatch.enums.DispatchStrategyEnum;
 import com.xinfei.orders.dispatch.model.dto.ServeProviderDTO;
 
 import java.util.List;
+import java.util.Set;
 
 /**
  * <p>
@@ -62,6 +63,13 @@ public interface IOrdersDispatchService extends IService<OrdersDispatch> {
      * @return
      */
     List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, double maxDistance, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit);
+
+    /**
+     * 查询符合条件的服务人员或机构，排除本轮已尝试过的名单（GAP-DISP-003）
+     *
+     * @param excludeProviderIds 需排除的服务人员/机构 id
+     */
+    List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, double maxDistance, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit, Set<Long> excludeProviderIds);
 
 
 }

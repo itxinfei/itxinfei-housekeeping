@@ -81,6 +81,12 @@ public class RedisConstants {
         public static final String ORDERS_DISPATCH_FAILD_TIMES = "ORDERS:DISPATCH:FAILD_TIMES_%s_{%s}";
 
         /**
+         * 某订单本轮已派过的服务者名单 set，避免同一人反复被派（GAP-DISP-003）
+         * 格式：ORDERS:DISPATCH:TRIED_{订单id}_{城市尾号}
+         */
+        public static final String ORDERS_DISPATCH_TRIED_PROVIDERS = "ORDERS:DISPATCH:TRIED_%s_{%s}";
+
+        /**
          * 派单成功同步队列名称
          */
         public static final String ORERS_DISPATCH_SYNC_QUEUE_NAME = "ORDERS:DISPATCH:SYNC";
