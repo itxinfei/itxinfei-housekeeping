@@ -20,6 +20,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
+import java.util.List;
+
 
 /**
  * token解析过滤器（sa-token）
@@ -54,8 +56,8 @@ public class TokenFilter implements GatewayFilter {
                     HttpStatus.FORBIDDEN.value(),
                     ErrorInfo.Msg.REQUEST_FORBIDDEN);
         }
-        // 1.2.访问白名单
-        if (applicationProperties.getAccessPathWhiteList().contains(uri)) {
+        // 1.2.访问白名单：支持 `/path/**` 前缀通配（如支付回调按商户号占位），其余精确匹配
+        if (isWhiteList(uri)) {
             return chain.filter(exchange);
         }
 
@@ -93,5 +95,27 @@ public class TokenFilter implements GatewayFilter {
         GatewayWebUtils.setRequestHeader(exchange, HeaderConstants.REQUEST_ID, IdUtil.getSnowflakeNextIdStr());
         // 6.请求放行
         return chain.filter(exchange);
+    }
+
+    /**
+     * 白名单命中：精确匹配优先；以 `/**` 结尾的条目按前缀匹配（去掉末尾 `/**`），用于支付回调等带商户号占位的路径。
+     */
+    private boolean isWhiteList(String uri) {
+        List<String> whiteList = applicationProperties.getAccessPathWhiteList();
+        if (whiteList == null || whiteList.isEmpty()) {
+            return false;
+        }
+        for (String pattern : whiteList) {
+            if (pattern.equals(uri)) {
+                return true;
+            }
+            if (pattern.endsWith("/**")) {
+                String prefix = pattern.substring(0, pattern.length() - 3);
+                if (uri.startsWith(prefix)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

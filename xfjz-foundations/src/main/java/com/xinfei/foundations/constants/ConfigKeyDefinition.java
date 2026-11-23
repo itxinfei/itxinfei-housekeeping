@@ -18,6 +18,10 @@ public enum ConfigKeyDefinition {
     // ==================== 订单域 3.1 ====================
     ORDER_PAY_TIMEOUT_MINUTES("order.pay.timeoutMinutes", "INT", "15", "5", "60", "分钟",
             "待支付订单自动取消时长", "超时未支付订单自动取消并释放库存"),
+    PAY_REAL_ENABLED("pay.realEnabled", "BOOL", "false", null, null, null,
+            "真实收款开关", "false=测试/沙箱模式不发起真实支付；true=走微信/支付宝真实下单。上线收款前置 true"),
+    PAY_SANDBOX_USER_IDS("pay.sandboxUserIds", "STRING", "", null, null, null,
+            "沙箱直通白名单用户ID", "真实收款关闭时，仅白名单内用户可免支付直通置已付款；逗号分隔；留空则关闭开关时一律拒绝发起支付"),
     ORDER_PAY_SCAN_BATCH_SIZE("order.pay.scanBatchSize", "INT", "100", "10", "500", "条",
             "超时支付订单扫描批量", "定时任务每轮扫描条数"),
     ORDER_CANCEL_PROVIDER_DEADLINE_MINUTES("order.cancel.providerDeadlineMinutes", "INT", "120", "30", "1440", "分钟",
