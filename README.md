@@ -180,7 +180,7 @@ Issue 请写清是 bug、需求还是文档问题；提 PR 关联对应 issue。
 
 ## 九、版本与发行
 
-当前版本 **v1.0.0**，版本号唯一真源是根 `pom.xml` 的 `<version>`，标签格式 `v<主>.<次>.<修订>`。
+当前版本 **v1.0.0**，版本号唯一真源是根 `pom.xml` 的 `<version>`，标签格式 `v<主>.<次>.<修订>`。发版后开发线已推进到 `1.0.1-SNAPSHOT`，不要在正式号上继续堆改动。
 
 发行版在 [Gitee Releases](https://gitee.com/itxinfei/xfjz/releases) 查看，每个版本附发行说明与升级注意；变更历史见 [CHANGELOG.md](CHANGELOG.md)。
 

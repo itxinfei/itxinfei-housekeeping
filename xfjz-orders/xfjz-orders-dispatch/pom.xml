@@ -5,7 +5,7 @@
     <parent>
         <artifactId>xfjz-orders</artifactId>
         <groupId>com.xinfei</groupId>
-        <version>1.0.0</version>
+        <version>1.0.1-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -56,7 +56,7 @@
         <dependency>
             <groupId>com.xinfei</groupId>
             <artifactId>xfjz-api</artifactId>
-            <version>1.0.0</version>
+            <version>1.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>com.xinfei</groupId>

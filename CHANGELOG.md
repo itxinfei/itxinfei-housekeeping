@@ -2,6 +2,19 @@
 
 本文件记录每个发行版本的主要变化，格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循语义化版本。
 
+## [未发布]
+
+下一个版本 `1.0.1` 的开发线，版本号已推进为 `1.0.1-SNAPSHOT`。
+
+### 新增
+
+- `scripts/release.ps1`：读取根 POM 版本与 CHANGELOG 段落，经 Gitee OpenAPI 自动创建或更新发行版，重复执行幂等
+- `CODE_OF_CONDUCT.md`、`SECURITY.md`：社区行为准则与漏洞报告流程
+
+### 变更
+
+- 发版流程第四节改为脚本自动化优先，网页表单降为无令牌时的保底路径
+
 ## [1.0.0] - 2026-11-23
 
 首个发行版。家政 O2O 服务端与两端前端在同一仓库交付。

@@ -6,7 +6,7 @@
 
     <groupId>com.xinfei</groupId>
     <artifactId>xfjz-parent</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1-SNAPSHOT</version>
     <name>xfjz-parent</name>
     <description>家政o2o父项目，用于管理依赖版本</description>
 
@@ -45,7 +45,7 @@
         <skip.tests>true</skip.tests>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
-        <xinfei.version>1.0.0</xinfei.version>
+        <xinfei.version>1.0.1-SNAPSHOT</xinfei.version>
         <!-- 工具库 -->
         <lombok.version>1.18.48</lombok.version>
         <hutool.version>5.8.35</hutool.version>
