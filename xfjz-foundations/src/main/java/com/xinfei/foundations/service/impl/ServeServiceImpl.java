@@ -61,6 +61,11 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
     @Transactional
     public void batchAdd(List<ServeUpsertReqDTO> serveUpsertReqDTOList) {
         for (ServeUpsertReqDTO serveUpsertReqDTO : serveUpsertReqDTOList) {
+            //0.校验价格必须大于 0（GAP-FD-001：禁止 0 元/负价上架）
+            if (serveUpsertReqDTO.getPrice() == null
+                    || serveUpsertReqDTO.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
+                throw new ForbiddenOperationException("服务价格必须大于 0");
+            }
             //1.校验服务项是否为启用状态，不是启用状态不能新增
             ServeItem serveItem = serveItemMapper.selectById(serveUpsertReqDTO.getServeItemId());
             if(!(serveItem.getActiveStatus() == FoundationStatusEnum.ENABLE.getStatus())){
@@ -95,6 +100,10 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
     @Transactional
     @CachePut(value = RedisConstants.CacheName.SERVE, key = "#id", unless = "#result.saleStatus != 2", cacheManager = RedisConstants.CacheManager.ONE_DAY)
     public Serve update(Long id, BigDecimal price) {
+        //0.校验价格必须大于 0（GAP-FD-001：禁止 0 元/负价改价）
+        if (price == null || price.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new ForbiddenOperationException("服务价格必须大于 0");
+        }
         //1.更新服务价格
         LambdaUpdateWrapper<Serve> updateWrapper = Wrappers.<Serve>lambdaUpdate()
                 .eq(Serve::getId, id)

@@ -1,0 +1,51 @@
+package com.xinfei.market.controller.inner;
+
+import com.xinfei.api.market.CouponApi;
+import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
+import com.xinfei.api.market.dto.request.CouponUseReqDTO;
+import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
+import com.xinfei.api.market.dto.response.CouponUseResDTO;
+import com.xinfei.market.service.ICouponService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.annotation.Resource;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * 内部接口 - 优惠券核销/回退（供订单服务 Feign 调用，不对 C 端暴露）
+ *
+ * @author itxinfei
+ * @since 2026-11-23
+ */
+@RestController
+@RequestMapping("/market/coupon")
+@Tag(name = "内部接口 - 优惠券相关接口")
+public class InnerCouponController implements CouponApi {
+
+    @Resource
+    private ICouponService couponService;
+
+    @Override
+    @Operation(summary = "查询当前用户可用优惠券")
+    public List<AvailableCouponsResDTO> getAvailable(BigDecimal totalAmount) {
+        return couponService.getAvailable(totalAmount);
+    }
+
+    @Override
+    @Operation(summary = "核销优惠券")
+    public CouponUseResDTO use(CouponUseReqDTO couponUseReqDTO) {
+        return couponService.use(couponUseReqDTO);
+    }
+
+    @PostMapping("/use-back")
+    @Operation(summary = "优惠券使用回退（订单取消/退款时调用）")
+    public void useBack(@RequestBody CouponUseBackReqDTO reqDTO) {
+        couponService.useBack(reqDTO);
+    }
+}

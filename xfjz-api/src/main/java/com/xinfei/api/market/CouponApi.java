@@ -1,11 +1,13 @@
 package com.xinfei.api.market;
 
+import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
-import com.xinfei.utils.MyQueryMapEncoder;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -18,4 +20,12 @@ public interface CouponApi {
 
     @GetMapping("/use")
     CouponUseResDTO use(CouponUseReqDTO couponUseReqDTO);
+
+    /**
+     * 优惠券使用回退：订单取消/退款时把已核销券退回为未使用
+     *
+     * @param reqDTO 券id、订单id、用户id
+     */
+    @PostMapping("/use-back")
+    void useBack(@RequestBody CouponUseBackReqDTO reqDTO);
 }
