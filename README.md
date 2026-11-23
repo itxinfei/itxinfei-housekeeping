@@ -201,7 +201,7 @@ $env:GITEE_TOKEN = "<Gitee 私人令牌>"   # 或写入 .gitee/token，已在 .g
 .\scripts\release.ps1                   # 创建 v1.0.0 发行版
 ```
 
-发版动作、检查清单、发行说明模板与回滚约定见 [发版与发行流程](docs/发版与发行流程.md)；参与方式与提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+发版动作、检查清单、发行说明模板与回滚约定见 [发版与发行流程](docs/发版与发行流程.md)；参与方式与提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，漏洞报告见 [SECURITY.md](SECURITY.md)。
 
 ## 十、联系
 
