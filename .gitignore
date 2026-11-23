@@ -51,7 +51,3 @@ dist/
 unpackage/
 .hbuilderx/
 *.local
-
-### 前端独立工程（内嵌课程仓库，纳入方式待定，暂不进主仓库）###
-xfjz-admin-vue3/
-xfjz-app-uniapp/
