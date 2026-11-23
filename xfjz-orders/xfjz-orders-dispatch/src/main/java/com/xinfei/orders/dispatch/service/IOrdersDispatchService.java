@@ -62,14 +62,14 @@ public interface IOrdersDispatchService extends IService<OrdersDispatch> {
      * @param limit
      * @return
      */
-    List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, double maxDistance, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit);
-
     /**
-     * 查询符合条件的服务人员或机构，排除本轮已尝试过的名单（GAP-DISP-003）
+     * 查询符合条件的服务人员或机构，排除本轮已尝试过的名单（GAP-DISP-003）；
+     * 个人/机构分别按区域配置半径检索（GAP-DISP-002），候选池读参数中心，返回按每轮人数截断（GAP-DISP-005）
      *
      * @param excludeProviderIds 需排除的服务人员/机构 id
+     * @param regionConfig       区域调度配置（个人/机构服务半径）
      */
-    List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, double maxDistance, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit, Set<Long> excludeProviderIds);
+    List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit, Set<Long> excludeProviderIds, com.xinfei.api.foundations.dto.response.ConfigRegionInnerResDTO regionConfig);
 
 
 }

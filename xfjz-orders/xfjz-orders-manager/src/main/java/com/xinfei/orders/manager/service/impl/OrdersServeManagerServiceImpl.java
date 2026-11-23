@@ -464,10 +464,7 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
         Page<OrdersServe> page = PageUtils.parsePageQuery(ordersServePageQueryByCurrentUserReqDTO, OrdersServe.class);
         LambdaQueryWrapper<OrdersServe> queryWrapper = Wrappers.<OrdersServe>lambdaQuery()
                 .eq(OrdersServe::getServeProviderId, ordersServePageQueryByCurrentUserReqDTO.getServeProviderId())
-                .eq(OrdersServe::getServeStatus, ServeStatusEnum.SERVE_FINISHED.getStatus())
-//                .lt(OrdersServe::getRealServeEndTime, LocalDateTime.now().minusDays(15))
-                //TODO 测试暂时查询1小时以后的服务数据
-                .lt(OrdersServe::getRealServeEndTime, LocalDateTime.now().minusHours(1));
+                .eq(OrdersServe::getServeStatus, ServeStatusEnum.SERVE_FINISHED.getStatus());
 
         //2.分页查询
         Page<OrdersServe> pageResult = page(page, queryWrapper);

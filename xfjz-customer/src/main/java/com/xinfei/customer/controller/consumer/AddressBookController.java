@@ -4,13 +4,9 @@ package com.xinfei.customer.controller.consumer;
 
 
 
-import cn.hutool.core.bean.BeanUtil;
-
 import com.xinfei.api.customer.dto.response.AddressBookResDTO;
 
 import com.xinfei.common.model.PageResult;
-
-import com.xinfei.customer.model.domain.AddressBook;
 
 import com.xinfei.customer.model.dto.request.AddressBookPageQueryReqDTO;
 
@@ -106,9 +102,7 @@ public class AddressBookController {
 
     public AddressBookResDTO detail(@NotNull(message = "id不能为空") @PathVariable("id") Long id) {
 
-        AddressBook addressBook = addressBookService.getById(id);
-
-        return BeanUtil.toBean(addressBook, AddressBookResDTO.class);
+        return addressBookService.getOwnedDetail(id);
 
     }
 
@@ -124,11 +118,7 @@ public class AddressBookController {
 
                                     @NotNull(message = "状态值不能为空") @RequestParam("flag") Integer flag) {
 
-        //当前登录用户id
-
-        Long userId = UserContext.currentUserId();
-
-        addressBookService.updateDefaultStatus(userId,id, flag);
+        addressBookService.updateDefaultStatus(UserContext.currentUserId(), id, flag);
 
     }
 
@@ -142,7 +132,7 @@ public class AddressBookController {
 
     public void logicallyDelete(@NotNull(message = "id列表不能为空") @RequestBody List<Long> ids) {
 
-        addressBookService.removeByIds(ids);
+        addressBookService.removeOwnedByIds(ids);
 
     }
 

@@ -35,9 +35,6 @@ public class DispatchJobHandler {
     private Executor dispatchExecutor;
 
 
-//    @Resource
-//    private DispatchDistributeServiceImpl owner;
-
     @Resource
     private IOrdersDispatchService ordersDispatchService;
 

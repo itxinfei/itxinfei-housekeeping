@@ -48,4 +48,11 @@ public class InnerCouponController implements CouponApi {
     public void useBack(@RequestBody CouponUseBackReqDTO reqDTO) {
         couponService.useBack(reqDTO);
     }
+
+    @Override
+    @PostMapping("/use-back/by-order")
+    @Operation(summary = "按订单号回退该单已核销优惠券")
+    public void useBackByOrdersId(@org.springframework.web.bind.annotation.RequestParam("ordersId") Long ordersId) {
+        couponService.useBackByOrdersId(ordersId);
+    }
 }

@@ -146,6 +146,11 @@ public class AddressBookServiceImpl extends ServiceImpl<AddressBookMapper, Addre
      */
     @Override
     public void updateDefaultStatus(Long userId,Long id, Integer flag) {
+        // 归属校验：只能操作自己的地址（GAP-SEC-001）
+        AddressBook exist = addressBookMapper.selectById(id);
+        if (ObjectUtil.isNull(exist) || !ObjectUtil.equal(exist.getUserId(), userId)) {
+            throw new ForbiddenOperationException("地址不存在");
+        }
         if (1 == flag) {
             //如果设默认地址，先把其他地址取消默认
             cancelDefault(userId);
@@ -155,6 +160,37 @@ public class AddressBookServiceImpl extends ServiceImpl<AddressBookMapper, Addre
         addressBook.setId(id);
         addressBook.setIsDefault(flag);
         addressBookMapper.updateById(addressBook);
+    }
+
+    @Override
+    public AddressBookResDTO getOwnedDetail(Long id) {
+        AddressBook addressBook = addressBookMapper.selectById(id);
+        // 归属校验：只能查看自己的地址（GAP-SEC-001）
+        if (ObjectUtil.isNull(addressBook) || !ObjectUtil.equal(addressBook.getUserId(), UserContext.currentUserId())) {
+            throw new ForbiddenOperationException("地址不存在");
+        }
+        return BeanUtil.toBean(addressBook, AddressBookResDTO.class);
+    }
+
+    @Override
+    public void removeOwnedByIds(List<Long> ids) {
+        if (CollUtils.isEmpty(ids)) {
+            return;
+        }
+        Long userId = UserContext.currentUserId();
+        // 仅删除归属当前用户的地址，其余 id 忽略（GAP-SEC-001）
+        List<Long> ownedIds = lambdaQuery()
+                .select(AddressBook::getId)
+                .eq(AddressBook::getUserId, userId)
+                .in(AddressBook::getId, ids)
+                .list()
+                .stream()
+                .map(AddressBook::getId)
+                .collect(java.util.stream.Collectors.toList());
+        if (CollUtils.isEmpty(ownedIds)) {
+            return;
+        }
+        this.removeByIds(ownedIds);
     }
 
     /**

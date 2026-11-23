@@ -43,6 +43,21 @@ public interface IAddressBookService extends IService<AddressBook> {
     void updateDefaultStatus(Long userId,Long id, Integer flag);
 
     /**
+     * 按当前登录用户查询单条地址（带归属校验，GAP-SEC-001）
+     *
+     * @param id 地址薄id
+     * @return 地址详情
+     */
+    AddressBookResDTO getOwnedDetail(Long id);
+
+    /**
+     * 批量删除当前登录用户的地址（带归属校验，GAP-SEC-001）
+     *
+     * @param ids 地址薄id列表
+     */
+    void removeOwnedByIds(List<Long> ids);
+
+    /**
      * 分页查询
      *
      * @param addressBookPageQueryReqDTO 查询条件

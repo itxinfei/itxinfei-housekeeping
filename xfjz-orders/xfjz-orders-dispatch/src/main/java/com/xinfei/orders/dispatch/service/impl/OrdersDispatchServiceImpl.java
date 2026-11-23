@@ -10,6 +10,7 @@ import com.xinfei.api.foundations.SysConfigApi;
 import com.xinfei.api.foundations.dto.response.ConfigRegionInnerResDTO;
 import com.xinfei.api.orders.OrdersSeizeApi;
 import com.xinfei.api.orders.dto.request.OrderSeizeReqDTO;
+import com.xinfei.common.constants.UserType;
 import com.xinfei.common.utils.*;
 import com.xinfei.common.utils.CollUtils;
 import com.xinfei.es.core.ElasticSearchTemplate;
@@ -108,36 +109,6 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
     }
 
 
-//    @Override
-//    @Transactional(rollbackFor = Exception.class)
-//    public void batchAdd(List<OrdersDispatch> ordersDispatchs) {
-//        if (CollUtils.isEmpty(ordersDispatchs)) {
-//            return;
-//        }
-//        // 用于分批次插入的临时列表,每批次100条
-//        this.saveBatch(ordersDispatchs,100);
-//    }
-
-
-//    @Override
-//    @Transactional(rollbackFor = Exception.class)
-//    public void transferManual(Long id) {
-//        lambdaUpdate()
-//                .set(OrdersDispatch::getIsTransferManual, 1)
-//                .eq(OrdersDispatch::getId, id)
-//                .update();
-//    }
-//
-//    @Override
-//    public int batchDeleteByIds(List<Long> ids) {
-//
-//        LambdaQueryWrapper<OrdersDispatch> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-//        lambdaQueryWrapper.in(OrdersDispatch::getId, ids);
-//        int deleteResult = baseMapper.delete(lambdaQueryWrapper);
-//        log.debug("批量删除派单数量：{}", deleteResult);
-//        return deleteResult;
-//    }
-
     public void dispatch(Long id) {
         // 1.数据准备
         // 1.1.获取订单信息
@@ -169,21 +140,20 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
             return;
         }
         // 2.获取派单人员或机构
-        // 2.1.获取派单服务人员列表（检索硬半径、候选数、每轮派发人数均读参数中心，GAP-DISP-002/GAP-DISP-005）
-        int searchHardLimitKm = getIntConfig("dispatch.radius.searchHardLimitKm", cityCode, 100);
+        // 2.1.候选数、每轮派发人数读参数中心（GAP-DISP-005）；个人/机构半径取区域配置（GAP-DISP-002）
         int candidateSize = getIntConfig("dispatch.candidateSize", cityCode, 30);
         int perRoundCount = getIntConfig("dispatch.perRoundCount", cityCode, 1);
         // 排除本轮已派过的服务者/机构（GAP-DISP-003）
         Set<Long> triedProviderIds = getTriedProviderIds(id, cityCode);
         List<ServeProviderDTO> serveProvidersOfServe = searchDispatchInfo(cityCode,
                 ordersDispatch.getServeItemId(),
-                searchHardLimitKm,
                 serveTime,
                 dispatchStrategyEnum,
                 ordersDispatch.getLon(),
                 ordersDispatch.getLat(),
                 perRoundCount,
-                triedProviderIds);
+                triedProviderIds,
+                configRegionInnerResDTO);
         // 2.3.机构和服务人员列表合并，如果为空当前派单失败
         log.info("派单筛选前数据,id:{},{}",id, serveProvidersOfServe);
         if (CollUtils.isEmpty(serveProvidersOfServe)) {
@@ -330,18 +300,43 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
     }
 
     @Override
-    public List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, double maxDistance, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit) {
-        return searchDispatchInfo(cityCode, serveItemId, maxDistance, serveTime, dispatchStrategyEnum, lon, lat, limit, java.util.Collections.emptySet());
+    public List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit, Set<Long> excludeProviderIds, ConfigRegionInnerResDTO regionConfig) {
+        // 个人/机构分别按区域配置半径检索（GAP-DISP-002）；区域配置缺失时回退参数中心兜底半径
+        int fallbackRadius = getIntConfig("dispatch.radius.searchHardLimitKm", cityCode, 100);
+        int staffRadius = regionConfig != null && regionConfig.getStaffServeRadius() != null ? regionConfig.getStaffServeRadius() : fallbackRadius;
+        int institutionRadius = regionConfig != null && regionConfig.getInstitutionServeRadius() != null ? regionConfig.getInstitutionServeRadius() : fallbackRadius;
+
+        List<ServeProviderDTO> staffList = queryProviderByType(cityCode, serveItemId, serveTime, dispatchStrategyEnum, lon, lat, excludeProviderIds, UserType.WORKER, staffRadius);
+        List<ServeProviderDTO> institutionList = queryProviderByType(cityCode, serveItemId, serveTime, dispatchStrategyEnum, lon, lat, excludeProviderIds, UserType.INSTITUTION, institutionRadius);
+
+        List<ServeProviderDTO> result = new ArrayList<>();
+        if (CollUtils.isNotEmpty(staffList)) {
+            result.addAll(staffList);
+        }
+        if (CollUtils.isNotEmpty(institutionList)) {
+            result.addAll(institutionList);
+        }
+        // 双路合并后按策略排序：距离优先已在单次查询内排序，混合场景需重新按距离/评分归并
+        result.sort(getComparator(dispatchStrategyEnum, lon, lat));
+        // 按每轮派发人数截断（limit<=0 不截断，GAP-DISP-005）
+        if (CollUtils.isNotEmpty(result) && limit > 0 && result.size() > limit) {
+            result = new ArrayList<>(result.subList(0, limit));
+        }
+        return result;
     }
 
-    @Override
-    public List<ServeProviderDTO> searchDispatchInfo(String cityCode, long serveItemId, double maxDistance, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, int limit, Set<Long> excludeProviderIds) {
+    /**
+     * 按服务者类型与半径执行单次 ES 检索
+     */
+    private List<ServeProviderDTO> queryProviderByType(String cityCode, long serveItemId, int serveTime, DispatchStrategyEnum dispatchStrategyEnum, Double lon, Double lat, Set<Long> excludeProviderIds, int providerType, int radiusKm) {
         SearchRequest.Builder builder = new SearchRequest.Builder();
         // 1.匹配
         builder.query(qb ->
                 qb.bool(b -> {
-                    // 服务人员是有服务时间冲突
+                    // 服务人员是否有服务时间冲突
                     b.mustNot(mn -> mn.term(t -> t.field(LambdaUtils.getUnderLineFieldName(ServeProviderInfo::getServeTimes)).value(serveTime)));
+                    // 服务者类型：2 服务人员 / 3 机构
+                    b.must(m -> m.term(t -> t.field(LambdaUtils.getUnderLineFieldName(ServeProviderInfo::getServeProviderType)).value(providerType)));
                     // 排除本轮已派过的服务者/机构（GAP-DISP-003）
                     if (CollUtils.isNotEmpty(excludeProviderIds)) {
                         List<FieldValue> excludeValues = excludeProviderIds.stream()
@@ -357,11 +352,11 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
                     b.must(m -> m.term(t -> t.field(LambdaUtils.getUnderLineFieldName(ServeProviderInfo::getCityCode)).value(cityCode)));
                     // 服务项匹配
                     b.must(m -> m.term(t -> t.field(LambdaUtils.getUnderLineFieldName(ServeProviderInfo::getServeItemIds)).value(serveItemId)));
-                    // 校验服务人员或服务机构状态是否正常，0：表示正常，1：表示禁用
+                    // 状态正常，0：正常，1：禁用
                     b.must(m -> m.term(t -> t.field(LambdaUtils.getUnderLineFieldName(ServeProviderInfo::getStatus)).value(0)));
-                    // 距离限制
+                    // 距离限制（按类型对应半径）
                     b.must(m -> m.geoDistance(geoDistance -> {
-                        geoDistance.distance(maxDistance + "km");
+                        geoDistance.distance(radiusKm + "km");
                         geoDistance.field(LambdaUtils.getFieldName(ServeProviderInfo::getLocation));
                         geoDistance.location(location ->
                                 location.latlon(latlon -> latlon.lon(lon).lat(lat)));
@@ -375,33 +370,24 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
 
         // 3.目标字段
         builder.source(s -> s.filter(ss -> ss.includes(INCLUDE_FIELD_NAMES)));
-        // 4.查询数量限制（读参数中心 dispatch.candidateSize，GAP-CFG-001）
+        // 4.候选池数量读参数中心 dispatch.candidateSize（GAP-CFG-001）
         builder.size(getIntConfig("dispatch.candidateSize", cityCode, 30));
 
         builder.index(SERVER_PROVIDER_INFO);
 
         // 5.查询数据
         SearchResponse<ServeProviderDTO> searchResponse = elasticSearchTemplate.opsForDoc().search(builder.build(), ServeProviderDTO.class);
-
-        // 6.返回数据
-        // 6.1.未查询到数据返回空
         if (SearchResponseUtils.isNotSuccess(searchResponse)) {
-            return null;
+            return java.util.Collections.emptyList();
         }
-        // 6.2.距离优先，使用距离排序可以获取服务人员到服务地点距离
+        // 6.结果映射：距离优先回填接单距离，接单数为空兜底 0
         if (DispatchStrategyEnum.DISTANCE.equals(dispatchStrategyEnum)) {
             return SearchResponseUtils.getResponse(searchResponse, (hit, source) -> {
-                //设置距离值
                 source.setAcceptanceDistance((int) hit.sort().get(0).doubleValue());
-                //接单数为空默认为0
-                source.setAcceptanceNum(ObjectUtils.isNull(source.getAcceptanceNum())?0:source.getAcceptanceNum());
-
+                source.setAcceptanceNum(ObjectUtils.isNull(source.getAcceptanceNum()) ? 0 : source.getAcceptanceNum());
             });
-        } else {
-            // 6.2.评分优先/最少接单优先无需设置距离
-            return SearchResponseUtils.getResponse(searchResponse);
         }
-
+        return SearchResponseUtils.getResponse(searchResponse);
     }
 
 
@@ -446,5 +432,23 @@ public class OrdersDispatchServiceImpl extends ServiceImpl<OrdersDispatchMapper,
                 })));
         }
         return sortOptions;
+    }
+
+    /**
+     * 双路合并后的内存归并排序：与 ES 排序策略保持一致（距离/评分/接单量）
+     */
+    private java.util.Comparator<ServeProviderDTO> getComparator(DispatchStrategyEnum strategy, Double lon, Double lat) {
+        switch (strategy) {
+            case EVELUATION_SCORE:
+                return java.util.Comparator.comparing(ServeProviderDTO::getEvaluationScore,
+                        java.util.Comparator.nullsLast(java.util.Comparator.reverseOrder()));
+            case LEAST_ACCEPT_ORDER:
+                return java.util.Comparator.comparing(ServeProviderDTO::getAcceptanceNum,
+                        java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder()));
+            case DISTANCE:
+            default:
+                return java.util.Comparator.comparing(ServeProviderDTO::getAcceptanceDistance,
+                        java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder()));
+        }
     }
 }

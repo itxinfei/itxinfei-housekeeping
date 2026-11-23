@@ -37,7 +37,7 @@ class IDispatchSearchServiceTest {
         DefaultIDispatchRule scoreDispatchRule = new DefaultIDispatchRule(null, ComparatorUtils.nullToLastComparing(ServeProviderDTO::getEvaluationScore));
         DefaultIDispatchRule dispatchRule = new DefaultIDispatchRule(scoreDispatchRule, ComparatorUtils.nullToLastComparing(ServeProviderDTO::getAcceptanceDistance));
 
-        List<ServeProviderDTO> serveProviderDTOS = ordersDispatchService.searchDispatchInfo("010", 1683432288440897537L, 5d, 2023080920, DispatchStrategyEnum.EVELUATION_SCORE,  116.36458,40.0010, 10);
+        List<ServeProviderDTO> serveProviderDTOS = ordersDispatchService.searchDispatchInfo("010", 1683432288440897537L, 2023080920, DispatchStrategyEnum.EVELUATION_SCORE,  116.36458,40.0010, 10, java.util.Collections.emptySet(), null);
         log.info("serveProviderDTOS : {}", JsonUtils.toJsonPrettyStr(serveProviderDTOS));
 
         List<ServeProviderDTO> filter = dispatchRule.filter(serveProviderDTOS);
