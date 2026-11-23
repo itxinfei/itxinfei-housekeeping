@@ -1,8 +1,0 @@
-﻿===== stop old nacos (keep for rollback) =====
-nacos
-old nacos stopped (container kept)
-===== start nacos v3.1.1 (mysql mode) =====
-302e5c42c61e7c0847cd5cf54a47f80ed8f824d29d207d962da88ef3d966e687
-nacos-v3 started
-===== wait & check =====
-===== mysql nacos tables =====

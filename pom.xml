@@ -41,6 +41,8 @@
         <maven.compiler.encoding>UTF-8</maven.compiler.encoding>
         <!-- JDK 25 -->
         <java.version>25</java.version>
+        <!-- 测试开关：默认跳过，跑测试时 -Dskip.tests=false -->
+        <skip.tests>true</skip.tests>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <xinfei.version>1.0-SNAPSHOT</xinfei.version>
@@ -402,8 +404,8 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
                     <configuration>
-                        <skipTests>true</skipTests>
-                        <skip>true</skip>
+                        <skipTests>${skip.tests}</skipTests>
+                        <skip>${skip.tests}</skip>
                     </configuration>
                 </plugin>
             </plugins>

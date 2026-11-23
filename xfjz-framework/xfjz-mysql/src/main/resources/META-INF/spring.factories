@@ -1,3 +1,0 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
- com.xinfei.mysql.config.MybatisPlusConfiguration,\
- com.xinfei.mysql.config.PageHelperConfiguration

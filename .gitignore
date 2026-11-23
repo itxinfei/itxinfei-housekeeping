@@ -43,4 +43,11 @@ docs/_rebuild*.txt
 docs/_restore*.txt
 docs/_ports.txt
 docs/_t*.txt
-docs/nacos-backup/</｜DSML｜parameter>
+docs/nacos-backup/
+
+### 前端产物 ###
+node_modules/
+dist/
+unpackage/
+.hbuilderx/
+*.local
