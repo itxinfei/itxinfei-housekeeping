@@ -1,7 +1,0 @@
-# 心飞家政-订单基础（派单策略）
-orders:
-  dispatch:
-    seize-list-display-num-of-institution: 50
-    seize-list-display-num-of-serve: 20
-    serve-task-num-or-institution: 50
-    serve-task-num-of-serve: 10
