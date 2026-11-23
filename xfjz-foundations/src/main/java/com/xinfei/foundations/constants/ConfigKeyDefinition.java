@@ -244,6 +244,15 @@ public enum ConfigKeyDefinition {
             "结算最低金额", "低于此额累积到下期"),
     SETTLE_PAY_RETRY_TIMES("settle.payRetryTimes", "INT", "3", "1", "10", "次",
             "打款登记失败重试次数", "打款登记失败重试次数"),
+    // 券分摊：按券发行方分两个比例，支付时快照进 biz_snapshot（20 4.3 红线）
+    COMMISSION_COUPON_SHARE_PLATFORM("commission.couponShare.platformCouponRate", "DECIMAL", "0", "0", "1", null,
+            "平台券中机构承担比例（0=平台全额承担）", "支付时快照；财务+产品会签"),
+    COMMISSION_COUPON_SHARE_INSTITUTION("commission.couponShare.institutionCouponRate", "DECIMAL", "1.00", "0", "1", null,
+            "机构券中机构承担比例（1.00=机构自担）", "支付时快照；财务+产品会签"),
+    COMMISSION_COUPON_CAP_BY_COMMISSION("commission.couponShare.capByCommission", "BOOL", "true", null, null, null,
+            "分摊额不超过本单佣金", "防机构倒贴；超出部分归平台"),
+    COMMISSION_COUPON_CARRY_FORWARD("commission.couponShare.carryForward", "BOOL", "true", null, null, null,
+            "应结为负时结转下期", "true=不即时扣款；false=当期扣"),
 
     // ==================== 准入与证照 12.7 ====================
     CERT_NEWBIE_ORDER_COUNT("cert.newbieOrderCount", "INT", "3", "0", "20", "单",
