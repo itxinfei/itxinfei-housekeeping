@@ -8,6 +8,7 @@ import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.*;
 import com.xinfei.mvc.utils.UserContext;
 import com.xinfei.mysql.utils.PageUtils;
+import com.xinfei.orders.base.config.OrdersBaseConfigReader;
 import com.xinfei.orders.history.model.domain.HistoryOrders;
 import com.xinfei.orders.history.mapper.HistoryOrdersMapper;
 import com.xinfei.orders.history.model.domain.HistoryOrdersServe;
@@ -44,6 +45,9 @@ public class HistoryOrdersServiceImpl extends ServiceImpl<HistoryOrdersMapper, H
     @Resource
     private IHistoryOrdersSyncService historyOrdersSyncService;
 
+    @Resource
+    private OrdersBaseConfigReader configReader;
+
     @Override
     public List<HistoryOrdersListResDTO> queryUserOrderForList(HistoryOrdersListQueryReqDTO historyOrdersListQueryReqDTO) {
         // 1.校验查询时间段不能超过1年
@@ -62,8 +66,9 @@ public class HistoryOrdersServiceImpl extends ServiceImpl<HistoryOrdersMapper, H
         lambdaQueryWrapper.select(HistoryOrders::getId);
         // 2.4.查询排序
         lambdaQueryWrapper.orderByDesc(HistoryOrders::getSortTime);
-        // 2.5.数量限制，10条
-        lambdaQueryWrapper.last(" limit 10 ");
+        // 2.5.数量限制：C 端滚动分页每页条数读参数中心 common.page.listSize，兜底 10
+        int listSize = configReader.getInt("common.page.listSize", null, 10);
+        lambdaQueryWrapper.last(" limit " + listSize + " ");
         // 2.6.查询历史订单，并判空
         List<HistoryOrders> historyOrders = baseMapper.selectList(lambdaQueryWrapper);
         if(CollUtils.isEmpty(historyOrders)) {

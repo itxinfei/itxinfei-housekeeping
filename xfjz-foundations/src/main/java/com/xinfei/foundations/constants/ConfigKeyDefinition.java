@@ -118,6 +118,8 @@ public enum ConfigKeyDefinition {
     // ==================== 通用与文件 3.6 ====================
     COMMON_PAGE_MAX_SIZE("common.page.maxSize", "INT", "100", "10", "500", "条",
             "分页最大条数", "分页接口 size 上限"),
+    COMMON_PAGE_LIST_SIZE("common.page.listSize", "INT", "10", "5", "50", "条",
+            "C 端滚动分页每页条数", "券/历史订单/历史服务单等游标滚动列表每页条数（原硬编码 limit 10）"),
     COMMON_UPLOAD_IMAGE_MAX_MB("common.upload.imageMaxMb", "INT", "2", "1", "20", "MB",
             "图片上传大小上限", "上传图片最大体积"),
     COMMON_UPLOAD_IMAGE_FORMATS("common.upload.imageFormats", "STRING", "jpg,jpeg,png,webp", null, null, null,

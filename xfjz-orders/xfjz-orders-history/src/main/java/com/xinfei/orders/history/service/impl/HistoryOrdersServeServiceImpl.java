@@ -10,6 +10,7 @@ import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.*;
 import com.xinfei.mvc.utils.UserContext;
 import com.xinfei.mysql.utils.PageUtils;
+import com.xinfei.orders.base.config.OrdersBaseConfigReader;
 import com.xinfei.orders.history.mapper.HistoryOrdersServeMapper;
 import com.xinfei.orders.history.model.domain.HistoryOrdersServe;
 import com.xinfei.orders.history.model.domain.HistoryOrdersServeSync;
@@ -45,6 +46,9 @@ public class HistoryOrdersServeServiceImpl extends ServiceImpl<HistoryOrdersServ
 
     @Resource
     private IHistoryOrdersServeSyncService historyOrdersServeSyncService;
+
+    @Resource
+    private OrdersBaseConfigReader configReader;
     @Override
     public PageResult<HistoryOrdersServeResDTO> queryForPage(HistoryOrdersServePageQueryReqDTO historyOrdersServePageQueryReqDTO) {
         // 1.校验日期
@@ -72,8 +76,9 @@ public class HistoryOrdersServeServiceImpl extends ServiceImpl<HistoryOrdersServ
                 .le(HistoryOrdersServe::getSortTime, maxSortTime);
         // 1.4.查询字段
         lambdaQueryWrapper.select(HistoryOrdersServe::getId);
-        // 1.5.查询条数限制
-        lambdaQueryWrapper.last(" limit 10 ");
+        // 1.5.查询条数限制：C 端滚动分页每页条数读参数中心 common.page.listSize，兜底 10
+        int listSize = configReader.getInt("common.page.listSize", null, 10);
+        lambdaQueryWrapper.last(" limit " + listSize + " ");
         // 1.6.列表查询
         List<HistoryOrdersServe> historyOrdersServes = baseMapper.selectList(lambdaQueryWrapper);
 
