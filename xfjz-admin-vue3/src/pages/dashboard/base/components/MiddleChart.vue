@@ -147,19 +147,19 @@ const onCurrencyChange = (count: string[] | number[], countDate: string[]) => {
 
 <style lang="less" scoped>
 .dashboard-chart-card {
-  padding: var(--td-comp-paddingTB-l) var(--td-comp-paddingLR-xl);
+  padding: var(--td-comp-paddingTB-l) var(--space-5);
   padding-top: 0;
-  padding-right: 15px;
 
   :deep(.t-card__header) {
-    padding-bottom: 24px;
+    padding-bottom: 16px;
     padding-left: 0;
   }
 
   :deep(.t-card__title) {
-    font-size: 20px;
-    font-weight: 500;
     margin-right: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-title);
   }
 }
 .rightHead {
@@ -188,6 +188,7 @@ const onCurrencyChange = (count: string[] | number[], countDate: string[]) => {
   padding: 0;
 }
 :deep(.t-card__subtitle) {
-  font-size: 16px;
+  font-size: 14px;
+  color: var(--text-caption);
 }
 </style>
