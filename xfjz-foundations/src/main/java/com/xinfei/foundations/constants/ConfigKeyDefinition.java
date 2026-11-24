@@ -326,7 +326,23 @@ ACCOUNT_CANCEL_GRACE_DAYS("account.cancel.graceDays", "INT", "30", "1", "90", "�
     PROMISE_REDO_LIMIT_PER_ORDER("promise.redoLimitPerOrder", "INT", "1", "1", "3", "次",
             "单订单重做次数上限", "防无限重做拖垮履约成本"),
     PROMISE_AUTO_TICKET("promise.autoTicket", "BOOL", "true", null, null, null,
-            "承诺命中自动建单", "超时命中后自动建告知工单，便于申诉留痕");
+            "承诺命中自动建单", "超时命中后自动建告知工单，便于申诉留痕"),
+
+    // ==================== 保险随单 26 ====================
+    INSURANCE_ENABLED("insurance.enabled", "BOOL", "false", null, null, null,
+            "保险随单总开关", "默认关；测试支付模式下必须为 false，避免对沙箱订单出保障"),
+    INSURANCE_PROVIDER("insurance.provider", "STRING", "none", null, null, null,
+            "保障渠道", "none 不出保障 / internal 平台自保兜底 / 其它为保司编码"),
+    INSURANCE_PREMIUM_PER_ORDER("insurance.premiumPerOrder", "DECIMAL", "0", "0", "100", "元",
+            "每单保费", "0 表示计入平台成本，不向客户单列"),
+    INSURANCE_COVERAGE_BEFORE_HOURS("insurance.coverageBeforeHours", "INT", "2", "0", "24", "小时",
+            "服务开始前即生效", "保障期从服务开始前该小时数起算"),
+    INSURANCE_COVERAGE_AFTER_DAYS("insurance.coverageAfterDays", "INT", "3", "0", "30", "日",
+            "完工后保障天数", "完工后仍覆盖的时长，理赔窗口"),
+    INSURANCE_RETRY_MAX("insurance.retryMax", "INT", "3", "1", "10", "次",
+            "出单重试上限", "超过后置出单失败并转人工"),
+    INSURANCE_PRODUCT_CODE("insurance.productCode", "STRING", "", null, null, null,
+            "默认产品编码", "接保司后用于出单，服务项可覆盖");
 
     /** 配置键 */
     private final String key;
