@@ -101,3 +101,6 @@ unpackage/
 *.key
 bak.sql
 *-backup.sql
+# 重复下载生成的 (1)(2) 副本
+*(1).*
+*(2).*
