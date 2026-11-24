@@ -327,6 +327,10 @@ ACCOUNT_CANCEL_GRACE_DAYS("account.cancel.graceDays", "INT", "30", "1", "90", "�
             "单订单重做次数上限", "防无限重做拖垮履约成本"),
     PROMISE_AUTO_TICKET("promise.autoTicket", "BOOL", "true", null, null, null,
             "承诺命中自动建单", "超时命中后自动建告知工单，便于申诉留痕"),
+    PROMISE_REDO_AUTO_ASSIGN("promise.redoAutoAssign", "BOOL", "true", null, null, null,
+            "重做单自动派原服务者", "关闭后只建工单，重做单由运营人工安排"),
+    PROMISE_REDO_DELAY_DAYS("promise.redoDelayDays", "INT", "1", "0", "7", "日",
+            "重做单预约延后天数", "重做单服务时间 = 申请日 + 该天数，给原服务者留排期余量"),
 
     // ==================== 保险随单 26 ====================
     INSURANCE_ENABLED("insurance.enabled", "BOOL", "false", null, null, null,

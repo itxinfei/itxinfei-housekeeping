@@ -47,4 +47,7 @@ public class AfterSaleTicketSimpleResDTO {
 
     @Schema(description = "创建时间")
     private LocalDateTime createTime;
+
+    @Schema(description = "重做单id（仅不满意重做返回，免支付的 0 元订单）")
+    private Long redoOrdersId;
 }

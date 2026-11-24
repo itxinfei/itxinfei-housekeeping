@@ -198,6 +198,11 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
     }
 
     @Override
+    public AfterSaleTicket queryById(Long id) {
+        return id == null ? null : getById(id);
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
     public void supplement(Long id, Long userId, AfterSaleSupplementReqDTO reqDTO) {
         AfterSaleTicket ticket = requireOwnTicket(id, userId);

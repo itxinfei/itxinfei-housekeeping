@@ -183,6 +183,11 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
     }
 
     @Override
+    public Long nextOrdersId() {
+        return generatorOrderId();
+    }
+
+    @Override
     public List<AvailableCouponsResDTO> getAvailableCoupons(Long serveId, Integer purNum) {
         // 1.获取服务
         ServeAggregationResDTO serveResDTO = serveApi.findById(serveId);

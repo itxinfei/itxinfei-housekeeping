@@ -1036,6 +1036,7 @@ CREATE TABLE `promise_record` (
   `compensate_type` int DEFAULT NULL COMMENT '补偿方式，1券 2退款 3免单 4重做',
   `compensate_value` decimal(10,2) DEFAULT NULL COMMENT '券面额或退款金额',
   `ticket_id` bigint DEFAULT NULL COMMENT '关联工单id',
+  `redo_orders_id` bigint DEFAULT NULL COMMENT '重做单id（0元重做订单，REDO专用）',
   `state` int NOT NULL DEFAULT '0' COMMENT '状态，0已判定待发放 1已发放 2发放失败 3客户放弃',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

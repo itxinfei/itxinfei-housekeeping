@@ -2,7 +2,7 @@
 
 > 本目录是**唯一需求基线**：开发、测试、验收、需求变更都以此为准。代码与文档不一致时，先在 [`12-现状差距与迭代待办`](./12-现状差距与迭代待办.md) 登记，再决定改代码还是改文档。
 
-- 文档版本：**v3.2**
+- 文档版本：**v3.3**
 - 生效日期：2026-11-24
 - 适用代码：`D:\MyCode\xfjz`（Spring Boot 4.1.1 / JDK 25）
 - 代码实测规模：10 个可部署服务、**88 个 Controller / 239 个端点**、订单 3 分片库 + 历史库
@@ -108,6 +108,7 @@
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v3.3 | 2026-11-24 | `26` 升 v1.6：不满意重做落地 0 元重做订单（免支付 + 直派原服务者 + 结算过滤），`promise_record.redo_orders_id`、`promise.redoAutoAssign`/`promise.redoDelayDays`；拒接落 `breach_record`，质量分计分待信用体系落地 |
 | v3.2 | 2026-11-24 | 保险闭环补齐：订单取消自动退保、工单结案新增「走保险」（`INSURANCE(6)` + `/inner/insurance/claim` + `insurance_policy_no`）；`26` 记录「重做 0 元子单」被 `orders_serve` 一单一行的主键模型挡住，待定方案 |
 | v3.1 | 2026-11-24 | `TR-INS-001` 落地「平台保障」版：`order_insurance` + 支付成功登记 + `internal` 出单 + inner/客户查询接口 + `insuranceJob` 重试 + 7 个 `insurance.*` 参数；`26` 补保险侧实施记录与六条偏差；`12` 的 `GAP-INS-001` 备注同步 |
 | v3.0 | 2026-11-24 | `OD-PRM-001` 代码落地：`promise_record` + 三枚举、打卡超时判定、免责举证入 `ServeStartReqDTO`、客户重做申请入口、7 个 `promise.*` 参数；`26` 补承诺侧实施记录与四条偏差；`12` 的 `GAP-PRM-001` 备注同步 |
