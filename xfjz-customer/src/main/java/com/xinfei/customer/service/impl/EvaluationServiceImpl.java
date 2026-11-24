@@ -51,6 +51,7 @@ import org.springframework.stereotype.Service;
 import jakarta.annotation.Resource;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -99,6 +100,11 @@ public class EvaluationServiceImpl implements EvaluationService {
      * 匿名用户展示昵称
      */
     private static final String ANONYMOUS_NICKNAME = "匿名用户";
+
+    /**
+     * 手机号等联系方式正则（内容安全拦截，GAP-EVL-001）
+     */
+    private static final Pattern CONTACT_PHONE_PATTERN = Pattern.compile("1[3-9]\\d{9}");
 
     /**
      * 中评分界值（未登记配置，保留默认）
@@ -249,12 +255,17 @@ public class EvaluationServiceImpl implements EvaluationService {
         evaluation.setReplyNumber(0);
         evaluation.setIsDeleted(NOT_DELETED);
         // 内容安全：拦截手机号等联系方式（GAP-EVL-001）
-        String content = evaluationSubmitDTO.getContent();
-        if (cn.hutool.core.util.StrUtil.isNotBlank(content)
-                && java.util.regex.Pattern.compile("1[3-9]\\d{9}").matcher(content).find()) {
-            throw new com.xinfei.common.expcetions.BadRequestException("评价内容不能包含手机号等联系方式");
+        if (containsContactPhone(evaluationSubmitDTO.getContent())) {
+            throw new BadRequestException("评价内容不能包含手机号等联系方式");
         }
         evaluationMapper.insert(evaluation);
+    }
+
+    /**
+     * 判断文本是否包含手机号等联系方式
+     */
+    private boolean containsContactPhone(String text) {
+        return StrUtil.isNotBlank(text) && CONTACT_PHONE_PATTERN.matcher(text).find();
     }
 
     /**
@@ -602,6 +613,9 @@ public class EvaluationServiceImpl implements EvaluationService {
         }
         if (StrUtil.isNotBlank(content) && content.length() > 500) {
             throw new BadRequestException("追评内容不能超过 500 字");
+        }
+        if (containsContactPhone(content)) {
+            throw new BadRequestException("追评内容不能包含手机号等联系方式");
         }
         if (ArrayUtil.isNotEmpty(pictures) && pictures.length > 6) {
             throw new BadRequestException("追评图片最多 6 张");
