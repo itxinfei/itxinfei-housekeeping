@@ -152,7 +152,7 @@ const fetchData = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 获取领取记录数据
@@ -167,7 +167,7 @@ const fetchData2 = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 关闭弹窗
@@ -182,7 +182,7 @@ const getCouponNumDetail = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 关闭弹窗
@@ -211,7 +211,7 @@ const handleSubmit = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 翻页

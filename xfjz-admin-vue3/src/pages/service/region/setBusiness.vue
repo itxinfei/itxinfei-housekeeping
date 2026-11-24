@@ -296,7 +296,7 @@ const fetchData = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 const onSubmit = (result: ValidateResultContext<FormData>) => {
@@ -318,7 +318,7 @@ const updateData = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 const rules = {

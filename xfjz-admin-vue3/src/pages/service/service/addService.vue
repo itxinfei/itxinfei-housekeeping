@@ -259,7 +259,7 @@ const onSubmit = async (result: any) => {
           }
         })
         .catch((err) => {
-          console.log(err)
+          console.error(err)
         })
     } else {
       await serviceItemAdd(data.value)
@@ -272,7 +272,7 @@ const onSubmit = async (result: any) => {
           }
         })
         .catch((err) => {
-          console.log(err)
+          console.error(err)
         })
     }
   }
@@ -296,7 +296,7 @@ const getServiceTypeSimpleList = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 上传图片失败

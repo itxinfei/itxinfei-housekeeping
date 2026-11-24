@@ -238,7 +238,7 @@ const fetchData = async (val) => {
     //     }
     //   })
     //   .catch((err) => {
-    //     console.log(err)
+    //     console.error(err)
     //     if (err === 'refreshToken') {
     //       fetchData(val)
     //     } else {
@@ -316,7 +316,7 @@ const replayComment = async (val) => {
   //     if (err === 'refreshToken') {
   //       replayComment(val)
   //     } else {
-  //       console.log(err)
+  //       console.error(err)
   //     }
   //   })
 }

@@ -324,7 +324,7 @@ const requestReplay = ref({
 //       if (err === 'refreshToken') {
 //         getDetailData()
 //       } else {
-//         console.log(err)
+//         console.error(err)
 //       }
 //     })
 // }
@@ -347,7 +347,7 @@ const getReplayData = async () => {
   //     if (err === 'refreshToken') {
   //       getReplayData()
   //     } else {
-  //       console.log(err)
+  //       console.error(err)
   //     }
   //   })
 }
@@ -402,7 +402,7 @@ const onSubmit = async (result: ValidateResultContext<FormData>) => {
     //     if (err === 'refreshToken') {
     //       onSubmit(result)
     //     } else {
-    //       console.log(err)
+    //       console.error(err)
     //     }
     //   })
   }
@@ -439,7 +439,7 @@ const handleDelete = async () => {
     //     if (err === 'refreshToken') {
     //       handleDelete()
     //     } else {
-    //       console.log(err)
+    //       console.error(err)
     //     }
     //   })
   }
@@ -463,7 +463,7 @@ const handleDelete = async () => {
     //     if (err === 'refreshToken') {
     //       handleDelete()
     //     } else {
-    //       console.log(err)
+    //       console.error(err)
     //     }
     //   })
   }
@@ -519,7 +519,7 @@ const handleConfirm = async () => {
     //     if (err === 'refreshToken') {
     //       handleConfirm()
     //     } else {
-    //       console.log(err)
+    //       console.error(err)
     //     }
     //   })
   } else {
@@ -537,7 +537,7 @@ const handleConfirm = async () => {
     //     if (err === 'refreshToken') {
     //       handleConfirm()
     //     } else {
-    //       console.log(err)
+    //       console.error(err)
     //     }
     //   })
   }

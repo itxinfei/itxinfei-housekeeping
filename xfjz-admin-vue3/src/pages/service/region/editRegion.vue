@@ -137,7 +137,7 @@ const fetchData = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 获取城市数据
@@ -151,7 +151,7 @@ const fetchRegionData = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 获取服务类型数据
@@ -167,7 +167,7 @@ const fetchServiceTypeData = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 切换服务类型
@@ -220,7 +220,7 @@ const handleConfirm = async () => {
           }
         })
         .catch((err) => {
-          console.log(err)
+          console.error(err)
         })
     } else {
       await serviceOffHot(hotId.value)
@@ -233,7 +233,7 @@ const handleConfirm = async () => {
           }
         })
         .catch((err) => {
-          console.log(err)
+          console.error(err)
         })
     }
   } else if (editStatus.value === 1) {
@@ -247,7 +247,7 @@ const handleConfirm = async () => {
         }
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
       })
   } else {
     await serviceInactiveStatus(hotId.value)
@@ -260,7 +260,7 @@ const handleConfirm = async () => {
         }
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
       })
   }
   dialogConfirmVisible.value = false
@@ -278,7 +278,7 @@ const handleDelete = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
   dialogDeleteVisible.value = false
 }
@@ -310,7 +310,7 @@ const fetchServiceItemData = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 编辑价格
@@ -331,7 +331,7 @@ const handleEditPrice = async (val) => {
       fetchData(requestData.value)
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 新增内容提交
@@ -357,7 +357,7 @@ const handleSubmit = async (val) => {
       visible.value = false
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 点击翻页

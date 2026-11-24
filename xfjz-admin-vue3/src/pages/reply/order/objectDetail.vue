@@ -420,7 +420,7 @@ const getData = async (val) => {
   //     if (err === 'refreshToken') {
   //       getData(val)
   //     } else {
-  //       console.log(err)
+  //       console.error(err)
   //     }
   //   })
 }
@@ -518,7 +518,7 @@ const handleReply = async (val) => {
   //     if (err === 'refreshToken') {
   //       handleReply(val)
   //     } else {
-  //       console.log(err)
+  //       console.error(err)
   //     }
   //   })
 }
@@ -554,7 +554,7 @@ const handleReplys = async (val) => {
   //     if (err === 'refreshToken') {
   //       handleReplys(val)
   //     } else {
-  //       console.log(err)
+  //       console.error(err)
   //     }
   //   })
 }
@@ -581,7 +581,7 @@ const handleLoadMoreReply = (val) => {
   //     if (err === 'refreshToken') {
   //       handleLoadMoreReply(val)
   //     } else {
-  //       console.log(err)
+  //       console.error(err)
   //     }
   //   })
 }
@@ -625,7 +625,7 @@ const confirmDelete = async () => {
     //     if (err === 'refreshToken') {
     //       confirmDelete()
     //     } else {
-    //       console.log(err)
+    //       console.error(err)
     //     }
     //   })
   } else {
@@ -645,7 +645,7 @@ const confirmDelete = async () => {
     //     if (err === 'refreshToken') {
     //       confirmDelete()
     //     } else {
-    //       console.log(err)
+    //       console.error(err)
     //     }
     //   })
   }
@@ -687,7 +687,7 @@ const confirmSetTop = async () => {
     //     if (err === 'refreshToken') {
     //       confirmSetTop()
     //     } else {
-    //       console.log(err)
+    //       console.error(err)
     //     }
     //   })
   } else {
@@ -706,7 +706,7 @@ const confirmSetTop = async () => {
     //     if (err === 'refreshToken') {
     //       confirmSetTop()
     //     } else {
-    //       console.log(err)
+    //       console.error(err)
     //     }
     //   })
   }
@@ -793,7 +793,7 @@ const confirmComments = async () => {
   //     if (err === 'refreshToken') {
   //       confirmComments()
   //     } else {
-  //       console.log(err)
+  //       console.error(err)
   //     }
   //   })
 }

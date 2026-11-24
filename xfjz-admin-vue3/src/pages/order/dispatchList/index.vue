@@ -137,7 +137,7 @@ const fetchData = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 const fetchData2 = async (val) => {
@@ -151,7 +151,7 @@ const fetchData2 = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 关闭弹窗
@@ -166,7 +166,7 @@ const getRegionOpenList = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 const handleClose = () => {
@@ -203,7 +203,7 @@ const getServiceTypeSimpleList = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 打开退款弹窗
@@ -229,7 +229,7 @@ const handleSubmit = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 翻页
