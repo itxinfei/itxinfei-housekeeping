@@ -1,0 +1,41 @@
+server:
+  port: 7091
+
+spring:
+  application:
+    name: seata-server
+
+logging:
+  file:
+    path: /root/logs/seata
+
+seata:
+  console:
+    user:
+      username: admin
+      password: "123456"
+  config:
+    type: file
+    file:
+      name: file.conf
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server
+      server-addr: 192.168.20.88:8848
+      namespace: xinfei-jz
+      group: DEFAULT_GROUP
+      cluster: default
+      username: nacos
+      password: "123456"
+  store:
+    mode: file
+    file:
+      dir: /root/seata/sessionStore
+  server:
+    service-port: 8091
+  security:
+    secretKey: SeataSecretKey0c382ef121d778043159209298fd40bf3850a017
+    tokenValidityInMilliseconds: 1800000
+    ignore:
+      urls: /,/**/*.css,/**/*.js,/**/*.html,/**/*.ico,/console-fe/public/**,/api/v1/auth/login

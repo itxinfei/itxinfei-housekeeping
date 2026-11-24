@@ -1,4 +1,4 @@
-FROM openjdk:11-jdk
+FROM eclipse-temurin:25-jre
 LABEL maintainer="心飞 <747011882@qq.com>"
 RUN echo "Asia/Shanghai" > /etc/timezone
 ARG PACKAGE_PATH=./target/xfjz-customer.jar
