@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 docs/nacos-backup 下的 16 条配置按《部署手册-中间件与数据》口径改写后导入 Nacos。
+"""把 docs/nacos-backup 下的配置按《部署手册-中间件与数据》口径改写后导入 Nacos 3.3。
 
-用法（在部署机执行，或本机执行时改 NACOS）：
-    python3 nacos_import.py                 # 只打印改写结果，不发布
-    python3 nacos_import.py --publish       # 发布到 Nacos
+用法（在部署机执行）：
+    python3 nacos_import.py            # 只打印改写结果，不发布
+    python3 nacos_import.py --publish  # 建命名空间 + 发布
 
-口径来源：部署手册 §2 版本、§3 端口与账号。地址统一 192.168.20.88 + 默认端口。
+Nacos 3.x 说明：v1 /nacos/v1/cs/configs 已下线，改走 v3 admin API；
+镜像首波把 NACOS_AUTH_ADMIN_ENABLE / NACOS_AUTH_CONSOLE_ENABLE 关掉后可直接匿名调用。
 """
 import os
 import re
@@ -14,21 +15,21 @@ import sys
 import urllib.parse
 import urllib.request
 
-NACOS = os.environ.get("NACOS_ADDR", "http://192.168.20.88:8848")
+NACOS = os.environ.get("NACOS_ADDR", "http://127.0.0.1:8848")
 NS = os.environ.get("NACOS_NAMESPACE", "xinfei-jz")
-BACKUP = os.environ.get("NACOS_BACKUP", os.path.join(os.path.dirname(__file__), "nacos-backup"))
+BACKUP = os.environ.get("NACOS_BACKUP", os.path.join(os.path.dirname(os.path.abspath(__file__)), "nacos-backup"))
 
-# 旧环境 -> 定版口径
 REPLACEMENTS = [
     ("192.168.20.130", "192.168.20.88"),
     ("192.168.20.131", "192.168.20.88"),
     ("192.168.20.133", "192.168.20.88"),
-    ("username: xfjz", "username: xf"),          # 手册：业务账号 xf/123456
+    ("username: xfjz", "username: xf"),
     ("endpoint: http://192.168.20.88:9005", "endpoint: http://192.168.20.88:9000"),
     ("access-key: xinfei", "access-key: minioadmin"),
     ('secret-key: "12345678"', 'secret-key: "itxinfei123"'),
     ("address: http://192.168.20.88:8090/xxl-job-admin", "address: http://192.168.20.88:8086/xxl-job-admin"),
-    (":8848", ":8848"),                          # 默认端口，占位说明不改
+    ("localhost:3306", "192.168.20.88:3306"),
+    ("localhost:6379", "192.168.20.88:6379"),
 ]
 
 
@@ -38,24 +39,42 @@ def rewrite(text: str) -> str:
     return text
 
 
-def publish(dataid: str, group: str, content: str) -> bool:
-    body = urllib.parse.urlencode({
-        "dataId": dataid, "group": group, "content": content,
-        "tenant": NS, "namespaceId": NS,
-        "type": "yaml" if dataid.endswith(".yaml") else "properties",
-    }).encode()
-    req = urllib.request.Request(NACOS + "/nacos/v1/cs/configs", data=body, method="POST")
+def post(path: str, params: dict, timeout: int = 20) -> dict:
+    body = urllib.parse.urlencode(params).encode()
+    req = urllib.request.Request(NACOS + path, data=body, method="POST")
     req.add_header("Content-Type", "application/x-www-form-urlencoded")
     try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            return r.read().decode().strip() == "true"
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return {"ok": True, "body": r.read().decode()}
     except Exception as e:
-        print("FAIL", dataid, e)
-        return False
+        return {"ok": False, "body": str(e)}
+
+
+def ensure_namespace() -> bool:
+    r = post("/nacos/v3/admin/core/namespace", {
+        "namespaceId": NS, "namespaceName": NS, "namespaceDesc": "xinfei-jz 家政",
+    })
+    print("namespace:", r["body"][:160])
+    # 已存在时接口返回 400，视为就绪
+    return r["ok"] or "400" in r["body"]
+
+
+def publish(dataid: str, group: str, content: str) -> bool:
+    r = post("/nacos/v3/admin/cs/config", {
+        "dataId": dataid, "groupName": group, "namespaceId": NS,
+        "type": "yaml" if dataid.endswith(".yaml") else "properties",
+        "content": content,
+    })
+    if r["ok"] and '"code":0' in r["body"].replace(" ", ""):
+        return True
+    print("FAIL", dataid, r["body"][:200])
+    return False
 
 
 def main() -> int:
     do_publish = "--publish" in sys.argv
+    if do_publish and not ensure_namespace():
+        return 2
     ok = fail = 0
     for name in sorted(os.listdir(BACKUP)):
         m = re.match(r"[^_]+(?:-[^_]+)*__([A-Z_]+)__(.+)\.yaml$", name)
