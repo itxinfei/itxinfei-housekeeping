@@ -58,7 +58,7 @@
         .isAuth{
           width: 86rpx;
           height: 34rpx;
-          background: #FFE8E8;
+          background: var(--brand-tint);
           border-radius: 4rpx;
           font-size: 24rpx;
           color:var(--color-red-bg);
@@ -102,7 +102,7 @@
     .label{
       font-size: 28rpx;
       text-align: center;
-      color: #19232B;
+      color: var(--text-title);
     }
   }
   .rightBox{
