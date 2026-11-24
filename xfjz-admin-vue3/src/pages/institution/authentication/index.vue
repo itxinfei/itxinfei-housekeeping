@@ -140,7 +140,7 @@ const fetchData = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 关闭弹窗

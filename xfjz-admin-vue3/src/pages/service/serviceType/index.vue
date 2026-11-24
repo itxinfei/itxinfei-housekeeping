@@ -185,7 +185,7 @@ const handleDelete = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 点击删除

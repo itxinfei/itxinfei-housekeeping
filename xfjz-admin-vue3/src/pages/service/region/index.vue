@@ -104,7 +104,7 @@ const fetchData = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 关闭弹窗
@@ -148,7 +148,7 @@ const confirmEdit = async (val) => {
         }
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
 
       })
   } else {
@@ -167,7 +167,7 @@ const confirmEdit = async (val) => {
         }
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
       })
   }
 }
@@ -202,7 +202,7 @@ const handleDelete = async () => {
         }
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
       })
   } else if (editStatus.value === 1 || editStatus.value === 0) {
     await regionActiveStatus(deleteId.value)
@@ -217,7 +217,7 @@ const handleDelete = async () => {
         }
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
       })
   } else {
     await regionInactiveStatus(deleteId.value)
@@ -232,7 +232,7 @@ const handleDelete = async () => {
         }
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
       })
   }
 }
@@ -258,7 +258,7 @@ const handleRefreshCache = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 监听

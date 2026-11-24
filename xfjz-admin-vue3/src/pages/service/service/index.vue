@@ -142,7 +142,7 @@ const getServiceTypeSimpleList = async () => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 获取列表数据
@@ -158,7 +158,7 @@ const fetchData = async (val) => {
       }
     })
     .catch((err) => {
-      console.log(err)
+      console.error(err)
     })
 }
 // 关闭弹窗
@@ -200,7 +200,7 @@ const handleConfirm = async () => {
         }
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
       })
   } else {
     await serviceItemDeactivateStatus(setupContractData.value.id)
@@ -215,7 +215,7 @@ const handleConfirm = async () => {
         }
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
       })
   }
 }
