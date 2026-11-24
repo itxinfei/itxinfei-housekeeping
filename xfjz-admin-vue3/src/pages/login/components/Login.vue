@@ -120,7 +120,9 @@ const formataccount = (val: string) => {
 @import url('../index.less');
 .tips {
   position: absolute;
-  color: var(--color-main);
+  color: var(--color-bk4);
+  font-size: var(--font-xs);
+  line-height: 18px;
   top: 60px;
 }
 </style>

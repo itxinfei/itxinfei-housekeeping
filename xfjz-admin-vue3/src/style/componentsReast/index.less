@@ -1720,7 +1720,8 @@ button {
 
 .t-card,
 .secondary-notification {
-  border-radius: 2px !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card);
 }
 
 //按钮点击，hover样式
@@ -2070,18 +2071,100 @@ button {
   background-color: #fff0ed;
 }
 .t-button--variant-base.t-button--theme-primary{
-  background-color: #fff0ed;
+  background-color: var(--color-main);
   border: none;
   div{
     display: none;
   }
+  span{
+    color: #fff;
+  }
   &:hover{
-    background-color: var(--color-bk12);
+    background-color: var(--color-error1);
   }
   &:active{
-   background-color: var(--color-main); 
+   background-color: var(--color-error2);
    span{
     color: #fff;
    }
   }
+}
+
+// ===== 设计规范层（见 DESIGN.md）=====
+// 选中 / 焦点 / 光标
+::selection {
+  background: var(--brand-tint);
+  color: var(--text-title);
+}
+
+input,
+textarea,
+select,
+button {
+  caret-color: var(--brand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+// 浏览器滚动条统一
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: var(--line-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-bk6);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+// 数字对齐工具（金额/数量/编号）
+.num,
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+// 状态标签底色（浅底深字）
+.tag-tint-success {
+  color: var(--state-success);
+  background: rgba(39, 186, 155, 0.12);
+}
+
+.tag-tint-warning {
+  color: #B36B00;
+  background: rgba(255, 171, 46, 0.14);
+}
+
+.tag-tint-danger {
+  color: var(--state-danger);
+  background: rgba(227, 77, 89, 0.1);
+}
+
+.tag-tint-info {
+  color: var(--state-info);
+  background: rgba(3, 152, 255, 0.1);
+}
+
+// 区块标题（列表页/表单页统一）
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-16, 16px);
+  font-weight: 600;
+  color: var(--text-title);
 }
