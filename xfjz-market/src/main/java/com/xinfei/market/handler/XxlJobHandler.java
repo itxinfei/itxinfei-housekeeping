@@ -39,7 +39,7 @@ public class XxlJobHandler {
         try {
             activityService.updateStatus();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("定时修改活动状态任务执行失败", e);
         }
     }
 
@@ -53,7 +53,7 @@ public class XxlJobHandler {
         try {
             couponService.processExpireCoupon();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("已领取优惠券自动过期任务执行失败", e);
         }
     }
 
@@ -74,7 +74,7 @@ public class XxlJobHandler {
         try {
             activityService.preHeatStock();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("活动库存预热任务执行失败", e);
         }
     }
 

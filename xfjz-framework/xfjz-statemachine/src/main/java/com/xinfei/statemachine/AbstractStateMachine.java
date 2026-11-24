@@ -302,7 +302,7 @@ public abstract class AbstractStateMachine<T extends StateMachineSnapshot> {
         try {
             bean = SpringUtil.getBean(name + "_" + eventCode, StatusChangeHandler.class);
         } catch (Exception e) {
-            log.info("不存在‘{}’StatusChangeHandler", name + "_" + eventCode);
+            log.info("不存在‘{}_{}’StatusChangeHandler", name, eventCode);
         }
         if (bizSnapshot == null) {
             bizSnapshot = ReflectUtil.newInstance(getSnapshotClass());

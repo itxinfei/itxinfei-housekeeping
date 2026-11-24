@@ -61,7 +61,9 @@ public class LockHelper {
             if(lock.tryLock(waitTime, leaseTime, unit)) {
                 return lock;
             }
-        }catch (InterruptedException e) {
+        } catch (InterruptedException e) {
+            log.warn("尝试加锁被中断，锁名：{}", lockName, e);
+            Thread.currentThread().interrupt();
         }
         return null;
     }

@@ -16,9 +16,4 @@ public class ServeTimeUtils {
     public static int getServeTimeInt(LocalDateTime serveStartTime) {
         return NumberUtils.parseInt(DateUtils.format(serveStartTime, "yyyyMMddHH"));
     }
-
-    public static void main(String[] args) {
-        long number = 2023082400000000001L;
-        System.out.println(number % 10000000000L % 150000);
-    }
 }

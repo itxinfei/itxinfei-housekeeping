@@ -57,7 +57,7 @@ public class SwaggerTransformServletResponse {
                     if (type == null) {
                         // 对象类型
                         handleObjectSchema(resp200, definitions, schema);
-                    } else if (type.equals("array")) {
+                    } else if ("array".equals(type)) {
                         // 数组类型
                         handleArraySchema(resp200, definitions, schema);
                     } else {
