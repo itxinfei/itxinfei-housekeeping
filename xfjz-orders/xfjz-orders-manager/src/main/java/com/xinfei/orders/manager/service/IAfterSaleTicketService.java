@@ -34,6 +34,12 @@ public interface IAfterSaleTicketService {
     AfterSaleTicketResDTO detailForConsumer(Long id, Long userId);
 
     /**
+     * 系统侧建单（承诺判定、超时自动建单等），已存在未结案同类型工单时返回原工单
+     */
+    com.xinfei.orders.base.model.domain.AfterSaleTicket createFromSystem(
+            com.xinfei.orders.base.model.domain.AfterSaleTicket ticket);
+
+    /**
      * 运营查看工单详情
      */
     AfterSaleTicketResDTO detailForOperation(Long id);

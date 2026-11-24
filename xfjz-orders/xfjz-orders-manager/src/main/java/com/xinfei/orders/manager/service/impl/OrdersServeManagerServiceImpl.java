@@ -115,6 +115,9 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
     private IAfterSaleTicketService afterSaleTicketService;
 
     @Resource
+    private IPromiseService promiseService;
+
+    @Resource
     private IBreachRecordService breachRecordService;
     @Resource
     private EvaluationApi evaluationApi;
@@ -280,6 +283,12 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
         // 3.订单状态机推动订单修改状态
 //        OrderSnapshotDTO orderSnapshotDTO = OrderSnapshotDTO.builder().ordersStatus(OrderStatusEnum.SERVING.getStatus()).build();
         Orders orders = ordersManagerService.queryById(ordersServe.getId());
+        // 3.1 服务承诺判定：超时必赔（需求文档 26 §4），失败不影响打卡主流程
+        try {
+            promiseService.judgeLate(orders, ordersServe, serveStartReqDTO, updateOrderServe.getRealServeStartTime());
+        } catch (Exception e) {
+            log.error("超时承诺判定失败 ordersId={}", ordersServe.getId(), e);
+        }
         orderStateMachine.changeStatus(orders.getUserId(), ordersServe.getId().toString(), OrderStatusChangeEventEnum.START_SERVE);
     }
 
