@@ -145,84 +145,68 @@ const handleToPath = (url) => {
 
 <style lang="less" scoped>
 .quickEntry {
-  background-color: #fff;
-  height: 125px;
-  padding: 16px 21px 20px;
-  margin-bottom: 30px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  background-color: var(--surface-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 
   .title {
-    font-family: PingFangSC-SNaNpxibold;
-    font-weight: 600;
+    margin-bottom: 16px;
     font-size: 16px;
-    color: var(--color-bk1);
-    margin-bottom: 27px;
+    font-weight: 600;
+    color: var(--text-title);
   }
 
   .content {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
 
     .card {
       display: flex;
-      width: 100%;
-      height: 40px;
-      border: 1px solid #d9d9d9;
-      border-radius: 2px;
-      margin-right: 20px;
       align-items: center;
       justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      color: var(--text-body);
       font-size: 14px;
       cursor: pointer;
-      &:last-child {
-        margin-right: 0;
-      }
-      .icon {
-        width: 18px;
-        height: 18px;
-        margin-right: 2px;
-      }
+      transition: all var(--duration-fast) var(--ease-out);
+
       &:hover {
-        border-color: var(--color-main);
-        background-color: #ffefec;
-        color: var(--color-main);
-        .icon {
-          .design-iconfont {
-            font-size: 9px;
-            g {
-              stroke: var(--color-main);
-            }
-          }
+        border-color: var(--brand);
+        background-color: var(--brand-tint);
+        color: var(--brand);
+
+        .icon .design-iconfont g[stroke='#191919'] {
+          stroke: currentColor;
+        }
+        .icon .design-iconfont g[fill='#191919'] {
+          fill: currentColor;
+        }
+      }
+
+      .icon {
+        display: inline-flex;
+        width: 20px;
+        height: 20px;
+
+        .design-iconfont {
+          width: 20px;
+          height: 20px;
         }
       }
     }
   }
 }
-</style>
-<style lang="less">
-.quickEntry {
-  .content {
-    .card {
-      &:hover {
-        .icon {
-          .design-iconfont {
-            g {
-              stroke: var(--color-main);
-            }
-          }
-        }
-      }
-      &:nth-child(2) {
-        &:hover {
-          .icon {
-            .design-iconfont {
-              g {
-                stroke: none !important;
-                fill: var(--color-main) !important;
-              }
-            }
-          }
-        }
-      }
-    }
+
+@media screen and (max-width: 1200px) {
+  .quickEntry .content {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 </style>
