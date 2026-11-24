@@ -1,6 +1,13 @@
 <template>
   <div class="login-page">
-    <!-- 左侧：表单 -->
+    <!-- 左侧：品牌形象 -->
+    <aside class="brand-showcase">
+      <div class="showcase-inner">
+        <h2>让家政服务经营更清晰</h2>
+        <p>派单 · 订单 · 结算 · 评价一体化管理</p>
+      </div>
+    </aside>
+    <!-- 右侧：表单 -->
     <section class="login-panel">
       <div class="brand">
         <img src="@/assets/logo-xinfei-horizontal.png" alt="心飞家政" class="logo" />
@@ -17,13 +24,6 @@
         Copyright © 2026 心飞家政 xinfei. All Rights Reserved.
       </footer>
     </section>
-    <!-- 右侧：品牌形象 -->
-    <aside class="brand-showcase">
-      <div class="showcase-inner">
-        <h2>让家政服务经营更清晰</h2>
-        <p>派单 · 订单 · 结算 · 评价一体化管理</p>
-      </div>
-    </aside>
   </div>
 </template>
 
