@@ -20,7 +20,8 @@ rules:
     tables:
       - orders_serve
       - biz_snapshot
-      - breach_record
+      - after_sale_ticket
+    - breach_record
       - orders_canceled
       - orders_refund
       - orders_dispatch
