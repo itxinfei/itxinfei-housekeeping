@@ -67,6 +67,13 @@ public interface IOrdersCreateService extends IService<Orders> {
 
 
     /**
+     * 生成订单id（{yyMMdd}{13位序号}），重做等旁路下单复用同一序列
+     *
+     * @return 订单id
+     */
+    Long nextOrdersId();
+
+    /**
      * 生成订单
      *
      * @param orders

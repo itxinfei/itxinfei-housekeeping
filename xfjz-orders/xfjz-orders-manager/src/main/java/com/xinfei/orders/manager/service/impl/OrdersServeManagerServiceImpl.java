@@ -786,6 +786,8 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
                 .ne(OrdersServe::getSettlementStatus, 2)
                 .le(OrdersServe::getRealServeEndTime, saleDeadline)
                 .gt(OrdersServe::getServeProviderId, 0)
+                // 0 元单（不满意重做单）无金额可结，不进结算扫描，避免每期空转
+                .gt(OrdersServe::getOrdersAmount, java.math.BigDecimal.ZERO)
                 .orderByAsc(OrdersServe::getRealServeEndTime)
                 .last(" limit " + Math.max(1, limit));
         List<OrdersServe> serves = baseMapper.selectList(queryWrapper);

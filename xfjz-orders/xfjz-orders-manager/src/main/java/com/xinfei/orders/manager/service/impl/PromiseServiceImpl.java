@@ -21,7 +21,9 @@ import com.xinfei.orders.base.model.domain.PromiseRecord;
 import com.xinfei.orders.manager.model.dto.request.ServeStartReqDTO;
 import com.xinfei.orders.manager.model.dto.response.AfterSaleTicketSimpleResDTO;
 import com.xinfei.orders.manager.service.IAfterSaleTicketService;
+import com.xinfei.orders.manager.service.IOrdersServeManagerService;
 import com.xinfei.orders.manager.service.IPromiseService;
+import com.xinfei.orders.manager.service.IRedoOrderService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
@@ -60,6 +62,12 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
 
     @Resource
     private IAfterSaleTicketService afterSaleTicketService;
+
+    @Resource
+    private IRedoOrderService redoOrderService;
+
+    @Resource
+    private IOrdersServeManagerService ordersServeManagerService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -165,6 +173,18 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
         if (count >= limit) {
             throw new BadRequestException("本单重做次数已用完，请联系客服处理");
         }
+        // 并发重复申请：已有重做记录时直接返回原工单，不再建第二条工单
+        PromiseRecord existRecord = lambdaQuery()
+                .eq(PromiseRecord::getOrdersId, ordersId)
+                .eq(PromiseRecord::getPromiseCode, PromiseCodeEnum.REDO.getCode())
+                .last("limit 1")
+                .one();
+        if (existRecord != null) {
+            AfterSaleTicket existTicket = afterSaleTicketService.queryById(existRecord.getTicketId());
+            if (existTicket != null) {
+                return toSimple(existTicket);
+            }
+        }
 
         AfterSaleTicket ticket = new AfterSaleTicket()
                 .setId(IdUtils.getSnowflakeNextId())
@@ -182,10 +202,22 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
                 .setCreateTime(LocalDateTime.now())
                 .setUpdateTime(LocalDateTime.now());
         AfterSaleTicket saved = afterSaleTicketService.createFromSystem(ticket);
-        if (existsRecord(ordersId, PromiseCodeEnum.REDO)) {
-            // 并发重复申请：工单已存在，直接返回，不再写第二条记录
-            return toSimple(saved);
+
+        // 0 元重做单：直派原服务者，失败不阻塞工单（留待运营人工处理）
+        Long redoOrdersId = null;
+        if (cfgBool("promise.redoAutoAssign", orders.getCityCode(), true)) {
+            OrdersServe originServe = ordersServeManagerService.queryByOrdersId(ordersId);
+            if (originServe == null || originServe.getServeProviderId() == null) {
+                log.warn("原订单无服务单记录，重做单跳过自动派单 ordersId={}", ordersId);
+            } else {
+                try {
+                    redoOrdersId = redoOrderService.createRedoOrder(orders, originServe, saved.getId());
+                } catch (Exception e) {
+                    log.error("重做单生成失败，转人工处理 ordersId={} ticketNo={}", ordersId, saved.getTicketNo(), e);
+                }
+            }
         }
+
         PromiseRecord record = new PromiseRecord()
                 .setId(IdUtils.getSnowflakeNextId())
                 .setOrdersId(ordersId)
@@ -194,6 +226,7 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
                 .setHitAt(LocalDateTime.now())
                 .setCompensateType(PromiseCompensateTypeEnum.REDO.getType())
                 .setTicketId(saved.getId())
+                .setRedoOrdersId(redoOrdersId)
                 .setState(PromiseStateEnum.JUDGED.getState())
                 .setCreateTime(LocalDateTime.now())
                 .setUpdateTime(LocalDateTime.now());
@@ -202,7 +235,9 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
         } catch (DuplicateKeyException e) {
             log.info("订单 {} 已存在重做记录，返回已有工单 {}", ordersId, saved.getTicketNo());
         }
-        return toSimple(saved);
+        AfterSaleTicketSimpleResDTO simple = toSimple(saved);
+        simple.setRedoOrdersId(redoOrdersId);
+        return simple;
     }
 
     private boolean isExcused(ServeStartReqDTO reqDTO) {

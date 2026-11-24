@@ -86,6 +86,11 @@ public class PromiseRecord implements Serializable {
     private Long ticketId;
 
     /**
+     * 重做单id（0 元重做订单，REDO 专用；建单失败时为空，转人工）
+     */
+    private Long redoOrdersId;
+
+    /**
      * 状态，见 PromiseStateEnum
      */
     private Integer state;

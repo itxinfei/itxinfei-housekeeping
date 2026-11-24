@@ -45,6 +45,11 @@ public interface IAfterSaleTicketService {
     AfterSaleTicketResDTO detailForOperation(Long id);
 
     /**
+     * 按 id 查工单原始实体（内部链路使用，不做身份校验）
+     */
+    com.xinfei.orders.base.model.domain.AfterSaleTicket queryById(Long id);
+
+    /**
      * 客户补充材料（仅待补充状态）
      */
     void supplement(Long id, Long userId, AfterSaleSupplementReqDTO reqDTO);
