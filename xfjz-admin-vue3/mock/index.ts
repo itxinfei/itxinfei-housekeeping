@@ -15,6 +15,38 @@ export default [
       requestId: 'ee052dcfeb4a4af3938e155dcfd3821e'
     })
   },
+  // 账号登录（xfjz foundations）
+  {
+    url: `${BaseTag}/foundations/open/login`,
+    method: 'post',
+    response: () => ({
+      code: 200,
+      msg: 'ok',
+      data:
+        'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ1c2VyIjp7InVzZXJJZCI6MTU2OTg1Mjg2NzIwOTUyMzIwMiwicm9sZUlkIjoyfSwiZXhwIjoxNjczMzM0MDYzfQ.PvsLpM47UHuIO9imEtkKNRCP16d84KielSrwkl0OzJfyDMfkxbT3hzGgPJbUTszpRc2B1spcOjloAI1lkj_YgUBOS8k64AuW33Gb9oe0HzhAKjqG8ztRj0VGyxS29Y4Ozy90ERqltg69hvIXTlc3OHqwPWDjaiB2VawlAOMi8bQGYBKek4f9ubIuuhEavH9kGzma48A_Tkp4TfV3NMWgiByKE-extIPkMK24Ei9niQMCpf5d865heB7FTCJR8jee5Uu2vKN94AnCb5DyIbvvN5AzTHz0M6KTNywngCbnkf5oEPdcfPO-DGsKNi8avGo2mTsV6WUm2MWxIa3zx8V1Xw',
+      requestId: 'ee052dcfeb4a4af3938e155dcfd3821e'
+    })
+  },
+  // 首页统计数据
+  {
+    url: `${BaseTag}/orders-history/operation/orders-statistics/homePage`,
+    method: 'get',
+    response: () => ({
+      code: 200,
+      msg: 'ok',
+      data: {
+        effectiveOrderNum: 1286,
+        cancelOrderNum: 57,
+        closeOrderNum: 23,
+        realPayAveragePrice: 86.5,
+        effectiveOrderTotalAmount: 111291.0,
+        ordersTrend: Array.from({ length: 12 }, (_, i) => ({
+          dateTime: `2025-${String(i + 1).padStart(2, '0')}-01`,
+          count: 60 + Math.floor(Math.random() * 80)
+        }))
+      }
+    })
+  },
   // 获取用户信息
   {
     url: `${BaseTag}/users/me`,
