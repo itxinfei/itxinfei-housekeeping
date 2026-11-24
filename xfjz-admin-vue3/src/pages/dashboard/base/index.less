@@ -225,5 +225,37 @@
     align-items: center;
     justify-content: flex-end;
     gap: 12px;
+
+    .bt {
+      display: inline-block;
+      width: auto;
+      height: 32px;
+      padding: 0 20px;
+      line-height: 32px;
+      white-space: nowrap;
+      background: var(--brand);
+      border-radius: var(--radius-md);
+
+      &:hover {
+        background-color: var(--brand-hover);
+      }
+
+      &:active {
+        background-color: var(--brand-active);
+      }
+    }
+  }
+}
+
+// ---- Dashboard 响应式 ----
+@media screen and (max-width: 1024px) {
+  .home-wrapper .analysis {
+    flex-direction: column;
+
+    .leftCard,
+    .rightCard {
+      width: 100%;
+      flex: none;
+    }
   }
 }

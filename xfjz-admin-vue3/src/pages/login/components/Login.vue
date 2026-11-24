@@ -81,24 +81,30 @@ const showPsw = ref(false)
 const router = useRouter()
 const route = useRoute()
 
-const onSubmit = async ({ validateResult }) => {
+const onSubmit = async ({ validateResult, firstError }: any) => {
   if (validateResult === true) {
     loadSt.value = true
-    await userLogins(formData.value).then((res: any) => {
+    try {
+      const res: any = await userLogins(formData.value)
       if (res.code === 200) {
-        userStore.login(res.data.token)
-        loadSt.value = false
+        const token =
+          typeof res.data === 'string' ? res.data : res.data?.token
+        await userStore.login(token)
         MessagePlugin.success('登录成功')
         const redirect = route.query.redirect as string
-        const redirectUrl = redirect
-          ? decodeURIComponent(redirect)
-          : '/dashboard'
+        const redirectUrl = redirect ? decodeURIComponent(redirect) : '/dashboard'
         router.push(redirectUrl)
       } else {
-        MessagePlugin.error(res.data.msg)
-        loadSt.value = false
+        MessagePlugin.error(res.msg || '登录失败')
       }
-    })
+    } catch (err) {
+      console.error(err)
+      MessagePlugin.error('登录失败，请稍后重试')
+    } finally {
+      loadSt.value = false
+    }
+  } else if (firstError) {
+    MessagePlugin.error(firstError)
   }
 }
 
