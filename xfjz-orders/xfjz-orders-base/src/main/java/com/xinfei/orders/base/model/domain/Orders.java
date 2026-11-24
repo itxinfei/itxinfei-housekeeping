@@ -114,6 +114,16 @@ public class Orders implements Serializable {
     private BigDecimal discountAmount;
 
     /**
+     * 使用的优惠券id（GAP-SET-001：订单侧券快照，供结算/对账使用）
+     */
+    private Long couponId;
+
+    /**
+     * 使用的次卡id（MK-CARD-001：订单侧次卡快照）
+     */
+    private Long passId;
+
+    /**
      * 城市编码
      */
     private String cityCode;

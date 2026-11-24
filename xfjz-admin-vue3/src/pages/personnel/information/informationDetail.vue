@@ -78,7 +78,7 @@
             <div class="tag">
               <div class="label">综合评分</div>
               <div class="content">
-                {{ formData.score ? formData.score +'分' : '-' }}
+                {{ formData.score ? formData.score + '分' : '-' }}
               </div>
             </div>
           </div>
@@ -118,11 +118,11 @@
   <div class="bodyBox bg-wt">
     <switchBar
       :data="tableBar"
-      :currentId="currentId"
+      :current-id="currentId"
       @changeId="changeId"
     ></switchBar>
     <!-- 认证信息 -->
-    <div class="authentication" v-if="isActive === 1">
+    <div v-if="isActive === 1" class="authentication">
       <div class="leftBox">
         <div class="authTag">
           <div class="authLabel">真实姓名</div>
@@ -133,7 +133,10 @@
         <div class="authImgBox">
           <div class="authImgTag">
             <div class="authLabel">身份证人像照片</div>
-            <t-image-viewer :images="[authData.frontImg]" v-if="authData.frontImg">
+            <t-image-viewer
+              v-if="authData.frontImg"
+              :images="[authData.frontImg]"
+            >
               <template #trigger="{ open }">
                 <div class="tdesign-demo-image-viewer__ui-image">
                   <img
@@ -188,7 +191,10 @@
         <div class="authImgBox">
           <div class="authImgTag">
             <div class="authLabel">身份证国徽照片</div>
-            <t-image-viewer :images="[authData.backImg]" v-if="authData.backImg">
+            <t-image-viewer
+              v-if="authData.backImg"
+              :images="[authData.backImg]"
+            >
               <template #trigger="{ open }">
                 <div class="tdesign-demo-image-viewer__ui-image">
                   <img
@@ -214,39 +220,57 @@
     </div>
     <!-- end -->
     <!-- 账户信息 -->
-    <div class="authentication" v-if="isActive === 2">
+    <div v-if="isActive === 2" class="authentication">
       <div class="leftBox">
         <div class="authTag">
           <div class="authLabel">户名</div>
-          <div class="authContent">{{ accountData.name ? accountData.name : '-' }}</div>
+          <div class="authContent">
+            {{ accountData.name ? accountData.name : '-' }}
+          </div>
         </div>
         <div class="authTag">
           <div class="authLabel">开户行</div>
-          <div class="authContent" v-if="accountData.district || accountData.city || accountData.province">{{ accountData.province === accountData.city ? '' : accountData.province }} {{ accountData.city }} {{accountData.district}}</div>
-          <div class="authContent" v-else>-</div>
+          <div
+            v-if="
+              accountData.district || accountData.city || accountData.province
+            "
+            class="authContent"
+          >
+            {{
+              accountData.province === accountData.city
+                ? ''
+                : accountData.province
+            }}
+            {{ accountData.city }} {{ accountData.district }}
+          </div>
+          <div v-else class="authContent">-</div>
         </div>
         <div class="authTag">
           <div class="authLabel">银行账号</div>
-          <div class="authContent">{{accountData.account ? accountData.account : '-'}}</div>
+          <div class="authContent">
+            {{ accountData.account ? accountData.account : '-' }}
+          </div>
         </div>
       </div>
       <div class="rightBox">
         <div class="authTag">
           <div class="authLabel">银行</div>
-          <div class="authContent">{{accountData.bankName ? accountData.bankName : '-'}}</div>
+          <div class="authContent">
+            {{ accountData.bankName ? accountData.bankName : '-' }}
+          </div>
         </div>
         <div class="authTag">
           <div class="authLabel">网点</div>
-          <div class="authContent">{{accountData.branch ? accountData.branch : '-'}}</div>
+          <div class="authContent">
+            {{ accountData.branch ? accountData.branch : '-' }}
+          </div>
         </div>
         <div class="authImgBox">
           <div class="authImgTag">
             <div class="authLabel">开户证明</div>
             <t-image-viewer
               v-if="accountData.accountCertification"
-              :images="[
-                accountData.accountCertification
-              ]"
+              :images="[accountData.accountCertification]"
             >
               <template #trigger="{ open }">
                 <div class="tdesign-demo-image-viewer__ui-image">
@@ -276,8 +300,8 @@
       v-show="isActive !== 1 && isActive !== 2"
       :list-data="listData"
       :pagination="pagination"
+      :is-active="isActive"
       @onPageChange="handleSortChange"
-      :isActive="isActive"
       @handleSortChange="handleSortChange"
     ></tableList>
   </div>
@@ -289,6 +313,9 @@ export default {
 </script>
 <script setup lang="ts">
 import { ref, onMounted, reactive, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { ZoomInIcon } from 'tdesign-icons-vue-next'
+import { MessagePlugin } from 'tdesign-vue-next'
 import switchBar from '@/components/switchBar/switchBartop.vue'
 import {
   servicePersonDetail,
@@ -296,12 +323,10 @@ import {
   servicePersonBankDetail,
   servicePersonData
 } from '@/api/service'
-import { useRoute } from 'vue-router'
 import tableList from './components/TableList.vue' // 表格
-import { ZoomInIcon } from 'tdesign-icons-vue-next'
 import { formatDateTimeToDateTimeString } from '@/utils/date'
 // 引用正则
-import { MessagePlugin } from 'tdesign-vue-next'
+
 const isActive = ref() // 当前选中的tab
 const route = useRoute()
 const { id } = route.params
@@ -481,9 +506,9 @@ const serviceData = async () => {
       .card {
         display: flex;
         margin-bottom: 30px;
-          &:last-child {
-            margin-bottom: 5px;
-          }
+        &:last-child {
+          margin-bottom: 5px;
+        }
       }
       .leftBox,
       .rightBox {
@@ -491,7 +516,7 @@ const serviceData = async () => {
         padding-left: 50px;
         .tag {
           display: flex;
-          
+
           .label {
             width: 56px;
             min-width: 56px;

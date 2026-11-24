@@ -154,32 +154,32 @@ defineExpose({
 }
 .tips {
   height: 40px;
-    background: #e8f6ff;
-    line-height: 40px;
-    padding-left: 20px;
-    display: flex;
-    align-items: center;
-    border-radius: 2px;
-    margin-bottom: 20px;
-    color: var(--color-bk1);
-    font-size: 14px;
-    span {
-      background-image: url('../../../../assets/icon_zhuyi@2x.png');
-      display: inline-block;
-      background-size: 100% 100%;
-      width: 19px;
-      height: 19px;
-      margin-right: 10px;
-    }
+  background: #e8f6ff;
+  line-height: 40px;
+  padding-left: 20px;
+  display: flex;
+  align-items: center;
+  border-radius: 2px;
+  margin-bottom: 20px;
+  color: var(--color-bk1);
+  font-size: 14px;
+  span {
+    background-image: url('../../../../assets/icon_zhuyi@2x.png');
+    display: inline-block;
+    background-size: 100% 100%;
+    width: 19px;
+    height: 19px;
+    margin-right: 10px;
+  }
 }
 .h-100 {
   :deep(.t-textarea__inner) {
     height: 100px;
   }
 }
-:deep(.t-dialog__body){
+:deep(.t-dialog__body) {
   padding: 0;
-  .body{
+  .body {
     padding: 32px;
     padding-top: 24px;
   }

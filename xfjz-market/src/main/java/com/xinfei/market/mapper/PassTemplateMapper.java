@@ -1,0 +1,17 @@
+package com.xinfei.market.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.xinfei.market.model.domain.PassTemplate;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * <p>
+ * 次卡模板 Mapper（MK-CARD-001）
+ * </p>
+ *
+ * @author itxinfei
+ * @since 2026-11-24
+ */
+@Mapper
+public interface PassTemplateMapper extends BaseMapper<PassTemplate> {
+}

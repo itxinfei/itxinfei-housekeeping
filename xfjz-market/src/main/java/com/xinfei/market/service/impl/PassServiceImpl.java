@@ -1,0 +1,225 @@
+package com.xinfei.market.service.impl;
+
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.ObjectUtil;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.xinfei.api.market.dto.request.PassApplyReqDTO;
+import com.xinfei.api.market.dto.response.PassUserResDTO;
+import com.xinfei.common.expcetions.CommonException;
+import com.xinfei.market.config.MarketConfigReader;
+import com.xinfei.market.mapper.PassTemplateMapper;
+import com.xinfei.market.mapper.PassUserMapper;
+import com.xinfei.market.mapper.PassWriteOffMapper;
+import com.xinfei.market.model.domain.PassTemplate;
+import com.xinfei.market.model.domain.PassUser;
+import com.xinfei.market.model.domain.PassWriteOff;
+import com.xinfei.market.service.IPassService;
+import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * <p>
+ * 次卡/权益包服务实现（MK-CARD-001）
+ * </p>
+ *
+ * @author itxinfei
+ * @since 2026-11-24
+ */
+@Service
+@Slf4j
+public class PassServiceImpl extends ServiceImpl<PassUserMapper, PassUser> implements IPassService {
+
+    /**
+     * 可用状态
+     */
+    private static final int STATUS_AVAILABLE = 0;
+    /**
+     * 已用完
+     */
+    private static final int STATUS_USED_UP = 1;
+    /**
+     * 已过期
+     */
+    private static final int STATUS_EXPIRED = 2;
+    /**
+     * 已作废
+     */
+    private static final int STATUS_VOIDED = 3;
+    /**
+     * 未删除
+     */
+    private static final int NOT_DELETED = 0;
+    /**
+     * 模板启用
+     */
+    private static final int TEMPLATE_ENABLED = 1;
+    /**
+     * 参数中心：次卡总开关（1 开，0 关）
+     */
+    private static final String CONFIG_PASS_ENABLED = "marketing.pass.enabled";
+
+    @Resource
+    private PassUserMapper passUserMapper;
+    @Resource
+    private PassTemplateMapper passTemplateMapper;
+    @Resource
+    private PassWriteOffMapper passWriteOffMapper;
+    @Resource
+    private MarketConfigReader configReader;
+
+    @Override
+    public List<PassUserResDTO> listByUser(Long userId) {
+        LocalDateTime now = LocalDateTime.now();
+        List<PassUser> list = lambdaQuery()
+                .eq(PassUser::getUserId, userId)
+                .eq(PassUser::getIsDeleted, NOT_DELETED)
+                .eq(PassUser::getStatus, STATUS_AVAILABLE)
+                .gt(PassUser::getRemainCount, 0)
+                .gt(PassUser::getExpireTime, now)
+                .orderByDesc(PassUser::getCreateTime)
+                .list();
+        return BeanUtil.copyToList(list, PassUserResDTO.class);
+    }
+
+    @Override
+    @Transactional
+    public BigDecimal apply(PassApplyReqDTO reqDTO) {
+        if (ObjectUtil.isNull(reqDTO) || ObjectUtil.isNull(reqDTO.getPassId())
+                || ObjectUtil.isNull(reqDTO.getTotalAmount())) {
+            throw new CommonException("次卡核销参数不完整");
+        }
+        if (configReader.getInt(CONFIG_PASS_ENABLED, null, 1) != 1) {
+            throw new CommonException("次卡功能未开启");
+        }
+        PassUser passUser = passUserMapper.selectById(reqDTO.getPassId());
+        if (ObjectUtil.isNull(passUser) || ObjectUtil.notEqual(passUser.getUserId(), reqDTO.getUserId())) {
+            throw new CommonException("次卡不存在");
+        }
+        LocalDateTime now = LocalDateTime.now();
+        if (!java.util.Objects.equals(passUser.getStatus(), STATUS_AVAILABLE)
+                || passUser.getRemainCount() == null || passUser.getRemainCount() <= 0
+                || passUser.getExpireTime() == null || !passUser.getExpireTime().isAfter(now)) {
+            throw new CommonException("次卡不可用或已过期");
+        }
+
+        // CAS 扣减一次：条件 remain_count > 0 且状态可用
+        LambdaUpdateWrapper<PassUser> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.setSql("remain_count = remain_count - 1")
+                .set(PassUser::getUpdateTime, now)
+                .eq(PassUser::getId, passUser.getId())
+                .eq(PassUser::getUserId, reqDTO.getUserId())
+                .eq(PassUser::getStatus, STATUS_AVAILABLE)
+                .gt(PassUser::getRemainCount, 0);
+        boolean decreased = super.update(updateWrapper);
+        if (!decreased) {
+            throw new CommonException("次卡次数不足，请刷新后重试");
+        }
+
+        // 抵扣金额 = 订单总额 ×（1 − 折扣率），四舍五入到分
+        BigDecimal rate = ObjectUtil.defaultIfNull(passUser.getDiscountRate(), BigDecimal.ONE);
+        BigDecimal discountAmount = reqDTO.getTotalAmount().multiply(BigDecimal.ONE.subtract(rate))
+                .setScale(2, RoundingMode.HALF_UP);
+
+        PassWriteOff writeOff = new PassWriteOff()
+                .setPassUserId(passUser.getId())
+                .setOrdersId(reqDTO.getOrdersId())
+                .setDiscountAmount(discountAmount)
+                .setIsRollback(NOT_DELETED)
+                .setCreateTime(now)
+                .setUpdateTime(now);
+        passWriteOffMapper.insert(writeOff);
+        log.info("次卡核销成功 passId={}, ordersId={}, discountAmount={}", passUser.getId(), reqDTO.getOrdersId(), discountAmount);
+        return discountAmount;
+    }
+
+    @Override
+    @Transactional
+    public void backByOrdersId(Long ordersId) {
+        List<PassWriteOff> list = passWriteOffMapper.selectList(
+                new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<PassWriteOff>()
+                        .eq(PassWriteOff::getOrdersId, ordersId)
+                        .eq(PassWriteOff::getIsRollback, NOT_DELETED));
+        if (ObjectUtil.isEmpty(list)) {
+            return;
+        }
+        LocalDateTime now = LocalDateTime.now();
+        for (PassWriteOff writeOff : list) {
+            // 回退次数（不超过总次数），状态恢复可用
+            LambdaUpdateWrapper<PassUser> updateWrapper = new LambdaUpdateWrapper<>();
+            updateWrapper.setSql("remain_count = LEAST(remain_count + 1, total_count)")
+                    .set(PassUser::getStatus, STATUS_AVAILABLE)
+                    .set(PassUser::getUpdateTime, now)
+                    .eq(PassUser::getId, writeOff.getPassUserId());
+            super.update(updateWrapper);
+            PassWriteOff update = new PassWriteOff();
+            update.setId(writeOff.getId());
+            update.setIsRollback(1);
+            update.setUpdateTime(now);
+            passWriteOffMapper.updateById(update);
+        }
+    }
+
+    @Override
+    @Transactional
+    public void grant(Long userId, Long templateId) {
+        PassTemplate template = passTemplateMapper.selectById(templateId);
+        if (ObjectUtil.isNull(template) || ObjectUtil.notEqual(template.getStatus(), TEMPLATE_ENABLED)) {
+            throw new CommonException("次卡模板不存在或未启用");
+        }
+        int maxActive = configReader.getInt("marketing.pass.maxActivePassPerUser", null, 2);
+        Long activeCount = lambdaQuery()
+                .eq(PassUser::getUserId, userId)
+                .eq(PassUser::getIsDeleted, NOT_DELETED)
+                .eq(PassUser::getStatus, STATUS_AVAILABLE)
+                .count();
+        if (activeCount != null && activeCount >= maxActive) {
+            throw new CommonException("该用户持有的可用次卡已达上限");
+        }
+        LocalDateTime now = LocalDateTime.now();
+        Integer validDays = ObjectUtil.defaultIfNull(template.getValidDays(), 30);
+        PassUser passUser = new PassUser()
+                .setUserId(userId)
+                .setTemplateId(template.getId())
+                .setTemplateName(template.getName())
+                .setTotalCount(template.getTotalCount())
+                .setRemainCount(template.getTotalCount())
+                .setDiscountRate(template.getDiscountRate())
+                .setExpireTime(now.plusDays(validDays))
+                .setStatus(STATUS_AVAILABLE)
+                .setIsDeleted(NOT_DELETED)
+                .setCreateTime(now)
+                .setUpdateTime(now);
+        passUserMapper.insert(passUser);
+    }
+
+    @Override
+    public List<PassTemplate> listTemplates() {
+        return passTemplateMapper.selectList(
+                new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<PassTemplate>()
+                        .eq(PassTemplate::getIsDeleted, NOT_DELETED)
+                        .eq(PassTemplate::getStatus, TEMPLATE_ENABLED)
+                        .orderByDesc(PassTemplate::getCreateTime));
+    }
+
+    @Override
+    public void addTemplate(PassTemplate template) {
+        LocalDateTime now = LocalDateTime.now();
+        template.setIsDeleted(NOT_DELETED).setCreateTime(now).setUpdateTime(now);
+        passTemplateMapper.insert(template);
+    }
+
+    @Override
+    public void removeTemplate(Long id) {
+        PassTemplate update = new PassTemplate();
+        update.setId(id).setIsDeleted(1).setUpdateTime(LocalDateTime.now());
+        passTemplateMapper.updateById(update);
+    }
+}

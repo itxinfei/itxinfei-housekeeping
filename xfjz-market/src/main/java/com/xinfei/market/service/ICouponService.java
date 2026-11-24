@@ -95,6 +95,14 @@ public interface ICouponService extends IService<Coupon> {
     void useBackByOrdersId(Long ordersId);
 
     /**
+     * 统计用户未使用优惠券数量（账号注销前置校验，CU-AUTH-002）
+     *
+     * @param userId 用户id
+     * @return 未使用券数量
+     */
+    Integer countUnusedByUserId(Long userId);
+
+    /**
      * 用户领取活动券：Lua 预扣库存 + 写同步队列，异步落库（GAP-MK-002）
      *
      * @param activityId 活动id

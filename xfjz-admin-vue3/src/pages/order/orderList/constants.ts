@@ -1,4 +1,5 @@
 import { formatDateTimeToDateTimeString } from '@/utils/date'
+
 export const COLUMNS = [
   {
     title: '订单编号',
@@ -13,13 +14,19 @@ export const COLUMNS = [
     minWidth: '180px',
     colKey: 'createTime',
     sortType: 'all',
-    cell: (h, { row }) => h('span',row.createTime ? formatDateTimeToDateTimeString(new Date(row.createTime)) : '-')
-  },  
+    cell: (h, { row }) =>
+      h(
+        'span',
+        row.createTime
+          ? formatDateTimeToDateTimeString(new Date(row.createTime))
+          : '-'
+      )
+  },
   {
     title: '服务地址',
     colKey: 'serveAddress',
     width: 200,
-    minWidth: '288px',
+    minWidth: '288px'
   },
   {
     title: '订单状态',
@@ -29,36 +36,36 @@ export const COLUMNS = [
     cell: (h, { row }) => {
       const statusList = {
         0: {
-          label: '待支付',
-          },
+          label: '待支付'
+        },
         100: {
-          label: '派单中',
-          },
+          label: '派单中'
+        },
         200: {
-          label: '待服务',
-          },
+          label: '待服务'
+        },
         300: {
-          label: '服务中',
-          },
+          label: '服务中'
+        },
         400: {
-          label: '待评价',
-          },
+          label: '待评价'
+        },
         500: {
-          label: '已完成',
-          },
+          label: '已完成'
+        },
         600: {
-          label: '已取消',
-          },
+          label: '已取消'
+        },
         700: {
-          label: '已关闭',
-          },
-      }  
-      let status = 0
-      if(row.ordersStatus === 500 || row.ordersStatus === 600) {
-        status = 2
-        }else{
-        status = 0
+          label: '已关闭'
         }
+      }
+      let status = 0
+      if (row.ordersStatus === 500 || row.ordersStatus === 600) {
+        status = 2
+      } else {
+        status = 0
+      }
       return h(
         'span',
         {
@@ -72,8 +79,8 @@ export const COLUMNS = [
     title: '预约时间',
     minWidth: '180px',
     colKey: 'serveStartTime',
-    sortType: 'all',
-  },  
+    sortType: 'all'
+  },
   { title: '客户姓名', width: 150, minWidth: '150px', colKey: 'contactsName' },
   {
     title: '客户电话',
@@ -81,8 +88,18 @@ export const COLUMNS = [
     sortType: 'all',
     colKey: 'contactsPhone'
   },
-  { title: '订单金额（元）', width: 150, minWidth: '150px', colKey: 'totalAmount' },
-  { title: '实付金额（元）', width: 150, minWidth: '150px', colKey: 'realPayAmount' },
+  {
+    title: '订单金额（元）',
+    width: 150,
+    minWidth: '150px',
+    colKey: 'totalAmount'
+  },
+  {
+    title: '实付金额（元）',
+    width: 150,
+    minWidth: '150px',
+    colKey: 'realPayAmount'
+  },
   {
     title: '支付状态',
     colKey: 'payStatus',
@@ -91,16 +108,16 @@ export const COLUMNS = [
     cell: (h, { row }) => {
       const statusList = {
         2: {
-          label: '未支付',
-          },
+          label: '未支付'
+        },
         4: {
-          label: '已支付',
-          },
-      }  
-      let status = 1
-      if(row.payStatus === 4) {
-        status = 2
+          label: '已支付'
         }
+      }
+      let status = 1
+      if (row.payStatus === 4) {
+        status = 2
+      }
       return h(
         'span',
         {
@@ -118,37 +135,33 @@ export const COLUMNS = [
     cell: (h, { row }) => {
       const statusList = {
         2: {
-          label: '退款成功',
-          },
+          label: '退款成功'
+        },
         3: {
-          label: '退款失败',
-          },
+          label: '退款失败'
+        },
         1: {
-          label: '退款中',
-          },
-      }  
+          label: '退款中'
+        }
+      }
       let status = 2
-      if(row.refundStatus === 3) {
+      if (row.refundStatus === 3) {
         status = 1
-        }else if(row.refundStatus === 2){
+      } else if (row.refundStatus === 2) {
         status = 2
-        }else{
+      } else {
         status = 0
-        }
-        if (row.refundStatus) {
-          return h(
-            'span',
-            {
-              class: `status-dot status-dot-${status}`
-            },
-            statusList[row.refundStatus].label
-          )
-        } else {
-          return h(
-            'span',
-            '-'
-          )
-        }
+      }
+      if (row.refundStatus) {
+        return h(
+          'span',
+          {
+            class: `status-dot status-dot-${status}`
+          },
+          statusList[row.refundStatus].label
+        )
+      }
+      return h('span', '-')
     }
   },
   {

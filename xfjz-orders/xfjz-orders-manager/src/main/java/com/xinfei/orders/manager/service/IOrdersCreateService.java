@@ -82,6 +82,14 @@ public interface IOrdersCreateService extends IService<Orders> {
     void addWithCoupon(Orders orders, Long couponId);
 
     /**
+     * 使用次卡下单：核销一次并计算折扣，走全局事务（MK-CARD-001）
+     *
+     * @param orders 订单
+     * @param passId 次卡id
+     */
+    void addWithPass(Orders orders, Long passId);
+
+    /**
      * 支付成功， 其他信息暂且不填
      *
      * @param tradeStatusMsg 交易状态消息

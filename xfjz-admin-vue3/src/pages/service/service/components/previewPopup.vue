@@ -1,12 +1,12 @@
 <template>
   <div>
     <t-dialog
-      :preventScrollThrough="false"
+      v-model:visible="visible"
+      :prevent-scroll-through="false"
       :header="false"
       :footer="false"
-      @close="onOverlayClick"
       :on-overlay-click="onOverlayClick"
-      v-model:visible="visible"
+      @close="onOverlayClick"
     >
       <div class="headBox">{{ data?.title }}</div>
       <div class="Box">
@@ -136,7 +136,7 @@ watch(props, () => {
             font-size: 12px;
             color: #ff4d4f;
             font-weight: bold;
-            span{
+            span {
               font-size: 18px;
             }
           }

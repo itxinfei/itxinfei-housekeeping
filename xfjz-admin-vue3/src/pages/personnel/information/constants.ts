@@ -34,7 +34,7 @@ export const COLUMNS = [
         },
         '-1': {
           label: '未设置'
-        },
+        }
       }
       // const status = row.canPickUp === -1 ? 0 : row.canPickUp
       return h(
@@ -89,7 +89,13 @@ export const COLUMNS = [
     width: 250,
     minWidth: '180px',
     colKey: 'certificationTime',
-    cell: (h, { row }) => h('span',row.certificationTime ? formatDateTimeToDateTimeString(new Date(row.certificationTime)) : '-')
+    cell: (h, { row }) =>
+      h(
+        'span',
+        row.certificationTime
+          ? formatDateTimeToDateTimeString(new Date(row.certificationTime))
+          : '-'
+      )
   },
   {
     align: 'left',
@@ -111,13 +117,23 @@ export const SERVE_DATA = [
   },
   { title: '服务名称', width: 150, minWidth: '150px', colKey: 'serveItemName' },
   { title: '评价评分（分）', width: 150, minWidth: '150px', colKey: 'score' },
-  { title: '实付金额（元）', width: 150, minWidth: '150px', colKey: 'ordersAmount' },
+  {
+    title: '实付金额（元）',
+    width: 150,
+    minWidth: '150px',
+    colKey: 'ordersAmount'
+  },
   {
     title: '服务完成时间',
     minWidth: '180px',
     colKey: 'realServeEndTime',
     cell: (h, { row }) =>
-      h('span', row.realServeEndTime ? formatDateTimeToDateTimeString(new Date(row.realServeEndTime)) : '-')
+      h(
+        'span',
+        row.realServeEndTime
+          ? formatDateTimeToDateTimeString(new Date(row.realServeEndTime))
+          : '-'
+      )
   },
   {
     align: 'left',
@@ -126,7 +142,8 @@ export const SERVE_DATA = [
     minWidth: '120px',
     colKey: 'serveBeforeImgs',
     title: '服务前照片'
-  },  {
+  },
+  {
     align: 'left',
     // fixed: 'right',
     width: 120,

@@ -3,9 +3,9 @@
   <div class="base-up-wapper bgTable min-h">
     <!-- 搜索表单区域 -->
     <searchFormBox
-      :initSearch="initSearch"
-      :typeSelect="typeSelect"
-      :cityList="cityList"
+      :init-search="initSearch"
+      :type-select="typeSelect"
+      :city-list="cityList"
       @handleSearch="handleSearch"
       @handleReset="handleReset"
     ></searchFormBox>
@@ -14,7 +14,7 @@
     <tableList
       :list-data="listData"
       :pagination="pagination"
-      :isActive="0"
+      :is-active="0"
       @handleClickAssign="handleClickAssign"
       @handleClickCancel="handleClickCancel"
       @fetchData="fetchData"
@@ -49,11 +49,11 @@
 
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
-import { getOrderList, refundOrder } from '@/api/order'
 import { forEach } from 'lodash'
 import { useRoute } from 'vue-router'
 import { MessagePlugin } from 'tdesign-vue-next'
-import { serviceTypeSimpleList,regionOpenList } from '@/api/service'
+import { getOrderList, refundOrder } from '@/api/order'
+import { serviceTypeSimpleList, regionOpenList } from '@/api/service'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import searchFormBox from './components/SearchForm.vue' // 搜索框表单
@@ -107,8 +107,8 @@ const handleSearch = (val) => {
   requestData.value.contactsName = val.contactsName
   requestData.value.ordersCode = val.ordersCode
   requestData.value.ordersStatus = val.ordersStatus
-  requestData.value.minCreateTime = val.createTime[0] + ' 00:00:00'
-  requestData.value.maxCreateTime = val.createTime[1] + ' 23:59:59'
+  requestData.value.minCreateTime = `${val.createTime[0]} 00:00:00`
+  requestData.value.maxCreateTime = `${val.createTime[1]} 23:59:59`
   if (val.createTime.length === 0) {
     requestData.value.minCreateTime = ''
     requestData.value.maxCreateTime = ''
@@ -224,7 +224,7 @@ const handleSubmit = async (val) => {
         MessagePlugin.success('退款成功')
         visible.value = false
         fetchData(requestData.value)
-      }else{
+      } else {
         MessagePlugin.error(res.data.msg)
       }
     })

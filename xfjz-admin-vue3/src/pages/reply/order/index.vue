@@ -334,41 +334,41 @@ const handlePageChange = (val) => {
 }
 // 监听赋值
 watchEffect(() => {
-    getThreeMonth()
-    if (route.path === '/reply/index') {
-      url.value = '/reply/index'
+  getThreeMonth()
+  if (route.path === '/reply/index') {
+    url.value = '/reply/index'
+  } else {
+    url.value = route.path
+  }
+  if (replyType.value === '0') {
+    getTableBar()
+    if (localStorage.getItem('targetId')) {
+      replyType.value = localStorage.getItem('targetTypeId').toString()
+      requestData.value.targetTypeId = localStorage
+        .getItem('targetTypeId')
+        .toString()
+      requestData.value.targetId = localStorage.getItem('targetId').toString()
+      initSearchId.value = localStorage.getItem('targetId').toString()
+      fetchData(requestData.value)
+      // 清除localStorage中的targetId
+      localStorage.removeItem('targetId')
+      localStorage.removeItem('targetTypeId')
+    }
+    if (route.query.targetId) {
+      replyType.value = route.query.targetTypeId.toString()
+      requestData.value.targetTypeId = route.query.targetTypeId.toString()
+      requestData.value.targetId = route.query.targetId.toString()
+      initSearchId.value = route.query.targetId.toString()
+      fetchData(requestData.value)
+      // 清除query中的name
+      router.replace({
+        path: route.path,
+        query: {}
+      })
     } else {
-      url.value = route.path
+      fetchData(requestData.value)
     }
-    if (replyType.value === '0') {
-      getTableBar()
-      if (localStorage.getItem('targetId')) {
-        replyType.value = localStorage.getItem('targetTypeId').toString()
-        requestData.value.targetTypeId = localStorage
-          .getItem('targetTypeId')
-          .toString()
-        requestData.value.targetId = localStorage.getItem('targetId').toString()
-        initSearchId.value = localStorage.getItem('targetId').toString()
-        fetchData(requestData.value)
-        // 清除localStorage中的targetId
-        localStorage.removeItem('targetId')
-        localStorage.removeItem('targetTypeId')
-      }
-      if (route.query.targetId) {
-        replyType.value = route.query.targetTypeId.toString()
-        requestData.value.targetTypeId = route.query.targetTypeId.toString()
-        requestData.value.targetId = route.query.targetId.toString()
-        initSearchId.value = route.query.targetId.toString()
-        fetchData(requestData.value)
-        // 清除query中的name
-        router.replace({
-          path: route.path,
-          query: {}
-        })
-      } else {
-        fetchData(requestData.value)
-      }
-    }
+  }
 })
 </script>
 <style lang="less" scoped>

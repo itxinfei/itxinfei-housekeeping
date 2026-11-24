@@ -19,8 +19,8 @@
           :hide-sort-tips="true"
           :show-sort-column-bg-color="true"
           table-layout="fixed"
-          @page-change="onPageChange"
           table-content-width="100%"
+          @page-change="onPageChange"
         >
           <!-- 空页面 -->
           <template #empty>

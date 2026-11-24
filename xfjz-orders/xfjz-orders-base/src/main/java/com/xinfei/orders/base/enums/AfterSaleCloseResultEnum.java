@@ -17,7 +17,8 @@ public enum AfterSaleCloseResultEnum {
     REFUND(2, "退款"),
     COMPENSATE(3, "补偿"),
     REJECT(4, "驳回"),
-    NO_DUTY(5, "无责");
+    NO_DUTY(5, "无责"),
+    INSURANCE(6, "走保险");
 
     private final Integer result;
     private final String desc;

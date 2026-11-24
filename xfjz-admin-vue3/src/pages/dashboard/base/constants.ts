@@ -4,6 +4,6 @@ export interface DashboardPanel {
   leftType?: string
   upTrend?: string
   downTrend?: string
-  url?: string,
+  url?: string
   path?: string
 }

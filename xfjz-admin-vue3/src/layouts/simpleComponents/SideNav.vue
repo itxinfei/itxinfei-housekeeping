@@ -19,7 +19,11 @@
             class="logofull"
             src="@/assets/logo-xinfei-horizontal.png"
           />
-          <img v-if="collapsed" class="logo" src="@/assets/logo-xinfei-avatar.png" />
+          <img
+            v-if="collapsed"
+            class="logo"
+            src="@/assets/logo-xinfei-avatar.png"
+          />
         </span>
         <span
           v-if="showLogo && setting.mode.value === 'black'"
@@ -162,7 +166,7 @@ const goHome = () => {
   margin-top: 32px;
   height: auto;
 }
-:deep(.yldj-side-nav-logo-wrapper){
+:deep(.yldj-side-nav-logo-wrapper) {
   height: auto;
 }
 .logofull {

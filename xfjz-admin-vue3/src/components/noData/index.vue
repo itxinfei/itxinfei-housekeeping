@@ -9,9 +9,13 @@
         marginBottom: props.PhotoMb + 'px'
       }"
     />
-    <p :style="{
-      marginBottom: props.pMb + 'px'
-    }">{{content}}</p>
+    <p
+      :style="{
+        marginBottom: props.pMb + 'px'
+      }"
+    >
+      {{ content }}
+    </p>
   </div>
 </template>
 <script setup lang="ts">
@@ -37,7 +41,7 @@ const props = defineProps({
     type: Number,
     default: 75
   },
-  content:{
+  content: {
     type: String,
     default: '暂无内容哦～'
   }

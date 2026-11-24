@@ -2,7 +2,17 @@ package com.xinfei.customer.controller.consumer;
 
 
 
+import cn.dev33.satoken.stp.StpUtil;
+
+import com.xinfei.common.annotation.Idempotent;
+
 import com.xinfei.customer.service.ICommonUserService;
+
+import com.xinfei.customer.service.ICommonUserCancelApplyService;
+
+import com.xinfei.customer.model.dto.response.CommonUserCancelStatusResDTO;
+
+import com.xinfei.mvc.utils.UserContext;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -11,6 +21,10 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
 
 import io.swagger.v3.oas.annotations.Operation;
+
+import org.springframework.web.bind.annotation.GetMapping;
+
+import org.springframework.web.bind.annotation.PostMapping;
 
 import org.springframework.web.bind.annotation.PutMapping;
 
@@ -50,6 +64,10 @@ public class CommonUserController {
 
     private ICommonUserService commonUserService;
 
+    @Resource
+
+    private ICommonUserCancelApplyService commonUserCancelApplyService;
+
 
 
     @PutMapping
@@ -58,10 +76,56 @@ public class CommonUserController {
 
     @Parameters({@Parameter(name = "phoneCode", description = "微信手机号授权码", required = true)})
 
+    @Idempotent(keySpel = "#{phoneCode}", expireSeconds = 60, message = "手机号更新处理中，请勿重复提交")
+
     public void update(@RequestParam("phoneCode") String phoneCode) {
 
         commonUserService.updatePhone(phoneCode);
 
+    }
+
+    /**
+     * 退出登录：服务端同步失效当前 token（CU-AUTH-002）
+     */
+    @PostMapping("/logout")
+
+    @Operation(summary = "退出登录")
+
+    public void logout() {
+        StpUtil.logout();
+    }
+
+    /**
+     * 申请注销账号：前置校验通过后进入 30 天冷静期，并立即登出
+     */
+    @PostMapping("/cancel")
+
+    @Operation(summary = "申请注销账号")
+
+    public void cancel() {
+        commonUserCancelApplyService.apply(UserContext.currentUserId());
+    }
+
+    /**
+     * 撤销注销：冷静期内可撤销，恢复账号正常使用
+     */
+    @PostMapping("/cancel/revoke")
+
+    @Operation(summary = "撤销注销申请")
+
+    public void revokeCancel() {
+        commonUserCancelApplyService.revoke(UserContext.currentUserId());
+    }
+
+    /**
+     * 查询注销申请状态（冷静期展示与撤销入口）
+     */
+    @GetMapping("/cancel/status")
+
+    @Operation(summary = "查询注销申请状态")
+
+    public CommonUserCancelStatusResDTO cancelStatus() {
+        return commonUserCancelApplyService.getStatus(UserContext.currentUserId());
     }
 
 

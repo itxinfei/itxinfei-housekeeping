@@ -55,6 +55,7 @@
 import { ref, onMounted, watchEffect, watch } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { useRoute } from 'vue-router'
+import { forEach } from 'lodash'
 import {
   getServiceTypeList,
   serviceTypeActiveStatus,
@@ -67,7 +68,6 @@ import Confirm from '@/components/Confirm/index.vue' // 确认弹层
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import Delete from '@/components/Delete/index.vue' // 删除弹层
-import { forEach } from 'lodash'
 
 const visible = ref(false) // 新增，编辑弹窗
 const listData = ref([]) // 列表数据
@@ -271,12 +271,10 @@ const handleSortChange = (val) => {
       } else {
         requestData.value.isAsc1 = 'true'
       }
+    } else if (item.descending === true) {
+      requestData.value.isAsc2 = 'false'
     } else {
-      if (item.descending === true) {
-        requestData.value.isAsc2 = 'false'
-      } else {
-        requestData.value.isAsc2 = 'true'
-      }
+      requestData.value.isAsc2 = 'true'
     }
   })
   fetchData(requestData.value)

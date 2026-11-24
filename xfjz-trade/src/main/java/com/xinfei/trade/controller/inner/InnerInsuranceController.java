@@ -56,4 +56,12 @@ public class InnerInsuranceController implements InsuranceApi {
         OrderInsurance insurance = orderInsuranceService.cancel(ordersId);
         return insurance == null ? null : orderInsuranceService.toResDTO(insurance);
     }
+
+    @Override
+    @PostMapping("/claim")
+    @Operation(summary = "理赔（工单结案走保险时调用）")
+    @Parameters({@Parameter(name = "ordersId", description = "订单id", required = true)})
+    public InsuranceResDTO claim(@RequestParam("ordersId") Long ordersId) {
+        return orderInsuranceService.toResDTO(orderInsuranceService.claim(ordersId));
+    }
 }

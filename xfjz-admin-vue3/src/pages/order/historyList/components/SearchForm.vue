@@ -104,9 +104,9 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { TRADE_STATUS } from '@/constants'
 import { MessagePlugin } from 'tdesign-vue-next'
 import dayjs from 'dayjs'
+import { TRADE_STATUS } from '@/constants'
 
 const props = defineProps({
   initSearch: {
@@ -150,11 +150,9 @@ const onCurrencyChange = (val) => {
   // 如果val为的第一项和第二项之间的时间间隔大于365天，清空时间并提示
   if (val.length <= 0) {
     dateRange.value = []
-  } else {
-    if (dayjs(val[1]).diff(dayjs(val[0]), 'day') > 365) {
-      // formData.value.createTime = []
-      MessagePlugin.error('时间间隔不能大于365天')
-    }
+  } else if (dayjs(val[1]).diff(dayjs(val[0]), 'day') > 365) {
+    // formData.value.createTime = []
+    MessagePlugin.error('时间间隔不能大于365天')
   }
 }
 // 时间选择器tag

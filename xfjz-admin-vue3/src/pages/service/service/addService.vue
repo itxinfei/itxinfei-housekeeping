@@ -18,7 +18,7 @@
                 placeholder="请输入"
                 :style="{ minWidth: '134px' }"
                 clearable
-                @change="(e)=>changeName(e)"
+                @change="(e) => changeName(e)"
               />
             </t-form-item>
             <t-form-item label="参考服务单价" name="referencePrice">
@@ -28,15 +28,15 @@
                 placeholder="请输入"
                 :style="{ minWidth: '134px' }"
                 clearable
-                @change="(e)=>changePrice(e)"
+                @change="(e) => changePrice(e)"
               />
             </t-form-item>
             <t-form-item label="排序" name="sortNum">
               <t-input-number
+                v-model="formData.sortNum"
                 theme="column"
                 :min="0"
                 :max="999"
-                v-model="formData.sortNum"
               ></t-input-number>
             </t-form-item>
             <t-form-item label="服务图标" name="serveItemIcon">
@@ -51,10 +51,10 @@
                 :headers="{
                   Authorization: token
                 }"
+                :size-limit="10240"
+                :allow-upload-duplicate-file="true"
                 @validate="onValidate"
                 @fail="handleFail"
-                :sizeLimit="10240"
-                :allow-upload-duplicate-file="true"
                 @success="(e) => handleSuccess(e, 1)"
               >
               </t-upload>
@@ -77,25 +77,25 @@
                 :options="UNIT"
                 placeholder="请选择"
                 clearable
-                @change="(e)=>changeUnit(e)"
+                @change="(e) => changeUnit(e)"
               />
             </t-form-item>
             <t-form-item label="服务图片" name="img">
               <t-upload
                 ref="uploadRef1"
-                :action="actions"
                 v-model="formData.img"
+                :action="actions"
                 :is-batch-upload="true"
                 tips="请上传png格式图片，尺寸：750px*620px，在5M以内"
                 theme="image"
                 accept="image/*"
-                @validate="onValidate"
-                @fail="handleFail"
-                :sizeLimit="10240"
+                :size-limit="10240"
                 :headers="{
                   Authorization: token
                 }"
                 :allow-upload-duplicate-file="true"
+                @validate="onValidate"
+                @fail="handleFail"
                 @success="(e) => handleSuccess(e, 2)"
               >
               </t-upload>
@@ -114,8 +114,8 @@
           <t-form-item label="服务详情长图" name="detailImg">
             <t-upload
               ref="uploadRef1"
-              :action="actions"
               v-model="formData.detailImg"
+              :action="actions"
               :is-batch-upload="true"
               tips="请上传png格式图片，尺寸：宽750px，高度不限，在20M以内"
               theme="image"
@@ -124,9 +124,9 @@
               :headers="{
                 Authorization: token
               }"
+              :allow-upload-duplicate-file="true"
               @validate="onValidate"
               @fail="handleFail"
-              :allow-upload-duplicate-file="true"
               @success="(e) => handleSuccess(e, 3)"
             >
             </t-upload>
@@ -136,7 +136,11 @@
               <span class="bt bt-grey">取消</span>
             </div>
             <div class="updateInfo">
-              <span :class="isPreview ?'bt' : 'bt-grey bt-dis'" @click="handlePreview">预览</span>
+              <span
+                :class="isPreview ? 'bt' : 'bt-grey bt-dis'"
+                @click="handlePreview"
+                >预览</span
+              >
             </div>
             <button class="bt updateInfo">保存</button>
           </div>
@@ -145,13 +149,15 @@
     </div>
   </div>
   <previewPopup
-  :previewData="previewData"
-  :previewVisible="previewVisible"
-  @handleClose="handleClose"
+    :preview-data="previewData"
+    :preview-visible="previewVisible"
+    @handleClose="handleClose"
   />
 </template>
 <script setup lang="ts">
 import { ref, onMounted, reactive, computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { MessagePlugin } from 'tdesign-vue-next'
 import {
   serviceTypeSimpleList,
   serviceItemAdd,
@@ -159,17 +165,16 @@ import {
   serviceItemEdit
 } from '@/api/service'
 import previewPopup from './components/previewPopup.vue'
-import { useRouter, useRoute } from 'vue-router'
 import { UNIT } from '@/constants'
 // 引用正则
 import { validateText5 } from '@/utils/validate'
-import { MessagePlugin } from 'tdesign-vue-next'
+
 const previewData = reactive({
   title: '',
-  img:'',
+  img: '',
   detailImg: '',
   price: '',
-  unit: 0,
+  unit: 0
 }) // 预览数据
 const formData = ref({
   serveTypeId: '',
@@ -181,7 +186,7 @@ const formData = ref({
   detailImg: [],
   name: '',
   sortNum: ''
-})//表单数据
+}) // 表单数据
 const router = useRouter()
 const route = useRoute()
 const previewVisible = ref(false) // 预览弹窗

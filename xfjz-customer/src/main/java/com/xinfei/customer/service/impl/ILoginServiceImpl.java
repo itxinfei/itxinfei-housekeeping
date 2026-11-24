@@ -119,10 +119,14 @@ public class ILoginServiceImpl implements ILoginService {
             commonUser.setId(snowflakeNextId);
             commonUser.setOpenId(openIdResDTO.getOpenId());
             commonUser.setNickname("普通用户"+ RandomUtil.randomInt(10000,99999));
+            commonUser.setIsDeleted(0);
             commonUserService.save(commonUser);
         }else if(CommonStatusConstants.USER_STATUS_FREEZE == commonUser.getStatus()) {
             // 被冻结
             throw new CommonException(ErrorInfo.Code.ACCOUNT_FREEZED, commonUser.getAccountLockReason());
+        }else if(CommonStatusConstants.USER_IS_DELETED == commonUser.getIsDeleted()) {
+            // 已注销（CU-AUTH-002）
+            throw new BadRequestException("该账号已注销，如有疑问请联系客服");
         }
 
         //构建token

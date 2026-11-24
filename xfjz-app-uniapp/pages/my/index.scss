@@ -170,3 +170,42 @@
 		padding-bottom: 4rpx;
 	}
 }
+/* 注销入口（CU-AUTH-002） */
+.cancelBanner {
+  margin: 24rpx var(--space-3) 0;
+  padding: 20rpx 24rpx;
+  background: var(--brand-tint, #fff4f4);
+  border-radius: var(--radius-md, 16rpx);
+
+  .cancelBannerText {
+    font-size: 26rpx;
+    color: var(--state-danger, #d93026);
+    line-height: 40rpx;
+  }
+}
+.btnBox {
+  display: flex;
+  gap: 24rpx;
+  align-items: center;
+
+  .btn-default {
+    flex: 1;
+  }
+
+  .btn-cancel {
+    flex: 1;
+    height: 88rpx;
+    line-height: 88rpx;
+    margin: 0;
+    padding: 0;
+    font-size: 32rpx;
+    border-radius: var(--radius-md, 16rpx);
+    border: 2rpx solid var(--state-danger, #d93026) !important;
+    background: transparent !important;
+    color: var(--state-danger, #d93026) !important;
+
+    &::after {
+      border: none !important;
+    }
+  }
+}

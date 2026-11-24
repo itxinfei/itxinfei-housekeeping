@@ -6,7 +6,8 @@
       :key="index"
       :class="{ title: true, line: currentId == item.id }"
       @click="changeId(item.id)"
-      >{{ item.name }}<span v-if="item.value" class="value">{{ item.value }}</span></span
+      >{{ item.name
+      }}<span v-if="item.value" class="value">{{ item.value }}</span></span
     >
   </div>
 </template>
@@ -19,12 +20,12 @@ import Type from './type'
 const props = defineProps({
   data: {
     type: Array as () => Type[],
-    default: () => [],
+    default: () => []
   },
   currentId: {
     type: Number,
-    default: 0,
-  },
+    default: 0
+  }
 })
 // 触发父组件事件
 const emit: Function = defineEmits(['changeId'])

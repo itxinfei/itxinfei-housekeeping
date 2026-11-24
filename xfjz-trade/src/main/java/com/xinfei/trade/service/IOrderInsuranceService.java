@@ -30,6 +30,11 @@ public interface IOrderInsuranceService {
     OrderInsurance cancel(Long ordersId);
 
     /**
+     * 理赔：仅已生效可理赔，置为已理赔
+     */
+    OrderInsurance claim(Long ordersId);
+
+    /**
      * 查询，无记录返回 null
      */
     OrderInsurance get(Long ordersId);

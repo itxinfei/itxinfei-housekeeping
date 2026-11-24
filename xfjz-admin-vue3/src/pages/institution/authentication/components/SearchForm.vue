@@ -15,7 +15,11 @@
           </t-form-item>
         </t-col>
         <t-col>
-          <t-form-item label="法定代表人姓名：" name="legalPersonName" :label-width="115">
+          <t-form-item
+            label="法定代表人姓名："
+            name="legalPersonName"
+            :label-width="115"
+          >
             <t-input
               v-model="formData.legalPersonName"
               class="form-item-content"
@@ -35,7 +39,11 @@
           </t-form-item>
         </t-col>
         <t-col>
-          <t-form-item label="认证状态：" name="certificationStatus" :label-width="70">
+          <t-form-item
+            label="认证状态："
+            name="certificationStatus"
+            :label-width="70"
+          >
             <t-radio-group v-model="formData.certificationStatus">
               <t-radio :value="1">全部</t-radio>
               <t-radio :value="2">认证通过</t-radio>
@@ -54,7 +62,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { AUTH_STATUS , AUDIT_STATUS } from '@/constants'
+import { AUTH_STATUS, AUDIT_STATUS } from '@/constants'
+
 const props = defineProps({
   initSearch: {
     type: Number,

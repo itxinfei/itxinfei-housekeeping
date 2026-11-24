@@ -48,4 +48,20 @@ public class HeaderConstants {
      * 访问来源标识 2：内部访问
      */
     public static final String REQUEST_ORIGIN_FLAG_INNER = "2";
+
+
+    /**
+     * 内部调用签名（HMAC-SHA256 十六进制），服务间调用防伪造/越权（GAP-API-003）
+     */
+    public static final String INNER_SIGN = "INNER-SIGN";
+
+    /**
+     * 内部调用时间戳（毫秒），用于限制签名重放窗口
+     */
+    public static final String INNER_TIMESTAMP = "INNER-TIMESTAMP";
+
+    /**
+     * 幂等令牌（客户端生成，重试时复用同一值；服务端按用户+接口维度防重复提交，GAP-API-004）
+     */
+    public static final String IDEMPOTENT_KEY = "IDEMPOTENT-KEY";
 }

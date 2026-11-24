@@ -3,7 +3,7 @@
   <div class="base-up-wapper bgTable min-h">
     <!-- 搜索表单区域 -->
     <searchFormBox
-      :initSearch="initSearch"
+      :init-search="initSearch"
       @handleSearch="handleSearch"
       @handleReset="handleReset"
     ></searchFormBox>
@@ -12,7 +12,7 @@
     <tableList
       :list-data="listData"
       :pagination="pagination"
-      :isActive="0"
+      :is-active="0"
       @handleClickFreeze="handleClickFreeze"
       @fetchData="fetchData"
       @onPageChange="onPageChange"
@@ -21,9 +21,9 @@
     <!-- end -->
     <!-- 新增，编辑弹窗 -->
     <DialogForm
+      ref="dialogForm"
       :visible="visible"
       :title="title"
-      ref="dialogForm"
       :data="DialogFormData"
       @handleClose="handleClose"
       @fetchData="fetchData"
@@ -45,8 +45,8 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
-import { getCustomList, customFreeze } from '@/api/custom'
 import { useRoute } from 'vue-router'
+import { getCustomList, customFreeze } from '@/api/custom'
 import DialogForm from '../../institution/information/components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import Delete from '@/components/Delete/index.vue' // 删除弹层
@@ -152,7 +152,7 @@ const handleClickFreeze = (row, flag) => {
   if (flag === 0) {
     visible.value = true
     title.value = '冻结原因'
-  }else{
+  } else {
     dialogFreezeVisible.value = true
     title.value = '解冻确认'
   }
@@ -174,7 +174,7 @@ const handleThaw = async () => {
 }
 // 排序
 const handleSortChange = (val) => {
-  requestData.value.isAsc1 = val[0].descending === true ? false : true
+  requestData.value.isAsc1 = val[0].descending !== true
   fetchData(requestData.value)
 }
 // 翻页

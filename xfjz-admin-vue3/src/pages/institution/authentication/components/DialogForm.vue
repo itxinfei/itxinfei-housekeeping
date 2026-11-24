@@ -20,13 +20,13 @@
       >
         <t-form-item :label="label" name="selectId">
           <t-select
-            placeholder="请选择"
             v-model="formData.selectId"
+            placeholder="请选择"
             :options="REJECT_REASON"
             :scroll="{ type: 'virtual' }"
             class="wt-400"
-            @change="(e) => onChange(e)"
             :popup-props="{ bufferSize: '100' }"
+            @change="(e) => onChange(e)"
           />
         </t-form-item>
         <t-form-item style="float: right">

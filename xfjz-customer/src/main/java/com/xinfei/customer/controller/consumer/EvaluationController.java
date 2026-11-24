@@ -4,6 +4,8 @@ package com.xinfei.customer.controller.consumer;
 
 import com.xinfei.api.customer.dto.request.EvaluationSubmitReqDTO;
 
+import com.xinfei.common.annotation.Idempotent;
+
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
 
 import com.xinfei.customer.model.dto.request.EvaluationAppendReqDTO;
@@ -69,7 +71,11 @@ public class EvaluationController {
 
 
     @PostMapping
+
     @Operation(summary = "发表评价")
+
+    @Idempotent(keySpel = "#{evaluationSubmitReqDTO.ordersId}", expireSeconds = 30, message = "评价提交处理中，请勿重复点击")
+
     public BooleanResDTO submit(@RequestBody EvaluationSubmitReqDTO evaluationSubmitReqDTO) {
 
         evaluationSubmitReqDTO.setCurrentUserInfo(UserContext.currentUser());

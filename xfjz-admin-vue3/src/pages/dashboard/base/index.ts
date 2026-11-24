@@ -1,8 +1,8 @@
 import dayjs from 'dayjs'
 // import { TChartColor } from '@/config/color'
+import { floor } from 'lodash'
 import { getChartListColor } from '@/utils/color'
 import { getRandomArray } from '@/utils/charts'
-import { floor } from 'lodash'
 
 /** 柱状图数据源 */
 export function constructInitDataset({
@@ -136,29 +136,27 @@ export function getLineChartDataSet({
     color: getChartListColor(),
     tooltip: {
       trigger: 'axis',
-      formatter: function (params) {
+      formatter(params) {
         // params 是当前 tooltip 的内容
         // 你可以从 params 中提取数据并自定义 tooltip 显示的内容
-        var content =
-          '<div style="padding:0px 5px;width:123px;height:30px;font-size:12px;color:#999">' +
-          '<div style="display:flex;justify-content:space-between;height:14px;line-height:14px;margin-bottom:2px">' +
-          '<span>' +
-          '日期：' +
-          '</span>' +
-          '<span style="color:#20232A">' +
-          params[0].name +
-          '</span>' +
-          '</div>' +
-          '<div style="display:flex;justify-content:space-between;height:14px;line-height:14px">' +
-          '<span>' +
-          '订单总量：' +
-          '</span>' +
-          '<span style="color:#20232A">' +
-          params[0].value +
-          '笔' +
-          '</span>' +
-          '</div>' +
-          '</div>'
+        const content =
+          `${
+            '<div style="padding:0px 5px;width:123px;height:30px;font-size:12px;color:#999">' +
+            '<div style="display:flex;justify-content:space-between;height:14px;line-height:14px;margin-bottom:2px">' +
+            '<span>' +
+            '日期：' +
+            '</span>' +
+            '<span style="color:#20232A">'
+          }${params[0].name}</span>` +
+          `</div>` +
+          `<div style="display:flex;justify-content:space-between;height:14px;line-height:14px">` +
+          `<span>` +
+          `订单总量：` +
+          `</span>` +
+          `<span style="color:#20232A">${params[0].value}笔` +
+          `</span>` +
+          `</div>` +
+          `</div>`
         return content
       }
     },
@@ -294,41 +292,34 @@ export function getDoubleLineChartDataSet({
     color: getChartListColor(),
     tooltip: {
       trigger: 'axis',
-      formatter: function (params) {
-        var data1 =
-          '<div style="display:flex;justify-content:space-between;height:14px;line-height:14px;">' +
-          '<span style="margin-right:15px">' +
-          params[0].seriesName +
-          params[0].axisValue +
-          '平均支付笔数：' +
-          '</span>' +
-          '<span style="color:#20232A">' +
-          params[0].value +
-          '笔' +
-          '</span>' +
-          '</div>'
-        var data2 = ''
+      formatter(params) {
+        const data1 =
+          `${
+            '<div style="display:flex;justify-content:space-between;height:14px;line-height:14px;">' +
+            '<span style="margin-right:15px">'
+          }${params[0].seriesName}${params[0].axisValue}平均支付笔数：` +
+          `</span>` +
+          `<span style="color:#20232A">${params[0].value}笔` +
+          `</span>` +
+          `</div>`
+        let data2 = ''
         if (params.length == 2) {
           data2 =
-            '<div style="display:flex;justify-content:space-between;height:14px;line-height:14px;margin-top:2px;">' +
-            '<span style="margin-right:15px">' +
-            params[1].seriesName +
-            params[1].axisValue +
-            '平均支付笔数：' +
-            '</span>' +
-            '<span style="color:#20232A">' +
-            params[1].value +
-          '笔' + '</span>' + '</div>'
+            `${
+              '<div style="display:flex;justify-content:space-between;height:14px;line-height:14px;margin-top:2px;">' +
+              '<span style="margin-right:15px">'
+            }${params[1].seriesName}${params[1].axisValue}平均支付笔数：` +
+            `</span>` +
+            `<span style="color:#20232A">${params[1].value}笔` +
+            `</span>` +
+            `</div>`
         } else {
           data2 = ''
         }
 
         // params 是当前 tooltip 的内容
         // 你可以从 params 中提取数据并自定义 tooltip 显示的内容
-        var content =
-          '<div style="padding:0px 5px;max-height:30px;font-size:12px;color:#999">' +
-          data1 + data2 +
-        '</div>'
+        const content = `<div style="padding:0px 5px;max-height:30px;font-size:12px;color:#999">${data1}${data2}</div>`
         return content
       }
     },
@@ -440,9 +431,9 @@ export function getFunnelDataSet({
           position: 'inside', // 标签位置，可以设置为 'inside'、'top'、'bottom' 等
           fontSize: 12, // 标签字体大小
           color: '#fff', // 标签文字颜色
-          formatter: function (params) {
+          formatter(params) {
             // 自定义标签内容为 name + value
-            return params.name + ' ' + params.value
+            return `${params.name} ${params.value}`
           }
         },
         data: [
@@ -477,20 +468,22 @@ export function getFunnelDataSet({
           position: 'right', // 标签位置
           fontSize: 12, // 标签字体大小
           color: 'black', // 标签文字颜色
-          formatter: function (params) {
+          formatter(params) {
             // 自定义标签内容为 name + value
-            const ratio =
-              ((params.value / count[0].value) * 100).toFixed(0) + '%'
+            const ratio = `${((params.value / count[0].value) * 100).toFixed(
+              0
+            )}%`
             // 自定义标签内容为 name + 比重
-            return params.name + ' ' + ratio
+            return `${params.name} ${ratio}`
           }
         },
         tooltip: {
           // 自定义tooltip内容
-          formatter: function (params) {
-            const ratio =
-              ((params.value / count[0].value) * 100).toFixed(0) + '%'
-            return params.name + ' ' + ratio // 自定义tooltip内容为 name + 比重
+          formatter(params) {
+            const ratio = `${((params.value / count[0].value) * 100).toFixed(
+              0
+            )}%`
+            return `${params.name} ${ratio}` // 自定义tooltip内容为 name + 比重
           }
         },
         labelLine: {

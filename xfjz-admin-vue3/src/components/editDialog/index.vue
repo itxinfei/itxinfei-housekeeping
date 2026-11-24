@@ -127,8 +127,7 @@ const rules = {
       trigger: 'blur'
     },
     {
-      validator: (val) => {
-      },
+      validator: (val) => {},
       message: `请输入至少2个字符,至多个字符`,
       type: 'error',
       trigger: 'blur'

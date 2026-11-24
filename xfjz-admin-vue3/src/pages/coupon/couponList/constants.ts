@@ -1,4 +1,5 @@
 import dayjs from 'dayjs'
+
 export const COLUMNS = [
   {
     title: '活动编号',
@@ -41,7 +42,7 @@ export const COLUMNS = [
     cell: (h, { row }) =>
       h(
         'span',
-        row.type === 1 ? row.discountAmount + '元' : row.discountRate + '%'
+        row.type === 1 ? `${row.discountAmount}元` : `${row.discountRate}%`
       )
   },
   {
@@ -66,9 +67,9 @@ export const COLUMNS = [
     cell: (h, { row }) =>
       h(
         'span',
-        dayjs(row.distributeStartTime).format(' YYYY-MM-DD HH:mm') +
-          ' ~ ' +
-          dayjs(row.distributeEndTime).format(' YYYY-MM-DD HH:mm')
+        `${dayjs(row.distributeStartTime).format(
+          ' YYYY-MM-DD HH:mm'
+        )} ~ ${dayjs(row.distributeEndTime).format(' YYYY-MM-DD HH:mm')}`
       )
   },
   {
@@ -132,9 +133,7 @@ export const COLUMNS = [
     cell: (h, { row }) =>
       h(
         'span',
-        row.createTime
-          ? dayjs(row.createTime).format('YYYY-MM-DD HH:mm')
-          : '-'
+        row.createTime ? dayjs(row.createTime).format('YYYY-MM-DD HH:mm') : '-'
       )
   },
   {
@@ -163,9 +162,7 @@ export const PERSON_COLUMNS = [
     cell: (h, { row }) =>
       h(
         'span',
-        row.createTime
-          ? dayjs(row.createTime).format('YYYY-MM-DD HH:mm')
-          : '-'
+        row.createTime ? dayjs(row.createTime).format('YYYY-MM-DD HH:mm') : '-'
       )
   },
   {
@@ -177,9 +174,7 @@ export const PERSON_COLUMNS = [
     cell: (h, { row }) =>
       h(
         'span',
-        row.useTime
-          ? dayjs(row.useTime).format('YYYY-MM-DD HH:mm')
-          : '-'
+        row.useTime ? dayjs(row.useTime).format('YYYY-MM-DD HH:mm') : '-'
       )
   },
   {

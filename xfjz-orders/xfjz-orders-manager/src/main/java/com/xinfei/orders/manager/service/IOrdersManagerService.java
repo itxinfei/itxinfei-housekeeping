@@ -159,6 +159,14 @@ public interface IOrdersManagerService extends IService<Orders> {
     void redispatch(Long ordersId);
 
     /**
+     * 统计用户进行中订单数量（状态：0 待支付、100 派单中、200 待服务、300 服务中），账号注销前置校验
+     *
+     * @param userId 用户id
+     * @return 进行中订单数量
+     */
+    Integer countInProgressByUserId(Long userId);
+
+    /**
      * 运营人工指派服务者/机构：复用抢单核心校验与扣库存链路
      *
      * @param reqDTO 指派入参

@@ -43,6 +43,11 @@
             <artifactId>swagger-annotations-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
+        <!-- 幂等切面（GAP-API-004）使用 StringRedisTemplate，运行期无 Redis 时自动降级放行 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.aspectj</groupId>

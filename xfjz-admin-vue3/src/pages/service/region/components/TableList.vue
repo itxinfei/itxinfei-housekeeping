@@ -34,19 +34,29 @@
           <template #updateTime="{ row }">
             <div>
               <div>
-                {{ row.updateTime ? formatDateTimeToDateTimeString(new Date(row.updateTime)) : '-'}}
+                {{
+                  row.updateTime
+                    ? formatDateTimeToDateTimeString(new Date(row.updateTime))
+                    : '-'
+                }}
               </div>
             </div>
           </template>
           <!-- end -->
           <!-- 在操作栏添加删除、编辑、查看三种操作 -->
           <template #op="{ row }">
-            <a :class="row.activeStatus !== 0 ? 'text-forbidden btn-dl btn-split-right' : 'btn-dl btn-split-right'" @click="handleClickDelete(row)"
+            <a
+              :class="
+                row.activeStatus !== 0
+                  ? 'text-forbidden btn-dl btn-split-right'
+                  : 'btn-dl btn-split-right'
+              "
+              @click="handleClickDelete(row)"
               >删除</a
             >
             <a class="font-bt line" @click="handleClickEdit(row)">编辑</a>
             <a
-              class=" font-bt line btn-split-left"
+              class="font-bt line btn-split-left"
               @click="handleClickBusiness(row)"
               >调度配置</a
             >
@@ -60,9 +70,7 @@
               @click="handleClickStart(row, row.activeStatus)"
               >{{ row.activeStatus === 2 ? '禁用' : '启用' }}</a
             >
-            <a
-              class="font-bt btn-split-left"
-              @click="handleRefreshCache(row)"
+            <a class="font-bt btn-split-left" @click="handleRefreshCache(row)"
               >缓存刷新</a
             >
           </template>
@@ -148,7 +156,7 @@ const rehandleSelectChange = (val: number[]) => {
 }
 // 点击查看详情,调整区域
 const handleClickDetail = (val) => {
-  router.push('region/editRegion/' + val.id + '/' + val.isActive)
+  router.push(`region/editRegion/${val.id}/${val.isActive}`)
 }
 // 点击编辑
 const handleClickEdit = (row: { rowIndex: any }) => {
@@ -160,7 +168,7 @@ const handleClickDelete = (row: { rowIndex: any }) => {
 }
 // 点击调度配置
 const handleClickBusiness = (row) => {
-  router.push('region/setBusiness/' + row.id)
+  router.push(`region/setBusiness/${row.id}`)
 }
 // 启用禁用
 const handleClickStart = (row, flag) => {

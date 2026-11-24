@@ -170,3 +170,58 @@ CREATE TABLE `undo_log` (
 -- ----------------------------
 -- Records of undo_log
 -- ----------------------------
+
+-- ----------------------------
+-- Table structure for pass_template
+-- ----------------------------
+DROP TABLE IF EXISTS `pass_template`;
+CREATE TABLE `pass_template` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `name` varchar(64) NOT NULL COMMENT '名称',
+  `total_count` int NOT NULL COMMENT '总次数',
+  `discount_rate` decimal(5,4) NOT NULL COMMENT '折扣率，如0.9000表示九折',
+  `valid_days` int NOT NULL DEFAULT '30' COMMENT '有效天数（自发放起）',
+  `status` int NOT NULL DEFAULT '1' COMMENT '状态，0：禁用，1：启用',
+  `is_deleted` int NOT NULL DEFAULT '0' COMMENT '是否已删除，0：未删除，1：已删除',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='次卡/权益包模板（MK-CARD-001）';
+
+-- ----------------------------
+-- Table structure for pass_user
+-- ----------------------------
+DROP TABLE IF EXISTS `pass_user`;
+CREATE TABLE `pass_user` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `user_id` bigint NOT NULL COMMENT '用户id',
+  `template_id` bigint NOT NULL COMMENT '模板id',
+  `template_name` varchar(64) DEFAULT NULL COMMENT '模板名称快照',
+  `total_count` int NOT NULL COMMENT '总次数',
+  `remain_count` int NOT NULL COMMENT '剩余次数',
+  `discount_rate` decimal(5,4) NOT NULL COMMENT '折扣率快照',
+  `expire_time` datetime DEFAULT NULL COMMENT '到期时间',
+  `status` int NOT NULL DEFAULT '0' COMMENT '状态，0：可用，1：已用完，2：已过期，3：已作废',
+  `is_deleted` int NOT NULL DEFAULT '0' COMMENT '是否已删除，0：未删除，1：已删除',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_user_status` (`user_id`,`status`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='用户次卡（MK-CARD-001）';
+
+-- ----------------------------
+-- Table structure for pass_write_off
+-- ----------------------------
+DROP TABLE IF EXISTS `pass_write_off`;
+CREATE TABLE `pass_write_off` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `pass_user_id` bigint NOT NULL COMMENT '用户次卡id',
+  `orders_id` bigint NOT NULL COMMENT '订单id',
+  `discount_amount` decimal(10,2) DEFAULT NULL COMMENT '抵扣金额',
+  `is_rollback` int NOT NULL DEFAULT '0' COMMENT '是否已回退，0：未回退，1：已回退',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_pass_orders` (`pass_user_id`,`orders_id`) USING BTREE,
+  KEY `idx_orders_id` (`orders_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='次卡核销记录（MK-CARD-001）';

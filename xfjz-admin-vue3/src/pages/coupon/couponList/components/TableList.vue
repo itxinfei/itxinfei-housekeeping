@@ -3,7 +3,13 @@
   <div class="baseList bg-wt min-h">
     <div class="tableBoxs">
       <div class="newBox">
-        <button class="bt newBoxbutton" @click="handleBuild" v-if="activeStatus !== 1">新增优惠券</button>
+        <button
+          v-if="activeStatus !== 1"
+          class="bt newBoxbutton"
+          @click="handleBuild"
+        >
+          新增优惠券
+        </button>
       </div>
       <t-config-provider :global-config="globalLocale">
         <t-table
@@ -19,8 +25,8 @@
           :disable-data-page="pagination.total <= 10"
           :loading="dataLoading"
           :sort="sort"
-          :maxHeight="height"
-          showSizeChanger
+          :max-height="height"
+          show-size-changer
           :hide-sort-tips="true"
           :show-sort-column-bg-color="true"
           table-layout="fixed"
@@ -31,7 +37,12 @@
         >
           <!-- 空页面 -->
           <template #empty>
-            <NoData :PhotoMt="props.activeStatus == 1 ? 0 : 60" :PhotoMb="props.activeStatus == 1 ? 0 : 30" :pMb="props.activeStatus == 1 ? 50 : 75" :content="'暂无领取记录哦~'"></NoData>
+            <NoData
+              :photo-mt="props.activeStatus == 1 ? 0 : 60"
+              :photo-mb="props.activeStatus == 1 ? 0 : 30"
+              :p-mb="props.activeStatus == 1 ? 50 : 75"
+              :content="'暂无领取记录哦~'"
+            ></NoData>
           </template>
           <!-- 在操作栏添加删除、编辑、查看三种操作 -->
           <template #op="{ row }">
@@ -82,7 +93,7 @@ export default {
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { CaretDownSmallIcon } from 'tdesign-icons-vue-next' //排序图表
+import { CaretDownSmallIcon } from 'tdesign-icons-vue-next' // 排序图表
 import { COLUMNS, PERSON_COLUMNS } from '../constants'
 import NoData from '@/components/noData/index.vue'
 // 接收父组件传递的值
@@ -122,7 +133,7 @@ const emit = defineEmits([
   'handleClickCancel',
   'handleSortChange',
   'onPageChange',
-  'handleClickAssign',
+  'handleClickAssign'
 ])
 const height = ref('auto')
 // 监听器赋值
@@ -134,16 +145,26 @@ watch(props, () => {
     tableColumns.value = PERSON_COLUMNS
     data.value = props.DialogFormData
     pagination.value = props.AssignPagination
-    pagination.value.current = props.AssignPagination.defaultCurrent == 1 ? 1 : props.AssignPagination.defaultCurrent
-    pagination.value.pageSize = props.AssignPagination.defaultPageSize == 1 ? 1 : props.AssignPagination.defaultPageSize
+    pagination.value.current =
+      props.AssignPagination.defaultCurrent == 1
+        ? 1
+        : props.AssignPagination.defaultCurrent
+    pagination.value.pageSize =
+      props.AssignPagination.defaultPageSize == 1
+        ? 1
+        : props.AssignPagination.defaultPageSize
     height.value = '335'
   } else {
     // 列表
     tableColumns.value = COLUMNS
     data.value = props.listData
     pagination.value = props.pagination
-    pagination.value.current = props.pagination.defaultCurrent == 1 ? 1 : props.pagination.defaultCurrent
-    pagination.value.pageSize = props.pagination.defaultPageSize == 1 ? 1 : props.pagination.defaultPageSize
+    pagination.value.current =
+      props.pagination.defaultCurrent == 1 ? 1 : props.pagination.defaultCurrent
+    pagination.value.pageSize =
+      props.pagination.defaultPageSize == 1
+        ? 1
+        : props.pagination.defaultPageSize
     height.value = 'auto'
   }
 })
@@ -181,7 +202,7 @@ const sortChange = (val) => {
 
 // 查看详情
 const handleDetail = (val) => {
-  router.push('/coupon/couponList/editCoupon/' + val.id)
+  router.push(`/coupon/couponList/editCoupon/${val.id}`)
 }
 // 点击取消，暂未开发使用
 const handleClickCancel = (row: { rowIndex: any }) => {

@@ -58,7 +58,6 @@ const chartColors = computed(() => store.chartColors)
 let monitorContainer: HTMLElement // 监控图表容器
 let monitorChart: echarts.ECharts // 监控图表实例
 
-
 // 获取图表实例，初始化图表
 const renderMonitorChart = () => {
   if (!monitorContainer) {
@@ -95,17 +94,25 @@ const updateContainer = () => {
 watch(
   () => props.middleChartData,
   () => {
-    const count = (props.middleChartData as { count: number }[]).map((item) => item.count)
-    const countDate = (props.middleChartData as { dateTime: string }[]).map((item) => item.dateTime)
-    onCurrencyChange(count , countDate)
+    const count = (props.middleChartData as { count: number }[]).map(
+      (item) => item.count
+    )
+    const countDate = (props.middleChartData as { dateTime: string }[]).map(
+      (item) => item.dateTime
+    )
+    onCurrencyChange(count, countDate)
   }
 )
 onMounted(() => {
-  const count = (props.middleChartData as { count: number }[]).map((item) => item.count)
-  const countDate = (props.middleChartData as { dateTime: string }[]).map((item) => item.dateTime)
+  const count = (props.middleChartData as { count: number }[]).map(
+    (item) => item.count
+  )
+  const countDate = (props.middleChartData as { dateTime: string }[]).map(
+    (item) => item.dateTime
+  )
   // 初始化图表
   renderMonitorChart()
-  onCurrencyChange(count , countDate)
+  onCurrencyChange(count, countDate)
   nextTick(() => {
     // 初始化图表大小
     updateContainer()
@@ -142,7 +149,6 @@ const onCurrencyChange = (count: string[] | number[], countDate: string[]) => {
     getLineChartDataSet({ count, countDate, ...chartColors.value })
   )
 }
-
 </script>
 
 <style lang="less" scoped>

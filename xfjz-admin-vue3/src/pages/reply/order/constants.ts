@@ -1,4 +1,5 @@
-import {formatDateTimeToDateTimeString } from '@/utils/date'
+import { formatDateTimeToDateTimeString } from '@/utils/date'
+
 export const COLUMNS = [
   {
     title: '评价内容',
@@ -31,14 +32,20 @@ export const COLUMNS = [
     title: '评价图片',
     width: 150,
     minWidth: '150px',
-    colKey: 'picture',
+    colKey: 'picture'
   },
   {
     title: '评价时间',
     width: 280,
     minWidth: '180px',
     colKey: 'createTime',
-    cell:(h, { row }) => h('span',row.createTime ? formatDateTimeToDateTimeString(new Date(row.createTime)) : '-')
+    cell: (h, { row }) =>
+      h(
+        'span',
+        row.createTime
+          ? formatDateTimeToDateTimeString(new Date(row.createTime))
+          : '-'
+      )
   },
   {
     align: 'left',

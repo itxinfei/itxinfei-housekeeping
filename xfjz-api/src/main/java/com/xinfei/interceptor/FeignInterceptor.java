@@ -5,11 +5,12 @@ import com.xinfei.common.handler.RequestIdHandler;
 import com.xinfei.common.handler.UserInfoHandler;
 import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.common.utils.Base64Utils;
-import com.xinfei.common.utils.CollUtils;
+import com.xinfei.common.utils.InnerSignUtils;
 import com.xinfei.common.utils.JsonUtils;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 
 /**
@@ -25,9 +26,21 @@ public class FeignInterceptor implements RequestInterceptor {
     private final UserInfoHandler userInfoHandler;
     private final RequestIdHandler requestIdHandler;
 
-    public FeignInterceptor(UserInfoHandler userInfoHandler, RequestIdHandler requestIdHandler) {
+    /**
+     * 内部调用签名密钥，为空则不签名（服务端同样跳过校验）
+     */
+    private final String innerSignSecret;
+
+    private final boolean innerSignEnabled;
+
+    public FeignInterceptor(UserInfoHandler userInfoHandler,
+                            RequestIdHandler requestIdHandler,
+                            @Value("${xinfei.inner.sign.secret:}") String innerSignSecret,
+                            @Value("${xinfei.inner.sign.enabled:true}") boolean innerSignEnabled) {
         this.userInfoHandler = userInfoHandler;
         this.requestIdHandler = requestIdHandler;
+        this.innerSignSecret = innerSignSecret;
+        this.innerSignEnabled = innerSignEnabled;
     }
 
     /**
@@ -44,6 +57,13 @@ public class FeignInterceptor implements RequestInterceptor {
         requestTemplate.header(HeaderConstants.REQUEST_ORIGIN_FLAG, REQUEST_ORIGIN_FLAG_INNER);
         // 3.访问id
         requestTemplate.header(REQUEST_ID, requestIdHandler.getRequestId());
+        // 4.内部接口签名（GAP-API-003）：未配置密钥时双方均跳过校验
+        if (innerSignEnabled && innerSignSecret != null && !innerSignSecret.isEmpty()) {
+            String timestamp = String.valueOf(System.currentTimeMillis());
+            requestTemplate.header(HeaderConstants.INNER_TIMESTAMP, timestamp);
+            requestTemplate.header(HeaderConstants.INNER_SIGN,
+                    InnerSignUtils.sign(innerSignSecret, requestTemplate.method(), requestTemplate.url(), Long.parseLong(timestamp)));
+        }
 
     }
 }

@@ -43,9 +43,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { MessagePlugin, ValidateResultContext } from 'tdesign-vue-next'
-import {
-  validateText,
-} from '@/utils/validate'
+import { validateText } from '@/utils/validate'
 
 const props = defineProps({
   visible: {
@@ -58,7 +56,7 @@ const props = defineProps({
       return {}
     }
   },
-  label:{
+  label: {
     type: String,
     default: '退款原因：'
   },
@@ -116,7 +114,6 @@ watch(
     formData.value = JSON.parse(JSON.stringify(val))
   }
 )
-
 
 // 表单校验
 const rules = {

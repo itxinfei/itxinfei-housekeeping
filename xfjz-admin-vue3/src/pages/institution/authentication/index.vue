@@ -4,8 +4,8 @@
   <div v-else class="base-up-wapper bgTable min-h">
     <!-- 搜索表单区域 -->
     <searchFormBox
-      :initSearch="initSearch"
-      :typeSelect="typeSelect"
+      :init-search="initSearch"
+      :type-select="typeSelect"
       @handleSearch="handleSearch"
       @handleReset="handleReset"
     ></searchFormBox>
@@ -14,7 +14,7 @@
     <tableList
       :list-data="listData"
       :pagination="pagination"
-      :isActive="0"
+      :is-active="0"
       @handleBuild="handleBuild"
       @handleClickFreeze="handleClickFreeze"
       @fetchData="fetchData"
@@ -26,10 +26,10 @@
     <!-- end -->
     <!-- 驳回弹窗 -->
     <DialogForm
+      ref="dialogForm"
       :visible="visible"
       :title="title"
       :data="DialogFormData"
-      ref="dialogForm"
       @handleClose="handleClose"
       @fetchData="fetchData"
       @handleSubmit="handleFreeze"
@@ -59,8 +59,11 @@
 import { ref, onMounted, watchEffect } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { useRoute, useRouter } from 'vue-router'
-import { serviceInstitutionAuditList, serviceInstitutionAudit } from '@/api/service'
 import { forEach } from 'lodash'
+import {
+  serviceInstitutionAuditList,
+  serviceInstitutionAudit
+} from '@/api/service'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import Delete from '@/components/Delete/index.vue' // 解冻弹层
@@ -112,7 +115,8 @@ onMounted(() => {
 const handleSearch = (val) => {
   requestData.value.name = val.name
   requestData.value.auditStatus = val.auditStatus === 2 ? null : val.auditStatus
-  requestData.value.certificationStatus = val.certificationStatus === 1 ? null : val.certificationStatus
+  requestData.value.certificationStatus =
+    val.certificationStatus === 1 ? null : val.certificationStatus
   requestData.value.legalPersonName = val.legalPersonName
   pagination.value.defaultCurrent = 1
   requestData.value.pageNo = 1
@@ -155,10 +159,13 @@ const handleBuild = () => {
 }
 // 确认冻结
 const handleFreeze = async (val) => {
-  await serviceInstitutionAudit({
-    certificationStatus: 3,
-    rejectReason: val.selectName
-  },freezeId.value).then((res) => {
+  await serviceInstitutionAudit(
+    {
+      certificationStatus: 3,
+      rejectReason: val.selectName
+    },
+    freezeId.value
+  ).then((res) => {
     if (res.data.code === 200) {
       dialogFreezeVisible.value = false
       MessagePlugin.success('驳回成功')
@@ -205,10 +212,13 @@ const handleReject = (row) => {
 }
 // 确认通过
 const handleThaw = async () => {
-  await serviceInstitutionAudit({
-    rejectReason: '',
-    certificationStatus: 2
-  },freezeId.value).then((res) => {
+  await serviceInstitutionAudit(
+    {
+      rejectReason: '',
+      certificationStatus: 2
+    },
+    freezeId.value
+  ).then((res) => {
     if (res.data.code === 200) {
       dialogFreezeVisible.value = false
       MessagePlugin.success('通过成功')

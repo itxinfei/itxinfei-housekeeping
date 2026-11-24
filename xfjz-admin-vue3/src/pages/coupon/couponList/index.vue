@@ -5,9 +5,9 @@
   <div v-else class="base-up-wapper bgTable min-h">
     <!-- 搜索表单区域 -->
     <searchFormBox
-      :initSearch="initSearch"
-      :typeSelect="typeSelect"
-      :cityList="cityList"
+      :init-search="initSearch"
+      :type-select="typeSelect"
+      :city-list="cityList"
       @handleSearch="handleSearch"
       @handleReset="handleReset"
     ></searchFormBox>
@@ -16,7 +16,7 @@
     <tableList
       :list-data="listData"
       :pagination="pagination"
-      :activeStatus="0"
+      :active-status="0"
       @handleClickAssign="handleClickAssign"
       @handleClickCancel="handleClickCancel"
       @onPageChange="onPageChange"
@@ -37,7 +37,7 @@
     :visible="assignDialogVisible"
     :title="title"
     :pagination="pagination2"
-    :receiveData="receiveData"
+    :receive-data="receiveData"
     :data="DialogFormData"
     @onPageChange="onAssignPageChange"
     @handleClose="handleClose"
@@ -47,19 +47,20 @@
 
 <script setup lang="ts">
 import { ref, watch, watchEffect } from 'vue'
+import { useRoute } from 'vue-router'
+import { MessagePlugin } from 'tdesign-vue-next'
 import {
   getCouponList,
   getCouponRecordList,
   deleteCoupon,
   getCouponDetail
 } from '@/api/coupon'
-import { useRoute } from 'vue-router'
-import { MessagePlugin } from 'tdesign-vue-next'
 
 import tableList from './components/TableList.vue' // 表格
 import Delete from '@/components/Delete/index.vue' // 删除弹层
 import searchFormBox from './components/SearchForm.vue' // 搜索框表单
 import assignDialog from './components/assignDialog.vue'
+
 const url = ref('') // 当前路由
 
 const visible = ref(false) // 新增，编辑弹窗
@@ -85,7 +86,7 @@ const pagination2 = ref({
   defaultPageSize: 10,
   total: 0,
   defaultCurrent: 1 // 默认当前页
-}) //领取记录分页
+}) // 领取记录分页
 const requestData = ref({
   id: null,
   name: null,

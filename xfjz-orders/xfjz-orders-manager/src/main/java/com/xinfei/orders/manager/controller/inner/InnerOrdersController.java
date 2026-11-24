@@ -104,5 +104,19 @@ public class InnerOrdersController implements OrdersApi {
 
     }
 
+    @Override
+
+    @GetMapping("/countInProgressByUserId")
+
+    @Operation(summary = "统计用户进行中订单数量")
+
+    @Parameters({@Parameter(name = "userId", description = "用户id", required = true)})
+
+    public Integer countInProgressByUserId(@RequestParam("userId") Long userId) {
+
+        return ordersManagerService.countInProgressByUserId(userId);
+
+    }
+
 }
 

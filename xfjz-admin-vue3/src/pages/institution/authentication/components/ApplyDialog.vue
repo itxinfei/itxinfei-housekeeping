@@ -11,7 +11,7 @@
       <TableList
         :list-data="formData"
         :pagination="undefined"
-        :isActive="1"
+        :is-active="1"
       ></TableList>
     </template>
   </t-dialog>
@@ -35,7 +35,7 @@ const props = defineProps({
   title: {
     type: String,
     default: '新建产品'
-  },
+  }
 })
 
 // 触发父级事件
@@ -129,5 +129,4 @@ defineExpose({
     }
   }
 }
-
 </style>

@@ -58,7 +58,6 @@ export default [
   //     }
   //   ]
   // },
-
   // {
   //   path: '/module',
   //   name: 'module',

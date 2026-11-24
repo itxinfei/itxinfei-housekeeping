@@ -2,55 +2,55 @@
 <template>
   <div class="baseList bg-wt min-h">
     <div class="tableBoxs">
-        <t-table
-          :data="data"
-          :columns="COLUMNS"
-          :row-key="rowKey"
-          vertical-align="middle"
-          :hover="true"
-          :pagination="
-            pagination.total <= 10 || !pagination.total ? null : pagination
-          "
-          :disable-data-page="pagination.total <= 10"
-          :loading="dataLoading"
-          showSizeChanger
-          :hide-sort-tips="true"
-          :show-sort-column-bg-color="true"
-          table-layout="fixed"
-          :multiple-sort="true"
-          table-content-width="100%"
-          @page-change="onPageChange"
-        >
-          <!-- 空页面 -->
-          <template #empty>
-            <NoData></NoData>
-          </template>
-          <!-- 在表格中添加自定义列 -->
-          <template #updateTime="{ row }">
-            <div class="updateTime">
-              <span>{{ row.updateTime ? formatDateTimeToDateTimeString(new Date(row.updateTime)) : '-' }}</span>
-              <!-- <span class="linjin"></span> -->
-            </div>
-          </template>
-          <!-- end -->
-          <!-- 在操作栏添加删除、编辑、查看三种操作 -->
-          <template #op="{ row }">
-            <a
-              class="font-bt"
-              @click="handleDetail(row)"
-              >查看</a
-            >
-          </template>
-          <!-- end -->
-          <template #serveAddress="{ row }">
-            <div class="description">
-              <span>{{ row.serveAddress }}</span>
-              <span v-if="row.serveAddress.length > 36" class="hover">{{
-                row.serveAddress
-              }}</span>
-            </div>
-          </template>
-        </t-table>
+      <t-table
+        :data="data"
+        :columns="COLUMNS"
+        :row-key="rowKey"
+        vertical-align="middle"
+        :hover="true"
+        :pagination="
+          pagination.total <= 10 || !pagination.total ? null : pagination
+        "
+        :disable-data-page="pagination.total <= 10"
+        :loading="dataLoading"
+        show-size-changer
+        :hide-sort-tips="true"
+        :show-sort-column-bg-color="true"
+        table-layout="fixed"
+        :multiple-sort="true"
+        table-content-width="100%"
+        @page-change="onPageChange"
+      >
+        <!-- 空页面 -->
+        <template #empty>
+          <NoData></NoData>
+        </template>
+        <!-- 在表格中添加自定义列 -->
+        <template #updateTime="{ row }">
+          <div class="updateTime">
+            <span>{{
+              row.updateTime
+                ? formatDateTimeToDateTimeString(new Date(row.updateTime))
+                : '-'
+            }}</span>
+            <!-- <span class="linjin"></span> -->
+          </div>
+        </template>
+        <!-- end -->
+        <!-- 在操作栏添加删除、编辑、查看三种操作 -->
+        <template #op="{ row }">
+          <a class="font-bt" @click="handleDetail(row)">查看</a>
+        </template>
+        <!-- end -->
+        <template #serveAddress="{ row }">
+          <div class="description">
+            <span>{{ row.serveAddress }}</span>
+            <span v-if="row.serveAddress.length > 36" class="hover">{{
+              row.serveAddress
+            }}</span>
+          </div>
+        </template>
+      </t-table>
     </div>
   </div>
 </template>
@@ -94,7 +94,8 @@ const emit = defineEmits([
 watch(props, () => {
   data.value = props.listData
   pagination.value = props.pagination
-  pagination.value.pageSize = props.pagination.defaultPageSize == 1 ? 1 : props.pagination.defaultPageSize
+  pagination.value.pageSize =
+    props.pagination.defaultPageSize == 1 ? 1 : props.pagination.defaultPageSize
   dataLoading.value = false
 })
 // 行key
@@ -108,14 +109,14 @@ const pagination: any = ref({
   defaultPageSize: 10,
   total: 0,
   defaultCurrent: 1, // 默认当前页
-  current: 1,
+  current: 1
 })
 // 加载状态
 const dataLoading = ref(true)
 
 // 查看详情
 const handleDetail = (val) => {
-  router.push('/order/historyList/orderDetail/' + val.id)
+  router.push(`/order/historyList/orderDetail/${val.id}`)
 }
 
 // 点击翻页
@@ -128,7 +129,6 @@ const onPageChange = (val) => {
     defaultPageSize: val.pageSize
   })
 }
-
 </script>
 <style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
@@ -144,10 +144,10 @@ const onPageChange = (val) => {
 :deep(.t-table__filter-icon) {
   display: none;
 }
-.updateTime{
+.updateTime {
   display: flex;
   align-items: center;
-  .linjin{
+  .linjin {
     margin-left: 6px;
     width: 17px;
     height: 17px;
@@ -155,15 +155,15 @@ const onPageChange = (val) => {
     background-size: 100% 100%;
   }
 }
-:deep(.t-table--column-fixed ){
-  .t-table__header{
-    .t-table__cell--fixed-right{
+:deep(.t-table--column-fixed) {
+  .t-table__header {
+    .t-table__cell--fixed-right {
       padding-left: 25px;
       text-align: left;
     }
   }
-  .t-table__cell--fixed-right{
-      text-align: right;
-    }
+  .t-table__cell--fixed-right {
+    text-align: right;
+  }
 }
 </style>

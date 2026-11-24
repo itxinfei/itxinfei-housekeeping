@@ -1,4 +1,5 @@
 import { formatDateTimeToDateTimeString } from '@/utils/date'
+
 export const COLUMNS = [
   {
     title: '订单编号',
@@ -14,7 +15,12 @@ export const COLUMNS = [
     colKey: 'placeOrderTime',
     sortType: 'all',
     cell: (h, { row }) =>
-      h('span', row.placeOrderTime ? formatDateTimeToDateTimeString(new Date(row.placeOrderTime)) : '-')
+      h(
+        'span',
+        row.placeOrderTime
+          ? formatDateTimeToDateTimeString(new Date(row.placeOrderTime))
+          : '-'
+      )
   },
   {
     title: '服务地址',
@@ -75,7 +81,12 @@ export const COLUMNS = [
     colKey: 'sortTime',
     sortType: 'all',
     cell: (h, { row }) =>
-      h('span', row.sortTime ? formatDateTimeToDateTimeString(new Date(row.sortTime)) : '-')
+      h(
+        'span',
+        row.sortTime
+          ? formatDateTimeToDateTimeString(new Date(row.sortTime))
+          : '-'
+      )
   },
   {
     title: '服务人员姓名',
@@ -109,16 +120,16 @@ export const COLUMNS = [
     cell: (h, { row }) => {
       const statusList = {
         2: {
-          label: '未支付',
-          },
+          label: '未支付'
+        },
         4: {
-          label: '已支付',
-          },
-      }  
-      let status = 1
-      if(row.payStatus === 4) {
-        status = 2
+          label: '已支付'
         }
+      }
+      let status = 1
+      if (row.payStatus === 4) {
+        status = 2
+      }
       return h(
         'span',
         {
@@ -136,38 +147,34 @@ export const COLUMNS = [
     cell: (h, { row }) => {
       const statusList = {
         2: {
-          label: '退款成功',
-          },
+          label: '退款成功'
+        },
         3: {
-          label: '退款失败',
-          },
+          label: '退款失败'
+        },
         1: {
-          label: '退款中',
-          },
-      }  
+          label: '退款中'
+        }
+      }
       let status = 0
-      if(row.refundStatus === 2) {
+      if (row.refundStatus === 2) {
         status = 2
-        }else if(row.refundStatus === 3){
+      } else if (row.refundStatus === 3) {
         status = 1
-        }else{
+      } else {
         status = 0
-        }
-        if (row.refundStatus) {
-          // const status = row.isActive + 1
-          return h(
-            'span',
-            {
-              class: `status-dot status-dot-${status}`
-            },
-            statusList[row.refundStatus].label
-          )
-        } else {
-          return h(
-            'span',
-            '-'
-          )
-        }
+      }
+      if (row.refundStatus) {
+        // const status = row.isActive + 1
+        return h(
+          'span',
+          {
+            class: `status-dot status-dot-${status}`
+          },
+          statusList[row.refundStatus].label
+        )
+      }
+      return h('span', '-')
     }
   },
   {

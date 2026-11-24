@@ -53,5 +53,11 @@ public class PlaceOrderReqDTO {
 
     private Long couponId;
 
+
+
+    @Schema(description = "次卡/权益包id（与优惠券互斥，MK-CARD-001）")
+
+    private Long passId;
+
 }
 

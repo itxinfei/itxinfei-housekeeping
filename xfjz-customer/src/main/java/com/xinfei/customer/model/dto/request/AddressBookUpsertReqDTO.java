@@ -95,6 +95,18 @@ public class AddressBookUpsertReqDTO {
 
     /**
 
+     * 城市编码（已开通服务区域校验用，CU-ADR-002；旧客户端可不传）
+
+     */
+
+    @Schema(description = "城市编码")
+
+    private String cityCode;
+
+
+
+    /**
+
      * 区/县
 
      */

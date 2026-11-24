@@ -26,6 +26,7 @@ CREATE TABLE `address_book` (
   `phone` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '电话',
   `province` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '省份',
   `city` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '市级',
+  `city_code` varchar(32) DEFAULT NULL COMMENT '城市编码（已开通服务区域校验用，CU-ADR-002）',
   `county` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '区/县',
   `address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '详细地址',
   `lon` double(10,5) DEFAULT NULL COMMENT '经度',
@@ -520,3 +521,24 @@ CREATE TABLE `cert_exam_question` (
   PRIMARY KEY (`id`) USING BTREE,
   KEY `idx_exam` (`exam_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='准入考试题目';
+
+-- ----------------------------
+-- Table structure for common_user_cancel_apply（账号注销申请，CU-AUTH-002）
+-- ----------------------------
+DROP TABLE IF EXISTS `common_user_cancel_apply`;
+CREATE TABLE `common_user_cancel_apply` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `user_id` bigint NOT NULL COMMENT '用户id',
+  `nickname` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '申请时昵称快照',
+  `phone` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '申请时手机号快照',
+  `status` tinyint NOT NULL DEFAULT 0 COMMENT '状态：0冷静期中，1已注销，2已撤销',
+  `apply_time` datetime NOT NULL COMMENT '申请时间',
+  `execute_time` datetime NOT NULL COMMENT '预计执行时间（申请+冷静期天数）',
+  `finish_time` datetime DEFAULT NULL COMMENT '实际完成时间',
+  `is_deleted` int NOT NULL DEFAULT 0,
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_user_id` (`user_id`) USING BTREE,
+  KEY `idx_status_execute` (`status`,`execute_time`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='账号注销申请';
