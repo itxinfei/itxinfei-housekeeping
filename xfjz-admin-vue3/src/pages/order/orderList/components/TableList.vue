@@ -15,7 +15,7 @@
           :disable-data-page="pagination.total <= 10"
           :loading="dataLoading"
           :sort="sort"
-          showSizeChanger
+          show-size-changer
           :hide-sort-tips="true"
           :show-sort-column-bg-color="true"
           table-layout="fixed"
@@ -31,26 +31,25 @@
           <!-- 在表格中添加自定义列 -->
           <template #serveStartTime="{ row }">
             <div class="updateTime">
-              <span>{{ row.serveStartTime ? formatDateTimeToDateTimeString(new Date(row.serveStartTime)) : '-' }}</span>
+              <span>{{
+                row.serveStartTime
+                  ? formatDateTimeToDateTimeString(new Date(row.serveStartTime))
+                  : '-'
+              }}</span>
             </div>
           </template>
           <!-- end -->
-          <!-- 在操作栏添加删除、编辑、查看三种操作 -->
+          <!-- 操作栏：退款（危险）/ 查看 -->
           <template #op="{ row }">
             <a
-              :class="
-                row.ordersStatus === 700 || row.payStatus === 2
-                  ? 'text-forbidden font-bt btn-split-right'
-                  : 'font-bt btn-split-right'
-              "
+              class="op-btn op-btn--danger"
+              :class="{
+                'is-disabled': row.ordersStatus === 700 || row.payStatus === 2
+              }"
               @click="handleClickRefund(row)"
               >退款</a
             >
-            <a
-              class="font-bt btn-split-left"
-              @click="handleDetail(row)"
-              >查看</a
-            >
+            <a class="op-btn" @click="handleDetail(row)">查看</a>
           </template>
           <!-- end -->
           <template #serveAddress="{ row }">
@@ -105,7 +104,8 @@ const emit = defineEmits([
 watch(props, () => {
   data.value = props.listData
   pagination.value = props.pagination
-  pagination.value.current = props.pagination.defaultCurrent == 1 ? 1 : props.pagination.defaultCurrent
+  pagination.value.current =
+    props.pagination.defaultCurrent === 1 ? 1 : props.pagination.defaultCurrent
   pagination.value.pageSize = props.pagination.defaultPageSize
   dataLoading.value = false
 })
@@ -113,10 +113,11 @@ watch(props, () => {
 const rowKey = ref('id')
 // 路由
 const router = useRouter()
-// 排序
+// 排序（默认按下单时间，与列定义一致）
 const sort = ref([
   {
-    sortBy: 'updateTime'
+    sortBy: 'createTime',
+    descending: true
   }
 ]) // 排序
 const globalLocale = ref({
@@ -150,7 +151,7 @@ const handleClickRefund = (val) => {
 
 // 查看详情
 const handleDetail = (val) => {
-  router.push('/order/orderList/orderDetail/' + val.id)
+  router.push(`/order/orderList/orderDetail/${val.id}`)
 }
 // 点击翻页
 const onPageChange = (val) => {
@@ -162,26 +163,28 @@ const onPageChange = (val) => {
     defaultPageSize: val.pageSize
   })
 }
-
 </script>
 <style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
+// 表格行高对齐 DESIGN.md（48px）；分页右对齐
 .baseList {
   :deep(.t-table td) {
-    height: 64px !important;
+    height: 48px !important;
   }
-}
-.headPortrait {
-  display: flex;
-  align-items: center;
+
+  :deep(.t-table__pagination) {
+    justify-content: flex-end;
+    padding-right: var(--space-main);
+  }
 }
 :deep(.t-table__filter-icon) {
   display: none;
 }
-.updateTime{
+.updateTime {
   display: flex;
   align-items: center;
-  .linjin{
+  font-variant-numeric: tabular-nums;
+  .linjin {
     margin-left: 6px;
     width: 17px;
     height: 17px;
@@ -189,15 +192,52 @@ const onPageChange = (val) => {
     background-size: 100% 100%;
   }
 }
-:deep(.t-table--column-fixed ){
-  .t-table__header{
-    .t-table__cell--fixed-right{
-      padding-left: 20px;
-      text-align: left;
+// 操作列文字按钮：间距 8、竖线 1px --line
+.op-btn {
+  color: var(--brand);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--brand-hover);
+  }
+
+  &:active {
+    color: var(--brand-active);
+  }
+
+  &.op-btn--danger {
+    color: var(--state-danger);
+
+    &:hover {
+      color: var(--color-error1);
+    }
+
+    &:active {
+      color: var(--color-error2);
     }
   }
-  .t-table__cell--fixed-right{
+
+  &.is-disabled {
+    color: var(--text-caption);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  & + & {
+    margin-left: var(--space-2);
+    padding-left: var(--space-2);
+    border-left: 1px solid var(--line);
+  }
+}
+:deep(.t-table--column-fixed) {
+  .t-table__header {
+    .t-table__cell--fixed-right {
+      padding-right: var(--space-main);
       text-align: right;
     }
+  }
+  .t-table__cell--fixed-right {
+    text-align: right;
+  }
 }
 </style>

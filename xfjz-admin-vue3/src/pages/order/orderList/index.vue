@@ -4,20 +4,19 @@
   <div v-else class="base-up-wapper bgTable min-h">
     <!-- 搜索表单区域 -->
     <searchFormBox
-      :initSearch="initSearch"
-      :typeSelect="typeSelect"
-      @handleSearch="handleSearch"
-      @handleReset="handleReset"
+      :init-search="initSearch"
+      :type-select="typeSelect"
+      @handle-search="handleSearch"
+      @handle-reset="handleReset"
     ></searchFormBox>
     <!-- end -->
     <!-- 表格 -->
     <tableList
       :list-data="listData"
       :pagination="pagination"
-      @fetchData="fetchData"
-      @onPageChange="onPageChange"
-      @handleClickRefund="handleClickRefund"
-      @handleSortChange="handleSortChange"
+      @on-page-change="onPageChange"
+      @handle-click-refund="handleClickRefund"
+      @handle-sort-change="handleSortChange"
     ></tableList>
     <!-- end -->
     <!-- 新增，编辑弹窗 -->
@@ -26,23 +25,22 @@
       :title="title"
       :label="label"
       :data="DialogFormData"
-      @handleSubmit="handleSubmit"
-      @handleClose="handleClose"
-      @fetchData="fetchData"
+      @handle-submit="handleSubmit"
+      @handle-close="handleClose"
     />
     <!-- end -->
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watchEffect } from 'vue'
+import { ref, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
-import { getOrderList, refundOrder } from '@/api/order'
 import { forEach } from 'lodash'
+import { MessagePlugin } from 'tdesign-vue-next'
+import { getOrderList, refundOrder } from '@/api/order'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import searchFormBox from './components/SearchForm.vue' // 搜索框表单
-import { MessagePlugin } from 'tdesign-vue-next'
 
 const route = useRoute()
 const visible = ref(false) // 新增，编辑弹窗
@@ -88,10 +86,6 @@ const resetData = ref({
   payStatus: '',
   refundStatus: ''
 }) // 重置请求参数
-// 生命周期
-onMounted(() => {
-  fetchData(requestData.value)
-})
 // 搜索功能
 const handleSearch = (val) => {
   requestData.value.contactsPhone = val.contactsPhone
@@ -102,8 +96,8 @@ const handleSearch = (val) => {
   requestData.value.pageNo = 1
   pagination.value.defaultCurrent = 1
   pagination.value.current = 1
-  requestData.value.minCreateTime = val.createTime[0] + ' 00:00:00'
-  requestData.value.maxCreateTime = val.createTime[1] + ' 23:59:59'
+  requestData.value.minCreateTime = `${val.createTime[0]} 00:00:00`
+  requestData.value.maxCreateTime = `${val.createTime[1]} 23:59:59`
   if (val.createTime.length === 0) {
     requestData.value.minCreateTime = ''
     requestData.value.maxCreateTime = ''
@@ -189,8 +183,7 @@ watchEffect(() => {
   pagination.value.defaultCurrent = 1
   pagination.value.current = 1
   pagination.value.defaultPageSize = 10
-  pagination.value.defaultPageSize = 10
-  if (route.path === 'order/orderList') {
+  if (route.path === '/order/orderList') {
     requestData.value.ordersStatus = ''
   }
   url.value = route.path

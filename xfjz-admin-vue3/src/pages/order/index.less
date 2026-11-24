@@ -176,7 +176,7 @@
     }
 
     :deep(.t-table td) {
-      height: 50px;
+      height: 48px;
       padding-top: 0;
       padding-bottom: 0;
     }
@@ -197,8 +197,8 @@
       .hover {
         display: none;
         position: absolute;
-        // 位于div上方中间位置
-        top: 61px;
+        // 位于本行下方
+        top: 45px;
         width: 334px;
         max-height: 163px;
         font-size: 12px;
@@ -238,8 +238,7 @@
         &:last-child {
           .hover {
             top: auto;
-            bottom: 63px;
-            ;
+            bottom: 45px;
 
             &::after {
               top: auto;

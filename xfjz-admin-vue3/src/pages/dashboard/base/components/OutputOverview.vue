@@ -267,4 +267,17 @@ const onCurrencyChange = (
 .leftCard {
   margin-right: 20px;
 }
+
+@media screen and (max-width: 1024px) {
+  .leftCard,
+  .rightCard {
+    margin-right: 0;
+  }
+
+  .leftCard .title {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}
 </style>

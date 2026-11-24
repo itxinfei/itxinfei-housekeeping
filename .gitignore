@@ -72,6 +72,7 @@ release/
 ### 工具与内部产物（不公开）###
 .atomcode/
 .creative-design/
+.tmp-logo-preview/
 docs/nacos-backup/
 docs/培训讲义/源盘讲义/
 

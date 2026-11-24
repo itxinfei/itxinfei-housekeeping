@@ -81,6 +81,6 @@
 
 ## 8. 落地位置
 
-- 语义 token：`src/style/variables.less`（新增段落，旧变量保留兼容）。
+- 语义 token：`src/style/theme/default.less` 顶部 `:root` 段（`--brand`/`--surface-*`/`--space-*` 等；`variables.less` 内为既有 Less 变量，二者取值保持兼容）。
 - 全局组件规范：`src/style/componentsReast/index.less`（追加规范层）。
 - 页面局部：各页面 `*.less`，按本规范取值，不再写魔法值。

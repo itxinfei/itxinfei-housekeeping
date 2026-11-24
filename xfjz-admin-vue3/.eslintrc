@@ -110,7 +110,7 @@
         "prefer-spread": "error", // ts transpiles spread to apply, so no need for manual apply
         "valid-typeof": "off", // ts(2367)
         "vue/v-on-event-hyphenation":"off", // 事件名中横线
-        "vue/no-dupe-keys":"true" // 禁止出现重复的属性
+        "vue/no-dupe-keys": "error", // 禁止出现重复的属性
       }
     }
   ]
