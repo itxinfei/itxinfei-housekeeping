@@ -361,7 +361,8 @@ const updateCurrentReqObj = () => {
 // 发送接口
 const sendRequest = () => {
   if (!currentReqObj.value.url) {
-    return MessagePlugin.error('接口地址不能为空')
+    MessagePlugin.error('接口地址不能为空')
+    return
   }
   loading.value = true
   updateCurrentReqObj()

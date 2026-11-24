@@ -272,11 +272,12 @@ const fetchData = async (val) => {
       if (res.code === 200) {
         formData.value = res.data
         cityList.forEach((item) => {
-          item.children.find((item2) => {
-            if (item2.value === res.data.cityCode) {
-              formData.value.name = item2.label
-            }
-          })
+          const matched = item.children.find(
+            (item2) => item2.value === res.data.cityCode
+          )
+          if (matched) {
+            formData.value.name = matched.label
+          }
         })
         requestData.value.dispatchPerRoundInterval =
           formData.value.dispatchPerRoundInterval

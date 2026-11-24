@@ -252,8 +252,8 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { MessagePlugin, ValidateResultContext } from 'tdesign-vue-next'
-import { useRoute, useRouter } from 'vue-router'
+import { ValidateResultContext } from 'tdesign-vue-next'
+import { useRoute } from 'vue-router'
 // import {
 //   getCommentsDetail,
 //   replayComments,
@@ -269,7 +269,6 @@ import Delete from '@/components/Delete/index.vue' // 删除弹层
 import { DetailDataType } from './type'
 
 const route = useRoute()
-const router = useRouter()
 const dialogDeleteVisible = ref(false) // 控制删除弹层显示隐藏
 const deleteText = ref('此操作将永久删除这条评价，是否继续？') // 删除的内容
 const deleteData = ref({} as DetailDataType)
@@ -351,8 +350,6 @@ const getReplayData = async () => {
   //     }
   //   })
 }
-// 黑色分分的数量
-const blackStarNum = ref(0)
 // 生命周期
 onMounted(() => {
   // getDetailData()
@@ -370,12 +367,6 @@ const rules = {
     {
       required: true,
       message: '请输入回复内容',
-      type: 'error',
-      trigger: 'blur'
-    },
-    {
-      validator: (val) => {},
-      message: `请输入至少2个字符,至多个字符`,
       type: 'error',
       trigger: 'blur'
     }

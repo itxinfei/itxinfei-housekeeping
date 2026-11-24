@@ -125,11 +125,11 @@ const updateContainer = () => {
   monitorChart.resize({
     width: DoubleMonitorContainer.clientWidth,
     height: resizeTime.value * 400
-  }),
-    funnelChart.resize({
-      width: funnelContainer.clientWidth,
-      height: resizeTime.value * 400
-    })
+  })
+  funnelChart.resize({
+    width: funnelContainer.clientWidth,
+    height: resizeTime.value * 400
+  })
 }
 
 watch(

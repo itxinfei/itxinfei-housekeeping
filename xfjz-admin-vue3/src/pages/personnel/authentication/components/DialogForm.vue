@@ -44,8 +44,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { MessagePlugin, ValidateResultContext } from 'tdesign-vue-next'
-import { validateText } from '@/utils/validate'
+import { ValidateResultContext } from 'tdesign-vue-next'
 import { REJECT_REASON } from '@/constants'
 
 const props = defineProps({
@@ -68,10 +67,7 @@ const props = defineProps({
     default: '新建产品'
   },
   typeSelect: {
-    type: Array<{
-      id: string
-      name: string
-    }>,
+    type: Array,
     default: () => {
       return []
     }
@@ -80,14 +76,14 @@ const props = defineProps({
 // 重置表单
 const resetType = ref('empty')
 const formLabel = ref('退款原因：')
-const token = localStorage.getItem('xzb')
 // 表单
 const form = ref()
 // 触发父级事件
 const emit: Function = defineEmits([
   'handleClose',
   'fetchData',
-  'handleConfirmCancel'
+  'handleConfirmCancel',
+  'handleSubmit'
 ])
 // 弹窗
 const formVisible = ref(false)

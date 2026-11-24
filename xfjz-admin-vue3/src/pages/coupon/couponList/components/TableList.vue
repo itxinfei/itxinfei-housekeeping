@@ -141,16 +141,16 @@ watch(props, () => {
   dataLoading.value = false
 
   // 弹窗里面的列表
-  if (props.activeStatus == 1) {
+  if (props.activeStatus === 1) {
     tableColumns.value = PERSON_COLUMNS
     data.value = props.DialogFormData
     pagination.value = props.AssignPagination
     pagination.value.current =
-      props.AssignPagination.defaultCurrent == 1
+      props.AssignPagination.defaultCurrent === 1
         ? 1
         : props.AssignPagination.defaultCurrent
     pagination.value.pageSize =
-      props.AssignPagination.defaultPageSize == 1
+      props.AssignPagination.defaultPageSize === 1
         ? 1
         : props.AssignPagination.defaultPageSize
     height.value = '335'
@@ -160,9 +160,11 @@ watch(props, () => {
     data.value = props.listData
     pagination.value = props.pagination
     pagination.value.current =
-      props.pagination.defaultCurrent == 1 ? 1 : props.pagination.defaultCurrent
+      props.pagination.defaultCurrent === 1
+        ? 1
+        : props.pagination.defaultCurrent
     pagination.value.pageSize =
-      props.pagination.defaultPageSize == 1
+      props.pagination.defaultPageSize === 1
         ? 1
         : props.pagination.defaultPageSize
     height.value = 'auto'

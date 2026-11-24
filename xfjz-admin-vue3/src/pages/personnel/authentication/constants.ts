@@ -140,7 +140,7 @@ export const COLUMNS = [
   }
 ]
 // 申请记录
-export const Apply_DATA = [
+export const APPLY_DATA = [
   {
     title: '序号',
     align: 'left',

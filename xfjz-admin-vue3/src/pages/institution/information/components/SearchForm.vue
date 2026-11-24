@@ -61,10 +61,7 @@ const props = defineProps({
     default: 0
   },
   typeSelect: {
-    type: Array<{
-      id: string
-      name: string
-    }>,
+    type: Array,
     default: () => {
       return []
     }

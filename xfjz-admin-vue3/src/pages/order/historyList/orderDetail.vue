@@ -676,8 +676,8 @@ const getStepsData = (val) => {
   for (let i = 0; i < stepsData.value.length; i++) {
     if (
       stepsData.value.length === 2 &&
-      stepsData.value[0].value == '100' &&
-      stepsData.value[1].value == '100'
+      stepsData.value[0].value === '100' &&
+      stepsData.value[1].value === '100'
     ) {
       stepsData.value[1].status = '派单中'
     }

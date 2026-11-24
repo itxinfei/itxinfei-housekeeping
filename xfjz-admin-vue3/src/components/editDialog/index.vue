@@ -125,12 +125,6 @@ const rules = {
       message: '请输入回复内容',
       type: 'error',
       trigger: 'blur'
-    },
-    {
-      validator: (val) => {},
-      message: `请输入至少2个字符,至多个字符`,
-      type: 'error',
-      trigger: 'blur'
     }
   ]
 }

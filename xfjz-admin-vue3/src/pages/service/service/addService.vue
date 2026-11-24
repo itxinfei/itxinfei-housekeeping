@@ -202,12 +202,14 @@ const uploadRef1 = ref() // 上传图片
 onMounted(() => {
   getServiceTypeSimpleList() // 获取服务类型下拉框数据
   // 编辑时获取数据
-  id ? getData(id) : null
+  if (id) {
+    getData(id)
+  }
 })
 // 获取接口数据
 const getData = async (val) => {
   await serviceItemById(val).then((res) => {
-    if (res.code == 200) {
+    if (res.code === 200) {
       formData.value.serveTypeId = res.data.serveTypeId
       formData.value.img = [
         {
@@ -289,7 +291,7 @@ const getServiceTypeSimpleList = async () => {
     activeStatus: 2
   })
     .then((res) => {
-      if (res.code == 200) {
+      if (res.code === 200) {
         typeSelect.value = res.data.map((item) => {
           return {
             label: item.name,
@@ -319,7 +321,9 @@ const onValidate = (params) => {
     BEFORE_ALL_FILES_UPLOAD: 'beforeAllFilesUpload 方法拦截了文件',
     CUSTOM_BEFORE_UPLOAD: 'beforeUpload 方法拦截了文件'
   }
-  messageMap[type] && MessagePlugin.warning(messageMap[type])
+  if (messageMap[type]) {
+    MessagePlugin.warning(messageMap[type])
+  }
 }
 // 返回
 const handleBack = () => {

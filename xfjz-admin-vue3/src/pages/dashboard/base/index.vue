@@ -192,7 +192,8 @@ const exportStatistics = async (val) => {
     const objectUrl = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = objectUrl
-    link.download = parts[1] // 设置文件名
+    const [, fileName] = parts
+    link.download = fileName // 设置文件名
     link.click()
     URL.revokeObjectURL(objectUrl)
   })

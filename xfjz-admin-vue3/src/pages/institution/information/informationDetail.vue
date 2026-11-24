@@ -386,7 +386,7 @@ watch(
 // 获取接口数据
 const getData = async (val) => {
   await servicePersonDetail(val).then((res) => {
-    if (res.code == 200) {
+    if (res.code === 200) {
       formData.value = res.data
     } else {
       MessagePlugin.error(res.msg)
@@ -396,7 +396,7 @@ const getData = async (val) => {
 // 获取服务人员列表数据
 const getPersonList = async () => {
   await servicePersonItemList(requestPerson.value).then((res) => {
-    if (res.code == 200) {
+    if (res.code === 200) {
       listData.value = res.data.list
       pagination.total = res.data.total
     } else {
@@ -407,7 +407,7 @@ const getPersonList = async () => {
 // 获取机构认证信息
 const getInstitutionAuditDetail = async (val) => {
   await serviceInstitutionAuditDetail(val).then((res) => {
-    if (res.code == 200) {
+    if (res.code === 200) {
       authData.value = res.data
     } else {
       MessagePlugin.error(res.msg)
@@ -417,7 +417,7 @@ const getInstitutionAuditDetail = async (val) => {
 // 获取账户信息
 const getAccountData = async (val) => {
   await servicePersonBankDetail(val).then((res) => {
-    if (res.code == 200) {
+    if (res.code === 200) {
       accountData.value = res.data
     } else {
       MessagePlugin.error(res.msg)
@@ -472,11 +472,13 @@ const changeId = (val) => {
       pagination.defaultPageSize = 10
       getPersonList()
       break
+    default:
+      break
   }
 }
 const serviceData = async () => {
   await servicePersonData(requestServiceData.value).then((res) => {
-    if (res.code == 200) {
+    if (res.code === 200) {
       listData.value = res.data.list
       pagination.total = res.data.total
     } else {
