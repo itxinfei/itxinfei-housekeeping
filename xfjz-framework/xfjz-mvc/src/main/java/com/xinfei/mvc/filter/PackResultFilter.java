@@ -37,7 +37,7 @@ public class PackResultFilter implements Filter {
         filterChain.doFilter(servletRequest, responseWrapper);
 
         // 无需包装
-        if (response.containsHeader(BODY_PROCESSED) && response.getHeader(BODY_PROCESSED).equals("1")) {
+        if (response.containsHeader(BODY_PROCESSED) && "1".equals(response.getHeader(BODY_PROCESSED))) {
             IoUtils.write(response.getOutputStream(), false, responseWrapper.getResponseData());
             return;
         }

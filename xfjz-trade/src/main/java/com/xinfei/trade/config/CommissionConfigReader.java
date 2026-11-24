@@ -126,7 +126,7 @@ public class CommissionConfigReader {
                 return CYCLE_FALLBACK;
             }
             String cycle = value.trim();
-            if (cycle.equals("WEEK") || cycle.equals("HALF_MONTH") || cycle.equals("MONTH")) {
+            if ("WEEK".equals(cycle) || "HALF_MONTH".equals(cycle) || "MONTH".equals(cycle)) {
                 return cycle;
             }
             log.warn("结算周期配置非法，使用兜底：value={}, fallback={}", value, CYCLE_FALLBACK);

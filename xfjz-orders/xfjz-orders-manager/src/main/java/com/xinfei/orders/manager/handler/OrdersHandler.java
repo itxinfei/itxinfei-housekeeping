@@ -128,7 +128,7 @@ public class OrdersHandler {
         try {
             executionResultResDTO = refundRecordApi.refundTrading(ordersRefund.getTradingOrderNo(), ordersRefund.getRealPayAmount());
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("调用第三方退款失败，交易单号：{}", ordersRefund.getTradingOrderNo(), e);
         }
         if(executionResultResDTO!=null){
             //退款后处理订单相关信息

@@ -97,7 +97,7 @@ public class RabbitClient {
             // 2.发送消息
             this.rabbitTemplate.convertAndSend(exchange, routingKey, message, new DelayMessagePostProcessor(delay), correlationData);
         } catch (Exception e) {
-            log.error("send error:" + e);
+            log.error("发送 MQ 消息失败，消息ID：{}", msgId, e);
             // 3.构建异常回调，并抛出异常
             MqException mqException = new MqException();
             mqException.setMsg(ExceptionUtil.getMessage(e));
