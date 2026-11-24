@@ -2,5 +2,16 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.xinfei.orders.history.mapper.HistoryOrdersMapper">
 
-
+    <!-- 归档迁移：history_orders_sync 昨日数据分批写入 history_orders，已存在的（hos.id 非空）跳过；
+         evaluation_time/evaluation_score/display 源表无对应列，不迁移，走表默认值 -->
+    <insert id="migrate" parameterType="java.util.Map">
+        insert into history_orders (id, user_id, serve_type_id, serve_provider_id, serve_provider_type, serve_item_id, serve_id, city_code, serve_type_name, serve_item_name, serve_item_img, unit, orders_status, pay_status, refund_status, trade_finish_time, trading_channel, third_order_id, dispatch_time, price, pur_num, total_amount, real_pay_amount, third_refund_order_id, discount_amount, serve_address, contacts_phone, contacts_name, canceler_name, serve_provider_staff_name, serve_provider_staff_phone, institution_name, institution_phone, place_order_time, serve_start_time, serve_end_time, real_serve_start_time, real_serve_end_time, serve_before_imgs, serve_before_illustrate, serve_after_imgs, serve_after_illustrate, payment_timeout, lon, lat, pay_time, cancel_time, cancel_reason, `year`, `month`, `day`, `hour`, sort_time)
+        (
+        select hoss.id, hoss.user_id, hoss.serve_type_id, hoss.serve_provider_id, hoss.serve_provider_type, hoss.serve_item_id, hoss.serve_id, hoss.city_code, hoss.serve_type_name, hoss.serve_item_name, hoss.serve_item_img, hoss.unit, hoss.orders_status, hoss.pay_status, hoss.refund_status, hoss.trade_finish_time, hoss.trading_channel, hoss.third_order_id, hoss.dispatch_time, hoss.price, hoss.pur_num, hoss.total_amount, hoss.real_pay_amount, hoss.third_refund_order_id, hoss.discount_amount, hoss.serve_address, hoss.contacts_phone, hoss.contacts_name, hoss.canceler_name, hoss.serve_provider_staff_name, hoss.serve_provider_staff_phone, hoss.institution_name, hoss.institution_phone, hoss.place_order_time, hoss.serve_start_time, hoss.serve_end_time, hoss.real_serve_start_time, hoss.real_serve_end_time, hoss.serve_before_imgs, hoss.serve_before_illustrate, hoss.serve_after_imgs, hoss.serve_after_illustrate, hoss.payment_timeout, hoss.lon, hoss.lat, hoss.pay_time, hoss.cancel_time, hoss.cancel_reason, hoss.`year`, hoss.`month`, hoss.`day`, hoss.`hour`, hoss.sort_time
+        from history_orders_sync hoss LEFT JOIN history_orders hos on hoss.id = hos.id
+        where <![CDATA[ hoss.sort_time >= #{yesterDayStartTime} ]]> and <![CDATA[ hoss.sort_time <= #{yesterDayEndTime} ]]>
+        and hos.id is null
+        limit #{offset}, #{perNum}
+        )
+    </insert>
 </mapper>

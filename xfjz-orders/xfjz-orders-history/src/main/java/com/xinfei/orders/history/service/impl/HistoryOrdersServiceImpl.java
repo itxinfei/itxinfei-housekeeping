@@ -22,6 +22,7 @@ import com.xinfei.orders.history.service.IHistoryOrdersService;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.orders.history.service.IHistoryOrdersSyncService;
 import org.springframework.stereotype.Service;
+import lombok.extern.slf4j.Slf4j;
 
 import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
@@ -40,6 +41,7 @@ import java.util.stream.Collectors;
  * @since 2023-09-11
  */
 @Service
+@Slf4j
 public class HistoryOrdersServiceImpl extends ServiceImpl<HistoryOrdersMapper, HistoryOrders> implements IHistoryOrdersService {
 
     @Resource
@@ -166,8 +168,27 @@ public class HistoryOrdersServiceImpl extends ServiceImpl<HistoryOrdersMapper, H
 
     @Override
     public void migrate() {
+        log.debug("历史订单迁移开始...");
+        // 查询时间开始坐标
+        int offset = 0;
+        int perNum = 1000;
+        // 昨天开始时间
+        LocalDateTime yesterDayStartTime = DateUtils.getDayStartTime(DateUtils.now().minusDays(1));
+        // 昨天结束时间
+        LocalDateTime yesterDayEndTime = DateUtils.getDayEndTime(DateUtils.now().minusDays(1));
 
+        // 统计待迁移数据数量
+        Integer total = historyOrdersSyncService.countBySortTime(yesterDayStartTime, yesterDayEndTime);
+        if (total == null || total <= 0) {
+            return;
+        }
 
+        // 分批次迁移（SQL 左连历史表排除已存在记录，幂等可重入）
+        while (offset < total) {
+            baseMapper.migrate(yesterDayStartTime, yesterDayEndTime, offset, perNum);
+            offset += perNum;
+        }
+        log.debug("历史订单迁移结束。");
     }
 
     @Override
