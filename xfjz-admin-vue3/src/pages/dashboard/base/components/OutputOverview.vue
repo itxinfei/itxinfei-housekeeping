@@ -236,29 +236,34 @@ const onCurrencyChange = (
 <style lang="less" scoped>
 .leftCard,
 .rightCard {
-  padding: 18px 21px;
-  background-color: #fff;
+  padding: 20px 24px;
+  background-color: var(--surface-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   width: calc((100% - 20px) * 0.5);
   height: calc(((100% - 20px) * 0.5) * 0.651);
+
   .title {
-    margin-bottom: 25px;
-    font-family: PingFangSC-Regular;
-    font-weight: 400;
-    font-size: 14px;
-    height: 38px;
-    color: var(--color-bk1);
     display: flex;
     align-items: center;
-    position: relative;
     justify-content: space-between;
+    position: relative;
+    height: 38px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-title);
+
     :deep(.sw-box) {
       min-width: auto;
+
       .title {
         width: 58px;
       }
     }
   }
 }
+
 .leftCard {
   margin-right: 20px;
 }

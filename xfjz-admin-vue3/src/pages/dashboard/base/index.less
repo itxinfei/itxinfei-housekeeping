@@ -1,128 +1,14 @@
-.headBox {
-  padding-bottom: 9.5px;
-  border-bottom: 1px solid #e8e8e8;
-  margin-bottom: 23.5px;
-
-  :deep(.sw-box) {
-    .title {
-      color: var(--color-bk2);
-      width: 64px;
-      font-size: 14px;
-      display: inline-block;
-      margin-right: 30px;
-      //  文字左右居中
-      text-align: center;
-    }
-
-    .line {
-      color: var(--color-main);
-      font-weight: 500;
-    }
-  }
-}
-
-.formBox {
-
-  .btn-search,
-  .btn-reset {
-    width: 60px;
-    border-radius: 3px;
-    height: 32px;
-  }
-}
-
-.tableBox {
-  padding: 24px 32px;
-  height: 136px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid #e8e8e8;
-}
-
-.t-col-2 {
-  display: flex;
-}
-
-
-.operate {
-  margin-left: 21px;
-  margin-bottom: 15px;
-  font-family: PingFangSC-SNaNpxibold;
-  font-weight: 600;
-  font-size: 16px;
-  color: var(--color-bk1);
-
-  span {
-    height: 22px;
-    font-family: PingFangSC-Regular;
-    font-weight: 400;
-    font-size: 12px;
-    color: #999999;
-    letter-spacing: 0;
-    line-height: 22px;
-    margin-left: 7px;
-  }
-}
-
-.statistics {
-  background-color: #fff;
-  padding: 16px 21px 20px;
-  margin-bottom: 20px;
-
-  .tips {
-    height: 40px;
-    background: #e8f6ff;
-    line-height: 40px;
-    padding-left: 20px;
-    display: flex;
-    align-items: center;
-    border-radius: 2px;
-    margin-bottom: 20px;
-    color: var(--color-bk1);
-    font-size: 14px;
-
-    span {
-      background-image: url('../../../assets/icon_zhuyi@2x.png');
-      display: inline-block;
-      background-size: 100% 100%;
-      width: 19px;
-      height: 19px;
-      margin-right: 10px;
-    }
-  }
-
-  .export {
-    display: flex;
-    justify-content: space-between;
-
-    .bt {
-      width: 78px;
-    }
-  }
-}
+// ===== Dashboard 首屏（设计规范见 DESIGN.md）=====
 
 .home-wrapper {
   :deep(.t-card__header-wrapper) {
-    font-family: PingFangSC-Regular;
-    font-weight: 400;
     font-size: 14px;
-    color: var(--color-bk1);
-  }
-
-  .division {
-    height: 24.5px;
-    width: 100%;
-    background-color: #fafafa;
-    display: inline-block;
-    // 独占一行
-    vertical-align: top;
+    font-weight: 400;
+    color: var(--text-title);
   }
 
   .row-container:not(:last-child) {
-    margin-bottom: 16px;
-  }
-
-  :deep(.t-card__body) {
-    padding-top: 0;
+    margin-bottom: 20px;
   }
 
   :deep(a) {
@@ -130,17 +16,14 @@
   }
 
   :deep(a:active) {
-    color: #1c55cf;
+    color: var(--brand-active);
   }
 
   :deep(a:hover) {
-    color: rgba(0, 97, 253, 0.8);
+    color: var(--brand);
   }
 
-  :deep(.t-range-input.t-is-disabled) {
-    background-color: transparent;
-  }
-
+  :deep(.t-range-input.t-is-disabled),
   :deep(.t-input.t-is-disabled) {
     background-color: transparent;
   }
@@ -150,59 +33,61 @@
   }
 
   :deep(.t-input.t-is-disabled .t-input__inner) {
-    color: var(--color-bk3);
+    color: var(--text-body);
     margin-left: 18px;
   }
 
+  // ---- 指标分析双卡 ----
   .analysis {
-    margin-bottom: 20px;
     display: flex;
+    gap: 20px;
     width: 100%;
+    margin-bottom: 20px;
 
     .leftCard,
     .rightCard {
-      padding: 18px 21px;
+      padding: 20px 24px;
       height: 166px;
-      background-color: #fff;
+      background-color: var(--surface-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
 
       .title {
-        margin-bottom: 25px;
-        font-family: PingFangSC-Regular;
-        font-weight: 400;
-        font-size: 14px;
-        color: var(--color-bk1);
+        position: relative;
         display: flex;
         align-items: center;
-        position: relative;
+        margin-bottom: 25px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--text-title);
 
         .description {
           display: flex;
           margin-left: 4px;
 
           .beizhu {
-            background-image: url('@/assets/icon_beizhu@2x.png');
-            background-size: 100% 100%;
+            display: inline-block;
             width: 18px;
             height: 18px;
-            display: inline-block;
+            background-image: url('@/assets/icon_beizhu@2x.png');
+            background-size: 100% 100%;
           }
 
           .hover {
-            display: none;
             position: absolute;
-            // 位于div上方中间位置
-            width: 334px;
             top: 30px;
             right: -165px;
-            font-size: 12px;
-            background-color: #fff;
-            line-height: 17px;
-            box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
-            border-radius: 4px;
-            padding: 15px;
-            color: var(--color-bk1);
-            word-break: break-all;
             z-index: 100;
+            display: none;
+            width: 334px;
+            padding: 15px;
+            font-size: 12px;
+            line-height: 17px;
+            color: var(--text-title);
+            word-break: break-all;
+            background-color: var(--surface-card);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-float);
 
             &::after {
               content: '';
@@ -211,9 +96,8 @@
               left: 47.5%;
               width: 10px;
               height: 10px;
+              background-color: var(--surface-card);
               transform: rotate(45deg);
-              background-color: #fff;
-              // box-shadow: 0 0 8px 1px rgba(0, 0, 0, 0.05);
             }
           }
 
@@ -234,45 +118,45 @@
         display: flex;
 
         .card {
-          width: 33.333%;
           position: relative;
+          width: 33.333%;
 
           .body {
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
 
             .num {
-              font-family: PingFangSC-SNaNpxibold;
-              font-weight: 600;
-              font-size: 32px;
               height: 39px;
+              font-size: 32px;
+              font-weight: 600;
               line-height: 39px;
-              color: var(--color-bk1);
+              color: var(--text-title);
+              font-variant-numeric: tabular-nums;
 
               span {
+                margin-left: 2px;
                 font-size: 14px;
               }
             }
 
             .title {
-              font-family: PingFangSC-Regular;
-              font-weight: 400;
-              font-size: 14px;
               height: 22px;
-              line-height: 22px;
               margin-bottom: 13px;
-              color: var(--color-bk4);
+              font-size: 14px;
+              font-weight: 400;
+              line-height: 22px;
+              color: var(--text-caption);
             }
           }
 
           .line {
-            width: 1px;
-            height: 40px;
-            background-color: #e0e0e0;
             position: absolute;
             top: 13px;
+            width: 1px;
+            height: 40px;
+            background-color: var(--line);
           }
 
           &:first-child {
@@ -285,14 +169,11 @@
     }
 
     .leftCard {
-      // 宽为父元素宽减20px后的53.6%
       width: calc((100% - 20px) * 0.546);
-      margin-right: 20px;
     }
 
     .rightCard {
-      // 宽为父元素宽减20px后的
-      width: calc((100% - 20px) * 0.454);
+      flex: 1;
 
       .cardBox {
         .card {
@@ -301,8 +182,8 @@
           &:last-child {
             .description {
               .hover {
-                width: 246px;
                 right: -70px;
+                width: 246px;
 
                 &::after {
                   left: 66.5%;
@@ -313,5 +194,36 @@
         }
       }
     }
+  }
+}
+
+// ---- 经营分析（operate.vue）----
+.operate {
+  margin-left: 4px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-title);
+
+  span {
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-caption);
+  }
+}
+
+.statistics {
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background-color: var(--surface-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+
+  .export {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
   }
 }
