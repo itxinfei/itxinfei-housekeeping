@@ -118,6 +118,15 @@ const normalRouter = [
             }
           }
         ]
+      },
+      {
+        path: 'sensitiveWord',
+        name: 'replySensitiveWord',
+        component: () => import('@/pages/reply/sensitiveWord/index.vue'),
+        meta: {
+          title: '敏感词库',
+          singles: true
+        }
       }
     ]
   },
@@ -343,6 +352,15 @@ const normalRouter = [
             }
           }
         ]
+      },
+      {
+        path: 'passList',
+        name: 'passList',
+        component: () => import('@/pages/coupon/passList/index.vue'),
+        meta: {
+          title: '次卡管理',
+          singles: true
+        }
       }
     ]
   },
