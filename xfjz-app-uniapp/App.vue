@@ -43,7 +43,7 @@ onMounted(() => {});
 @import '@/styles/common.scss';
 // 设置整个项目的背景色
 page {
-  background-color: #f5f5f5;
+  background-color: var(--surface-page);
 }
 
 /* #endif */
