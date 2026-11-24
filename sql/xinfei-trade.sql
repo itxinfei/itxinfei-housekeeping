@@ -288,3 +288,30 @@ CREATE TABLE `settlement_refund_hold` (
 -- ----------------------------
 -- Records of undo_log
 -- ----------------------------
+
+-- ----------------------------
+-- 订单保障 order_insurance（需求文档 26 §3，trade 单库）
+-- 唯一键 uk_orders：一个订单只有一张保障/保单，重试靠唯一键兜底
+-- ----------------------------
+DROP TABLE IF EXISTS `order_insurance`;
+CREATE TABLE `order_insurance` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `orders_id` bigint NOT NULL COMMENT '订单id',
+  `trading_order_no` varchar(64) NOT NULL COMMENT '交易单号',
+  `insurer_code` varchar(32) NOT NULL COMMENT '保障渠道：internal平台保障/none/保司编码',
+  `product_code` varchar(64) DEFAULT NULL COMMENT '产品/方案编码',
+  `policy_no` varchar(64) DEFAULT NULL COMMENT '保单号，internal 为 PF+ordersId',
+  `premium` decimal(10,2) NOT NULL DEFAULT '0.00' COMMENT '保费',
+  `coverage_json` varchar(1000) DEFAULT NULL COMMENT '保障范围快照，支付时冻结',
+  `status` int NOT NULL DEFAULT '0' COMMENT '0待出单 1已生效 2已退保 3出单失败 4已理赔',
+  `effective_at` datetime DEFAULT NULL COMMENT '生效时间',
+  `expire_at` datetime DEFAULT NULL COMMENT '失效时间',
+  `retry_count` int NOT NULL DEFAULT '0' COMMENT '出单重试次数',
+  `fail_reason` varchar(200) DEFAULT NULL COMMENT '失败原因',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_orders` (`orders_id`) USING BTREE,
+  KEY `idx_trading` (`trading_order_no`) USING BTREE,
+  KEY `idx_status_retry` (`status`,`retry_count`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='订单保障';

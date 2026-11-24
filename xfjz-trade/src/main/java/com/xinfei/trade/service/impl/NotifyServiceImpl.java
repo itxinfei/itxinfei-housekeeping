@@ -18,9 +18,9 @@ import com.xinfei.trade.enums.TradingStateEnum;
 import com.xinfei.trade.handler.alipay.AlipayConfig;
 import com.xinfei.trade.handler.wechat.WechatPayHttpClient;
 import com.xinfei.trade.model.domain.Trading;
+import com.xinfei.trade.service.IOrderInsuranceService;
 import com.xinfei.trade.service.NotifyService;
-import com.xinfei.trade.service.TradingService;
-import com.wechat.pay.contrib.apache.httpclient.auth.Verifier;
+import com.xinfei.trade.service.TradingService;import com.wechat.pay.contrib.apache.httpclient.auth.Verifier;
 import com.wechat.pay.contrib.apache.httpclient.cert.CertificatesManager;
 import com.wechat.pay.contrib.apache.httpclient.notification.Notification;
 import com.wechat.pay.contrib.apache.httpclient.notification.NotificationHandler;
@@ -56,6 +56,9 @@ public class NotifyServiceImpl implements NotifyService {
 //    private MQFeign mqFeign;
     @Resource
     private RabbitClient rabbitClient;
+
+    @Resource
+    private IOrderInsuranceService orderInsuranceService;
 
     @Override
     public void wxPayNotify(NotificationRequest request, Long enterpriseId) throws CommonException {
@@ -181,6 +184,16 @@ public class NotifyServiceImpl implements NotifyService {
             trading.setResultMsg(resultMsg);
             trading.setResultJson(resultJson);
             this.tradingService.saveOrUpdate(trading);
+
+            // 保险随单：家政订单支付成功即登记保障，失败不影响支付回调（需求文档 26 §3.3）
+            if (ObjectUtil.equal(targetState, TradingStateEnum.YJS)
+                    && TradingConstant.PRODUCT_APP_ID_ORDERS.equals(trading.getProductAppId())) {
+                try {
+                    orderInsuranceService.registerOnPaid(trading.getProductOrderNo(), trading.getTradingOrderNo());
+                } catch (Exception e) {
+                    log.error("登记订单保障失败，留待重试任务：tradingOrderNo={}", tradingOrderNo, e);
+                }
+            }
 
             if (!stateChanged) {
                 log.info("交易单 {} 状态未变化（{}），重复回调不下发 MQ", tradingOrderNo, targetState);

@@ -67,5 +67,9 @@ public class TradingConstant {
     //挂账
     public static final String TRADING_TYPE_GZ = "GZ";
 
+    /**
+     * 家政订单业务来源标识（与 OrderConstants.PRODUCT_APP_ID 保持一致）
+     */
+    public static final String PRODUCT_APP_ID_ORDERS = "xinfei.orders";
 
 }

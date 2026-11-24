@@ -17,6 +17,7 @@ import com.xinfei.trade.model.domain.Trading;
 import com.xinfei.trade.model.dto.RefundRecordDTO;
 import com.xinfei.trade.model.dto.TradingDTO;
 import com.xinfei.trade.service.BasicPayService;
+import com.xinfei.trade.service.IOrderInsuranceService;
 import com.xinfei.trade.service.ReconciliationService;
 import com.xinfei.trade.service.RefundRecordService;
 import com.xinfei.trade.service.SettlementService;
@@ -58,6 +59,8 @@ public class TradeJob {
     private ReconciliationService reconciliationService;
     @Resource
     private SettlementService settlementService;
+    @Resource
+    private IOrderInsuranceService orderInsuranceService;
 
     /**
      * 分片广播方式查询支付状态
@@ -193,5 +196,14 @@ public class TradeJob {
         XxlJobHelper.log("结算生成完成，新出结算单 {} 张", count);
         // S4-A5：把已结算后退款登记的待扣回项聚合成下期负项明细
         this.settlementService.applyPendingRefundDeductions();
+    }
+
+    /**
+     * 保障出单重试（TR-INS-001）：扫待出单/失败的保障记录重试出单，调度建议 5 分钟一次。
+     */
+    @XxlJob("insuranceJob")
+    public void insuranceJob() {
+        int count = this.orderInsuranceService.retryPending(200);
+        XxlJobHelper.log("保障出单重试完成，处理 {} 条", count);
     }
 }
