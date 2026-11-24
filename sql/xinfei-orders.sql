@@ -443,7 +443,7 @@ CREATE TABLE `orders_serve` (
   `display` int DEFAULT '1' COMMENT '服务端/机构端是否展示，1：展示，0：隐藏',
   `update_by` bigint DEFAULT NULL COMMENT '更新人',
   `is_newbie_order` int NOT NULL DEFAULT 0 COMMENT '是否新手单：1是（前N单100%抽检），0否（S4-B4）',
-  `newbie_extend_count` int NOT NULL DEFAULT 0 COMMENT '新手期延长单数（差评/抽检驳回转复核后延长，S4-B4）'
+  `newbie_extend_count` int NOT NULL DEFAULT 0 COMMENT '新手期延长单数（差评/抽检驳回转复核后延长，S4-B4）',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='服务单表';
 
