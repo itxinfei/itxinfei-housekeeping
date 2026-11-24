@@ -37,6 +37,16 @@ const normalRouter = [
           }
         ]
       },
+      {
+        path: 'exceptionList',
+        name: 'exceptionList',
+        component: () => import('@/pages/order/exceptionList/index.vue'),
+        meta: {
+          title: '异常订单池',
+          // 用来修改当出现子菜单在active状态不会激活父元素的active状态
+          singles: true
+        }
+      },
       // {
       //   path: 'dispatchList',
       //   name: 'dispatchList',
