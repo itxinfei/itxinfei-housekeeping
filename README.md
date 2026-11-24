@@ -13,7 +13,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.1-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
   <img src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2025.1.0.0-6DB33F.svg?logo=spring&logoColor=white" alt="sca">
   <img src="https://img.shields.io/badge/Nacos-registry-2B6CB0.svg" alt="nacos">
   <img src="https://img.shields.io/badge/Redis-cache-DC382D.svg?logo=redis&logoColor=white" alt="redis">
@@ -43,7 +43,7 @@
 - **全链路微服务**：10 个可部署服务 + 14 个框架组件，Nacos 注册与配置、网关统一入口、Feign 远程调用。
 - **数据层不糊弄**：ShardingSphere 分库分表、Seata 分布式事务、Canal + RabbitMQ 异构数据同步、Elasticsearch 同时承担检索与地理定位。
 - **四端一体**：运营后台 / 机构端（Vue 3 + TS + TDesign）、用户端（uni-app 一套代码出 H5 / 小程序 / App），后端一套接口全撑住。
-- **整套升到 SDK 天花板**：从课程版的 Spring Boot 2.7 / JDK 11 硬升到 **Spring Boot 4.1.1 + JDK 25**，javax→jakarta、ES 客户端重写、MyBatis-Plus 与 sa-token 换 boot4 starter，坑怎么踩、怎么填全记录在 [改造与升级记录](docs/改造与升级记录.md)。
+- **整套升到 SDK 天花板**：从课程版的 Spring Boot 2.7 / JDK 11 硬升到 **Spring Boot 4.1.3 + JDK 25**，javax→jakarta、ES 客户端重写、MyBatis-Plus 与 sa-token 换 boot4 starter，坑怎么踩、怎么填全记录在 [改造与升级记录](docs/改造与升级记录.md)。
 
 ## 二、业务模型
 
@@ -85,7 +85,7 @@
 
 ## 四、技术栈
 
-- **框架**：Spring Boot 4.1.1 · Spring Cloud 2025.1.2 · Spring Cloud Alibaba 2025.1.0.0 · JDK 25
+- **框架**：Spring Boot 4.1.3 · Spring Cloud 2025.1.2 · Spring Cloud Alibaba 2025.1.0.0 · JDK 25
 - **注册配置**：Nacos
 - **数据**：MySQL + MyBatis-Plus · ShardingSphere 5.4 分库分表 · Seata 2.0 分布式事务
 - **缓存与检索**：Redis / Redisson · Elasticsearch（检索 + 地理定位）
