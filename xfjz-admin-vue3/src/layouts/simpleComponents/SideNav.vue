@@ -17,9 +17,9 @@
           <img
             v-if="!collapsed"
             class="logofull"
-            src="@/assets/test-img/logofull.png"
+            src="@/assets/logo-xinfei-horizontal.png"
           />
-          <img v-if="collapsed" class="logo" src="@/assets/test-img/logo.png" />
+          <img v-if="collapsed" class="logo" src="@/assets/logo-xinfei-avatar.png" />
         </span>
         <span
           v-if="showLogo && setting.mode.value === 'black'"
@@ -166,12 +166,14 @@ const goHome = () => {
   height: auto;
 }
 .logofull {
-  width: 150px;
-  height: 70px;
+  width: 140px;
+  height: 56px;
+  object-fit: contain;
 }
 .logo {
   width: 40px;
   height: 40px;
+  object-fit: contain;
 }
 .t-default-menu__inner .t-menu--scroll {
   padding-top: 24px;
