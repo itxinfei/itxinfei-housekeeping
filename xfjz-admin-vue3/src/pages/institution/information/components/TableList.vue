@@ -222,9 +222,11 @@ const emit = defineEmits([
 watch(props, () => {
   pagination.value = props.pagination
   pagination.value.current =
-    props.pagination.defaultCurrent == 1 ? 1 : props.pagination.defaultCurrent
+    props.pagination.defaultCurrent === 1 ? 1 : props.pagination.defaultCurrent
   pagination.value.pageSize =
-    props.pagination.defaultPageSize == 1 ? 1 : props.pagination.defaultPageSize
+    props.pagination.defaultPageSize === 1
+      ? 1
+      : props.pagination.defaultPageSize
   data.value = props.listData
   dataLoading.value = false
   if (props.isActive === 0) {

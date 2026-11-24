@@ -5,8 +5,7 @@ export const validateTextLength = (value, maxLimitStr) => {
   let substringStr = ''
   let length = 0
   const strArr = value.split('')
-  let obj = {}
-  strArr.map((str) => {
+  strArr.forEach((str) => {
     if (cnReg.test(str)) {
       // 中文
       length++
@@ -14,20 +13,18 @@ export const validateTextLength = (value, maxLimitStr) => {
       // 英文
       length += 0.5
     }
-    // 大于最大限制的时候
-    if (length > maxLimitStr) {
-      substringStr = substringStr
-    } else {
+    // 大于最大限制的时候不再累加字符
+    if (length <= maxLimitStr) {
       substringStr += str
     }
   })
   if (length > maxLimitStr) {
     length = maxLimitStr
   }
-  return (obj = {
+  return {
     numVal: Math.floor(length),
     val: substringStr
-  })
+  }
 }
 // 调用次数限制
 export const validateNum = (val) => {

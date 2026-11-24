@@ -118,7 +118,7 @@ export const COLUMNS = [
         'span',
         {
           class: `status-dot status-dot-${
-            row.status === 3 || row.status === 4 ? 1 : row.status === 1 ? 0 : 2
+            { 1: 0, 3: 1, 4: 1 }[row.status] ?? 2
           }`
         },
         statusList[row.status].label
@@ -200,7 +200,7 @@ export const PERSON_COLUMNS = [
         'span',
         {
           class: `status-dot status-dot-${
-            row.status === 3 || row.status === 4 ? 1 : row.status === 1 ? 0 : 2
+            { 1: 0, 3: 1, 4: 1 }[row.status] ?? 2
           }`
         },
         statusList[row.status].label

@@ -159,8 +159,8 @@ const fetchData = async (val) => {
     .then((res) => {
       if (res.code === 200) {
         formData.value = res.data
-        formData.value.amountCondition = parseInt(res.data.amountCondition)
-        formData.value.discountAmount = parseInt(res.data.discountAmount)
+        formData.value.amountCondition = parseInt(res.data.amountCondition, 10)
+        formData.value.discountAmount = parseInt(res.data.discountAmount, 10)
         formData.value.distributeTime = [
           res.data.distributeStartTime,
           res.data.distributeEndTime
@@ -181,8 +181,10 @@ const onSubmit = (result: ValidateResultContext<FormData>) => {
     requestData.value.amountCondition = formData.value.amountCondition
     requestData.value.type = formData.value.type
     requestData.value.name = formData.value.name
-    requestData.value.distributeEndTime = formData.value.distributeTime[1]
-    requestData.value.distributeStartTime = formData.value.distributeTime[0]
+    const [distributeStartTime, distributeEndTime] =
+      formData.value.distributeTime
+    requestData.value.distributeEndTime = distributeEndTime
+    requestData.value.distributeStartTime = distributeStartTime
     requestData.value.validityDays = formData.value.validityDays
     requestData.value.totalNum = formData.value.totalNum
     updateData(requestData.value)

@@ -1,14 +1,11 @@
 import dayjs from 'dayjs'
 // import { TChartColor } from '@/config/color'
-import { floor } from 'lodash'
 import { getChartListColor } from '@/utils/color'
 import { getRandomArray } from '@/utils/charts'
 
 /** 柱状图数据源 */
 export function constructInitDataset({
-  dateTime = [],
-  placeholderColor,
-  borderColor
+  dateTime = []
 }: { dateTime: Array<string> } & any) {
   const divideNum = 10
   const timeArray = []
@@ -120,8 +117,7 @@ export function constructInitDataset({
  */
 export function getLineChartDataSet({
   count = [],
-  countDate = [],
-  placeholderColor
+  countDate = []
 }: { count?: Array<string>; countDate?: Array<string> } & any) {
   let intervalNum = 0
   intervalNum = Math.ceil(countDate.length / 15)
@@ -257,8 +253,7 @@ export function getLineChartDataSet({
 export function getDoubleLineChartDataSet({
   count = [],
   count2 = [],
-  countDate = [],
-  placeholderColor
+  countDate = []
 }: {
   count?: Array<string>
   count2?: Array<string>
@@ -303,7 +298,7 @@ export function getDoubleLineChartDataSet({
           `</span>` +
           `</div>`
         let data2 = ''
-        if (params.length == 2) {
+        if (params.length === 2) {
           data2 =
             `${
               '<div style="display:flex;justify-content:space-between;height:14px;line-height:14px;margin-top:2px;">' +
@@ -400,14 +395,9 @@ export function getDoubleLineChartDataSet({
 }
 // 漏斗图数据
 export function getFunnelDataSet({
-  count = [],
-  count2 = [],
-  countDate = [],
-  placeholderColor
+  count = []
 }: {
   count?: Array<string>
-  count2?: Array<string>
-  countDate?: Array<string>
 } & any) {
   const dataSet = {
     tooltip: {

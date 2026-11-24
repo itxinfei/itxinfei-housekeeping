@@ -95,7 +95,9 @@ watch(props, () => {
   data.value = props.listData
   pagination.value = props.pagination
   pagination.value.pageSize =
-    props.pagination.defaultPageSize == 1 ? 1 : props.pagination.defaultPageSize
+    props.pagination.defaultPageSize === 1
+      ? 1
+      : props.pagination.defaultPageSize
   dataLoading.value = false
 })
 // 行key

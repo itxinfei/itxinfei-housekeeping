@@ -52,20 +52,13 @@ import { ORDER_STATUS } from '@/constants'
 
 const props = defineProps({
   typeSelect: {
-    type: Array<{
-      id: string
-      name: string
-    }>,
+    type: Array,
     default: () => {
       return []
     }
   },
   cityList: {
-    type: Array<{
-      id: string
-      name: string
-      cityCode: string
-    }>,
+    type: Array,
     default: () => {
       return []
     }

@@ -310,7 +310,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { MessagePlugin, ValidateResultContext } from 'tdesign-vue-next'
+import { ValidateResultContext } from 'tdesign-vue-next'
 import Delete from '@/components/Delete/index.vue' // 删除弹层
 import Confirm from '@/components/Confirm/index.vue' // 确认弹层
 // import { getEvaluationsList } from '@/api/list'
@@ -327,9 +327,6 @@ import { ImgList } from '@/utils/emoji/index'
 import { loadDataType, MoreReplayDataType } from './type'
 
 const title = ref('评论详情')
-const data = ref({
-  list: []
-})
 const route = useRoute()
 const dialogDeleteVisible = ref(false) // 控制删除弹层显示隐藏
 const deleteText = ref('此操作将永久删除这条信息，是否继续？') // 删除的内容
@@ -398,7 +395,7 @@ const replayValue = ref({
 })
 
 // 请求获取数据
-const getData = async (val) => {
+const getData = async () => {
   // await getEvaluationsList(val)
   //   .then((res) => {
   //     if (res.code === 200) {
@@ -437,27 +434,6 @@ const handleCloseText = () => {
     const Contract = ContractList[i] as HTMLElement
     Contract.style.display = 'none'
   }
-}
-// 校验规则
-const rules = {
-  content: [
-    {
-      required: true,
-      message: '请输入回复内容',
-      type: 'error',
-      trigger: 'blur'
-    }
-    // {
-    //   validator: (val) => {
-    //     return (
-
-    //     )
-    //   },
-    //   message: `请输入至少2个字符,至多个字符`,
-    //   type: 'error',
-    //   trigger: 'blur'
-    // }
-  ]
 }
 // 表单校验
 // 回复评价校验
@@ -747,10 +723,6 @@ const handleEmoji = (content) => {
 
 // 根据id查询是否可评价
 const getEvaluationStatus = async () => {
-  const EvaluationStatus = ref({
-    targetTypeId: targetType,
-    targetId: id
-  })
   // await getEvaluateById(EvaluationStatus.value).then((res) => {
   //   evaluationStatus.value = res.data
   // })
@@ -771,7 +743,6 @@ const handleComments = (val) => {
 
 // 确认关闭评价或开启评价
 const confirmComments = async () => {
-  const flag = !evaluationStatus.value
   // await setEvaluateSwitch(targetType, id, flag)
   //   .then((res) => {
   //     if (res.data.code === 200) {

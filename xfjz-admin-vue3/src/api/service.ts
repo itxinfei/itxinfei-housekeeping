@@ -155,7 +155,7 @@ export function serviceAdd(value) {
 // 服务编辑（只有价格）
 export function serviceEdit(value) {
   return request.put({
-    url: `/foundations/operation/serve/${value.id}?` + `price=${value.price}`
+    url: `/foundations/operation/serve/${value.id}?price=${value.price}`
   })
 }
 // 区域服务设置热门

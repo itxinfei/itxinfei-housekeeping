@@ -54,18 +54,14 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { AUTH_STATUS, AUDIT_STATUS } from '@/constants'
 
-const props = defineProps({
+defineProps({
   initSearch: {
     type: Number,
     default: 0
   },
   typeSelect: {
-    type: Array<{
-      id: string
-      name: string
-    }>,
+    type: Array,
     default: () => {
       return []
     }

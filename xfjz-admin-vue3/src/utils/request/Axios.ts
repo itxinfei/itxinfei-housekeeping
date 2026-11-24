@@ -213,7 +213,7 @@ export class VAxios {
         .then((res: AxiosResponse<Result>) => {
           if (transformRequestHook && isFunction(transformRequestHook)) {
             // 将对应接口的返回信息拼装到接口队列中
-            settingStore.requestList.map((item, index) => {
+            settingStore.requestList.forEach((item, index) => {
               if (
                 item.type.toLowerCase() === res.config.method &&
                 res.request.responseURL.includes(item.url)

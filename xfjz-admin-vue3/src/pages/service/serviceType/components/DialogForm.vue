@@ -190,7 +190,9 @@ const onValidate = (params) => {
     CUSTOM_BEFORE_UPLOAD: 'beforeUpload 方法拦截了文件'
   }
   // you can also set Upload.tips and Upload.status to show warning message.
-  messageMap[type] && MessagePlugin.warning(messageMap[type])
+  if (messageMap[type]) {
+    MessagePlugin.warning(messageMap[type])
+  }
 }
 // 表单校验
 const rules = {

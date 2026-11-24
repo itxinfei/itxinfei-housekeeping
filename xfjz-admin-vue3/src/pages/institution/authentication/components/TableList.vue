@@ -148,7 +148,7 @@
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { CaretDownSmallIcon, ZoomInIcon } from 'tdesign-icons-vue-next'
-import { COLUMNS, Apply_DATA } from '../constants'
+import { COLUMNS, APPLY_DATA } from '../constants'
 import NoData from '@/components/noData/index.vue'
 // 接收父组件传递的值
 const props = defineProps({
@@ -184,13 +184,15 @@ const height = ref('auto') // 表格高度
 const scroll = ref(null) // 表格滚动
 // 监听器赋值，切换tab
 watch(props, () => {
-  if (props.isActive == 0) {
+  if (props.isActive === 0) {
     data.value = props.listData
     pagination.value = props.pagination
     pagination.value.current =
-      props.pagination.defaultCurrent == 1 ? 1 : props.pagination.defaultCurrent
+      props.pagination.defaultCurrent === 1
+        ? 1
+        : props.pagination.defaultCurrent
     pagination.value.pageSize =
-      props.pagination.defaultPageSize == 1
+      props.pagination.defaultPageSize === 1
         ? 1
         : props.pagination.defaultPageSize
     dataLoading.value = false
@@ -204,7 +206,7 @@ watch(props, () => {
     data.value = props.listData
     dataLoading.value = false
     tableCOLUMNS.value = []
-    tableCOLUMNS.value = Apply_DATA
+    tableCOLUMNS.value = APPLY_DATA
     scroll.value = {
       type: 'virtual',
       isFixedRowHeight: true,

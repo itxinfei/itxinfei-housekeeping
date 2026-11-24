@@ -107,7 +107,7 @@ onMounted(() => {
 })
 // 页面滚动，根据滚动距离显示隐藏tab
 const scrolling = (e) => {
-  let setDom = <HTMLImageElement>document.querySelector('.set')
+  const setDom = document.querySelector('.set') as HTMLImageElement
   if (!setDom) return
   if (e.target.scrollTop > 0) {
     setDom.style.display = 'none'

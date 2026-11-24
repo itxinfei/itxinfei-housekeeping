@@ -162,7 +162,7 @@ const height = ref('auto')
 watch(props, () => {
   dataLoading.value = false
   // 弹窗里面的列表
-  if (props.activeStatus == 1) {
+  if (props.activeStatus === 1) {
     tableColumns.value = PERSON_COLUMNS
     data.value = props.DialogFormData
     pagination.value = props.AssignPagination

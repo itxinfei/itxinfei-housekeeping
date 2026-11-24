@@ -50,7 +50,8 @@ const ShowShadow = computed(() => {
   // 获取类名为 "body" 的元素的最大高度（通过计算得到）
   if (bodyElement && cardElements.length) {
     const bodyMaxHeight = parseInt(
-      window.getComputedStyle(bodyElement).maxHeight
+      window.getComputedStyle(bodyElement).maxHeight,
+      10
     )
     let cardHeight = 0
     // 遍历所有类名为 "card" 的元素，判断它们的高度是否大于类名为 "body" 的元素的最大高度
@@ -59,6 +60,7 @@ const ShowShadow = computed(() => {
     })
     return cardHeight > bodyMaxHeight
   }
+  return false
 })
 
 // 表单
