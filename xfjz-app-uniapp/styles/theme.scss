@@ -1,9 +1,14 @@
 :root {
+	// ===== 品牌语义令牌（与 admin 端 default.less 对齐，见 DESIGN.md）=====
+	--brand: #F74346;
+	--brand-hover: #FF6F72;
+	--brand-active: #DB3235;
+	--brand-tint: #FFEFEC;
   --color-gray-8:#888888;
 	--color-gray-9:#999999;
 	--color-black-19:#191919;
   --color-black-15:#151515;
-	--color-red-bg:#F74347;
+	--color-red-bg:#F74346;
   --color-red-ffeaea:#FFEAEA;
   --color-red-ffdbdc:#FFDBDC;
   --color-gray-f8:#F8F8F8;
@@ -23,7 +28,6 @@
 	--essential-color-red:#EF4F3F;
 	--assist-color-green:#27BA9B;
 	--assist-color-orange:#E19A30; 
-	--assist-color-orange:#FF4C4C; 
 	--assist-color-logbtn:#FADCD9; 
 	--neutral-color-main:#2A2929;
 	--neutral-color-border:#D9D9D9;
