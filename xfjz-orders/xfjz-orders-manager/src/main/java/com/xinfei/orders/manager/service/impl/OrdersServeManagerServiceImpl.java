@@ -19,6 +19,7 @@ import com.xinfei.api.foundations.dto.response.ServeItemSimpleResDTO;
 import com.xinfei.api.orders.dto.response.InstitutionStaffServeCountResDTO;
 import com.xinfei.api.orders.dto.response.PendingSettleServeResDTO;
 import com.xinfei.common.constants.UserType;
+import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.*;
@@ -109,6 +110,9 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
 
     @Resource
     private IOrdersServeManagerService ordersServeManagerService;
+
+    @Resource
+    private IAfterSaleTicketService afterSaleTicketService;
 
     @Resource
     private IBreachRecordService breachRecordService;
@@ -291,6 +295,12 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
         AssertUtils.equals(serveProviderId, ordersServe.getServeProviderId(), "操作失败");
         // 1.2.校验订单状态是否是服务中
         AssertUtils.equals(ordersServe.getServeStatus(), ServeStatusEnum.SERVING.getStatus());
+
+        // 1.3.存在未结案的损坏/质量投诉工单时不允许完工（需求文档 26 §2.6）
+        String blockingTicketNo = afterSaleTicketService.findBlockingTicketNo(ordersServe.getOrdersId());
+        if (blockingTicketNo != null) {
+            throw new BadRequestException("存在未结案售后工单（" + blockingTicketNo + "），请先处理后再完工");
+        }
 
         // 2.订单完成服务
         OrdersServe updateOrderServe = BeanUtils.copyBean(serveFinishedReqDTO, OrdersServe.class);

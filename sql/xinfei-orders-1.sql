@@ -957,3 +957,45 @@ CREATE TABLE `undo_log` (
 -- ----------------------------
 -- Records of undo_log
 -- ----------------------------
+-- ----------------------------
+-- 售后工单（需求文档 26 §2.2；orders 三库广播表，三库各一份）
+-- 唯一键 (orders_id, type, open_flag)：未结案时 open_flag=1，结案后写本行 id，保证同单同类型同时只有一张未结案工单
+-- ----------------------------
+DROP TABLE IF EXISTS `after_sale_ticket`;
+CREATE TABLE `after_sale_ticket` (
+  `id` bigint NOT NULL COMMENT '工单id',
+  `ticket_no` varchar(32) NOT NULL COMMENT '工单号 AS+yyyyMMdd+6位序列',
+  `orders_id` bigint NOT NULL COMMENT '订单id',
+  `orders_serve_id` bigint DEFAULT NULL COMMENT '服务单id',
+  `orders_code` varchar(50) DEFAULT NULL COMMENT '订单业务编码',
+  `user_id` bigint NOT NULL COMMENT '下单用户id',
+  `serve_provider_id` bigint DEFAULT NULL COMMENT '服务者/机构id',
+  `serve_provider_type` int DEFAULT NULL COMMENT '2师傅 3机构',
+  `city_code` varchar(12) DEFAULT NULL COMMENT '城市编码，运营分派用',
+  `source` int NOT NULL COMMENT '来源，1客户 2服务者 3运营 4系统',
+  `type` int NOT NULL COMMENT '类型，1物品损坏 2服务加项争议 3质量投诉 4超时 5爽约 6其他',
+  `status` int NOT NULL DEFAULT '0' COMMENT '状态，0待受理 1处理中 2待客户补充 3已解决 4已关闭',
+  `priority` int NOT NULL DEFAULT '0' COMMENT '优先级，0普通 1紧急 2重大',
+  `title` varchar(100) NOT NULL COMMENT '工单标题',
+  `content` varchar(1000) NOT NULL COMMENT '发起方描述（含后续补充，截断1000字）',
+  `image_urls` varchar(2000) DEFAULT NULL COMMENT '凭证图，JSON 数组存对象存储URL，禁止存 base64',
+  `expect_type` int DEFAULT NULL COMMENT '期望处理，1重做 2退款 3补偿 4仅反馈',
+  `handler_id` bigint DEFAULT NULL COMMENT '受理人id',
+  `handler_name` varchar(50) DEFAULT NULL COMMENT '受理人姓名',
+  `handler_note` varchar(1000) DEFAULT NULL COMMENT '受理人最新回复',
+  `first_response_at` datetime DEFAULT NULL COMMENT '首次响应时间，SLA 计算基准',
+  `close_result` int DEFAULT NULL COMMENT '结案结论，1重做 2退款 3补偿 4驳回 5无责',
+  `compensate_amount` decimal(10,2) DEFAULT NULL COMMENT '补偿金额，退款走 refund_record',
+  `refund_no` varchar(64) DEFAULT NULL COMMENT '关联退款单号',
+  `related_ticket_id` bigint DEFAULT NULL COMMENT '关联工单（重做后二次投诉）',
+  `open_flag` bigint NOT NULL DEFAULT '1' COMMENT '未结案标记：未结案=1，结案后写本行id',
+  `closed_at` datetime DEFAULT NULL COMMENT '结案时间',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_ticket_no` (`ticket_no`) USING BTREE,
+  UNIQUE KEY `uk_orders_type_open` (`orders_id`,`type`,`open_flag`) USING BTREE,
+  KEY `idx_user_status` (`user_id`,`status`) USING BTREE,
+  KEY `idx_handler_status` (`handler_id`,`status`) USING BTREE,
+  KEY `idx_city_status` (`city_code`,`status`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='售后工单';

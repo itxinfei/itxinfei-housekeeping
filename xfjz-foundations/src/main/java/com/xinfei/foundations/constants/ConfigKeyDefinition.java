@@ -290,7 +290,25 @@ public enum ConfigKeyDefinition {
     CHANNEL_SMS_SIGN_NAME("channel.sms.signName", "STRING", "心飞家政", null, null, null,
             "短信签名", "短信通道签名"),
     CHANNEL_MAP_KEY("channel.map.key", "STRING", "", null, null, null,
-            "地图服务 key", "掩码展示");
+            "地图服务 key", "掩码展示"),
+ACCOUNT_CANCEL_GRACE_DAYS("account.cancel.graceDays", "INT", "30", "1", "90", "日",
+            "账号注销冷静期", "申请注销后该天数内可撤销，到期自动注销账号"),
+
+    // ==================== 售后工单 26 ====================
+    AFTER_SALE_ENABLED("afterSale.enabled", "BOOL", "true", null, null, null,
+            "售后工单总开关", "关闭后客户端隐藏入口，创建接口返回暂未开放"),
+    AFTER_SALE_SLA_FIRST_RESPONSE_HOURS("afterSale.slaFirstResponseHours", "INT", "24", "1", "168", "小时",
+            "工单首响 SLA", "超时后优先级自动 +1，不自动罚款"),
+    AFTER_SALE_SLA_CLOSE_DAYS("afterSale.slaCloseDays", "INT", "15", "1", "30", "工作日",
+            "工单结案 SLA", "超期进运营看板红标，仅提醒"),
+    AFTER_SALE_SUPPLEMENT_EXPIRE_DAYS("afterSale.supplementExpireDays", "INT", "7", "1", "30", "日",
+            "待补充超时关闭天数", "客户逾期不补充材料自动关闭工单"),
+    AFTER_SALE_MAJOR_AMOUNT("afterSale.majorAmount", "DECIMAL", "500", "0", "100000", "元",
+            "重大工单金额阈值", "物品损坏且实付金额超过该值，优先级置重大"),
+    AFTER_SALE_AUTO_LATE_ENABLED("afterSale.autoLateEnabled", "BOOL", "true", null, null, null,
+            "超时自动建单开关", "依赖承诺判定 OD-PRM-001，未上线时实际不触发"),
+    AFTER_SALE_WORKER_REPORT_LIMIT("afterSale.workerReportLimitPerMonth", "INT", "5", "0", "30", "次",
+            "服务者月上报上限", "超限转运营电话受理，防恶意上报");
 
     /** 配置键 */
     private final String key;

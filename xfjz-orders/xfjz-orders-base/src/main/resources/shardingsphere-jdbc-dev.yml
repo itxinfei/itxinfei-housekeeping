@@ -105,6 +105,7 @@ rules:
       type: SNOWFLAKE
 - !BROADCAST
   tables:
+    - after_sale_ticket
     - breach_record
     - orders_canceled
     - orders_refund
