@@ -47,6 +47,33 @@ export default [
       }
     })
   },
+  // 订单分页列表
+  {
+    url: `${BaseTag}/orders-manager/operation/orders/page`,
+    method: 'get',
+    response: () => ({
+      code: 200,
+      msg: 'ok',
+      data: {
+        total: 24,
+        list: Array.from({ length: 10 }, (_, i) => ({
+          id: `XF202611${String(1000 + i)}`,
+          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][i % 4],
+          createTime: `2026-11-${String(10 + i).padStart(2, '0')} 10:2${i}:00`,
+          serveAddress:
+            '浙江省杭州市西湖区文三路 XXX 号 XX 小区 X 幢 X 单元 XXX 室',
+          ordersStatus: [100, 200, 300, 400, 500, 600, 700][i % 7],
+          serveStartTime: `2026-11-${String(12 + i).padStart(2, '0')} 09:00:00`,
+          contactsName: ['张女士', '李先生', '王阿姨', '赵先生'][i % 4],
+          contactsPhone: `138****${String(1000 + i)}`,
+          totalAmount: (88 + i * 10).toFixed(2),
+          realPayAmount: (86.5 + i * 10).toFixed(2),
+          payStatus: i % 3 === 0 ? 2 : 4,
+          refundStatus: i % 5 === 0 ? 2 : ''
+        }))
+      }
+    })
+  },
   // 获取用户信息
   {
     url: `${BaseTag}/users/me`,

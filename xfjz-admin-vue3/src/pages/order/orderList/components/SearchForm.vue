@@ -79,7 +79,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ORDER_STATUS,TRADE_STATUS , REFUND_STATUS} from '@/constants'
+import { ORDER_STATUS, TRADE_STATUS, REFUND_STATUS } from '@/constants'
 // 表单数据
 const formData = ref({
   id: '',
@@ -125,9 +125,42 @@ const presets = ref({
 
 <style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
-@media screen and (min-width: 1705px) and (max-width: 2051px) {
-  .formBox .t-row > div.t-col {
-    max-width: 25% !important;
+// 搜索区栅格：桌面三列、平板两列、窄屏单列（对齐 DESIGN.md 间距/圆角令牌）
+.formBox {
+  :deep(.t-row > .t-col) {
+    max-width: 33.3%;
+    padding: 0 8px;
+    box-sizing: border-box;
+  }
+
+  :deep(.searchBtn) {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-width: 80px;
+      height: var(--control-sm);
+      margin: 0;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+    }
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .formBox :deep(.t-row > .t-col) {
+    max-width: 50%;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .formBox :deep(.t-row > .t-col) {
+    max-width: 100%;
   }
 }
 </style>
