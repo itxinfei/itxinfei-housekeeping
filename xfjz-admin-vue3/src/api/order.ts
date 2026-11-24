@@ -33,3 +33,23 @@ export function getHistoryOrderById(id) {
     url: `/orders-history/operation/orders/${id}`
   })
 }
+// 异常订单池分页（派单连续失败转人工）
+export function getExceptionOrderList(value: any) {
+  return request.get({
+    url: '/orders-manager/operation/orders/exception/page',
+    params: value
+  })
+}
+// 异常池重新派单
+export function redispatchExceptionOrder(id) {
+  return request.put({
+    url: `/orders-manager/operation/orders/redispatch/${id}`
+  })
+}
+// 人工指派服务者/机构
+export function assignExceptionOrder(value: any) {
+  return request.put({
+    url: '/orders-manager/operation/orders/assign',
+    data: value
+  })
+}
