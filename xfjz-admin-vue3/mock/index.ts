@@ -1,6 +1,5 @@
 import { MockMethod } from 'vite-plugin-mock'
 import Mock from 'mockjs'
-import { List } from 'tdesign-vue-next'
 
 const BaseTag = '/api'
 export default [
@@ -22,8 +21,7 @@ export default [
     response: () => ({
       code: 200,
       msg: 'ok',
-      data:
-        'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ1c2VyIjp7InVzZXJJZCI6MTU2OTg1Mjg2NzIwOTUyMzIwMiwicm9sZUlkIjoyfSwiZXhwIjoxNjczMzM0MDYzfQ.PvsLpM47UHuIO9imEtkKNRCP16d84KielSrwkl0OzJfyDMfkxbT3hzGgPJbUTszpRc2B1spcOjloAI1lkj_YgUBOS8k64AuW33Gb9oe0HzhAKjqG8ztRj0VGyxS29Y4Ozy90ERqltg69hvIXTlc3OHqwPWDjaiB2VawlAOMi8bQGYBKek4f9ubIuuhEavH9kGzma48A_Tkp4TfV3NMWgiByKE-extIPkMK24Ei9niQMCpf5d865heB7FTCJR8jee5Uu2vKN94AnCb5DyIbvvN5AzTHz0M6KTNywngCbnkf5oEPdcfPO-DGsKNi8avGo2mTsV6WUm2MWxIa3zx8V1Xw',
+      data: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ1c2VyIjp7InVzZXJJZCI6MTU2OTg1Mjg2NzIwOTUyMzIwMiwicm9sZUlkIjoyfSwiZXhwIjoxNjczMzM0MDYzfQ.PvsLpM47UHuIO9imEtkKNRCP16d84KielSrwkl0OzJfyDMfkxbT3hzGgPJbUTszpRc2B1spcOjloAI1lkj_YgUBOS8k64AuW33Gb9oe0HzhAKjqG8ztRj0VGyxS29Y4Ozy90ERqltg69hvIXTlc3OHqwPWDjaiB2VawlAOMi8bQGYBKek4f9ubIuuhEavH9kGzma48A_Tkp4TfV3NMWgiByKE-extIPkMK24Ei9niQMCpf5d865heB7FTCJR8jee5Uu2vKN94AnCb5DyIbvvN5AzTHz0M6KTNywngCbnkf5oEPdcfPO-DGsKNi8avGo2mTsV6WUm2MWxIa3zx8V1Xw',
       requestId: 'ee052dcfeb4a4af3938e155dcfd3821e'
     })
   },
@@ -58,7 +56,9 @@ export default [
         total: 24,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: `XF202611${String(1000 + i)}`,
-          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][i % 4],
+          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][
+            i % 4
+          ],
           createTime: `2026-11-${String(10 + i).padStart(2, '0')} 10:2${i}:00`,
           serveAddress:
             '浙江省杭州市西湖区文三路 XXX 号 XX 小区 X 幢 X 单元 XXX 室',
