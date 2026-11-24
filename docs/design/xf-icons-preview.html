@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心飞家政 · 全套图标预览</title>
+<style>
+  :root { --red:#E8452D; --ink:#191919; --muted:#999; --line:#EEE; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px; background:#FAFAFA; color:var(--ink);
+         font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:24px; }
+  h2 { font-size:15px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--red); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:12px; }
+  .cell { background:#fff; border:1px solid var(--line); border-radius:10px;
+          padding:14px 8px 10px; text-align:center; }
+  .cell img { width:32px; height:32px; display:block; margin:0 auto 8px; }
+  .cell span { font-size:11px; color:var(--muted); word-break:break-all; }
+  .dark { background:#191919; border-color:#191919; }
+  .dark span { color:#bbb; }
+</style>
+</head>
+<body>
+<h1>心飞家政 · 全套图标</h1>
+<p class="sub">SVG 矢量源文件位于 <code>xfjz-app-uniapp/static/icons/svg/</code>；PNG 三档（48 / 96 / 144）位于 <code>static/icons/png/</code>。描边 1.8、圆头圆角、24×24 网格，支持 currentColor 继承。</p>
+
+<h2>底部导航（含选中态）</h2>
+<div class="grid" id="nav"></div>
+
+<h2>服务分类</h2>
+<div class="grid" id="service"></div>
+
+<h2>通用界面</h2>
+<div class="grid" id="ui"></div>
+
+<h2>深色底反白用法（把 SVG 颜色设为 #FFFFFF 或 inline 使用 currentColor）</h2>
+<div class="grid dark" id="dark"></div>
+
+<script>
+const BASE = '../xfjz-app-uniapp/static/icons/svg/';
+const groups = {
+  nav: ['home','order','message','mine','home-active','order-active','message-active','mine-active'],
+  service: ['clean','appliance','move','maternity','childcare','hourly','repair','plumbing'],
+  ui: ['search','scan','location','phone','chat','bell','star','star-fill','heart','heart-fill',
+       'share','settings','card','coupon','calendar','camera','plus','minus','close','check',
+       'arrow-right','arrow-left','arrow-down','eye','eye-off','edit','delete','filter','refresh',
+       'user','users','id-card','qrcode','pay','invoice','shield','headset','send']
+};
+function fill(id, names) {
+  document.getElementById(id).innerHTML = names.map(n =>
+    `<div class="cell"><img src="${BASE}xf-${n}.svg" alt="${n}"><span>${n}</span></div>`).join('');
+}
+fill('nav', groups.nav);
+fill('service', groups.service);
+fill('ui', groups.ui);
+fill('dark', ['home','order','clean','scan','location','phone','heart-fill','pay']);
+</script>
+</body>
+</html>
