@@ -38,7 +38,7 @@ import * as echarts from 'echarts/core'
 import {
   TooltipComponent,
   LegendComponent,
-  GridComponent,
+  GridComponent
 } from 'echarts/components'
 import { FunnelChart, LineChart } from 'echarts/charts'
 import { CanvasRenderer } from 'echarts/renderers'
@@ -135,13 +135,13 @@ const updateContainer = () => {
 watch(
   () => props.middleChartData,
   () => {
-    onCurrencyChange([],[],[])
+    onCurrencyChange([], [], [])
   }
 )
 onMounted(() => {
   // 初始化图表
   renderMonitorChart()
-  onCurrencyChange([],[],[])
+  onCurrencyChange([], [], [])
   nextTick(() => {
     // 初始化图表大小
     updateContainer()

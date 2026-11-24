@@ -29,7 +29,7 @@
           <button class="bt-grey wt-60" @click="handleReset()">重置</button>
           <button class="bt wt-60" @click="handleSearch()">搜索</button>
         </t-col>
-        <t-col  class="citySelect">
+        <t-col class="citySelect">
           <t-form-item label="" name="name" label-width="0">
             <t-select
               v-model="formData.cityCode"
@@ -47,8 +47,8 @@
 
 <script setup lang="ts">
 import { ref, watchEffect } from 'vue'
-import { ORDER_STATUS } from '@/constants'
 import { forEach } from 'lodash'
+import { ORDER_STATUS } from '@/constants'
 
 const props = defineProps({
   typeSelect: {
@@ -116,9 +116,9 @@ watchEffect(() => {
 
 <style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
-.formBox{
+.formBox {
   position: relative;
-  .citySelect{
+  .citySelect {
     position: absolute;
     right: 8px;
   }

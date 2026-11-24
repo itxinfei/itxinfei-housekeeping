@@ -13,6 +13,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xinfei.api.customer.dto.request.EvaluationSubmitReqDTO;
 import com.xinfei.api.customer.dto.request.ScoreItem;
+import com.xinfei.api.foundations.SensitiveWordApi;
 import com.xinfei.api.orders.OrdersApi;
 import com.xinfei.api.orders.OrdersServeApi;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
@@ -45,6 +46,7 @@ import com.xinfei.customer.service.EvaluationService;
 import com.xinfei.customer.service.ICommonUserService;
 import com.xinfei.customer.service.IServeProviderService;
 import com.xinfei.mvc.utils.UserContext;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
@@ -65,6 +67,7 @@ import java.util.stream.Collectors;
  * @create 2023/9/11 16:19
  **/
 @Service
+@Slf4j
 public class EvaluationServiceImpl implements EvaluationService {
 
     @Resource
@@ -85,6 +88,25 @@ public class EvaluationServiceImpl implements EvaluationService {
     private ICommonUserService commonUserService;
     @Resource
     private com.xinfei.customer.config.CustomerConfigReader configReader;
+    @Resource
+    private SensitiveWordApi sensitiveWordApi;
+
+    /**
+     * 评价敏感词校验开关（参数中心 evaluation.sensitiveWordEnabled）
+     */
+    private static final String CONFIG_EVALUATION_SENSITIVE_WORD = "evaluation.sensitiveWordEnabled";
+
+    /**
+     * 敏感词本地缓存有效期（毫秒）
+     */
+    private static final long SENSITIVE_WORD_CACHE_MILLIS = 60_000L;
+
+    /**
+     * 敏感词缓存（volatile 保证可见性，到期整体替换）
+     */
+    private volatile java.util.List<String> sensitiveWordCache = java.util.Collections.emptyList();
+
+    private volatile long sensitiveWordCacheTime = 0L;
 
     /**
      * 默认评价内容
@@ -144,6 +166,10 @@ public class EvaluationServiceImpl implements EvaluationService {
                 && LocalDateTime.now().isAfter(finishTime.plusDays(windowDays))) {
             throw new ForbiddenOperationException("已超过可评价期限");
         }
+
+        // 敏感词校验（GAP-EVL-001）：命中即拒绝提交
+        checkSensitiveContent(evaluationSubmitReqDTO.getServeItemEvaluationContent());
+        checkSensitiveContent(evaluationSubmitReqDTO.getServeProviderEvaluationContent());
 
         CurrentUserInfo currentUserInfo = evaluationSubmitReqDTO.getCurrentUserInfo();
 
@@ -266,6 +292,47 @@ public class EvaluationServiceImpl implements EvaluationService {
      */
     private boolean containsContactPhone(String text) {
         return StrUtil.isNotBlank(text) && CONTACT_PHONE_PATTERN.matcher(text).find();
+    }
+
+    /**
+     * 敏感词校验（GAP-EVL-001）：开关关闭、内容为空或词库不可用时直接放行
+     *
+     * @param content 评价文本内容
+     */
+    private void checkSensitiveContent(String content) {
+        if (StrUtil.isBlank(content)) {
+            return;
+        }
+        boolean enabled = configReader.getBoolean(CONFIG_EVALUATION_SENSITIVE_WORD, null, true);
+        if (!enabled) {
+            return;
+        }
+        for (String word : loadSensitiveWords()) {
+            if (content.contains(word)) {
+                log.warn("评价内容命中敏感词，已拦截 word={}", word);
+                throw new BadRequestException("内容包含违规信息，请修改后再提交");
+            }
+        }
+    }
+
+    /**
+     * 加载启用中的敏感词（60 秒本地缓存；远程失败降级为空列表，不阻断评价）
+     */
+    private java.util.List<String> loadSensitiveWords() {
+        long now = System.currentTimeMillis();
+        if (now - sensitiveWordCacheTime < SENSITIVE_WORD_CACHE_MILLIS) {
+            return sensitiveWordCache;
+        }
+        try {
+            java.util.List<String> words = sensitiveWordApi.enabledWords();
+            sensitiveWordCache = words == null ? java.util.Collections.emptyList()
+                    : words.stream().filter(StrUtil::isNotBlank).distinct().toList();
+        } catch (Exception e) {
+            log.warn("查询敏感词库失败，本次按空词库处理", e);
+            sensitiveWordCache = java.util.Collections.emptyList();
+        }
+        sensitiveWordCacheTime = now;
+        return sensitiveWordCache;
     }
 
     /**
@@ -617,6 +684,8 @@ public class EvaluationServiceImpl implements EvaluationService {
         if (containsContactPhone(content)) {
             throw new BadRequestException("追评内容不能包含手机号等联系方式");
         }
+        // 敏感词校验（GAP-EVL-001）
+        checkSensitiveContent(content);
         if (ArrayUtil.isNotEmpty(pictures) && pictures.length > 6) {
             throw new BadRequestException("追评图片最多 6 张");
         }

@@ -10,7 +10,11 @@
     <!-- 右侧：表单 -->
     <section class="login-panel">
       <div class="brand">
-        <img src="@/assets/logo-xinfei-horizontal.png" alt="心飞家政" class="logo" />
+        <img
+          src="@/assets/logo-xinfei-horizontal.png"
+          alt="心飞家政"
+          class="logo"
+        />
       </div>
       <div class="form-area">
         <h1 class="title">欢迎回来</h1>

@@ -11,7 +11,7 @@
       <TableList
         :list-data="formData"
         :pagination="undefined"
-        :isActive="1"
+        :is-active="1"
       ></TableList>
     </template>
   </t-dialog>

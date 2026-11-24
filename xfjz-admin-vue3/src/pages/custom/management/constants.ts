@@ -21,7 +21,11 @@ export const COLUMNS = [
     colKey: 'createTime',
     sorter: true,
     sortType: 'all',
-    cell: (h, { row }) => h('span',row.createTime ? dayjs(row.createTime).format('YYYY-MM-DD HH:mm') : '-')
+    cell: (h, { row }) =>
+      h(
+        'span',
+        row.createTime ? dayjs(row.createTime).format('YYYY-MM-DD HH:mm') : '-'
+      )
   },
   {
     title: '状态',

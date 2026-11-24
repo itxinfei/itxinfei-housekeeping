@@ -96,5 +96,4 @@ const presets = ref({
 }) // 时间选择器tag
 </script>
 
-
 <style lang="less" scoped src="../../index.less"></style>

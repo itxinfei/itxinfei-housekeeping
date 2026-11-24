@@ -1,7 +1,7 @@
 <template>
   <div class="operate">经营分析</div>
   <div class="statistics">
-<!--    <div class="tips">
+    <!--    <div class="tips">
       <span></span
       >此数据统计的订单为统计时间内，已结束订单15个自然日之后的数据（已结束订单包含已取消、已关闭、已完成订单）
     </div>-->
@@ -31,8 +31,8 @@ import dayjs from 'dayjs'
 
 // 表格内时间
 const dateRange = ref([
-  dayjs().subtract(1, 'month').format('YYYY-MM-DD') + ' 00:00:00',
-  dayjs().subtract(0, 'day').format('YYYY-MM-DD') + ' 23:59:59'
+  `${dayjs().subtract(1, 'month').format('YYYY-MM-DD')} 00:00:00`,
+  `${dayjs().subtract(0, 'day').format('YYYY-MM-DD')} 23:59:59`
 ])
 // 时间选择器最大时间
 const endTime = ref(dayjs().subtract(0, 'day').format('YYYY-MM-DD'))
@@ -54,4 +54,3 @@ const exportStatistics = () => {
 }
 </script>
 <style lang="less" scoped src="../index.less"></style>
-

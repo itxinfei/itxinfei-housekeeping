@@ -104,15 +104,11 @@
         <!-- 在操作栏添加删除、编辑、查看三种操作 -->
         <template #op="{ row }">
           <a
-            :class="
-               'btn-dl line btn-split-right text-forbidden'
-            "
+            :class="'btn-dl line btn-split-right text-forbidden'"
             @click="handleClickDelete(row)"
             >删除</a
           >
-          <a class="font-bt" @click="handleClickDetail(row)"
-            >详情</a
-          >
+          <a class="font-bt" @click="handleClickDetail(row)">详情</a>
         </template>
         <!-- end -->
       </t-table>
@@ -200,7 +196,6 @@ const handleEmoji = (content) => {
   }
   return newContent
 }
-
 
 // 加载状态
 // 排序

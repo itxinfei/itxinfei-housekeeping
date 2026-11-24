@@ -20,9 +20,9 @@
       ref="dialogForm"
       :visible="visible"
       :title="title"
-      :cityList="cityList"
+      :city-list="cityList"
       :edit="edit"
-      :formData="formData"
+      :form-data="formData"
       @handleClose="handleClose"
       @confirmEdit="confirmEdit"
     />
@@ -149,7 +149,6 @@ const confirmEdit = async (val) => {
       })
       .catch((err) => {
         console.error(err)
-
       })
   } else {
     // 编辑
@@ -238,8 +237,8 @@ const handleDelete = async () => {
 }
 // 点击排序
 const handleSort = (val) => {
-    requestData.value.isAsc1 = val.descending === true ? 'false' : 'true'
-    fetchData(requestData.value)
+  requestData.value.isAsc1 = val.descending === true ? 'false' : 'true'
+  fetchData(requestData.value)
 }
 // 点击翻页
 const onPageChange = (val) => {

@@ -6,6 +6,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import({RequestIdHandlerImpl.class, UserInfoHandlerImpl.class})
+@Import({RequestIdHandlerImpl.class, UserInfoHandlerImpl.class, IdempotentConfiguration.class})
 public class AutoConfiguration {
 }

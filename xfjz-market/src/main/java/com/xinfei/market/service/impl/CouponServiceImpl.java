@@ -334,6 +334,16 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
     }
 
     @Override
+    public Integer countUnusedByUserId(Long userId) {
+        // 未使用 + 未逻辑删除；过期未使用的券不影响注销校验口径（由调用方提示）
+        return Math.toIntExact(lambdaQuery()
+                .eq(Coupon::getUserId, userId)
+                .eq(Coupon::getStatus, CouponStatusEnum.NO_USE.getStatus())
+                .eq(Coupon::getIsDeleted, 0)
+                .count());
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
     public void useBack(CouponUseBackReqDTO reqDTO) {
         if (reqDTO == null || reqDTO.getId() == null) {

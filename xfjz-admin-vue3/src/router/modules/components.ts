@@ -34,7 +34,7 @@ const normalRouter = [
             meta: {
               title: '订单详情'
             }
-          },
+          }
         ]
       },
       // {
@@ -70,13 +70,14 @@ const normalRouter = [
           {
             path: 'orderDetail/:id',
             name: 'historyOrderDetail',
-            component: () => import('@/pages/order/historyList/orderDetail.vue'),
+            component: () =>
+              import('@/pages/order/historyList/orderDetail.vue'),
             meta: {
               title: '订单详情'
             }
-          },
+          }
         ]
-      },
+      }
     ]
   },
   {
@@ -117,7 +118,7 @@ const normalRouter = [
             }
           }
         ]
-      },
+      }
     ]
   },
   {
@@ -138,7 +139,7 @@ const normalRouter = [
           title: '服务类型管理',
           // 用来修改当出现子菜单在active状态不会激活父元素的active状态
           singles: true
-        },
+        }
       },
       {
         path: 'ServiceList',
@@ -164,7 +165,7 @@ const normalRouter = [
             meta: {
               title: '编辑服务'
             }
-          },
+          }
         ]
       },
       {
@@ -185,12 +186,12 @@ const normalRouter = [
             }
           },
           {
-            path:'setBusiness/:id',
-            name:'setBusiness',
+            path: 'setBusiness/:id',
+            name: 'setBusiness',
             component: () => import('@/pages/service/region/setBusiness.vue'),
             meta: {
               title: '调度配置'
-              }
+            }
           }
         ]
       }
@@ -219,11 +220,12 @@ const normalRouter = [
           {
             path: 'informationDetail/:id',
             name: 'informationDetail',
-            component: () => import('@/pages/personnel/information/informationDetail.vue'),
+            component: () =>
+              import('@/pages/personnel/information/informationDetail.vue'),
             meta: {
               title: '服务人员详情'
             }
-          },
+          }
         ]
       },
       {
@@ -234,8 +236,8 @@ const normalRouter = [
           title: '服务人员认证管理',
           // 用来修改当出现子菜单在active状态不会激活父元素的active状态
           singles: true
-        },
-      },
+        }
+      }
     ]
   },
   {
@@ -261,11 +263,12 @@ const normalRouter = [
           {
             path: 'informationDetail/:id',
             name: 'institutionInformationDetail',
-            component: () => import('@/pages/institution/information/informationDetail.vue'),
+            component: () =>
+              import('@/pages/institution/information/informationDetail.vue'),
             meta: {
               title: '企业详情'
             }
-          },
+          }
         ]
       },
       {
@@ -277,7 +280,7 @@ const normalRouter = [
           // 用来修改当出现子菜单在active状态不会激活父元素的active状态
           singles: true
         }
-      },
+      }
     ]
   },
   {
@@ -300,7 +303,7 @@ const normalRouter = [
           // 用来修改当出现子菜单在active状态不会激活父元素的active状态
           singles: true
         }
-      },
+      }
     ]
   },
   {
@@ -338,11 +341,32 @@ const normalRouter = [
             meta: {
               title: '编辑优惠券'
             }
-          },
+          }
         ]
-      },
+      }
     ]
   },
+  {
+    path: '/config',
+    name: 'config',
+    component: Layout,
+    redirect: '/config/index',
+    meta: {
+      title: '参数中心',
+      icon: serviceIcon
+    },
+    children: [
+      {
+        path: 'index',
+        name: 'configIndex',
+        component: () => import('@/pages/config/index.vue'),
+        meta: {
+          title: '参数配置',
+          singles: true
+        }
+      }
+    ]
+  }
 ]
 
 export default normalRouter

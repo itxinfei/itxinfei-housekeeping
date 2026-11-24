@@ -3,9 +3,9 @@
     <div class="title">快捷入口</div>
     <div class="content">
       <div
-        class="card"
         v-for="(item, index) in listData"
         :key="index"
+        class="card"
         @click="handleToPath(item.path)"
       >
         <div class="icon" v-html="item.url"></div>

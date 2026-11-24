@@ -4,8 +4,8 @@
   <div v-else class="base-up-wapper bgTable min-h">
     <!-- 搜索表单区域 -->
     <searchFormBox
-      :initSearch="initSearch"
-      :typeSelect="typeSelect"
+      :init-search="initSearch"
+      :type-select="typeSelect"
       @handleSearch="handleSearch"
       @handleReset="handleReset"
     ></searchFormBox>
@@ -14,7 +14,7 @@
     <tableList
       :list-data="listData"
       :pagination="pagination"
-      :isActive="0"
+      :is-active="0"
       @handleBuild="handleBuild"
       @handleClickFreeze="handleClickFreeze"
       @fetchData="fetchData"
@@ -24,10 +24,10 @@
     <!-- end -->
     <!-- 新增，编辑弹窗 -->
     <DialogForm
+      ref="dialogForm"
       :visible="visible"
       :title="title"
       :data="DialogFormData"
-      ref="dialogForm"
       @handleClose="handleClose"
       @fetchData="fetchData"
       @handleSubmit="handleFreeze"

@@ -22,7 +22,7 @@
           :disable-data-page="pagination.total <= 10"
           :loading="dataLoading"
           :sort="sort"
-          showSizeChanger
+          show-size-changer
           :hide-sort-tips="true"
           :show-sort-column-bg-color="true"
           table-layout="fixed"
@@ -39,9 +39,10 @@
           <template #updateTime="{ row }">
             <div class="updateTime">
               <span>{{
-                row.updateTime ? formatDateTimeToDateTimeString(new Date(row.updateTime)) : '-'
-              }}</span
-              >
+                row.updateTime
+                  ? formatDateTimeToDateTimeString(new Date(row.updateTime))
+                  : '-'
+              }}</span>
               <!-- <span class="linjin"></span> -->
             </div>
           </template>
@@ -167,7 +168,7 @@ const onPageChange = (val) => {
 }
 // tab数据
 const tableBar = ref([
-{
+  {
     name: '全部',
     id: null,
     value: undefined
@@ -186,7 +187,7 @@ const tableBar = ref([
     name: '退款失败',
     id: '2',
     value: undefined
-  },
+  }
 ])
 const changeId = (val: number) => {
   emit('changeTab', val)

@@ -9,8 +9,10 @@ import com.xinfei.api.foundations.RegionApi;
 import com.xinfei.api.foundations.dto.response.ConfigRegionInnerResDTO;
 
 import com.xinfei.api.foundations.dto.response.RegionServeInfoResDTO;
+import com.xinfei.api.foundations.dto.response.RegionSimpleResDTO;
 
 import com.xinfei.common.utils.BeanUtils;
+import com.xinfei.common.utils.StringUtils;
 
 import com.xinfei.foundations.model.dto.response.ConfigRegionResDTO;
 
@@ -59,8 +61,10 @@ import java.util.List;
 public class InnerRegionController implements RegionApi {
 
     @Resource
-
     private IConfigRegionService configRegionService;
+
+    @Resource
+    private IRegionService regionService;
 
 
 
@@ -108,6 +112,17 @@ public class InnerRegionController implements RegionApi {
 
         return configRegionService.queryByCityCode(cityCode);
 
+    }
+
+    @Override
+    @GetMapping("/activeCityCodes")
+    @Operation(summary = "已开通服务城市编码列表")
+    public List<String> activeCityCodes() {
+        return regionService.queryActiveRegionList().stream()
+                .map(RegionSimpleResDTO::getCityCode)
+                .filter(StringUtils::isNotEmpty)
+                .distinct()
+                .toList();
     }
 
 }

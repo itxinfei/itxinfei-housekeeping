@@ -77,6 +77,9 @@ public class AfterSaleTicketResDTO {
     @Schema(description = "退款单号")
     private String refundNo;
 
+    @Schema(description = "走保险结案时的保单号/平台保障单号")
+    private String insurancePolicyNo;
+
     @Schema(description = "结案时间")
     private LocalDateTime closedAt;
 

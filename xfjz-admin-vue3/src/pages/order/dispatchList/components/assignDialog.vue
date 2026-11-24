@@ -87,11 +87,11 @@
         </t-form>
       </div>
       <TableList
-        :DialogFormData="listData"
-        :AssignPagination="pagination"
+        :dialog-form-data="listData"
+        :assign-pagination="pagination"
+        :active-status="1"
         @onPageChange="onPageChange"
         @handleSelectChange="handleSelectChange"
-        :activeStatus="1"
       ></TableList>
       <div class="op">
         <div class="bt bt-grey btn-submit" @click="onClickCloseBtn">
@@ -170,7 +170,7 @@ watch(
   () => props.data,
   (val) => {
     listData.value = JSON.parse(JSON.stringify(val))
-    if(pagination.value) return
+    if (pagination.value) return
     pagination.value = JSON.parse(JSON.stringify(props.pagination))
   }
 )

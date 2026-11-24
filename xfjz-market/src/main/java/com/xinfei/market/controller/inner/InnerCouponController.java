@@ -9,6 +9,7 @@ import com.xinfei.market.service.ICouponService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -56,5 +57,12 @@ public class InnerCouponController implements CouponApi {
     @Operation(summary = "按订单号回退该单已核销优惠券")
     public void useBackByOrdersId(@org.springframework.web.bind.annotation.RequestParam("ordersId") Long ordersId) {
         couponService.useBackByOrdersId(ordersId);
+    }
+
+    @Override
+    @GetMapping("/count-unused")
+    @Operation(summary = "统计用户未使用优惠券数量")
+    public Integer countUnusedByUserId(@org.springframework.web.bind.annotation.RequestParam("userId") Long userId) {
+        return couponService.countUnusedByUserId(userId);
     }
 }

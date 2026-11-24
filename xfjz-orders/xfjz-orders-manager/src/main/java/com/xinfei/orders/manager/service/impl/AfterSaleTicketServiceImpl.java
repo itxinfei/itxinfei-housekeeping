@@ -6,6 +6,8 @@ import com.xinfei.api.foundations.SysConfigApi;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.model.PageResult;
+import com.xinfei.api.trade.InsuranceApi;
+import com.xinfei.api.trade.dto.response.InsuranceResDTO;
 import com.xinfei.common.utils.IdUtils;
 import com.xinfei.common.utils.JsonUtils;
 import com.xinfei.orders.base.enums.AfterSaleCloseResultEnum;
@@ -68,6 +70,9 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
 
     @Resource
     private OrdersMapper ordersMapper;
+
+    @Resource
+    private InsuranceApi insuranceApi;
 
     @Resource
     private OrdersServeMapper ordersServeMapper;
@@ -378,6 +383,18 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
                 && (reqDTO.getCompensateAmount() == null || reqDTO.getCompensateAmount().compareTo(BigDecimal.ZERO) <= 0)) {
             throw new BadRequestException("补偿金额必须大于 0");
         }
+        AfterSaleTicket ticket = getById(id);
+        if (ticket == null) {
+            throw new BadRequestException("工单不存在");
+        }
+        // 走保险：必须已有生效保障，否则先补偿再结案（需求文档 26 §3.3）
+        InsuranceResDTO insurance = null;
+        if (closeResult == AfterSaleCloseResultEnum.INSURANCE) {
+            insurance = insuranceApi.get(ticket.getOrdersId());
+            if (insurance == null || !Integer.valueOf(1).equals(insurance.getStatus())) {
+                throw new BadRequestException("该订单没有生效中的保障，不能走保险结案");
+            }
+        }
         boolean updated = lambdaUpdate()
                 .eq(AfterSaleTicket::getId, id)
                 .in(AfterSaleTicket::getStatus, AfterSaleStatusEnum.PROCESSING.getStatus(), AfterSaleStatusEnum.WAIT_SUPPLY.getStatus())
@@ -394,6 +411,18 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
                 .update();
         if (!updated) {
             throw new BadRequestException("工单不存在或当前状态不可结案");
+        }
+        if (closeResult == AfterSaleCloseResultEnum.INSURANCE && insurance != null) {
+            try {
+                InsuranceResDTO claimed = insuranceApi.claim(ticket.getOrdersId());
+                lambdaUpdate()
+                        .eq(AfterSaleTicket::getId, id)
+                        .set(AfterSaleTicket::getInsurancePolicyNo, claimed == null ? null : claimed.getPolicyNo())
+                        .set(AfterSaleTicket::getUpdateTime, LocalDateTime.now())
+                        .update();
+            } catch (Exception e) {
+                log.error("工单 {} 标记走保险后理赔状态回写失败，需人工兜底", id, e);
+            }
         }
     }
 

@@ -3,6 +3,8 @@ package com.xinfei.orders.manager.strategy;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import com.xinfei.api.market.CouponApi;
+import com.xinfei.api.market.PassApi;
+import com.xinfei.api.trade.InsuranceApi;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.orders.base.enums.OrderStatusEnum;
 import com.xinfei.orders.base.model.domain.Orders;
@@ -28,6 +30,12 @@ public class OrderCancelStrategyManager {
 
     @Resource
     private CouponApi couponApi;
+
+    @Resource
+    private PassApi passApi;
+
+    @Resource
+    private InsuranceApi insuranceApi;
 
     //key格式：userType+":"+orderStatusEnum，例：1：NO_PAY
     private final Map<String, OrderCancelStrategy> strategyMap = new HashMap<>();
@@ -75,6 +83,20 @@ public class OrderCancelStrategyManager {
             couponApi.useBackByOrdersId(orders.getId());
         } catch (Exception e) {
             log.error("[券回退] 订单 {} 取消后回退优惠券失败，需人工兜底", orders.getId(), e);
+        }
+        // 取消成功后回退该单已核销的次卡次数（失败仅告警，不回滚取消）
+        try {
+            passApi.backByOrdersId(orders.getId());
+        } catch (Exception e) {
+            log.error("[次卡回退] 订单 {} 取消后回退次卡失败，需人工兜底", orders.getId(), e);
+        }
+        // 服务未开始时取消订单，同步退保（需求文档 26 §3.3）；已开始服务的取消不退保
+        if (orders.getOrdersStatus() < OrderStatusEnum.SERVING.getStatus()) {
+            try {
+                insuranceApi.cancel(orders.getId());
+            } catch (Exception e) {
+                log.error("[退保] 订单 {} 取消后退保失败，需人工兜底", orders.getId(), e);
+            }
         }
     }
 

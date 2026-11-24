@@ -117,15 +117,15 @@ const moveExp = (e) => {
 // :deep(.t-dialog__ctx .t-dialog__mask){
 //   background-color: transparent;
 // }
-:deep(.t-dialog__header){
+:deep(.t-dialog__header) {
   position: absolute;
-    top: 30px;
-    right: 30px;
-    height: auto;
-    background: transparent;
-    padding: 0;
+  top: 30px;
+  right: 30px;
+  height: auto;
+  background: transparent;
+  padding: 0;
 }
-:deep(.t-dialog__header .t-dialog__close){
+:deep(.t-dialog__header .t-dialog__close) {
   color: aliceblue;
 }
 </style>

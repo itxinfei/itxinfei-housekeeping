@@ -44,10 +44,7 @@
                       : 0
                   }}</span>
                 </div>
-                <div
-                  class="reply"
-                  @click="handleContract(item.id)"
-                >
+                <div class="reply" @click="handleContract(item.id)">
                   <div></div>
                   <span>{{ item.statistics?.replyNumber }}</span>
                 </div>
@@ -91,9 +88,7 @@
               </t-form>
             </div>
             <!-- 默认显示的回复列表 -->
-            <div
-              class="card2"
-            >
+            <div class="card2">
               <div
                 v-for="(items, num) in item.replyArray"
                 :key="num"
@@ -171,9 +166,7 @@
               </div>
             </div>
             <!-- 展开的回复列表 -->
-            <div
-              class="card2"
-            >
+            <div class="card2">
               <div
                 v-for="(content, num) in moreReplayData[item.id]"
                 :key="num"
@@ -453,11 +446,11 @@ const rules = {
       message: '请输入回复内容',
       type: 'error',
       trigger: 'blur'
-    },
+    }
     // {
     //   validator: (val) => {
     //     return (
-        
+
     //     )
     //   },
     //   message: `请输入至少2个字符,至多个字符`,

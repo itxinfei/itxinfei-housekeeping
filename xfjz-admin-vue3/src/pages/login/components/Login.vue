@@ -39,7 +39,10 @@
             <t-icon name="lock-on" />
           </template>
           <template #suffix-icon>
-            <t-icon :name="showPsw ? 'browse' : 'browse-off'" @click="showPsw = !showPsw" />
+            <t-icon
+              :name="showPsw ? 'browse' : 'browse-off'"
+              @click="showPsw = !showPsw"
+            />
           </template>
         </t-input>
       </t-form-item>
@@ -87,12 +90,13 @@ const onSubmit = async ({ validateResult, firstError }: any) => {
     try {
       const res: any = await userLogins(formData.value)
       if (res.code === 200) {
-        const token =
-          typeof res.data === 'string' ? res.data : res.data?.token
+        const token = typeof res.data === 'string' ? res.data : res.data?.token
         await userStore.login(token)
         MessagePlugin.success('登录成功')
         const redirect = route.query.redirect as string
-        const redirectUrl = redirect ? decodeURIComponent(redirect) : '/dashboard'
+        const redirectUrl = redirect
+          ? decodeURIComponent(redirect)
+          : '/dashboard'
         router.push(redirectUrl)
       } else {
         MessagePlugin.error(res.msg || '登录失败')

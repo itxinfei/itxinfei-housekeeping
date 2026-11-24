@@ -7,6 +7,7 @@ import proxy from '@/config/proxy'
 import { joinTimestamp, formatRequestDate, setObjToUrlParams } from './utils'
 import { TOKEN_NAME } from '@/config/global'
 import { urlPrefix } from '@/config/configuration'
+
 const env = import.meta.env.MODE || 'development'
 
 // 如果是mock模式 或 没启用直连代理 就不配置host 会走本地Mock拦截 或 Vite 代理
@@ -197,7 +198,7 @@ function createAxios(opt?: Partial<CreateAxiosOptions>) {
           isJoinPrefix: true,
           // 接口前缀
           // 例如: https://www.baidu.com/api
-          urlPrefix: urlPrefix,
+          urlPrefix,
           // urlPrefix: '',
           // 是否返回原生响应头 比如：需要获取响应头时使用该属性
           isReturnNativeResponse: false,

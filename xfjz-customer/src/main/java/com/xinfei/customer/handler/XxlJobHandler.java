@@ -1,5 +1,7 @@
 package com.xinfei.customer.handler;
 
+import com.xinfei.customer.service.ICommonUserCancelApplyService;
+
 import com.xinfei.rabbitmq.plugins.ErrorMessageRecoverer;
 import com.xinfei.rabbitmq.plugins.RabbitMqResender;
 import com.xxl.job.core.handler.annotation.XxlJob;
@@ -18,6 +20,9 @@ public class XxlJobHandler {
     @Resource
     private RabbitMqResender rabbitMqResender;
 
+    @Resource
+    private ICommonUserCancelApplyService commonUserCancelApplyService;
+
     /**
      * rabbitmq异常消息拉取并重新发回队列
      */
@@ -34,6 +39,14 @@ public class XxlJobHandler {
                 log.error("rabbitmq异常消息拉取失败,e:",e);
             }
         }
+    }
+
+    /**
+     * 账号注销到期执行（CU-AUTH-002：冷静期满自动注销）
+     */
+    @XxlJob("cancelCommonUserJob")
+    public void cancelCommonUserJob(){
+        commonUserCancelApplyService.executeCanceled();
     }
 
 }

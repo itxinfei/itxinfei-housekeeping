@@ -61,10 +61,10 @@
       </div>
       <div class="tableBox">
         <TableList
-          :DialogFormData="listData"
-          :AssignPagination="pagination"
+          :dialog-form-data="listData"
+          :assign-pagination="pagination"
+          :active-status="1"
           @onPageChange="onPageChange"
-          :activeStatus="1"
         ></TableList>
       </div>
     </template>
@@ -282,18 +282,18 @@ defineExpose({
     }
   }
 }
-.tableBox{
+.tableBox {
   padding: 0 16px 0 21px;
-  :deep(.t-table__content){
+  :deep(.t-table__content) {
     padding-right: 9px;
-    &::-webkit-scrollbar{
+    &::-webkit-scrollbar {
       width: 4px;
       height: 4px;
       border-radius: 2px;
       // background-color: #D8D8D8;
     }
-    &::-webkit-scrollbar-thumb{
-      background-color: #D8D8D8;
+    &::-webkit-scrollbar-thumb {
+      background-color: #d8d8d8;
     }
   }
 }

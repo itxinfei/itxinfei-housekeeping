@@ -1,4 +1,5 @@
 import { formatDateTimeToDateTimeString } from '@/utils/date'
+
 export const COLUMNS = [
   {
     title: '订单编号',
@@ -14,7 +15,12 @@ export const COLUMNS = [
     colKey: 'createTime',
     sortType: 'all',
     cell: (h, { row }) =>
-      h('span', row.createTime ? formatDateTimeToDateTimeString(new Date(row.createTime)) : '-')
+      h(
+        'span',
+        row.createTime
+          ? formatDateTimeToDateTimeString(new Date(row.createTime))
+          : '-'
+      )
   },
   {
     title: '服务地址',
@@ -75,7 +81,12 @@ export const COLUMNS = [
     colKey: 'updateTime',
     sortType: 'all',
     cell: (h, { row }) =>
-      h('span', row.updateTime ? formatDateTimeToDateTimeString(new Date(row.updateTime)) : '-')
+      h(
+        'span',
+        row.updateTime
+          ? formatDateTimeToDateTimeString(new Date(row.updateTime))
+          : '-'
+      )
   },
   {
     title: '服务人员',
@@ -240,7 +251,12 @@ export const PERSON_COLUMNS = [
     colKey: 'createTime',
     sortType: 'all',
     cell: (h, { row }) =>
-      h('span', row.createTime ? formatDateTimeToDateTimeString(new Date(row.createTime)) : '-')
+      h(
+        'span',
+        row.createTime
+          ? formatDateTimeToDateTimeString(new Date(row.createTime))
+          : '-'
+      )
   },
   {
     title: '电话号码',

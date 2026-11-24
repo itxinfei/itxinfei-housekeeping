@@ -5,7 +5,7 @@ package com.xinfei.customer.controller.consumer;
 
 
 import com.xinfei.api.customer.dto.response.AddressBookResDTO;
-
+import com.xinfei.common.annotation.Idempotent;
 import com.xinfei.common.model.PageResult;
 
 import com.xinfei.customer.model.dto.request.AddressBookPageQueryReqDTO;
@@ -113,6 +113,8 @@ public class AddressBookController {
     @Operation(summary = "地址薄设为默认/取消默认")
 
     @Parameters({@Parameter(name = "id", description = "地址薄id", required = true), @Parameter(name = "flag", description = "是否为默认地址，0：否，1：是", required = true)})
+
+    @Idempotent(keySpel = "#{id}:#{flag}", expireSeconds = 60, message = "默认地址设置处理中，请勿重复点击")
 
     public void updateDefaultStatus(@NotNull(message = "id不能为空") @RequestParam("id") Long id,
 

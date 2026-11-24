@@ -15,7 +15,7 @@
           :disable-data-page="pagination.total <= 10"
           :loading="dataLoading"
           :sort="sort"
-          showSizeChanger
+          show-size-changer
           :hide-sort-tips="true"
           :show-sort-column-bg-color="true"
           table-layout="fixed"
@@ -75,7 +75,7 @@ const props = defineProps({
 const emit = defineEmits([
   'handleClickFreeze',
   'handleSortChange',
-  'onPageChange',
+  'onPageChange'
 ])
 // 监听器赋值
 watch(props, () => {
@@ -118,7 +118,7 @@ const sortChange = (val) => {
 
 // 点击冻结
 const handleClickFreeze = (row, flag) => {
-    emit('handleClickFreeze', row, flag)
+  emit('handleClickFreeze', row, flag)
 }
 // 点击翻页
 const onPageChange = (val) => {

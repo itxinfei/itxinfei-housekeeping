@@ -7,7 +7,7 @@
     :footer="false"
     :on-close="onClickCloseBtn"
   >
-    <template #body v-if="formData">
+    <template v-if="formData" #body>
       <div class="body">
         <!-- 客户信息 -->
         <div class="card">
@@ -35,7 +35,7 @@
               </div>
               <div class="tag">
                 <span class="label">申请时间</span>
-                <span class="item">2029-10-31  23:30</span>
+                <span class="item">2029-10-31 23:30</span>
               </div>
             </div>
             <div class="right">
@@ -72,6 +72,7 @@ import { ref, watch, computed } from 'vue'
 import { ZoomInIcon } from 'tdesign-icons-vue-next'
 import { formatDateTimeToDateTimeString } from '@/utils/date'
 import { UNIT } from '@/constants'
+
 const props = defineProps({
   visible: {
     type: Boolean,
@@ -83,7 +84,7 @@ const props = defineProps({
       return {}
     }
   },
-  title:{
+  title: {
     type: String,
     default: '查看退款记录'
   }
@@ -181,7 +182,7 @@ watch(
           }
           .tag {
             margin-bottom: 30px;
-            &:nth-child(6){
+            &:nth-child(6) {
               margin-bottom: 0;
             }
             .label {

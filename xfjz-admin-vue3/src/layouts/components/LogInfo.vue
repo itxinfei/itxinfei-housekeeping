@@ -231,4 +231,3 @@ const handleLogout = () => {
   })
 }
 </script>
-

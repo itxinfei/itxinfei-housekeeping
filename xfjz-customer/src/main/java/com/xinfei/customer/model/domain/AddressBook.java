@@ -56,6 +56,11 @@ public class AddressBook implements Serializable {
     private String city;
 
     /**
+     * 城市编码（已开通服务区域校验用，CU-ADR-002）
+     */
+    private String cityCode;
+
+    /**
      * 区/县
      */
     private String county;

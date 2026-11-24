@@ -15,7 +15,12 @@ export const COLUMNS = [
     minWidth: '200px',
     colKey: 'idNumber'
   },
-  { title: '法定代表人姓名', width: 150, minWidth: '150px', colKey: 'legalPersonName' },
+  {
+    title: '法定代表人姓名',
+    width: 150,
+    minWidth: '150px',
+    colKey: 'legalPersonName'
+  },
   {
     title: '身份证号',
     width: 250,
@@ -113,7 +118,12 @@ export const COLUMNS = [
     sorter: true,
     sortType: 'all',
     cell: (h, { row }) =>
-      h('span', row.auditTime ? formatDateTimeToDateTimeString(new Date(row.auditTime)) : '-')
+      h(
+        'span',
+        row.auditTime
+          ? formatDateTimeToDateTimeString(new Date(row.auditTime))
+          : '-'
+      )
   },
   {
     align: 'left',
@@ -203,6 +213,11 @@ export const Apply_DATA = [
     colKey: 'auditTime',
     sortType: 'all',
     cell: (h, { row }) =>
-      h('span', row.auditTime ? formatDateTimeToDateTimeString(new Date(row.auditTime)) : '-')
+      h(
+        'span',
+        row.auditTime
+          ? formatDateTimeToDateTimeString(new Date(row.auditTime))
+          : '-'
+      )
   }
 ]

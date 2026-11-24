@@ -44,4 +44,13 @@ public interface OrdersApi {
      */
     @PutMapping("evaluate/{id}")
     void evaluate(@PathVariable("id") Long id);
+
+    /**
+     * 统计用户进行中订单数量（状态：0 待支付、100 派单中、200 待服务、300 服务中）
+     *
+     * @param userId 用户id
+     * @return 进行中订单数量
+     */
+    @GetMapping("/countInProgressByUserId")
+    Integer countInProgressByUserId(@RequestParam("userId") Long userId);
 }

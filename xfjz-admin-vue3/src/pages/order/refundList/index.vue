@@ -3,8 +3,8 @@
   <div class="base-up-wapper bgTable min-h">
     <!-- 搜索表单区域 -->
     <searchFormBox
-      :initSearch="initSearch"
-      :typeSelect="typeSelect"
+      :init-search="initSearch"
+      :type-select="typeSelect"
       @handleSearch="handleSearch"
       @handleReset="handleReset"
     ></searchFormBox>
@@ -43,9 +43,9 @@
 
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
-import { getOrderList } from '@/api/order'
 import { forEach } from 'lodash'
 import { useRoute } from 'vue-router'
+import { getOrderList } from '@/api/order'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import searchFormBox from './components/SearchForm.vue' // 搜索框表单
@@ -104,8 +104,8 @@ const handleSearch = (val) => {
   requestData.value.contactsName = val.contactsName
   requestData.value.ordersCode = val.ordersCode
   requestData.value.ordersStatus = val.ordersStatus
-  requestData.value.minCreateTime = val.createTime[0] + ' 00:00:00'
-  requestData.value.maxCreateTime = val.createTime[1] + ' 23:59:59'
+  requestData.value.minCreateTime = `${val.createTime[0]} 00:00:00`
+  requestData.value.maxCreateTime = `${val.createTime[1]} 23:59:59`
   if (val.createTime.length === 0) {
     requestData.value.minCreateTime = ''
     requestData.value.maxCreateTime = ''
@@ -170,12 +170,12 @@ const handleClickDetail = (row) => {
   DialogFormData.value = row
 }
 // 切换tab时请求接口
-const changeTab =(val)=>{
+const changeTab = (val) => {
   // 重置pagination
   pagination.value = {
     defaultCurrent: 1,
     defaultPageSize: 10,
-    total: 0,
+    total: 0
   }
   requestData.value = JSON.parse(JSON.stringify(resetRequestData.value))
   // requestData.value.serveStatus = val

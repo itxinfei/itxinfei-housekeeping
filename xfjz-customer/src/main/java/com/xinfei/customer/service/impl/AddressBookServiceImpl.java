@@ -8,8 +8,10 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.customer.dto.response.AddressBookResDTO;
+import com.xinfei.api.foundations.RegionApi;
 import com.xinfei.api.publics.MapApi;
 import com.xinfei.api.publics.dto.response.LocationResDTO;
+import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.BeanUtils;
@@ -23,6 +25,7 @@ import com.xinfei.customer.model.dto.request.AddressBookUpsertReqDTO;
 import com.xinfei.customer.service.IAddressBookService;
 import com.xinfei.mvc.utils.UserContext;
 import com.xinfei.mysql.utils.PageUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,11 +42,14 @@ import java.util.List;
  * @since 2023-07-06
  */
 @Service
+@Slf4j
 public class AddressBookServiceImpl extends ServiceImpl<AddressBookMapper, AddressBook> implements IAddressBookService {
     @Resource
     private AddressBookMapper addressBookMapper;
     @Resource
     private MapApi mapApi;
+    @Resource
+    private RegionApi regionApi;
 
     /**
      * 地址薄新增
@@ -54,6 +60,8 @@ public class AddressBookServiceImpl extends ServiceImpl<AddressBookMapper, Addre
     public void add(AddressBookUpsertReqDTO addressBookUpsertReqDTO) {
         //当前用户id
         Long userId = UserContext.currentUserId();
+        // 城市开通校验（CU-ADR-002）
+        checkCityOpened(addressBookUpsertReqDTO.getCityCode());
         //如果新增地址设为默认，取消其他默认地址
         if (1 == addressBookUpsertReqDTO.getIsDefault()) {
             cancelDefault(userId);
@@ -100,6 +108,8 @@ public class AddressBookServiceImpl extends ServiceImpl<AddressBookMapper, Addre
         if (ObjectUtil.isNull(exist) || !ObjectUtil.equal(exist.getUserId(), UserContext.currentUserId())) {
             throw new ForbiddenOperationException("地址不存在");
         }
+        // 城市开通校验（CU-ADR-002）
+        checkCityOpened(addressBookUpsertReqDTO.getCityCode());
         if (1 == addressBookUpsertReqDTO.getIsDefault()) {
             cancelDefault(UserContext.currentUserId());
         }
@@ -123,6 +133,28 @@ public class AddressBookServiceImpl extends ServiceImpl<AddressBookMapper, Addre
             addressBook.setLat(NumberUtils.parseDouble(locationDto.getLocation().split(",")[1]));
         }
         addressBookMapper.updateById(addressBook);
+    }
+
+    /**
+     * 城市开通校验（CU-ADR-002）：cityCode 为空时兼容旧客户端不拦截；查询失败或列表为空时降级放行
+     */
+    private void checkCityOpened(String cityCode) {
+        if (StringUtils.isEmpty(cityCode)) {
+            return;
+        }
+        List<String> openedCityCodes;
+        try {
+            openedCityCodes = regionApi.activeCityCodes();
+        } catch (Exception e) {
+            log.warn("查询已开通城市失败，跳过城市校验", e);
+            return;
+        }
+        if (CollUtils.isEmpty(openedCityCodes)) {
+            return;
+        }
+        if (!openedCityCodes.contains(cityCode)) {
+            throw new BadRequestException("当前城市暂未开通服务");
+        }
     }
 
     /**

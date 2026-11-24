@@ -3,8 +3,8 @@
   <div class="base-up-wapper bgTable min-h">
     <!-- 搜索表单区域 -->
     <searchFormBox
-      :initSearch="initSearch"
-      :typeSelect="typeSelect"
+      :init-search="initSearch"
+      :type-select="typeSelect"
       @handleSearch="handleSearch"
       @handleReset="handleReset"
     ></searchFormBox>
@@ -13,7 +13,7 @@
     <tableList
       :list-data="listData"
       :pagination="pagination"
-      :isActive="0"
+      :is-active="0"
       @handleBuild="handleBuild"
       @handleClickFreeze="handleClickFreeze"
       @fetchData="fetchData"
@@ -25,10 +25,10 @@
     <!-- end -->
     <!-- 驳回弹窗 -->
     <DialogForm
+      ref="dialogForm"
       :visible="visible"
       :title="title"
       :data="DialogFormData"
-      ref="dialogForm"
       @handleClose="handleClose"
       @fetchData="fetchData"
       @handleSubmit="handleFreeze"
@@ -57,8 +57,8 @@
 import { ref, onMounted, watchEffect, watch } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { useRoute, useRouter } from 'vue-router'
-import { servicePersonAuditList, servicePersonAudit } from '@/api/service'
 import { forEach } from 'lodash'
+import { servicePersonAuditList, servicePersonAudit } from '@/api/service'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import Delete from '@/components/Delete/index.vue' // 解冻弹层

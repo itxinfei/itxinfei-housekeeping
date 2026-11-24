@@ -15,19 +15,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref,watch } from 'vue'
+import { ref, watch } from 'vue'
 import Type from './type'
 
 // 父组件传值
 const props = defineProps({
   data: {
     type: Array as () => Type[],
-    default: () => [],
+    default: () => []
   },
   currentId: {
     type: Number,
-    default: 0,
-  },
+    default: 0
+  }
 })
 // 触发父组件事件
 const emit: Function = defineEmits(['changeId'])

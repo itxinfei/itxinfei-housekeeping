@@ -4,8 +4,8 @@
   <div v-else class="base-up-wapper bgTable min-h">
     <!-- 搜索表单区域 -->
     <searchFormBox
-      :initSearch="initSearch"
-      :typeSelect="typeSelect"
+      :init-search="initSearch"
+      :type-select="typeSelect"
       @handleSearch="handleSearch"
       @handleReset="handleReset"
     ></searchFormBox>
@@ -36,12 +36,13 @@
 <script setup lang="ts">
 import { ref, onMounted, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
+import { MessagePlugin } from 'tdesign-vue-next'
+import dayjs from 'dayjs'
 import { getHistoryOrderList } from '@/api/order'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import searchFormBox from './components/SearchForm.vue' // 搜索框表单
-import { MessagePlugin } from 'tdesign-vue-next'
-import dayjs from 'dayjs'
+
 const route = useRoute()
 const visible = ref(false) // 新增，编辑弹窗
 const listData = ref([]) // 列表数据
@@ -67,8 +68,8 @@ const requestData = ref({
   ordersStatus: null,
   id: null,
   serveProviderStaffPhone: null,
-  maxSortTime: initSearch.value[1] + ' 23:59:59',
-  minSortTime: initSearch.value[0] + ' 00:00:00',
+  maxSortTime: `${initSearch.value[1]} 23:59:59`,
+  minSortTime: `${initSearch.value[0]} 00:00:00`,
   pageNo: 1,
   pageSize: 10,
   payStatus: '',
@@ -78,8 +79,8 @@ const resetData = ref({
   ordersStatus: null,
   id: null,
   serveProviderStaffPhone: null,
-  maxSortTime: initSearch.value[1] + ' 23:59:59',
-  minSortTime: initSearch.value[0] + ' 00:00:00',
+  maxSortTime: `${initSearch.value[1]} 23:59:59`,
+  minSortTime: `${initSearch.value[0]} 00:00:00`,
   pageNo: 1,
   pageSize: 10,
   payStatus: '',
@@ -98,8 +99,8 @@ const handleSearch = (val) => {
   requestData.value.refundStatus = val.refundStatus
   pagination.value.current = 1
   pagination.value.defaultCurrent = 1
-  requestData.value.minSortTime = val.createTime[0] + ' 00:00:00'
-  requestData.value.maxSortTime = val.createTime[1] + ' 23:59:59'
+  requestData.value.minSortTime = `${val.createTime[0]} 00:00:00`
+  requestData.value.maxSortTime = `${val.createTime[1]} 23:59:59`
   requestData.value.pageNo = 1
   requestData.value.pageSize = 10
   if (val.createTime.length === 0) {

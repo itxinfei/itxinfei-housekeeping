@@ -12,7 +12,7 @@
       <regionTableList
         :list-data="listData"
         :pagination="pagination"
-        :isActive="isActive"
+        :is-active="isActive"
         @handleClickSetHot="handleClickSetHot"
         @handleBuild="handleBuild"
         @handleClickDelete="handleClickDelete"
@@ -26,9 +26,9 @@
       <addServiceDialog
         ref="addService"
         :visible="visible"
-        :listData="listData"
-        :serviceTypeData="serviceTypeData"
-        :serviceItemData="serviceItemData"
+        :list-data="listData"
+        :service-type-data="serviceTypeData"
+        :service-item-data="serviceItemData"
         @handleClose="handleClose"
         @handleSubmit="handleSubmit"
         @handleServiceTypeChange="handleServiceTypeChange"
@@ -83,7 +83,7 @@ const confirmText = ref('此操作将永久下架这条信息，是否继续？'
 const confirmTitle = ref('确认设为热门') // 确认弹窗标题
 const listData = ref([]) // 列表数据
 const hotId = ref('') // 设为热门的id
-const flag = ref(0) //是否是热门
+const flag = ref(0) // 是否是热门
 const deleteId = ref('') // 删除的id
 const addService = ref(null) // 新增服务弹窗
 const route = useRoute()
@@ -318,7 +318,7 @@ const handleEditPrice = async (val) => {
   const price = val.price < 0.01 ? 0.01 : val.price
   const data = {
     id: val.id,
-    price: price
+    price
   }
   await serviceEdit(data)
     .then((res) => {

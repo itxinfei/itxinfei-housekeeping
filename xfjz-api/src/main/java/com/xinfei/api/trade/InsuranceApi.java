@@ -33,4 +33,10 @@ public interface InsuranceApi {
      */
     @PostMapping("/cancel")
     InsuranceResDTO cancel(@RequestParam("ordersId") Long ordersId);
+
+    /**
+     * 理赔：工单结案"走保险"时调用，置为已理赔
+     */
+    @PostMapping("/claim")
+    InsuranceResDTO claim(@RequestParam("ordersId") Long ordersId);
 }

@@ -678,3 +678,18 @@ INSERT INTO `serve_type` VALUES ('1692473174681194497', '1692473174672805888', '
 INSERT INTO `serve_type` VALUES ('1825413256838414338', '1825413256880357376', '剪指甲', null, null, '4', '0', '2024-08-19 14:04:21', '2024-08-19 14:04:21', '1674350264389750786', '1674350264389750786');
 INSERT INTO `serve_type` VALUES ('1825415717993086977', '1825415718005669888', '测试服务', null, null, '6', '0', '2024-08-19 14:14:08', '2024-08-19 14:14:08', '1674350264389750786', '1674350264389750786');
 INSERT INTO `serve_type` VALUES ('1825419186837684225', '1825419186820907008', '测试项目', 'https://itxinfei-yljz.oss-cn-beijing.aliyuncs.com/b145da32-dc9f-4d8d-ae1a-fae80ba28de8.jpg', 'https://itxinfei-yljz.oss-cn-beijing.aliyuncs.com/cbfb1159-fc97-45dd-b136-ae0fa8d3033a.jpg', '11', '0', '2024-08-19 14:27:55', '2024-08-19 14:27:55', '1674350264389750786', '1674350264389750786');
+
+-- ----------------------------
+-- Table structure for common_sensitive_word
+-- ----------------------------
+DROP TABLE IF EXISTS `common_sensitive_word`;
+CREATE TABLE `common_sensitive_word` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `word` varchar(64) NOT NULL COMMENT '敏感词',
+  `remark` varchar(255) DEFAULT NULL COMMENT '备注说明',
+  `is_deleted` int NOT NULL DEFAULT '0' COMMENT '是否已删除，0：未删除，1：已删除',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_word` (`word`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='敏感词库（GAP-EVL-001）';

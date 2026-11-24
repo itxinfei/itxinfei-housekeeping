@@ -7,8 +7,8 @@
           ref="form"
           :rules="rules"
           :data="formData"
-          @submit="onSubmit"
           :label-width="96"
+          @submit="onSubmit"
         >
           <div class="box bg-wt">
             <div class="title">基本信息</div>
@@ -16,8 +16,8 @@
               <div class="left">
                 <t-form-item name="name" label="活动名称：">
                   <t-input
-                    class="form-item-content"
                     v-model="formData.name"
+                    class="form-item-content"
                     placeholder="请输入"
                     :maxlength="20"
                     show-limit-number
@@ -26,8 +26,8 @@
                 </t-form-item>
                 <t-form-item name="amountCondition" label="满额限制：">
                   <t-input
-                    class="form-item-content"
                     v-model.number="formData.amountCondition"
+                    class="form-item-content"
                     placeholder="请输入"
                     suffix="元"
                     clearable
@@ -42,26 +42,26 @@
                   </t-radio-group>
                 </t-form-item>
                 <t-form-item
+                  v-if="formData.type === 1"
                   name="discountAmount"
                   label="抵扣金额："
-                  v-if="formData.type === 1"
                 >
                   <t-input
-                    class="form-item-content"
                     v-model.number="formData.discountAmount"
+                    class="form-item-content"
                     placeholder="请输入"
                     suffix="元"
                     clearable
                   />
                 </t-form-item>
                 <t-form-item
+                  v-if="formData.type === 2"
                   name="discountRate"
                   label="抵扣比例："
-                  v-if="formData.type === 2"
                 >
                   <t-input
-                    class="form-item-content"
                     v-model.number="formData.discountRate"
+                    class="form-item-content"
                     placeholder="请输入"
                     suffix="%"
                     clearable
@@ -84,10 +84,10 @@
                 </t-form-item>
                 <t-form-item name="totalNum" label="发放数量：">
                   <t-input
+                    v-model.number="formData.totalNum"
                     class="form-item-content"
                     placeholder="请输入"
                     suffix="张"
-                    v-model.number="formData.totalNum"
                     clearable
                   />
                 </t-form-item>
@@ -95,10 +95,10 @@
               <div class="right">
                 <t-form-item name="validityDays" label="使用期限：">
                   <t-input
+                    v-model.number="formData.validityDays"
                     class="form-item-content"
                     placeholder="请输入"
                     suffix="日内有效"
-                    v-model.number="formData.validityDays"
                     clearable
                   />
                 </t-form-item>
@@ -118,14 +118,12 @@
 </template>
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
-import { MessagePlugin } from 'tdesign-vue-next'
+import { MessagePlugin, ValidateResultContext } from 'tdesign-vue-next'
 import { useRoute, useRouter } from 'vue-router'
-import {
-  validateNumber100,
-  validateNumber1440,
-} from '@/utils/validate'
-import { ValidateResultContext } from 'tdesign-vue-next'
+import { validateNumber100, validateNumber1440 } from '@/utils/validate'
+
 import { saveCoupon, getCouponDetail } from '@/api/coupon'
+
 const route = useRoute()
 const router = useRouter()
 const { id } = route.params
@@ -139,7 +137,7 @@ const formData = ref({
   distributeTime: [],
   validityDays: null,
   totalNum: null,
-  id: id ? id : null
+  id: id || null
 })
 // 更新调度配置数据
 const requestData = ref({
@@ -152,7 +150,7 @@ const requestData = ref({
   distributeStartTime: null,
   validityDays: null,
   totalNum: null,
-  id: id ? id : null
+  id: id || null
 })
 
 // 获取接口数据

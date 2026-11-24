@@ -160,6 +160,19 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     }
 
     @Override
+    public Integer countInProgressByUserId(Long userId) {
+        // 进行中状态：待支付、派单中、待服务、服务中（CU-AUTH-002 注销前置校验）
+        LambdaQueryWrapper<Orders> queryWrapper = Wrappers.<Orders>lambdaQuery()
+                .eq(Orders::getUserId, userId)
+                .in(Orders::getOrdersStatus, CollUtils.newArrayList(
+                        OrderStatusEnum.NO_PAY.getStatus(),
+                        OrderStatusEnum.DISPATCHING.getStatus(),
+                        OrderStatusEnum.NO_SERVE.getStatus(),
+                        OrderStatusEnum.SERVING.getStatus()));
+        return Math.toIntExact(baseMapper.selectCount(queryWrapper));
+    }
+
+    @Override
     public Orders queryById(Long id) {
         return baseMapper.selectById(id);
 //        List<Orders> list = lambdaQuery()

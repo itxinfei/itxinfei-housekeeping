@@ -82,7 +82,7 @@
           <div class="tag">
             <div class="label">综合评分</div>
             <div class="content">
-              {{ formData.score ? formData.score +'分' : '-' }}
+              {{ formData.score ? formData.score + '分' : '-' }}
             </div>
           </div>
         </div>
@@ -104,9 +104,11 @@
             <div class="label">认证时间</div>
             <div class="content">
               {{
-                formData.certificationTime ? formatDateTimeToDateTimeString(
-                  new Date(formData.certificationTime)
-                ) : '-'
+                formData.certificationTime
+                  ? formatDateTimeToDateTimeString(
+                      new Date(formData.certificationTime)
+                    )
+                  : '-'
               }}
             </div>
           </div>
@@ -117,11 +119,11 @@
   <div class="bodyBox bg-wt">
     <switchBar
       :data="tableBar"
-      :currentId="currentId"
+      :current-id="currentId"
       @changeId="changeId"
     ></switchBar>
     <!-- 认证信息 -->
-    <div class="authentication" v-if="isActive === 1">
+    <div v-if="isActive === 1" class="authentication">
       <div class="leftBox">
         <div class="authTag">
           <div class="authLabel">企业名称</div>
@@ -138,7 +140,10 @@
         <div class="authImgBox">
           <div class="authImgTag">
             <div class="authLabel">营业执照</div>
-            <t-image-viewer :images="[authData.businessLicense]" v-if="authData.businessLicense">
+            <t-image-viewer
+              v-if="authData.businessLicense"
+              :images="[authData.businessLicense]"
+            >
               <template #trigger="{ open }">
                 <div class="tdesign-demo-image-viewer__ui-image">
                   <img
@@ -176,7 +181,7 @@
         </div>
       </div>
     </div>
-    <div class="authentication" v-if="isActive === 2">
+    <div v-if="isActive === 2" class="authentication">
       <div class="leftBox">
         <div class="authTag">
           <div class="authLabel">户名</div>
@@ -186,7 +191,12 @@
         </div>
         <div class="authTag">
           <div class="authLabel">开户行</div>
-          <div class="authContent" v-if="accountData.district || accountData.city || accountData.province">
+          <div
+            v-if="
+              accountData.district || accountData.city || accountData.province
+            "
+            class="authContent"
+          >
             {{
               accountData.province === accountData.city
                 ? ''
@@ -194,7 +204,7 @@
             }}
             {{ accountData.city }} {{ accountData.district }}
           </div>
-          <div class="authContent" v-else>-</div>
+          <div v-else class="authContent">-</div>
         </div>
         <div class="authTag">
           <div class="authLabel">银行账号</div>
@@ -219,7 +229,10 @@
         <div class="authImgBox">
           <div class="authImgTag">
             <div class="authLabel">开户证明</div>
-            <t-image-viewer :images="[accountData.accountCertification]" v-if="accountData.accountCertification">
+            <t-image-viewer
+              v-if="accountData.accountCertification"
+              :images="[accountData.accountCertification]"
+            >
               <template #trigger="{ open }">
                 <div class="tdesign-demo-image-viewer__ui-image">
                   <img
@@ -246,7 +259,7 @@
       v-show="isActive !== 1 && isActive !== 2"
       :list-data="listData"
       :pagination="pagination"
-      :isActive="isActive"
+      :is-active="isActive"
       @handleSortChange="handleSortChange"
       @onPageChange="onPageChange"
     ></tableList>
@@ -255,6 +268,10 @@
 
 <script setup lang="ts">
 import { ref, onMounted, reactive, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { ZoomInIcon } from 'tdesign-icons-vue-next'
+import { MessagePlugin } from 'tdesign-vue-next'
+import { forEach } from 'lodash'
 import switchBar from '@/components/switchBar/switchBartop.vue'
 import { formatDateTimeToDateTimeString } from '@/utils/date'
 import {
@@ -264,13 +281,10 @@ import {
   servicePersonBankDetail,
   servicePersonData
 } from '@/api/service'
-import { useRoute } from 'vue-router'
-import { ZoomInIcon } from 'tdesign-icons-vue-next'
 import tableList from './components/TableList.vue' // 表格
 // 引用正则
-import { MessagePlugin } from 'tdesign-vue-next'
-import { forEach } from 'lodash'
 import { Score } from '@/constants'
+
 const isActive = ref() // 当前选中的tab
 const route = useRoute()
 const { id } = route.params
@@ -431,7 +445,7 @@ const handleSortChange = (val) => {
   if (isActive.value === 4) {
     forEach(val, (item) => {
       if (item.sortBy === 'createTime') {
-        requestPerson.value.isAsc1 = item.descending === true ? false : true
+        requestPerson.value.isAsc1 = item.descending !== true
       }
     })
     getPersonList()
@@ -462,7 +476,6 @@ const changeId = (val) => {
 }
 const serviceData = async () => {
   await servicePersonData(requestServiceData.value).then((res) => {
-    
     if (res.code == 200) {
       listData.value = res.data.list
       pagination.total = res.data.total

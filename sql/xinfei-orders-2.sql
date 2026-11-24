@@ -914,6 +914,7 @@ CREATE TABLE `after_sale_ticket` (
   `close_result` int DEFAULT NULL COMMENT '结案结论，1重做 2退款 3补偿 4驳回 5无责',
   `compensate_amount` decimal(10,2) DEFAULT NULL COMMENT '补偿金额，退款走 refund_record',
   `refund_no` varchar(64) DEFAULT NULL COMMENT '关联退款单号',
+  `insurance_policy_no` varchar(64) DEFAULT NULL COMMENT '走保险结案时的保单号/平台保障单号',
   `related_ticket_id` bigint DEFAULT NULL COMMENT '关联工单（重做后二次投诉）',
   `open_flag` bigint NOT NULL DEFAULT '1' COMMENT '未结案标记：未结案=1，结案后写本行id',
   `closed_at` datetime DEFAULT NULL COMMENT '结案时间',

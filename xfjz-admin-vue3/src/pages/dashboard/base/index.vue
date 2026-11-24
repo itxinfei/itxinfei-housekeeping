@@ -4,7 +4,7 @@
     <!-- 顶部 card  -->
     <top-panel :top-panel-data="topPanelData" />
     <!-- 经营分析 -->
-      <Operate
+    <Operate
       @fetchData="fetchData"
       @exportStatistics="exportStatistics"
     ></Operate>
@@ -110,13 +110,13 @@
 import { onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import dayjs from 'dayjs'
+import { MessagePlugin } from 'tdesign-vue-next'
 import { getDashBoardData, exportStatisticsData } from '@/api/detail'
 import TopPanel from './components/TopPanel.vue'
 import MiddleChart from './components/MiddleChart.vue'
 import OutputOverview from './components/OutputOverview.vue'
 import Operate from './components/operate.vue'
 
-import { MessagePlugin } from 'tdesign-vue-next'
 const route = useRoute()
 // 当月时间1号到最后一天
 const nowMonthTime = ref([
@@ -125,9 +125,9 @@ const nowMonthTime = ref([
 ])
 const data = ref() // 日期
 const dateRange = ref([
-  dayjs().subtract(1, 'month').format('YYYY-MM-DD') + ' 00:00:00',
+  `${dayjs().subtract(1, 'month').format('YYYY-MM-DD')} 00:00:00`,
 
-  dayjs().subtract(0, 'day').format('YYYY-MM-DD') + ' 23:59:59'
+  `${dayjs().subtract(0, 'day').format('YYYY-MM-DD')} 23:59:59`
 ])
 
 const topPanelData = ref({
@@ -156,8 +156,8 @@ watch(
 // 获取数据
 const fetchData = async (val) => {
   if (val[0].length <= 10) {
-    val[0] = val[0] + ' 00:00:00'
-    val[1] = val[1] + ' 23:59:59'
+    val[0] += ' 00:00:00'
+    val[1] += ' 23:59:59'
   }
   await getDashBoardData({
     maxTime: val[1],
@@ -177,14 +177,14 @@ const fetchData = async (val) => {
 // 导出统计数据
 const exportStatistics = async (val) => {
   if (val[0].length <= 10) {
-    val[0] = val[0] + ' 00:00:00'
-    val[1] = val[1] + ' 23:59:59'
+    val[0] += ' 00:00:00'
+    val[1] += ' 23:59:59'
   }
   await exportStatisticsData({
     maxTime: val[1],
     minTime: val[0]
   }).then((res) => {
-    let text = decodeURIComponent(res.headers['content-disposition'])
+    const text = decodeURIComponent(res.headers['content-disposition'])
     const parts = text.split("utf-8''")
     const blob = new Blob([res.data], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -197,7 +197,5 @@ const exportStatistics = async (val) => {
     URL.revokeObjectURL(objectUrl)
   })
 }
-
 </script>
 <style lang="less" scoped src="./index.less"></style>
-

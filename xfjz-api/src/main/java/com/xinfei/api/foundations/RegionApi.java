@@ -42,5 +42,13 @@ public interface RegionApi {
     @GetMapping("/findConfigRegionByCityCode")
     ConfigRegionInnerResDTO findConfigRegionByCityCode(@RequestParam("cityCode") String cityCode);
 
+    /**
+     * 已开通服务的城市编码列表（CU-ADR-002：地址新增/编辑时校验城市是否开通）
+     *
+     * @return 已开通城市编码集合
+     */
+    @GetMapping("/activeCityCodes")
+    List<String> activeCityCodes();
+
 
 }

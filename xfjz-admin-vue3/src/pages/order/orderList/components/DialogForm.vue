@@ -43,9 +43,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { ValidateResultContext } from 'tdesign-vue-next'
-import {
-  validateText,
-} from '@/utils/validate'
+import { validateText } from '@/utils/validate'
 
 const props = defineProps({
   visible: {
@@ -58,7 +56,7 @@ const props = defineProps({
       return {}
     }
   },
-  label:{
+  label: {
     type: String,
     default: '退款原因：'
   },
@@ -73,7 +71,7 @@ const formLabel = ref('退款原因：')
 // 表单
 const form = ref()
 // 触发父级事件
-const emit: Function = defineEmits(['handleClose','handleSubmit'])
+const emit: Function = defineEmits(['handleClose', 'handleSubmit'])
 // 弹窗
 const formVisible = ref(false)
 // 表单数据
@@ -113,7 +111,6 @@ watch(
     formData.value = JSON.parse(JSON.stringify(val))
   }
 )
-
 
 // 表单校验
 const rules = {

@@ -111,6 +111,18 @@ public class AddressBookResDTO {
 
     /**
 
+     * 城市编码（CU-ADR-002）
+
+     */
+
+    @Schema(description = "城市编码")
+
+    private String cityCode;
+
+
+
+    /**
+
      * 区/县
 
      */

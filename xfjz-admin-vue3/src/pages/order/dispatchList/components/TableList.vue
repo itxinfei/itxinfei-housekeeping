@@ -17,8 +17,8 @@
           :disable-data-page="pagination.total <= 10"
           :loading="dataLoading"
           :sort="sort"
-          :maxHeight="height"
-          showSizeChanger
+          :max-height="height"
+          show-size-changer
           :hide-sort-tips="true"
           :show-sort-column-bg-color="true"
           table-layout="fixed"
@@ -37,8 +37,7 @@
             <div class="updateTime">
               <span>{{
                 formatDateTimeToDateTimeString(new Date(row.updateTime))
-              }}</span
-              >
+              }}</span>
               <!-- <span class="linjin"></span> -->
             </div>
           </template>
@@ -215,7 +214,7 @@ const handleClickRefund = (val) => {
 
 // 查看详情
 const handleDetail = (val) => {
-  router.push('/order/orderList/orderDetail/' + val.id)
+  router.push(`/order/orderList/orderDetail/${val.id}`)
 }
 // 点击取消，暂未开发使用
 const handleClickCancel = (row: { rowIndex: any }) => {

@@ -22,8 +22,10 @@ import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
 import com.xinfei.api.foundations.ServeApi;
 import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
 import com.xinfei.api.market.CouponApi;
+import com.xinfei.api.market.PassApi;
 import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
+import com.xinfei.api.market.dto.request.PassApplyReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
@@ -154,6 +156,9 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
     private CouponApi couponApi;
 
     @Resource
+    private PassApi passApi;
+
+    @Resource
     private com.xinfei.api.foundations.SysConfigApi sysConfigApi;
 
     @Resource
@@ -274,10 +279,19 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         long sortBy = DateUtils.toEpochMilli(orders.getServeStartTime()) + orders.getId() % 100000;
         orders.setSortBy(sortBy);
 
+        // 次卡与优惠券互斥（MK-CARD-001）
+        if (ObjectUtils.isNotNull(placeOrderReqDTO.getPassId())
+                && ObjectUtils.isNotNull(placeOrderReqDTO.getCouponId())) {
+            throw new BadRequestException("次卡与优惠券不可同时使用");
+        }
+
         // 使用优惠券下单
         if (ObjectUtils.isNotNull(placeOrderReqDTO.getCouponId())) {
             // 使用优惠券，走全局事务
             owner.addWithCoupon(orders, placeOrderReqDTO.getCouponId());
+        } else if (ObjectUtils.isNotNull(placeOrderReqDTO.getPassId())) {
+            // 使用次卡，走全局事务
+            owner.addWithPass(orders, placeOrderReqDTO.getPassId());
         } else {
             // 无优惠券下单，走本地事务
             owner.add(orders);
@@ -721,6 +735,26 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
 
     @GlobalTransactional
     @Override
+    public void addWithPass(Orders orders, Long passId) {
+        PassApplyReqDTO passApplyReqDTO = new PassApplyReqDTO();
+        passApplyReqDTO.setUserId(orders.getUserId());
+        passApplyReqDTO.setPassId(passId);
+        passApplyReqDTO.setOrdersId(orders.getId());
+        passApplyReqDTO.setTotalAmount(orders.getTotalAmount());
+        // 次卡核销（失败随全局事务回滚）
+        BigDecimal discountAmount = passApi.apply(passApplyReqDTO);
+        if (discountAmount == null) {
+            throw new CommonException("次卡核销失败，请重试");
+        }
+        orders.setDiscountAmount(discountAmount);
+        // 记录次卡快照（MK-CARD-001），供结算/对账按单分摊
+        orders.setPassId(passId);
+        orders.setRealPayAmount(NumberUtils.sub(orders.getTotalAmount(), orders.getDiscountAmount()));
+        add(orders);
+    }
+
+    @GlobalTransactional
+    @Override
     public void addWithCoupon(Orders orders, Long couponId) {
         CouponUseReqDTO couponUseReqDTO = new CouponUseReqDTO();
         couponUseReqDTO.setOrdersId(orders.getId());
@@ -736,6 +770,8 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         }
         // 设置优惠金额
         orders.setDiscountAmount(couponUseResDTO.getDiscountAmount());
+        // 记录使用券快照（GAP-SET-001），供结算/对账按单分摊
+        orders.setCouponId(couponId);
         // 计算实付金额
         BigDecimal realPayAmount = orders.getTotalAmount().subtract(orders.getDiscountAmount());
         orders.setRealPayAmount(realPayAmount);

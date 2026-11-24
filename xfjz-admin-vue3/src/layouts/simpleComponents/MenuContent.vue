@@ -72,7 +72,12 @@ import isObject from 'lodash/isObject'
 import { serviceToken } from '@/api/service'
 import type { MenuRoute } from '@/types/interface'
 import { getActive } from '@/router'
-import { evaluationBaseUrl , evaluationBackUrl , evaluationUrlPrefix } from '@/config/configuration' // 评价系统的配置
+import {
+  evaluationBaseUrl,
+  evaluationBackUrl,
+  evaluationUrlPrefix
+} from '@/config/configuration'
+// 评价系统的配置
 const props = defineProps({
   navData: {
     type: Array as PropType<MenuRoute[]>,
@@ -146,7 +151,7 @@ const beRender = (item: MenuRoute) => {
 }
 
 const handleClick = (e) => {
-  if(e === '/reply') {
+  if (e === '/reply') {
     handleToReply()
   }
 }
@@ -156,7 +161,7 @@ const handleToReply = async () => {
   const backUrl = evaluationBackUrl
   const urlPrefix = evaluationUrlPrefix
   await serviceToken().then((res) => {
-    if(res.code === 200){
+    if (res.code === 200) {
       const newUrl = `${baseUrl}?token=${res.data.token}&backUrl=${backUrl}&urlPrefix=${urlPrefix}`
       window.open(newUrl)
     }

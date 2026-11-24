@@ -38,4 +38,13 @@ public interface CouponApi {
      */
     @PostMapping("/use-back/by-order")
     void useBackByOrdersId(@org.springframework.web.bind.annotation.RequestParam("ordersId") Long ordersId);
+
+    /**
+     * 统计用户未使用优惠券数量（账号注销前置校验，内部接口）
+     *
+     * @param userId 用户id
+     * @return 未使用券数量
+     */
+    @GetMapping("/count-unused")
+    Integer countUnusedByUserId(@org.springframework.web.bind.annotation.RequestParam("userId") Long userId);
 }

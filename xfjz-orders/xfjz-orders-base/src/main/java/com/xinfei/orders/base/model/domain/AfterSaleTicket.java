@@ -149,6 +149,11 @@ public class AfterSaleTicket implements Serializable {
     private String refundNo;
 
     /**
+     * 走保险结案时的保单号/平台保障单号
+     */
+    private String insurancePolicyNo;
+
+    /**
      * 关联工单（重做后二次投诉）
      */
     private Long relatedTicketId;

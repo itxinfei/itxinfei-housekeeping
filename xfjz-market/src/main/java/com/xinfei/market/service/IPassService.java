@@ -1,0 +1,71 @@
+package com.xinfei.market.service;
+
+import com.xinfei.api.market.dto.request.PassApplyReqDTO;
+import com.xinfei.api.market.dto.response.PassUserResDTO;
+import com.xinfei.market.model.domain.PassTemplate;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * <p>
+ * 次卡/权益包服务（MK-CARD-001）
+ * </p>
+ *
+ * @author itxinfei
+ * @since 2026-11-24
+ */
+public interface IPassService {
+
+    /**
+     * 查询用户可用次卡（状态可用且未过期且有剩余次数）
+     *
+     * @param userId 用户id
+     * @return 次卡列表
+     */
+    List<PassUserResDTO> listByUser(Long userId);
+
+    /**
+     * 下单核销：扣减一次并返回抵扣金额
+     *
+     * @param reqDTO 核销请求
+     * @return 抵扣金额（四舍五入到分）
+     */
+    BigDecimal apply(PassApplyReqDTO reqDTO);
+
+    /**
+     * 按订单回退核销（取消订单时调用）
+     *
+     * @param ordersId 订单id
+     */
+    void backByOrdersId(Long ordersId);
+
+    /**
+     * 运营发放次卡给用户
+     *
+     * @param userId     用户id
+     * @param templateId 模板id
+     */
+    void grant(Long userId, Long templateId);
+
+    /**
+     * 全部启用中的模板列表
+     *
+     * @return 模板列表
+     */
+    List<PassTemplate> listTemplates();
+
+    /**
+     * 新增模板
+     *
+     * @param template 模板
+     */
+    void addTemplate(PassTemplate template);
+
+    /**
+     * 删除模板（逻辑删除）
+     *
+     * @param id 模板id
+     */
+    void removeTemplate(Long id);
+}

@@ -3,6 +3,7 @@ package com.xinfei.trade.service.impl;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.foundations.SysConfigApi;
 import com.xinfei.api.trade.dto.response.InsuranceResDTO;
+import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.utils.IdUtils;
 import com.xinfei.common.utils.JsonUtils;
 import com.xinfei.trade.enums.InsuranceStatusEnum;
@@ -131,6 +132,24 @@ public class OrderInsuranceServiceImpl extends ServiceImpl<OrderInsuranceMapper,
             return insurance;
         }
         insurance.setStatus(InsuranceStatusEnum.CANCELED.getStatus())
+                .setUpdateTime(LocalDateTime.now());
+        updateById(insurance);
+        return insurance;
+    }
+
+    @Override
+    public OrderInsurance claim(Long ordersId) {
+        OrderInsurance insurance = get(ordersId);
+        if (insurance == null) {
+            throw new BadRequestException("该订单没有保障记录，不能走保险");
+        }
+        if (InsuranceStatusEnum.CLAIMED.getStatus().equals(insurance.getStatus())) {
+            return insurance;
+        }
+        if (!InsuranceStatusEnum.EFFECTIVE.getStatus().equals(insurance.getStatus())) {
+            throw new BadRequestException("保障未生效或已退保，不能走保险");
+        }
+        insurance.setStatus(InsuranceStatusEnum.CLAIMED.getStatus())
                 .setUpdateTime(LocalDateTime.now());
         updateById(insurance);
         return insurance;
