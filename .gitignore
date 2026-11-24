@@ -99,3 +99,5 @@ unpackage/
 *.keystore
 *.p12
 *.key
+bak.sql
+*-backup.sql
