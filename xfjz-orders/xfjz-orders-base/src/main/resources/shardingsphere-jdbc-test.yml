@@ -106,7 +106,8 @@ rules:
   - !BROADCAST
     tables:
       - after_sale_ticket
-    - breach_record
+      - promise_record
+      - breach_record
       - orders_canceled
       - orders_refund
       - orders_dispatch

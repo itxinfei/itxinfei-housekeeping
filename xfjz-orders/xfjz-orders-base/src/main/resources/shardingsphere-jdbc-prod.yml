@@ -21,6 +21,7 @@ rules:
       - orders_serve
       - biz_snapshot
       - after_sale_ticket
+      - promise_record
     - breach_record
       - orders_canceled
       - orders_refund

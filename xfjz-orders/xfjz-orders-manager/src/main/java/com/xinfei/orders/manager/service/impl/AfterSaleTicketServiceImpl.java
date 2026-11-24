@@ -167,6 +167,23 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
     }
 
     @Override
+    public AfterSaleTicket createFromSystem(AfterSaleTicket ticket) {
+        if (ticket.getOpenFlag() == null) {
+            ticket.setOpenFlag(OPEN_FLAG);
+        }
+        try {
+            save(ticket);
+            return ticket;
+        } catch (DuplicateKeyException e) {
+            AfterSaleTicket exist = findOpenTicket(ticket.getOrdersId(), ticket.getType());
+            if (exist == null) {
+                throw e;
+            }
+            return exist;
+        }
+    }
+
+    @Override
     public AfterSaleTicketResDTO detailForOperation(Long id) {
         AfterSaleTicket ticket = getById(id);
         if (ticket == null) {

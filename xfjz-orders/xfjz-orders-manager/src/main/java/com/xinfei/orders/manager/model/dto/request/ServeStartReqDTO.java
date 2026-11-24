@@ -41,5 +41,11 @@ public class ServeStartReqDTO {
 
     private String serveBeforeIllustrate;
 
+    @Schema(description = "迟到原因，1客户改约 2地址错误找不到 3不可抗力；不填按迟到计（需求文档 26 §4.3）")
+    private Integer lateReason;
+
+    @Schema(description = "迟到举证图，选择免责原因时必填，1-3张")
+    private List<String> lateProofImgs;
+
 }
 

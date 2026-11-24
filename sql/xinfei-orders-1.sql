@@ -999,3 +999,30 @@ CREATE TABLE `after_sale_ticket` (
   KEY `idx_handler_status` (`handler_id`,`status`) USING BTREE,
   KEY `idx_city_status` (`city_code`,`status`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='售后工单';
+
+
+-- ----------------------------
+-- 服务承诺命中记录 promise_record（需求文档 26 §4，orders 广播表）
+-- 唯一键 (orders_id, promise_code)：同一订单同一承诺只兑现一次
+-- ----------------------------
+DROP TABLE IF EXISTS `promise_record`;
+CREATE TABLE `promise_record` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `orders_id` bigint NOT NULL COMMENT '订单id',
+  `orders_serve_id` bigint DEFAULT NULL COMMENT '服务单id',
+  `promise_code` varchar(16) NOT NULL COMMENT '承诺编码 LATE超时必赔 REDO不满意重做',
+  `hit_reason` varchar(500) DEFAULT NULL COMMENT '命中依据，如"预约10:00实到10:22，迟到22分钟"',
+  `hit_at` datetime DEFAULT NULL COMMENT '命中时间',
+  `appoint_time` datetime DEFAULT NULL COMMENT '预约开始时间',
+  `actual_time` datetime DEFAULT NULL COMMENT '实际打卡时间',
+  `late_minutes` int DEFAULT NULL COMMENT '迟到分钟',
+  `compensate_type` int DEFAULT NULL COMMENT '补偿方式，1券 2退款 3免单 4重做',
+  `compensate_value` decimal(10,2) DEFAULT NULL COMMENT '券面额或退款金额',
+  `ticket_id` bigint DEFAULT NULL COMMENT '关联工单id',
+  `state` int NOT NULL DEFAULT '0' COMMENT '状态，0已判定待发放 1已发放 2发放失败 3客户放弃',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_orders_code` (`orders_id`,`promise_code`) USING BTREE,
+  KEY `idx_state_hit` (`state`,`hit_at`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='服务承诺命中记录';

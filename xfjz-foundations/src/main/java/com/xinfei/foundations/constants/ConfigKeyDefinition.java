@@ -102,6 +102,8 @@ public enum ConfigKeyDefinition {
             "评价图片是否机审", "开启后图片审核通过才展示"),
     EVALUATION_REPORT_AUTO_HIDE_COUNT("evaluation.reportAutoHideCount", "INT", "3", "1", "10", "次",
             "被举报自动隐藏阈值", "被举报达次数自动隐藏"),
+    EVALUATION_SENSITIVE_WORD_ENABLED("evaluation.sensitiveWordEnabled", "BOOL", "true", null, null, null,
+            "评价敏感词校验开关", "开启后评价内容命中 common_sensitive_word 将拒绝提交"),
 
     // ==================== 账号与安全 3.5 ====================
     AUTH_SMS_INTERVAL_SECONDS("auth.sms.intervalSeconds", "INT", "60", "30", "300", "秒",
@@ -308,7 +310,23 @@ ACCOUNT_CANCEL_GRACE_DAYS("account.cancel.graceDays", "INT", "30", "1", "90", "�
     AFTER_SALE_AUTO_LATE_ENABLED("afterSale.autoLateEnabled", "BOOL", "true", null, null, null,
             "超时自动建单开关", "依赖承诺判定 OD-PRM-001，未上线时实际不触发"),
     AFTER_SALE_WORKER_REPORT_LIMIT("afterSale.workerReportLimitPerMonth", "INT", "5", "0", "30", "次",
-            "服务者月上报上限", "超限转运营电话受理，防恶意上报");
+            "服务者月上报上限", "超限转运营电话受理，防恶意上报"),
+
+    // ==================== 服务承诺 26 ====================
+    PROMISE_ENABLED("promise.enabled", "BOOL", "true", null, null, null,
+            "服务承诺总开关", "关闭后不判定超时、不开放重做申请"),
+    PROMISE_LATE_GRACE_MINUTES("promise.lateGraceMinutes", "INT", "15", "0", "120", "分钟",
+            "迟到宽限", "预约时间 + 宽限仍未打卡才算迟到"),
+    PROMISE_LATE_COMPENSATE_TYPE("promise.lateCompensateType", "ENUM", "1", null, null, null,
+            "超时补偿方式", "1券 2退款 3免单"),
+    PROMISE_LATE_COMPENSATE_VALUE("promise.lateCompensateValue", "DECIMAL", "20", "0", "200", "元",
+            "超时补偿额度", "券面额或退款金额，按城市成本调整"),
+    PROMISE_REDO_WINDOW_DAYS("promise.redoWindowDays", "INT", "2", "0", "7", "日",
+            "不满意重做窗口", "完工后该天数内可申请重做"),
+    PROMISE_REDO_LIMIT_PER_ORDER("promise.redoLimitPerOrder", "INT", "1", "1", "3", "次",
+            "单订单重做次数上限", "防无限重做拖垮履约成本"),
+    PROMISE_AUTO_TICKET("promise.autoTicket", "BOOL", "true", null, null, null,
+            "承诺命中自动建单", "超时命中后自动建告知工单，便于申诉留痕");
 
     /** 配置键 */
     private final String key;
@@ -338,6 +356,7 @@ ACCOUNT_CANCEL_GRACE_DAYS("account.cancel.graceDays", "INT", "30", "1", "90", "�
     public static final java.util.Map<String, java.util.List<String>> ENUM_OPTIONS = java.util.Map.of(
             "dispatch.strategy.mode", java.util.List.of("1", "2", "3"),
             "settle.cycle", java.util.List.of("WEEK", "HALF_MONTH", "MONTH"),
-            "order.pricing.roundMode", java.util.List.of("HALF_UP", "HALF_DOWN")
+            "order.pricing.roundMode", java.util.List.of("HALF_UP", "HALF_DOWN"),
+            "promise.lateCompensateType", java.util.List.of("1", "2", "3")
     );
 }
