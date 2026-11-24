@@ -1,4 +1,4 @@
-FROM nginx
+FROM nginx:1.30.7-alpine
 LABEL maintainer="信息中心研发组 <user@itcast.cn>"
  
 COPY ./dist/  /usr/share/nginx/html/
