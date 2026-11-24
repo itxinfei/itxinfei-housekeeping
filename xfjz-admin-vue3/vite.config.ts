@@ -5,7 +5,6 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 import svgLoader from 'vite-svg-loader'
 
 import path from 'path'
-import { withScopeId } from 'vue'
 
 const CWD = process.cwd()
 
@@ -40,7 +39,7 @@ export default ({ mode }: ConfigEnv): UserConfig => {
       vueJsx(),
       viteMockServe({
         mockPath: 'mock',
-        localEnabled: true,
+        localEnabled: false,
         prodEnabled: true,
         supportTs: true,
         logger: true,
@@ -61,7 +60,7 @@ export default ({ mode }: ConfigEnv): UserConfig => {
         '/api': {
           target: 'http://localhost:11500',
           changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api/, ''),
+          rewrite: (path) => path.replace(/^\/api/, '')
           // bypass(req,res,options){
           //   const proxyUrl = new URL (req.url , (options.target)as string)?.href
           //   req.headers['refererss'] = proxyUrl
