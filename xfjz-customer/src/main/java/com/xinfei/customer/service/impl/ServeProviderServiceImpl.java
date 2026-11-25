@@ -11,17 +11,21 @@ import com.xinfei.api.customer.dto.request.ServerProviderUpdateStatusReqDTO;
 import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
 import com.xinfei.api.customer.dto.response.ServeProviderSimpleResDTO;
 import com.xinfei.api.publics.SmsCodeApi;
+import com.xinfei.api.publics.NotifySmsApi;
+import com.xinfei.api.publics.dto.request.NotifySmsSendReqDTO;
 import com.xinfei.common.constants.CommonStatusConstants;
 import com.xinfei.common.constants.UserType;
 import com.xinfei.common.enums.EnableStatusEnum;
+import com.xinfei.common.enums.NotifySmsTypeEnum;
 import com.xinfei.common.enums.SmsBussinessTypeEnum;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.BeanUtils;
 import com.xinfei.common.utils.CollUtils;
 import com.xinfei.common.utils.IdUtils;
+import com.xinfei.common.utils.NumberUtils;
 import com.xinfei.common.utils.ObjectUtils;
-import com.xinfei.common.utils.*;
+import com.xinfei.common.utils.StringUtils;
 import com.xinfei.customer.mapper.ServeProviderMapper;
 import com.xinfei.customer.model.domain.*;
 import com.xinfei.customer.model.dto.ServeSkillSimpleDTO;
@@ -41,6 +45,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +60,7 @@ import java.util.stream.Collectors;
  * @author itxinfei
  * @since 2023-07-17
  */
+@Slf4j
 @Service
 public class ServeProviderServiceImpl extends ServiceImpl<ServeProviderMapper, ServeProvider> implements IServeProviderService {
 
@@ -77,6 +83,8 @@ public class ServeProviderServiceImpl extends ServiceImpl<ServeProviderMapper, S
     private IServeProviderService owner;
     @Resource
     private SmsCodeApi smsCodeApi;
+    @Resource
+    private NotifySmsApi notifySmsApi;
 
     @Override
     public PageResult<ServeProviderListResDTO> pageQueryWorker(ServeProviderPageQueryReqDTO serveProviderPageQueryReqDTO) {
@@ -109,11 +117,35 @@ public class ServeProviderServiceImpl extends ServiceImpl<ServeProviderMapper, S
                 .build();
         serveProviderSyncService.updateById(serveProviderSync);
 
-        //如果更新为冻结状态，且服务人员/机构为开启接单状态，则需要设置为休息状态
+        //如果更新为冻结状态，且服务人员/机构为开启接单状态，则需要设置为休息状态（设置记录可能不存在，需判空）
         ServeProviderSettings serveProviderSettings = serveProviderSettingsService.getById(serverProviderUpdateStatusReqDTO.getId());
-        Integer canPickUp = serveProviderSettings.getCanPickUp();
-        if (ObjectUtils.equal(canPickUp, 1) && ObjectUtils.equal(serverProviderUpdateStatusReqDTO.getStatus(), 1)) {
+        if (serveProviderSettings != null && ObjectUtils.equal(serveProviderSettings.getCanPickUp(), 1)
+                && ObjectUtils.equal(serverProviderUpdateStatusReqDTO.getStatus(), CommonStatusConstants.USER_STATUS_FREEZE)) {
             serveProviderSettingsService.setPickUp(serverProviderUpdateStatusReqDTO.getId(), 0);
+        }
+
+        // 冻结动作触发账号冻结通知（假通道短信）；通知失败不阻断状态变更
+        notifyFrozenIfNeeded(serverProviderUpdateStatusReqDTO.getId(), serverProviderUpdateStatusReqDTO.getStatus());
+    }
+
+    /**
+     * 账号冻结通知（假通道短信）：仅冻结动作发送，解冻不发；通知失败不阻断主流程。
+     */
+    private void notifyFrozenIfNeeded(Long providerId, Integer status) {
+        if (!ObjectUtils.equal(status, CommonStatusConstants.USER_STATUS_FREEZE)) {
+            return;
+        }
+        try {
+            ServeProvider provider = this.getById(providerId);
+            if (provider == null || StringUtils.isEmpty(provider.getPhone())) {
+                return;
+            }
+            NotifySmsSendReqDTO req = new NotifySmsSendReqDTO();
+            req.setPhone(provider.getPhone());
+            req.setType(NotifySmsTypeEnum.ACCOUNT_FROZEN.getCode());
+            notifySmsApi.send(req);
+        } catch (Exception e) {
+            log.warn("账号冻结通知短信发送失败，不阻断状态变更：providerId={}", providerId, e);
         }
     }
 
