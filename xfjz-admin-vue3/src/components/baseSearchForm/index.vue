@@ -84,13 +84,18 @@ interface Props {
   labelWidth?: number
   // 父级带入的初值（如路由跳转携带的条件）
   inject?: Record<string, any>
+  // 重置后是否立即触发搜索（少数页面只清空）
+  searchOnReset?: boolean
+  // 变化即重置（用于跟随父级切换 tab 等场景）
+  resetToken?: any
 }
 
 const props = withDefaults(defineProps<Props>(), {
   fields: () => [],
   initial: () => ({}),
   labelWidth: 70,
-  inject: () => ({})
+  inject: () => ({}),
+  searchOnReset: true
 })
 
 const emit = defineEmits(['search', 'reset'])
@@ -106,12 +111,15 @@ const resetData = () => {
 
 resetData()
 watch(() => props.inject, resetData, { deep: true })
+watch(() => props.resetToken, resetData)
 
 const handleReset = () => {
   formRef.value?.reset()
   resetData()
   emit('reset', formData.value)
-  emit('search', formData.value)
+  if (props.searchOnReset) {
+    emit('search', formData.value)
+  }
 }
 
 const handleSearch = () => {
