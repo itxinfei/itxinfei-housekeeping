@@ -4,9 +4,11 @@ import cn.hutool.db.DbRuntimeException;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.xinfei.api.market.dto.request.CompensationCouponReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
+import com.xinfei.api.market.dto.response.CompensationCouponResDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
 import com.xinfei.api.customer.CommonUserApi;
 import com.xinfei.api.customer.dto.response.CommonUserResDTO;
@@ -18,6 +20,7 @@ import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.*;
 import com.xinfei.market.enums.ActivityStatusEnum;
+import com.xinfei.market.enums.ActivityTypeEnum;
 import com.xinfei.market.enums.CouponStatusEnum;
 import com.xinfei.market.mapper.ActivityMapper;
 import com.xinfei.market.mapper.CouponMapper;
@@ -488,5 +491,105 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         coupon.setCreateTime(now);
         coupon.setUpdateTime(now);
         save(coupon);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public CompensationCouponResDTO grantCompensationCoupon(CompensationCouponReqDTO reqDTO) {
+        if (reqDTO == null || reqDTO.getUserId() == null) {
+            throw new BadRequestException("受赠用户缺失");
+        }
+        BigDecimal discountAmount = reqDTO.getDiscountAmount();
+        if (discountAmount == null || discountAmount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new BadRequestException("补偿券面额必须大于 0");
+        }
+        if (reqDTO.getActivityId() == null) {
+            throw new BadRequestException("补偿活动id缺失");
+        }
+        Long userId = reqDTO.getUserId();
+        Long ordersId = reqDTO.getOrdersId();
+
+        // 幂等：同一用户同一来源订单已有未使用补偿券，直接返回，避免重复发放
+        if (ordersId != null) {
+            Coupon existed = lambdaQuery()
+                    .eq(Coupon::getUserId, userId)
+                    .eq(Coupon::getOrdersId, String.valueOf(ordersId))
+                    .eq(Coupon::getStatus, CouponStatusEnum.NO_USE.getStatus())
+                    .last("limit 1")
+                    .one();
+            if (existed != null) {
+                return toCompensationRes(existed);
+            }
+        }
+
+        Activity activity = activityMapper.selectById(reqDTO.getActivityId());
+        if (activity == null) {
+            throw new BadRequestException("补偿活动不存在：" + reqDTO.getActivityId());
+        }
+
+        // 用户昵称/手机号：Feign 失败不阻断落库，仅留空
+        String nickname = null;
+        String phone = null;
+        try {
+            CommonUserResDTO userResDTO = commonUserApi.findById(userId);
+            if (ObjectUtils.isNotNull(userResDTO)) {
+                nickname = userResDTO.getNickname();
+                phone = userResDTO.getPhone();
+            }
+        } catch (Exception e) {
+            log.warn("[补偿赠券] 查询用户信息失败，使用空昵称/手机号 userId={}, err={}", userId, e.getMessage());
+        }
+
+        LocalDateTime now = DateUtils.now();
+        int validityDays = resolveValidityDays(reqDTO.getValidityDays(), activity.getValidityDays());
+        LocalDateTime validityTime = now.plusDays(validityDays);
+
+        String name = reqDTO.getName();
+        if (name == null || name.trim().isEmpty()) {
+            name = activity.getName() == null ? "平台补偿券" : activity.getName();
+        }
+
+        Coupon coupon = new Coupon();
+        coupon.setId(IdUtils.getSnowflakeNextId());
+        coupon.setName(name);
+        coupon.setUserId(userId);
+        coupon.setUserName(nickname);
+        coupon.setUserPhone(phone);
+        coupon.setActivityId(activity.getId());
+        coupon.setType(ActivityTypeEnum.AMOUNT_DISCOUNT.getType());
+        coupon.setDiscountRate(0);
+        coupon.setDiscountAmount(discountAmount);
+        coupon.setAmountCondition(BigDecimal.ZERO);
+        coupon.setValidityTime(validityTime);
+        coupon.setStatus(CouponStatusEnum.NO_USE.getStatus());
+        coupon.setOrdersId(ordersId == null ? null : String.valueOf(ordersId));
+        coupon.setCreateTime(now);
+        coupon.setUpdateTime(now);
+        save(coupon);
+
+        log.info("[补偿赠券] 发放成功 userId={} ordersId={} amount={} couponId={}",
+                userId, ordersId, discountAmount, coupon.getId());
+        return toCompensationRes(coupon);
+    }
+
+    /**
+     * 有效期天数：请求传入优先；否则取活动模板；再兜底 30 天。
+     */
+    private int resolveValidityDays(Integer reqValidityDays, Integer activityValidityDays) {
+        if (reqValidityDays != null && reqValidityDays > 0) {
+            return reqValidityDays;
+        }
+        if (activityValidityDays != null && activityValidityDays > 0) {
+            return activityValidityDays;
+        }
+        return 30;
+    }
+
+    private CompensationCouponResDTO toCompensationRes(Coupon coupon) {
+        CompensationCouponResDTO resDTO = new CompensationCouponResDTO();
+        resDTO.setCouponId(coupon.getId());
+        resDTO.setDiscountAmount(coupon.getDiscountAmount());
+        resDTO.setValidityTime(coupon.getValidityTime());
+        return resDTO;
     }
 }
