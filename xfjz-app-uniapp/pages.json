@@ -99,6 +99,13 @@
 			}
 		},
 		{
+			"path": "pages/afterSaleReport/index",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "现场上报"
+			}
+		},
+		{
 			"path": "pages/delivery/index",
 			"style": {
 				"navigationStyle": "custom",
