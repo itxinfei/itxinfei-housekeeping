@@ -30,6 +30,9 @@ public class AfterSaleTicketSimpleResDTO {
     @Schema(description = "订单id")
     private Long ordersId;
 
+    @Schema(description = "订单业务编码")
+    private String ordersCode;
+
     @Schema(description = "类型")
     private Integer type;
 

@@ -53,20 +53,26 @@ public class OperationAfterSaleController {
     @Operation(summary = "受理工单（写受理人并启动首响 SLA）")
     public void accept(@PathVariable("id") Long id) {
         CurrentUserInfo currentUser = UserContext.currentUser();
-        afterSaleTicketService.accept(id, currentUser.getId(), currentUser.getName());
+        afterSaleTicketService.accept(id,
+                currentUser == null ? null : currentUser.getId(),
+                currentUser == null ? null : currentUser.getName());
     }
 
     @PostMapping("/{id}/reply")
     @Operation(summary = "回复或索要材料")
     public void reply(@PathVariable("id") Long id, @RequestBody @Valid AfterSaleReplyReqDTO reqDTO) {
         CurrentUserInfo currentUser = UserContext.currentUser();
-        afterSaleTicketService.reply(id, reqDTO, currentUser.getId(), currentUser.getName());
+        afterSaleTicketService.reply(id, reqDTO,
+                currentUser == null ? null : currentUser.getId(),
+                currentUser == null ? null : currentUser.getName());
     }
 
     @PostMapping("/{id}/resolve")
     @Operation(summary = "结案（重做/退款/补偿/驳回/无责）")
     public void resolve(@PathVariable("id") Long id, @RequestBody @Valid AfterSaleResolveReqDTO reqDTO) {
         CurrentUserInfo currentUser = UserContext.currentUser();
-        afterSaleTicketService.resolve(id, reqDTO, currentUser.getId(), currentUser.getName());
+        afterSaleTicketService.resolve(id, reqDTO,
+                currentUser == null ? null : currentUser.getId(),
+                currentUser == null ? null : currentUser.getName());
     }
 }
