@@ -209,7 +209,9 @@ public class SysConfigServiceImpl implements ISysConfigService {
         } else {
             wrapper.and(w -> w.isNull(SysConfig::getScopeValue).or().eq(SysConfig::getScopeValue, ""));
         }
-        SysConfig config = sysConfigMapper.selectOne(wrapper.last("limit 1"));
+        // 不加 last("limit 1")：全局 PaginationInnerInterceptor 会再追加一个 LIMIT，
+        // 与手写 limit 叠加成 "limit 1 LIMIT 2" 触发 MySQL 语法错误
+        SysConfig config = sysConfigMapper.selectOne(wrapper);
         return config == null ? null : config.getValue();
     }
 
@@ -325,7 +327,7 @@ public class SysConfigServiceImpl implements ISysConfigService {
         } else {
             wrapper.eq(SysConfig::getScopeValue, scopeValue);
         }
-        return sysConfigMapper.selectOne(wrapper.last("limit 1"));
+        return sysConfigMapper.selectOne(wrapper);
     }
 
     private void validateValue(ConfigKeyDefinition def, String newValue) {
