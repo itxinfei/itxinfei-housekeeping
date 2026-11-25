@@ -8,7 +8,10 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.xinfei.api.publics.NotifySmsApi;
+import com.xinfei.api.publics.dto.request.NotifySmsSendReqDTO;
 import com.xinfei.common.enums.EnableStatusEnum;
+import com.xinfei.common.enums.NotifySmsTypeEnum;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.common.model.PageResult;
@@ -17,6 +20,7 @@ import com.xinfei.customer.enums.CertificationStatusEnum;
 import com.xinfei.customer.mapper.AgencyCertificationAuditMapper;
 import com.xinfei.customer.model.domain.AgencyCertification;
 import com.xinfei.customer.model.domain.AgencyCertificationAudit;
+import com.xinfei.customer.model.domain.ServeProvider;
 import com.xinfei.customer.model.domain.WorkerCertification;
 import com.xinfei.customer.model.dto.AgencyCertificationUpdateDTO;
 import com.xinfei.customer.model.dto.request.AgencyCertificationAuditAddReqDTO;
@@ -29,11 +33,14 @@ import com.xinfei.customer.service.IAgencyCertificationService;
 import com.xinfei.customer.service.IServeProviderService;
 import com.xinfei.mvc.utils.UserContext;
 import com.xinfei.mysql.utils.PageUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * <p>
@@ -43,12 +50,15 @@ import java.time.LocalDateTime;
  * @author itxinfei
  * @since 2023-09-06
  */
+@Slf4j
 @Service
 public class AgencyCertificationAuditServiceImpl extends ServiceImpl<AgencyCertificationAuditMapper, AgencyCertificationAudit> implements IAgencyCertificationAuditService {
     @Resource
     private IAgencyCertificationService agencyCertificationService;
     @Resource
     private IServeProviderService serveProviderService;
+    @Resource
+    private NotifySmsApi notifySmsApi;
 
     /**
      * 机构申请资质认证
@@ -146,6 +156,38 @@ public class AgencyCertificationAuditServiceImpl extends ServiceImpl<AgencyCerti
             agencyCertificationUpdateDTO.setCertificationTime(agencyCertificationAudit.getAuditTime());
         }
         agencyCertificationService.updateByServeProviderId(agencyCertificationUpdateDTO);
+
+        // 认证结果通知（假通道短信）；发送失败不阻断审核主流程
+        notifyCertificationResult(agencyCertificationAudit,
+                certificationAuditReqDTO.getCertificationStatus(),
+                certificationAuditReqDTO.getRejectReason());
+    }
+
+    /**
+     * 认证结果通知（假通道短信）。通知发送失败不阻断审核主流程。
+     */
+    private void notifyCertificationResult(AgencyCertificationAudit audit, Integer certificationStatus, String rejectReason) {
+        if (audit == null || audit.getServeProviderId() == null) {
+            return;
+        }
+        try {
+            ServeProvider provider = serveProviderService.findById(audit.getServeProviderId());
+            if (provider == null || StringUtils.isEmpty(provider.getPhone())) {
+                return;
+            }
+            boolean success = CertificationStatusEnum.SUCCESS.getStatus() == certificationStatus;
+            Map<String, Object> params = new HashMap<>();
+            params.put("result", success ? "审核通过" : "审核未通过");
+            params.put("reason", success ? "欢迎加入心飞家政"
+                    : (StringUtils.isEmpty(rejectReason) ? "请补充材料后重新提交" : rejectReason));
+            NotifySmsSendReqDTO req = new NotifySmsSendReqDTO();
+            req.setPhone(provider.getPhone());
+            req.setType(NotifySmsTypeEnum.CERT_RESULT.getCode());
+            req.setParams(params);
+            notifySmsApi.send(req);
+        } catch (Exception e) {
+            log.warn("认证结果通知短信发送失败，不阻断审核：serveProviderId={}", audit.getServeProviderId(), e);
+        }
     }
 
     /**
