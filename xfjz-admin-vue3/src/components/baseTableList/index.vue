@@ -154,8 +154,11 @@ const sortChange = (val: any) => {
 
 const onPageChange = (val: any) => {
   if (props.pagination) {
+    // 同时同步受控（current/pageSize）与默认（defaultCurrent/defaultPageSize）两种写法
     props.pagination.defaultCurrent = val.current
     props.pagination.defaultPageSize = val.pageSize
+    props.pagination.current = val.current
+    props.pagination.pageSize = val.pageSize
   }
   emit('onPageChange', {
     defaultCurrent: val.current,
