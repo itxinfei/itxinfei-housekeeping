@@ -19,6 +19,7 @@ import com.xinfei.foundations.model.dto.request.ServeUpsertReqDTO;
 import com.xinfei.foundations.model.dto.response.ServeAggregationSimpleResDTO;
 import com.xinfei.foundations.model.dto.response.ServeAggregationTypeSimpleResDTO;
 import com.xinfei.foundations.model.dto.response.ServeResDTO;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.xinfei.foundations.service.HomeService;
 import com.xinfei.foundations.service.IServeService;
 import com.xinfei.mysql.utils.PageHelperUtils;
@@ -181,7 +182,9 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
      */
     @Override
     public PageResult<ServeResDTO> page(ServePageQueryReqDTO servePageQueryReqDTO) {
-        return PageHelperUtils.selectPage(servePageQueryReqDTO, () -> baseMapper.queryServeListByRegionId(servePageQueryReqDTO.getRegionId()));
+        IPage<ServeResDTO> page = baseMapper.queryServeListByRegionId(PageHelperUtils.mpPage(servePageQueryReqDTO),
+                servePageQueryReqDTO.getRegionId());
+        return PageHelperUtils.mpResult(page);
     }
 
     /**
