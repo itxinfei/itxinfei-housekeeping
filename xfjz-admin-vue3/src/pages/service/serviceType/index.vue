@@ -52,7 +52,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watchEffect, watch } from 'vue'
+import { ref, watchEffect, watch } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { useRoute } from 'vue-router'
 import { forEach } from 'lodash'
@@ -114,9 +114,6 @@ const formData = ref({
   serveTypeIcon: ''
 }) // 表单内容
 // 生命周期
-onMounted(() => {
-  fetchData(requestData.value)
-})
 watch(
   () => route.query,
   (val) => {

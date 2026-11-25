@@ -1,4 +1,5 @@
 // axios配置  可自行根据项目进行更改，只需更改该文件即可，其他文件可以不动
+import axios from 'axios'
 import isString from 'lodash/isString'
 import merge from 'lodash/merge'
 import type { AxiosTransform, CreateAxiosOptions } from './AxiosTransform'
@@ -153,6 +154,10 @@ const transform: AxiosTransform = {
 
   // 响应错误处理
   responseInterceptorsCatch: (error: any) => {
+    // 主动取消的请求不参与重试，也不作为网络错误放大噪音
+    if (axios.isCancel(error)) {
+      return Promise.reject(error)
+    }
     const { config } = error
     if (!config || !config.requestOptions.retry) return Promise.reject(error)
 

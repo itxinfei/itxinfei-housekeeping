@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watchEffect } from 'vue'
+import { ref, watchEffect } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { useRoute, useRouter } from 'vue-router'
 import { servicePersonList, servicePersonStatus } from '@/api/service'
@@ -90,10 +90,6 @@ const resetData = ref({
   status: null,
   canPickUp: null
 }) // 默认请求参数
-// 生命周期
-onMounted(() => {
-  fetchData(requestData.value)
-})
 // 搜索功能
 const handleSearch = (val) => {
   requestData.value.name = val.name

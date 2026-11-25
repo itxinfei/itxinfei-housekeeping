@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watchEffect, watch } from 'vue'
+import { ref, watchEffect, watch } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { useRoute, useRouter } from 'vue-router'
 import { serviceInstitutionList, servicePersonStatus } from '@/api/service'
@@ -92,9 +92,6 @@ const resetData = ref({
   status: ''
 })
 // 生命周期
-onMounted(() => {
-  fetchData(requestData.value)
-})
 watch(
   () => route.query,
   () => {
