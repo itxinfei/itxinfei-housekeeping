@@ -1,22 +1,22 @@
 <!-- 敏感词库（GAP-EVL-001） -->
 <template>
   <div class="base-up-wapper bgTable">
-    <!-- 工具栏 -->
-    <div class="word-toolbar">
-      <span class="text-muted">
-        评价内容提交前命中词库的文本将被拦截；删除为逻辑删除，同名可再次新增自动复活
-      </span>
-      <t-button theme="primary" @click="openAdd">新增敏感词</t-button>
-    </div>
-    <!-- end -->
-    <!-- 表格 -->
-    <t-table
-      :data="listData"
+    <base-table-list
       :columns="columns"
-      row-key="id"
+      :list-data="listData"
       :loading="loading"
-      hover
+      :with-sort="false"
+      row-key="id"
     >
+      <!-- 工具栏 -->
+      <template #before>
+        <div class="word-toolbar">
+          <span class="text-muted">
+            评价内容提交前命中词库的文本将被拦截；删除为逻辑删除，同名可再次新增自动复活
+          </span>
+          <t-button theme="primary" @click="openAdd">新增敏感词</t-button>
+        </div>
+      </template>
       <template #createTime="{ row }">
         <span>{{ formatTime(row.createTime) }}</span>
       </template>
@@ -26,8 +26,7 @@
       <template #op="{ row }">
         <t-link theme="danger" @click="handleDelete(row)">删除</t-link>
       </template>
-    </t-table>
-    <!-- end -->
+    </base-table-list>
   </div>
   <!-- 新增弹窗 -->
   <t-dialog
@@ -71,6 +70,7 @@ import {
   addSensitiveWord,
   deleteSensitiveWord
 } from '@/api/sensitiveWord'
+import BaseTableList from '@/components/baseTableList/index.vue'
 
 const listData = ref<any[]>([])
 const loading = ref(false)

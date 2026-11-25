@@ -2,27 +2,20 @@
 <template>
   <div class="base-up-wapper bgTable min-h">
     <!-- 搜索区域 -->
-    <div class="config-search">
-      <t-input
-        v-model="keyword"
-        placeholder="按配置键 / 中文名搜索"
-        clearable
-        style="width: 260px"
-        @enter="fetchData"
-      />
-      <t-button theme="primary" @click="fetchData">查询</t-button>
-      <t-button theme="default" variant="outline" @click="handleReset"
-        >重置</t-button
-      >
-    </div>
+    <base-search-form
+      :fields="searchFields"
+      label-width="60px"
+      @search="onSearch"
+      @reset="onSearch"
+    />
     <!-- end -->
     <!-- 表格 -->
-    <t-table
-      :data="listData"
+    <base-table-list
       :columns="columns"
-      row-key="id"
+      :list-data="listData"
       :loading="loading"
-      hover
+      :with-sort="false"
+      row-key="id"
     >
       <template #value="{ row }">
         <span :class="row.sensitive ? 'text-muted' : ''">
@@ -43,7 +36,7 @@
           >变更历史</t-link
         >
       </template>
-    </t-table>
+    </base-table-list>
     <!-- end -->
   </div>
   <!-- 编辑弹窗 -->
@@ -88,12 +81,12 @@
     size="520px"
     @close="logVisible = false"
   >
-    <t-table
-      :data="logList"
+    <base-table-list
       :columns="logColumns"
-      row-key="id"
+      :list-data="logList"
       :loading="logLoading"
-      hover
+      :with-sort="false"
+      row-key="id"
     >
       <template #oldValue="{ row }">
         <span>{{ row.oldValue ?? '—' }}</span>
@@ -104,7 +97,7 @@
       <template #op="{ row }">
         <t-link theme="primary" @click="handleRollback(row)">回滚到此值</t-link>
       </template>
-    </t-table>
+    </base-table-list>
   </t-drawer>
   <!-- end -->
 </template>
@@ -118,6 +111,8 @@ import {
   getConfigChangeLog,
   rollbackConfig
 } from '@/api/config'
+import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import BaseTableList from '@/components/baseTableList/index.vue'
 
 const keyword = ref('')
 const listData = ref<any[]>([])
@@ -128,6 +123,15 @@ const logList = ref<any[]>([])
 const logLoading = ref(false)
 const currentKey = ref('')
 const formData = ref<any>({})
+
+const searchFields = [
+  {
+    key: 'keyword',
+    label: '关键字',
+    type: 'input',
+    placeholder: '按配置键 / 中文名搜索'
+  }
+]
 
 const columns = [
   { colKey: 'configKey', title: '配置键', width: 220 },
@@ -169,8 +173,9 @@ async function fetchData() {
   }
 }
 
-function handleReset() {
-  keyword.value = ''
+// 搜索 / 重置都回列表首屏数据
+function onSearch(formData: Record<string, any>) {
+  keyword.value = (formData && formData.keyword) || ''
   fetchData()
 }
 
@@ -235,11 +240,6 @@ fetchData()
 </script>
 
 <style scoped>
-.config-search {
-  display: flex;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
 .log-link {
   margin-left: var(--space-3);
 }
