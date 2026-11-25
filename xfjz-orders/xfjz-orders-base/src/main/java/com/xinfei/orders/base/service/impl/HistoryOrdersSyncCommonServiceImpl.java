@@ -117,7 +117,7 @@ public class HistoryOrdersSyncCommonServiceImpl extends ServiceImpl<HistoryOrder
 
             // 写入服务人员信息
             if(ObjectUtil.isNotNull(serveProviderResDTO)) {
-                if (ordersServe.getServeProviderType() == UserType.WORKER) {
+                if (ObjectUtil.equal(ordersServe.getServeProviderType(), UserType.WORKER)) {
                     // 服务人员姓名+手机号
                     historyOrdersSync.setServeProviderStaffName(serveProviderResDTO.getName());
                     historyOrdersSync.setServeProviderStaffPhone(serveProviderResDTO.getPhone());
@@ -146,7 +146,7 @@ public class HistoryOrdersSyncCommonServiceImpl extends ServiceImpl<HistoryOrder
             // 排序时间(15天后数据无法再次修改，并迁移到历史订单中)
 //            historyOrdersServeSync.setSortTime(DateUtils.now().plusDays(15));
             // 机构服务人员姓名
-            if(historyOrdersServeSync.getServeProviderType() == UserType.INSTITUTION) {
+            if(ObjectUtil.equal(historyOrdersServeSync.getServeProviderType(), UserType.INSTITUTION)) {
                 historyOrdersServeSync.setInstitutionStaffName(historyOrdersSync.getServeProviderStaffName());
             }
             // 复制同名属性

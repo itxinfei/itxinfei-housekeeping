@@ -6,6 +6,7 @@ import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.json.JsonData;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import cn.hutool.core.util.ObjectUtil;
 import com.xinfei.api.customer.ServeProviderApi;
 import com.xinfei.api.customer.ServeSkillApi;
 import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
@@ -233,7 +234,7 @@ public class OrdersSeizeServiceImpl extends ServiceImpl<OrdersSeizeMapper, Order
         if(ObjectUtils.isNull(ordersSerizeListReqDTO.getServeDistance())) {
             // 区域默认配置配置
             ConfigRegionInnerResDTO configRegionInnerResDTO = regionApi.findConfigRegionByCityCode(detail.getCityCode());
-            serveDistance = (detail.getType() == UserType.INSTITUTION)
+            serveDistance = ObjectUtil.equal(detail.getType(), UserType.INSTITUTION)
                     ? configRegionInnerResDTO.getInstitutionServeRadius().doubleValue() : configRegionInnerResDTO.getStaffServeRadius().doubleValue();
         }
         // 技能
