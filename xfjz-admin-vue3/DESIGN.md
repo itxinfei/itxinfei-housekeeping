@@ -85,3 +85,14 @@
 - 语义 token：`src/style/theme/default.less` 顶部 `:root` 段（`--brand`/`--surface-*`/`--space-*` 等；`variables.less` 内为既有 Less 变量，二者取值保持兼容）。
 - 全局组件规范：`src/style/componentsReast/index.less`（追加规范层）。
 - 页面局部：各页面 `*.less`，按本规范取值，不再写魔法值。
+
+## 9. 系统层约定（第二批，2026-11-25）
+
+- **表格**：表头高 48、左右内边距各 20（对称）、行高 48、hover `--fill-hover`；分页右对齐（全局声明，页面不再重复）。表头用全局字体栈，不写 `PingFangSC`。
+- **按钮**：颜色交给 TDesign 的 `variant`，禁止全局给 `.t-button__text` 染色，也禁止用 `nth-child` 猜按钮顺序决定白字；同排间距 8、圆角 6；自定义 `.bt/.bt-grey/.bt-red` 与 TDesign 同取值。
+- **表单控件**：高 32、圆角 6、描边 `--line-strong`；placeholder `--text-placeholder`（#8C8C8C，白底 3.3:1）。`button/input/textarea/select` 继承全局字体栈。
+- **弹窗**：圆角 12；头部高 48、padding `12 24`、白底浅灰 `--color-bk10`、标题 16/600；正文 padding 24；底栏 `0 24 24`，按钮右对齐间距 8。
+- **页面容器**：外层 `content` 已给 24 内边距，列表页 `.base-up-wapper` 不再叠加左右留白（避免 48 双内边距）。
+- **面包屑**：13px、下间距 16、路径灰 `--color-bk3`；刷新用 `t-icon refresh`，不再用 png。
+- **空态**（`components/noData`）：图 140×128、文案 14 `--text-body`、整体垂直居中；默认文案「暂无数据」，不再口语化。
+- **圆角**：全站 3px 圆角已收敛为 `--radius-md`（6）；标签/小徽标保持 `--radius-sm`（4）。

@@ -10,6 +10,7 @@
   --text-title: #191919;
   --text-body: #595959;
   --text-caption: #999999;
+  --text-placeholder: #8C8C8C;
   --text-inverse: #FFFFFF;
 
   --surface-page: #FAFAFA;
@@ -145,7 +146,7 @@ a {
   font-size: 14px;
   background: var(--color-main);
   color: var(--color-white);
-  border-radius: 3px;
+  border-radius: var(--radius-md);
   text-align: center;
   cursor: pointer;
   user-select: none;
@@ -198,17 +199,17 @@ a {
   }
 }
 
-// 文字按钮
+// 文字按钮（列表操作列统一品牌色，见 DESIGN.md 第 5 节）
 .font-bt {
-  color: var(--color-aux1);
+  color: var(--brand);
   cursor: pointer;
 
   &:hover {
-    color: var(--color-hover);
+    color: var(--brand-hover);
   }
 
   &:active {
-    color: var(--color-active-blue);
+    color: var(--brand-active);
   }
 }
 
