@@ -138,6 +138,7 @@ const fetchData = async (val) => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 获取城市数据
@@ -152,6 +153,7 @@ const fetchRegionData = async () => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 获取服务类型数据
@@ -168,6 +170,7 @@ const fetchServiceTypeData = async () => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 切换服务类型
@@ -221,6 +224,7 @@ const handleConfirm = async () => {
         })
         .catch((err) => {
           console.error(err)
+          MessagePlugin.error('操作失败')
         })
     } else {
       await serviceOffHot(hotId.value)
@@ -234,6 +238,7 @@ const handleConfirm = async () => {
         })
         .catch((err) => {
           console.error(err)
+          MessagePlugin.error('操作失败')
         })
     }
   } else if (editStatus.value === 1) {
@@ -248,6 +253,7 @@ const handleConfirm = async () => {
       })
       .catch((err) => {
         console.error(err)
+        MessagePlugin.error('操作失败')
       })
   } else {
     await serviceInactiveStatus(hotId.value)
@@ -261,6 +267,7 @@ const handleConfirm = async () => {
       })
       .catch((err) => {
         console.error(err)
+        MessagePlugin.error('操作失败')
       })
   }
   dialogConfirmVisible.value = false
@@ -279,6 +286,7 @@ const handleDelete = async () => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
   dialogDeleteVisible.value = false
 }
@@ -311,6 +319,7 @@ const fetchServiceItemData = async () => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 编辑价格
@@ -332,6 +341,7 @@ const handleEditPrice = async (val) => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 新增内容提交
@@ -358,6 +368,7 @@ const handleSubmit = async (val) => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 点击翻页

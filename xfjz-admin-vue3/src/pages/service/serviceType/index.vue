@@ -186,6 +186,7 @@ const handleDelete = async () => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 点击删除

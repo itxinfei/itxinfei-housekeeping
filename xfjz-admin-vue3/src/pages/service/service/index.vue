@@ -143,6 +143,7 @@ const getServiceTypeSimpleList = async () => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 获取列表数据
@@ -159,6 +160,7 @@ const fetchData = async (val) => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 关闭弹窗
@@ -201,6 +203,7 @@ const handleConfirm = async () => {
       })
       .catch((err) => {
         console.error(err)
+        MessagePlugin.error('操作失败')
       })
   } else {
     await serviceItemDeactivateStatus(setupContractData.value.id)
@@ -216,6 +219,7 @@ const handleConfirm = async () => {
       })
       .catch((err) => {
         console.error(err)
+        MessagePlugin.error('操作失败')
       })
   }
 }

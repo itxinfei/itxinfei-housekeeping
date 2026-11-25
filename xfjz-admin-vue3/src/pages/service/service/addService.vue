@@ -267,6 +267,7 @@ const onSubmit = async (result: any) => {
         })
         .catch((err) => {
           console.error(err)
+          MessagePlugin.error('操作失败')
         })
     } else {
       await serviceItemAdd(data.value)
@@ -280,6 +281,7 @@ const onSubmit = async (result: any) => {
         })
         .catch((err) => {
           console.error(err)
+          MessagePlugin.error('操作失败')
         })
     }
   }
@@ -304,6 +306,7 @@ const getServiceTypeSimpleList = async () => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 上传图片失败

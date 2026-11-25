@@ -105,6 +105,7 @@ const fetchData = async (val) => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 关闭弹窗
@@ -149,6 +150,7 @@ const confirmEdit = async (val) => {
       })
       .catch((err) => {
         console.error(err)
+        MessagePlugin.error('操作失败')
       })
   } else {
     // 编辑
@@ -167,6 +169,7 @@ const confirmEdit = async (val) => {
       })
       .catch((err) => {
         console.error(err)
+        MessagePlugin.error('操作失败')
       })
   }
 }
@@ -202,6 +205,7 @@ const handleDelete = async () => {
       })
       .catch((err) => {
         console.error(err)
+        MessagePlugin.error('操作失败')
       })
   } else if (editStatus.value === 1 || editStatus.value === 0) {
     await regionActiveStatus(deleteId.value)
@@ -217,6 +221,7 @@ const handleDelete = async () => {
       })
       .catch((err) => {
         console.error(err)
+        MessagePlugin.error('操作失败')
       })
   } else {
     await regionInactiveStatus(deleteId.value)
@@ -232,6 +237,7 @@ const handleDelete = async () => {
       })
       .catch((err) => {
         console.error(err)
+        MessagePlugin.error('操作失败')
       })
   }
 }
@@ -258,6 +264,7 @@ const handleRefreshCache = async (val) => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 监听

@@ -136,6 +136,7 @@ const fetchData = async (val) => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 关闭弹窗
