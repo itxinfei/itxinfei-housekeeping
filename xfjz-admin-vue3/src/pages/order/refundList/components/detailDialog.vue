@@ -186,7 +186,6 @@ watch(
               width: 56px;
               display: inline-block;
               height: 20px;
-              font-family: PingFangSC-Regular;
               font-weight: 400;
               font-size: 14px;
               color: #595959;
@@ -195,7 +194,6 @@ watch(
               margin-right: 20px;
             }
             .item {
-              font-family: PingFangSC-Regular;
               font-weight: 400;
               font-size: 14px;
               color: #191919;

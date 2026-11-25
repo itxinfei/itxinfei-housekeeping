@@ -98,7 +98,6 @@ watch(
       height: 50px;
       background-image: linear-gradient(269deg, #f75e43 22%, #f74346 72%);
       .tag {
-        font-family: PingFangSC-Medium;
         font-weight: 500;
         font-size: 18px;
         color: #ffffff;
@@ -106,7 +105,6 @@ watch(
         margin-right: 10px;
       }
       .content {
-        font-family: PingFangSC-Regular;
         font-weight: 400;
         font-size: 14px;
         color: #ffffff;
@@ -203,7 +201,6 @@ watch(
               width: 70px;
               display: inline-block;
               height: 20px;
-              font-family: PingFangSC-Regular;
               font-weight: 400;
               font-size: 14px;
               color: #595959;
@@ -212,7 +209,6 @@ watch(
               margin-right: 20px;
             }
             .item {
-              font-family: PingFangSC-Regular;
               font-weight: 400;
               font-size: 14px;
               color: #191919;

@@ -815,7 +815,6 @@ const transferText = (text) => {
               margin-bottom: 10px;
             }
             span {
-              font-family: PingFangSC-Regular;
               font-weight: 400;
               font-size: 12px;
             }
@@ -975,7 +974,6 @@ const transferText = (text) => {
 }
 
 .bt-tip {
-  font-family: PingFangSC-Regular;
   font-weight: 400;
   font-size: 14px;
   color: var(--color-bk3);

@@ -523,7 +523,6 @@ const serviceData = async () => {
             width: 56px;
             min-width: 56px;
             height: 20px;
-            font-family: PingFangSC-Regular;
             font-weight: 400;
             font-size: 14px;
             color: var(--color-bk3);
@@ -532,7 +531,6 @@ const serviceData = async () => {
             text-align: justify;
           }
           .content {
-            font-family: PingFangSC-Regular;
             font-weight: 400;
             font-size: 14px;
             color: var(--color-bk1);

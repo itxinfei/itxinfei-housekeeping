@@ -838,7 +838,6 @@ watch(
           padding: 0 3.5px;
           background: #ffe8e8;
           border-radius: 2px;
-          font-family: PingFangSC-Regular;
           font-weight: 400;
           font-size: 12px;
           color: #f74346;
