@@ -119,6 +119,24 @@ public class EvaluationResDTO {
 
 
 
+    @Schema(description = "运营/商家回复内容")
+
+    private String replyContent;
+
+
+
+    @Schema(description = "回复时间")
+
+    private Date replyTime;
+
+
+
+    @Schema(description = "回复人")
+
+    private String replyBy;
+
+
+
     @Schema(description = "是否置顶，0为取消置顶，1为置顶")
 
     private Integer isTop;

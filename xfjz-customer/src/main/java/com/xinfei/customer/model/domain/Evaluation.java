@@ -128,6 +128,21 @@ public class Evaluation implements Serializable {
     private LocalDateTime appendTime;
 
     /**
+     * 运营/商家回复内容
+     */
+    private String replyContent;
+
+    /**
+     * 回复时间
+     */
+    private LocalDateTime replyTime;
+
+    /**
+     * 回复人
+     */
+    private String replyBy;
+
+    /**
      * 是否已删除，0：未删除，1：已删除
      */
     private Integer isDeleted;

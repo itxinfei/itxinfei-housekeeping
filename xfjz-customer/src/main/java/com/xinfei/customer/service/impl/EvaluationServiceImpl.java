@@ -22,6 +22,7 @@ import com.xinfei.common.constants.UserType;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.model.CurrentUserInfo;
+import com.xinfei.common.model.PageResult;
 import com.xinfei.customer.mapper.EvaluationLikeMapper;
 import com.xinfei.customer.mapper.EvaluationMapper;
 import com.xinfei.customer.mapper.EvaluationReportMapper;
@@ -33,7 +34,9 @@ import com.xinfei.customer.model.domain.ServeProvider;
 import com.xinfei.customer.model.dto.EvaluationSubmitDTO;
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationAppendReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationOperationPageReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationReplyReqDTO;
 import com.xinfei.customer.model.dto.request.LikeOrCancelReqDTO;
 import com.xinfei.customer.model.dto.response.AllEvaluationSystemInfoResDTO;
 import com.xinfei.customer.model.dto.response.BooleanResDTO;
@@ -703,6 +706,76 @@ public class EvaluationServiceImpl implements EvaluationService {
     }
 
     /**
+     * 运营端分页查询评价列表（全等级，支持类型/对象/等级/关键词/时间窗）。
+     */
+    @Override
+    public PageResult<EvaluationResDTO> pageOperation(EvaluationOperationPageReqDTO req) {
+        LambdaQueryWrapper<Evaluation> wrapper = Wrappers.lambdaQuery(Evaluation.class)
+                .eq(StrUtil.isNotBlank(req.getTargetTypeId()), Evaluation::getTargetTypeId, req.getTargetTypeId())
+                .eq(StrUtil.isNotBlank(req.getTargetId()), Evaluation::getTargetId, req.getTargetId())
+                .eq(ObjectUtil.isNotNull(req.getScoreLevel()), Evaluation::getScoreLevel, req.getScoreLevel())
+                .and(StrUtil.isNotBlank(req.getKeyword()), w -> w
+                        .like(Evaluation::getContent, req.getKeyword())
+                        .or().like(Evaluation::getTargetName, req.getKeyword())
+                        .or().like(Evaluation::getEvaluatorName, req.getKeyword()))
+                .ge(ObjectUtil.isNotNull(req.getMinTime()), Evaluation::getCreateTime, req.getMinTime())
+                .le(ObjectUtil.isNotNull(req.getMaxTime()), Evaluation::getCreateTime, req.getMaxTime())
+                .eq(Evaluation::getIsDeleted, NOT_DELETED)
+                .orderByDesc(Evaluation::getCreateTime);
+
+        long pageNo = ObjectUtil.defaultIfNull(req.getPageNo(), 1L);
+        long pageSize = ObjectUtil.defaultIfNull(req.getPageSize(), 10L);
+        Page<Evaluation> page = evaluationMapper.selectPage(new Page<>(pageNo, pageSize), wrapper);
+
+        List<EvaluationResDTO> list = CollUtil.isEmpty(page.getRecords())
+                ? Collections.emptyList()
+                : page.getRecords().stream().map(e -> toResDTO(e, false)).collect(Collectors.toList());
+        return PageResult.of(list, (int) pageSize, page.getPages(), page.getTotal());
+    }
+
+    /**
+     * 运营端回复评价（覆盖式回复，记录回复人与回复时间）。
+     */
+    @Override
+    public void reply(EvaluationReplyReqDTO req) {
+        if (ObjectUtil.isNull(req) || StrUtil.isBlank(req.getId())) {
+            throw new BadRequestException("评价信息缺失");
+        }
+        String content = StrUtil.trim(req.getReplyContent());
+        if (StrUtil.isBlank(content)) {
+            throw new BadRequestException("回复内容不能为空");
+        }
+        if (content.length() > 500) {
+            throw new BadRequestException("回复内容不能超过 500 字");
+        }
+        Evaluation evaluation = evaluationMapper.selectById(req.getId());
+        if (null == evaluation || ObjectUtil.equal(DELETED, evaluation.getIsDeleted())) {
+            throw new ForbiddenOperationException("评价不存在");
+        }
+        CurrentUserInfo currentUser = UserContext.currentUser();
+        Evaluation update = new Evaluation();
+        update.setId(evaluation.getId());
+        update.setReplyContent(content);
+        update.setReplyTime(LocalDateTime.now());
+        update.setReplyBy(ObjectUtil.isNull(currentUser) ? null : currentUser.getName());
+        update.setReplyNumber(1);
+        evaluationMapper.updateById(update);
+    }
+
+    /**
+     * 运营端删除评价（逻辑删除，放开评价人本人限制）。
+     */
+    @Override
+    public void deleteByOperation(String id) {
+        Evaluation evaluation = evaluationMapper.selectById(id);
+        if (null == evaluation || ObjectUtil.equal(DELETED, evaluation.getIsDeleted())) {
+            throw new ForbiddenOperationException("评价不存在");
+        }
+        evaluation.setIsDeleted(DELETED);
+        evaluationMapper.updateById(evaluation);
+    }
+
+    /**
      * 构建评价配置信息
      *
      * @param targetTypeId    评价类型id
@@ -822,6 +895,9 @@ public class EvaluationServiceImpl implements EvaluationService {
         evaluationResDTO.setAppendContent(evaluation.getAppendContent());
         evaluationResDTO.setAppendPictureArray(StrUtil.isBlank(evaluation.getAppendPictureArray()) ? null : evaluation.getAppendPictureArray().split(","));
         evaluationResDTO.setAppendTime(ObjectUtil.isNull(evaluation.getAppendTime()) ? null : DateUtil.date(evaluation.getAppendTime()));
+        evaluationResDTO.setReplyContent(evaluation.getReplyContent());
+        evaluationResDTO.setReplyTime(ObjectUtil.isNull(evaluation.getReplyTime()) ? null : DateUtil.date(evaluation.getReplyTime()));
+        evaluationResDTO.setReplyBy(evaluation.getReplyBy());
         evaluationResDTO.setIsTop(0);
 
         EvaluationResDTO.HotIndexStatistics statistics = new EvaluationResDTO.HotIndexStatistics();

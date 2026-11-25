@@ -5,10 +5,15 @@ package com.xinfei.customer.controller.operation;
 import com.xinfei.api.customer.dto.request.EvaluationSubmitReqDTO;
 
 import com.xinfei.common.model.CurrentUserInfo;
+import com.xinfei.common.model.PageResult;
 
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
 
+import com.xinfei.customer.model.dto.request.EvaluationOperationPageReqDTO;
+
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
+
+import com.xinfei.customer.model.dto.request.EvaluationReplyReqDTO;
 
 import com.xinfei.customer.model.dto.request.LikeOrCancelReqDTO;
 
@@ -75,6 +80,41 @@ public class EvaluationController {
     public EvaluationTokenDto getToken() {
 
         return evaluationService.getEvaluationInfo();
+
+    }
+
+
+    @GetMapping("/page")
+
+    @Operation(summary = "运营端评价分页查询")
+
+    public PageResult<EvaluationResDTO> page(EvaluationOperationPageReqDTO req) {
+
+        return evaluationService.pageOperation(req);
+
+    }
+
+
+    @PostMapping("/reply")
+
+    @Operation(summary = "运营端回复评价")
+
+    public void reply(@RequestBody EvaluationReplyReqDTO req) {
+
+        evaluationService.reply(req);
+
+    }
+
+
+    @DeleteMapping("/{id}")
+
+    @Operation(summary = "运营端删除评价")
+
+    @Parameters({@Parameter(name = "id", description = "评价id", required = true)})
+
+    public void delete(@PathVariable("id") String id) {
+
+        evaluationService.deleteByOperation(id);
 
     }
 
