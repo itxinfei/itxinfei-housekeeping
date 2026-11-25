@@ -50,7 +50,6 @@ watch(
   padding-bottom: 9.5px;
   border-bottom: 1px solid #e8e8e8;
   .sw-box {
-    font-family: PingFangSC-SNaNpxibold;
     font-weight: 400;
     font-size: 16px;
     color: var(--color-bk3);

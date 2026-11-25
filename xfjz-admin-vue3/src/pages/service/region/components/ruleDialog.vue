@@ -166,7 +166,6 @@ watch(
         .leftBox {
           width: 57px;
           height: 20px;
-          font-family: PingFangSC-SNaNpxibold;
           font-weight: 600;
           font-size: 14px;
           color: #191919;
