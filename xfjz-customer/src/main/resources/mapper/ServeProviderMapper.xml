@@ -3,69 +3,67 @@
 <mapper namespace="com.xinfei.customer.mapper.ServeProviderMapper">
 
 
-    <select id="queryWorkerList" parameterType="com.xinfei.customer.model.dto.request.ServeProviderPageQueryReqDTO"
-            resultType="com.xinfei.customer.model.dto.response.ServeProviderListResDTO">
-        SELECT
-        provider.id,
-        provider.`name`,
-        provider.phone,
-        certification.id_card_no as id_number,
-        setting.city_name,
-        setting.can_pick_up,
-        provider.`status`,
-        certification.certification_time
-        FROM
-        serve_provider AS provider
-        LEFT JOIN serve_provider_settings AS setting ON setting.id = provider.id
-        LEFT JOIN worker_certification AS certification ON certification.id = provider.id
-        <where>
-            provider.type = 2
-            AND certification.certification_status = 2
-            <if test="name !=null and name !=''">
-                AND provider.`name` LIKE concat('%',#{name},'%')
-            </if>
-            <if test="phone !=null and phone !=''">
-                AND provider.phone = #{phone}
-            </if>
-            <if test="status !=null">
-                AND provider.status = #{status}
-            </if>
-            <if test="canPickUp !=null">
-                AND setting.can_pick_up = #{canPickUp}
-            </if>
-        </where>
-        ORDER BY certification.certification_time desc
-    </select>
+<select id="queryWorkerList" resultType="com.xinfei.customer.model.dto.response.ServeProviderListResDTO">
+SELECT
+provider.id,
+provider.`name`,
+provider.phone,
+certification.id_card_no as id_number,
+setting.city_name,
+setting.can_pick_up,
+provider.`status`,
+certification.certification_time
+FROM
+serve_provider AS provider
+LEFT JOIN serve_provider_settings AS setting ON setting.id = provider.id
+LEFT JOIN worker_certification AS certification ON certification.id = provider.id
+<where>
+provider.type = 2
+AND certification.certification_status = 2
+<if test="q.name !=null and q.name !=''">
+AND provider.`name` LIKE concat('%',#{q.name},'%')
+</if>
+<if test="q.phone !=null and q.phone !=''">
+AND provider.phone = #{q.phone}
+</if>
+<if test="q.status !=null">
+AND provider.status = #{q.status}
+</if>
+<if test="q.canPickUp !=null">
+AND setting.can_pick_up = #{q.canPickUp}
+</if>
+</where>
+ORDER BY certification.certification_time desc
+</select>
 
-    <select id="queryAgencyList" parameterType="com.xinfei.customer.model.dto.request.ServeProviderPageQueryReqDTO"
-            resultType="com.xinfei.customer.model.dto.response.ServeProviderListResDTO">
-        SELECT
-        provider.id,
-        provider.`name`,
-        provider.phone,
-        certification.id_number,
-        setting.city_name,
-        setting.can_pick_up,
-        provider.`status`,
-        certification.certification_time
-        FROM
-        serve_provider AS provider
-        LEFT JOIN serve_provider_settings AS setting ON setting.id = provider.id
-        LEFT JOIN agency_certification AS certification ON certification.id = provider.id
-        <where>
-            provider.type = 3
-            AND certification.certification_status = 2
-            <if test="name !=null and name !=''">
-                AND provider.`name` LIKE concat('%',#{name},'%')
-            </if>
-            <if test="phone !=null and phone !=''">
-                AND provider.phone = #{phone}
-            </if>
-            <if test="status !=null">
-                AND provider.status = #{status}
-            </if>
-            <if test="canPickUp !=null">
-                AND setting.can_pick_up = #{canPickUp}
+<select id="queryAgencyList" resultType="com.xinfei.customer.model.dto.response.ServeProviderListResDTO">
+SELECT
+provider.id,
+provider.`name`,
+provider.phone,
+certification.id_number,
+setting.city_name,
+setting.can_pick_up,
+provider.`status`,
+certification.certification_time
+FROM
+serve_provider AS provider
+LEFT JOIN serve_provider_settings AS setting ON setting.id = provider.id
+LEFT JOIN agency_certification AS certification ON certification.id = provider.id
+<where>
+provider.type = 3
+AND certification.certification_status = 2
+<if test="q.name !=null and q.name !=''">
+AND provider.`name` LIKE concat('%',#{q.name},'%')
+</if>
+<if test="q.phone !=null and q.phone !=''">
+AND provider.phone = #{q.phone}
+</if>
+<if test="q.status !=null">
+AND provider.status = #{q.status}
+</if>
+            <if test="q.canPickUp !=null">
+                AND setting.can_pick_up = #{q.canPickUp}
             </if>
         </where>
         ORDER BY certification.certification_time desc

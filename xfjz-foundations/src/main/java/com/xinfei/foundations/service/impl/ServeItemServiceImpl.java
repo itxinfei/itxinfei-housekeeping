@@ -18,6 +18,7 @@ import com.xinfei.foundations.mapper.ServeItemMapper;
 import com.xinfei.foundations.mapper.ServeTypeMapper;
 import com.xinfei.foundations.model.domain.ServeItem;
 import com.xinfei.foundations.model.domain.ServeType;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.xinfei.foundations.model.dto.request.ServeItemPageQueryReqDTO;
 import com.xinfei.foundations.model.dto.request.ServeItemUpsertReqDTO;
 import com.xinfei.foundations.model.dto.request.ServeSyncUpdateReqDTO;
@@ -221,8 +222,10 @@ public class ServeItemServiceImpl extends ServiceImpl<ServeItemMapper, ServeItem
      */
     @Override
     public PageResult<ServeItemResDTO> page(ServeItemPageQueryReqDTO serveItemPageQueryReqDTO) {
-        return PageHelperUtils.selectPage(serveItemPageQueryReqDTO,
-                () -> baseMapper.queryList(serveItemPageQueryReqDTO.getServeTypeId(), serveItemPageQueryReqDTO.getName(), serveItemPageQueryReqDTO.getActiveStatus()));
+        IPage<ServeItemResDTO> page = baseMapper.queryList(PageHelperUtils.mpPage(serveItemPageQueryReqDTO),
+                serveItemPageQueryReqDTO.getServeTypeId(), serveItemPageQueryReqDTO.getName(),
+                serveItemPageQueryReqDTO.getActiveStatus());
+        return PageHelperUtils.mpResult(page);
     }
 
     /**

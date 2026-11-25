@@ -1,6 +1,7 @@
 package com.xinfei.foundations.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
 import com.xinfei.foundations.model.domain.Serve;
 import com.xinfei.foundations.model.dto.response.ServeAggregationSimpleResDTO;
@@ -22,12 +23,13 @@ import java.util.List;
 public interface ServeMapper extends BaseMapper<Serve> {
 
     /**
-     * 根据区域id查询服务列表
+     * 根据区域id查询服务列表（MyBatis-Plus 分页，首参为 IPage）
      *
+     * @param page 分页参数
      * @param regionId 区域id
      * @return 服务列表
      */
-    List<ServeResDTO> queryServeListByRegionId(@Param("regionId") Long regionId);
+    IPage<ServeResDTO> queryServeListByRegionId(IPage<ServeResDTO> page, @Param("regionId") Long regionId);
 
     /**
      * 根据区域id查询热门服务列表

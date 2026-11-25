@@ -1,6 +1,7 @@
 package com.xinfei.foundations.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.xinfei.api.foundations.dto.response.ServeItemResDTO;
 import com.xinfei.api.foundations.dto.response.ServeTypeCategoryResDTO;
 import com.xinfei.foundations.model.domain.ServeItem;
@@ -26,14 +27,16 @@ public interface ServeItemMapper extends BaseMapper<ServeItem> {
 //    ServeType findServeTypeById(@Param("id") Long id);
 
     /**
-     * 根据条件查询服务项列表
+     * 根据条件查询服务项列表（MyBatis-Plus 分页，首参为 IPage）
      *
+     * @param page 分页参数
      * @param serveTypeId  服务类型id
      * @param name         服务项名称
      * @param activeStatus 活动状态，0：草稿，1禁用，2启用
      * @return 服务项列表
      */
-    List<ServeItemResDTO> queryList(@Param("serveTypeId") Long serveTypeId, @Param("name") String name, @Param("activeStatus") Integer activeStatus);
+    IPage<ServeItemResDTO> queryList(IPage<ServeItemResDTO> page, @Param("serveTypeId") Long serveTypeId,
+            @Param("name") String name, @Param("activeStatus") Integer activeStatus);
 
     /**
      * 根据id查询服务项和服务类型信息

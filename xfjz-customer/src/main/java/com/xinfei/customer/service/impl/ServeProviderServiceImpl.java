@@ -5,6 +5,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.customer.dto.request.ServerProviderUpdateStatusReqDTO;
 import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
@@ -79,12 +80,16 @@ public class ServeProviderServiceImpl extends ServiceImpl<ServeProviderMapper, S
 
     @Override
     public PageResult<ServeProviderListResDTO> pageQueryWorker(ServeProviderPageQueryReqDTO serveProviderPageQueryReqDTO) {
-        return PageHelperUtils.selectPage(serveProviderPageQueryReqDTO, () -> baseMapper.queryWorkerList(serveProviderPageQueryReqDTO));
+        IPage<ServeProviderListResDTO> page = baseMapper.queryWorkerList(PageHelperUtils.mpPage(serveProviderPageQueryReqDTO),
+                serveProviderPageQueryReqDTO);
+        return PageHelperUtils.mpResult(page);
     }
 
     @Override
     public PageResult<ServeProviderListResDTO> pageQueryAgency(ServeProviderPageQueryReqDTO serveProviderPageQueryReqDTO) {
-        return PageHelperUtils.selectPage(serveProviderPageQueryReqDTO, () -> baseMapper.queryAgencyList(serveProviderPageQueryReqDTO));
+        IPage<ServeProviderListResDTO> page = baseMapper.queryAgencyList(PageHelperUtils.mpPage(serveProviderPageQueryReqDTO),
+                serveProviderPageQueryReqDTO);
+        return PageHelperUtils.mpResult(page);
     }
 
     /**

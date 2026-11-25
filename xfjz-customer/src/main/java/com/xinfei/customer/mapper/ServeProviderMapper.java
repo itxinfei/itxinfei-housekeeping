@@ -1,6 +1,7 @@
 package com.xinfei.customer.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.xinfei.customer.model.domain.ServeProvider;
 import com.xinfei.customer.model.dto.request.ServeProviderPageQueryReqDTO;
 import com.xinfei.customer.model.dto.response.ServeProviderBasicInformationResDTO;
@@ -20,21 +21,25 @@ import java.util.List;
 public interface ServeProviderMapper extends BaseMapper<ServeProvider> {
 
     /**
-     * 分页查询服务人员
+     * 分页查询服务人员（MyBatis-Plus 分页，首参为 IPage）
      *
+     * @param page 分页参数
      * @param serveProviderPageQueryReqDTO 分页查询请求体
      * @return 服务人员列表
      */
-    List<ServeProviderListResDTO> queryWorkerList(ServeProviderPageQueryReqDTO serveProviderPageQueryReqDTO);
+    IPage<ServeProviderListResDTO> queryWorkerList(IPage<ServeProviderListResDTO> page,
+            @Param("q") ServeProviderPageQueryReqDTO serveProviderPageQueryReqDTO);
 
 
     /**
-     * 分页查询机构
+     * 分页查询机构（MyBatis-Plus 分页，首参为 IPage）
      *
+     * @param page 分页参数
      * @param serveProviderPageQueryReqDTO 分页查询请求体
      * @return 机构列表
      */
-    List<ServeProviderListResDTO> queryAgencyList(ServeProviderPageQueryReqDTO serveProviderPageQueryReqDTO);
+    IPage<ServeProviderListResDTO> queryAgencyList(IPage<ServeProviderListResDTO> page,
+            @Param("q") ServeProviderPageQueryReqDTO serveProviderPageQueryReqDTO);
 
     /**
      * 根据服务人员/机构id查询基本信息
