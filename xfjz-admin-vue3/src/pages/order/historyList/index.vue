@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watchEffect } from 'vue'
+import { ref, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { MessagePlugin } from 'tdesign-vue-next'
 import dayjs from 'dayjs'
@@ -86,10 +86,6 @@ const resetData = ref({
   payStatus: '',
   refundStatus: ''
 }) // 默认请求参数
-// 生命周期
-onMounted(() => {
-  fetchData(requestData.value)
-})
 // 搜索功能
 const handleSearch = (val) => {
   requestData.value.id = val.id
