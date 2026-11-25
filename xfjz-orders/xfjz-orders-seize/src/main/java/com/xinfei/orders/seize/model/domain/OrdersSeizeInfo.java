@@ -142,16 +142,6 @@ public class OrdersSeizeInfo {
 
     /**
 
-     * 订单总金额
-
-     */
-
-    private Double totalAmount;
-
-
-
-    /**
-
      * 关键字检索字段
 
      */
