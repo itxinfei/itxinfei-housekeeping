@@ -17,6 +17,7 @@ import com.xinfei.orders.manager.model.dto.request.PlaceOrderReqDTO;
 import com.xinfei.orders.manager.model.dto.request.ExceptionOrderPageReqDTO;
 import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
+import com.xinfei.orders.manager.model.dto.response.OperationDashboardSummaryResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOverTimeCountResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersPayResDTO;
 import com.xinfei.orders.manager.model.dto.response.PlaceOrderResDTO;
@@ -173,6 +174,13 @@ public interface IOrdersManagerService extends IService<Orders> {
      * @return 超时订单计数
      */
     OperationOverTimeCountResDTO countOverTime();
+
+    /**
+     * 运营看板首页汇总（OP-DASH-001）：今日订单量/成交额/待接单/超时/待审核认证/退款失败/活跃服务者/差评待处理。
+     *
+     * @return 看板汇总
+     */
+    OperationDashboardSummaryResDTO dashboardSummary();
 
     /**
      * 运营人工指派服务者/机构：复用抢单核心校验与扣库存链路
