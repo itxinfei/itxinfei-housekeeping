@@ -15,7 +15,8 @@
           :multiple-sort="props.multipleSort"
           :pagination="paginationProp"
           :disable-data-page="!paginationProp"
-          :loading="dataLoading"
+          :loading="loadingProp"
+          :column-controller="props.columnController"
           :sort="sort"
           show-size-changer
           :hide-sort-tips="true"
@@ -27,6 +28,7 @@
           @page-change="onPageChange"
           @sort-change="sortChange"
           @select-change="onSelectChange"
+          @filter-change="onFilterChange"
         >
           <template #empty>
             <slot name="empty">
@@ -63,6 +65,10 @@ interface Props {
   selectOnRowClick?: boolean
   // 受控选中行（不传则表格自行管理）
   selectedRowKeys?: any[]
+  // 外部受控 loading（不传则由组件按数据变化自动收起）
+  loading?: boolean
+  // 列控制器（需要隐藏/自定义列设置时传）
+  columnController?: Record<string, any>
   // 是否带默认排序（个别页面无排序）
   withSort?: boolean
   // 固定高度 / 虚拟滚动（申请记录等长列表）
@@ -90,7 +96,8 @@ const emit = defineEmits([
   'handleSortChange',
   'onPageChange',
   'handleClickDetail',
-  'selectChange'
+  'selectChange',
+  'filterChange'
 ])
 
 const slots = useSlots()
@@ -159,6 +166,15 @@ const onPageChange = (val: any) => {
 const onSelectChange = (value: any, ctx: any) => {
   emit('selectChange', value, ctx)
 }
+
+const onFilterChange = (val: any) => {
+  emit('filterChange', val)
+}
+
+// 外部传 loading 时以外部为准，否则组件在拿到数据后自动收起
+const loadingProp = computed(() =>
+  props.loading === undefined ? dataLoading.value : props.loading
+)
 
 defineExpose({ dataLoading })
 </script>
