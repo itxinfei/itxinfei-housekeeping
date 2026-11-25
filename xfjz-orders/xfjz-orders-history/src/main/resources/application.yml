@@ -71,4 +71,6 @@ logging:
   level:
     com.xinfei: debug
     io.seata: debug
+    # 屏蔽 mapper 接口方法与 XML 同名语句重复注册的良性 ERROR（GAP 噪音降级，功能正常）
+    com.baomidou.mybatis.core.MybatisConfiguration: warn
 
