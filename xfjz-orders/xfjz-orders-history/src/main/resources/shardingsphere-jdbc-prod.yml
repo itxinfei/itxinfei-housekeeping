@@ -1,0 +1,30 @@
+# orders-history 服务专用分片规则（classpath:shardingsphere-jdbc-${profile}.yml，优先于 xfjz-orders-base 内的同名文件）。
+# 历史订单服务只访问历史订单库：单库、不分片、不使用广播表，避免与订单分片库的 BROADCAST 规则互相校验。
+databaseName: xfjz_orders_history
+mode:
+  type: Standalone
+  repository:
+    type: MEMORY
+dataSources:
+  xfjz_orders_history:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mysql://192.168.20.88:3306/xfjz_orders_history?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: xfjz
+    password: "123456"
+rules:
+- !SHARDING
+  tables:
+    history_orders:
+      actualDataNodes: xfjz_orders_history.history_orders
+    history_orders_serve:
+      actualDataNodes: xfjz_orders_history.history_orders_serve
+    stat_day:
+      actualDataNodes: xfjz_orders_history.stat_day
+    stat_hour:
+      actualDataNodes: xfjz_orders_history.stat_hour
+    history_orders_sync:
+      actualDataNodes: xfjz_orders_history.history_orders_sync
+    history_orders_serve_sync:
+      actualDataNodes: xfjz_orders_history.history_orders_serve_sync
+props:
+  sql-show: true

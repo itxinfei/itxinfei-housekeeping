@@ -30,7 +30,9 @@
 ## 二、配置落点（改名/换库时必须同步改的 7 处）
 
 1. `xfjz-orders/xfjz-orders-base/src/main/resources/shardingsphere-jdbc-{dev,test,prod}.yml`
-   —— `databaseName`、`dataSources` 的 key 与 `url`、`actualDataNodes`、`algorithm-expression`、`username`
+   —— 分片订单库通用规则：`databaseName`、`dataSources`（`xfjz_orders_0/_1/_2`）的 key 与 `url`、`actualDataNodes`、`algorithm-expression`、`username`。**不含历史库**
+1a. `xfjz-orders/xfjz-orders-history/src/main/resources/shardingsphere-jdbc-{dev,test,prod}.yml`
+   —— orders-history 服务专用规则：单库 `xfjz_orders_history`、不分片、不挂广播表。classpath 同名文件优先于 `xfjz-orders-base` 内的通用文件；改历史库连接只动这一份，不要把 history 节点加回通用 yml
 2. 各服务 `src/main/resources/application.yml` 的 `mysql.db-name`
 3. Nacos `xfjz` 命名空间下 `shared-mysql.yaml`（`username`）与各服务专属 yaml
 4. Nacos `shared-tidb.yaml`（orders-history 专用数据源，直连 `xfjz_orders_history`）
@@ -57,7 +59,7 @@
 
 - **数据库层全过**：9 库 138 表与改名前备份逐库比对一致；旧库 `xinfei-%` 计数 0；账号 `xfjz` 只有 `USAGE ON *.*` + 9 条库级授权，越权查别人的库被 `ERROR 1142` 拒
 - **Nacos 全过**：`xfjz` 空间 16 条，旧名扫描唯一命中 `shared-rabbitmq.yaml` 的 `username: xf`——那是 RabbitMQ 账号，**不许改**
-- **test 分片曾错位，已修**（commit `2a07f57`）：原 `shardingsphere-jdbc-test.yml` 三个节点 URL 整体错一格（`_0` 连 `_1` 库、`_2` 连不存在的 `_3`），账号 root、指向 K8s 测试集群，且缺历史库数据源。现三份 yml 结构统一：数据源 `_0/_1/_2/history`，账号 `xfjz`，指向 `192.168.20.88`
+- **test 分片曾错位，已修**（commit `2a07f57`）：原 `shardingsphere-jdbc-test.yml` 三个节点 URL 整体错一格（`_0` 连 `_1` 库、`_2` 连不存在的 `_3`），账号 root、指向 K8s 测试集群，且缺历史库数据源。现通用三份 yml 数据源统一为 `_0/_1/_2`、账号 `xfjz`、指向 `192.168.20.88`；历史库规则已下沉到 history 模块专用 yml（见第二节 1a），通用 yml 不再挂 `xfjz_orders_history` 节点
 - **运行态仍是旧的**：10 个服务进程跑着改名前的 jar，`target/classes` 里 `application*.yml` 还是 `xinfei-jz`。**改完 yml 不等于生效**，必须停服务 → `mvn clean package` → 重启。服务在跑时 `mvn package` 会报 `Unable to rename jar to .jar.original`，先停再打
 - **并发是真实存在的**：复检期间仓库被另一进程推了 2 个 commit。进仓库先 `git pull`，改完先看 `git log` 有没有别人动过同一批文件
 
