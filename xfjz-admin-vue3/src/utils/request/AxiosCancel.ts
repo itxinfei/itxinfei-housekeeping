@@ -11,7 +11,6 @@ export const getPendingUrl = (config: AxiosRequestConfig) =>
 export class AxiosCanceler {
   // 添加请求到列表
   addPending(config: AxiosRequestConfig) {
-    this.removePending(config)
     const url = getPendingUrl(config)
     config.cancelToken =
       config.cancelToken ||
