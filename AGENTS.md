@@ -60,7 +60,7 @@
 - **数据库层全过**：9 库 138 表与改名前备份逐库比对一致；旧库 `xinfei-%` 计数 0；账号 `xfjz` 只有 `USAGE ON *.*` + 9 条库级授权，越权查别人的库被 `ERROR 1142` 拒
 - **Nacos 全过**：`xfjz` 空间 16 条，旧名扫描唯一命中 `shared-rabbitmq.yaml` 的 `username: xf`——那是 RabbitMQ 账号，**不许改**
 - **test 分片曾错位，已修**（commit `2a07f57`）：原 `shardingsphere-jdbc-test.yml` 三个节点 URL 整体错一格（`_0` 连 `_1` 库、`_2` 连不存在的 `_3`），账号 root、指向 K8s 测试集群，且缺历史库数据源。现通用三份 yml 数据源统一为 `_0/_1/_2`、账号 `xfjz`、指向 `192.168.20.88`；历史库规则已下沉到 history 模块专用 yml（见第二节 1a），通用 yml 不再挂 `xfjz_orders_history` 节点
-- **运行态仍是旧的**：10 个服务进程跑着改名前的 jar，`target/classes` 里 `application*.yml` 还是 `xinfei-jz`。**改完 yml 不等于生效**，必须停服务 → `mvn clean package` → 重启。服务在跑时 `mvn package` 会报 `Unable to rename jar to .jar.original`，先停再打
+- **运行态（2026-11-25 15:28 更新）**：12:05 旧批 customer/publics/trade/seize/dispatch/market 已逐个停服→离线重打 fat jar→prod 重启，10 端口全部在线、主链路复测 200。注意两点：① 旧 jar 内固化了迁移前口径（customer/trade 主 yml 旧 `db-name`，seize/dispatch 内嵌 orders-base 包内分片 yml 旧库名+旧账号 `xf`），**单纯重启不刷新 jar 内固化值，必须重打**；② **改完 yml 不等于生效**，仍须停服务 → `mvn clean package` → 重启。服务在跑时 `mvn package` 会报 `Unable to rename jar to .jar.original`，先停再打。Seata 服务本机绕缺 okhttp3 的 Namingserver：命令行加 `--seata.registry.type=file --seata.config.type=file --seata.service.vgroup-mapping.xinfei_tx_group=default --seata.service.grouplist.default=192.168.20.88:8091`
 - **并发是真实存在的**：复检期间仓库被另一进程推了 2 个 commit。进仓库先 `git pull`，改完先看 `git log` 有没有别人动过同一批文件
 
 ## 五、待办（未完成，别当成已完成）
