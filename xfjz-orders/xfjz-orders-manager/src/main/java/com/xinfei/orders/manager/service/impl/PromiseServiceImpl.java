@@ -2,6 +2,8 @@ package com.xinfei.orders.manager.service.impl;
 
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.foundations.SysConfigApi;
+import com.xinfei.api.market.CouponApi;
+import com.xinfei.api.market.dto.request.CompensationCouponReqDTO;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.utils.IdUtils;
@@ -59,6 +61,9 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
 
     @Resource
     private SysConfigApi sysConfigApi;
+
+    @Resource
+    private CouponApi couponApi;
 
     @Resource
     private IAfterSaleTicketService afterSaleTicketService;
@@ -142,6 +147,8 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
             record.setTicketId(saved.getId());
             updateById(record);
         }
+
+        fulfillCompensation(orders, record);
     }
 
     @Override
@@ -313,5 +320,70 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
         } catch (NumberFormatException e) {
             return defaultValue;
         }
+    }
+
+    private Long cfgLong(String key, String cityCode, Long defaultValue) {
+        String value = cfg(key, cityCode);
+        if (!StringUtils.hasText(value)) {
+            return defaultValue;
+        }
+        try {
+            return Long.parseLong(value.trim());
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
+    }
+
+    /**
+     * 按补偿方式兑现承诺补偿（PRM-001）。
+     * <p>券：调市场服务定向发放，成功置已发放，失败置发放失败转人工；退款/免单：支付测试模式不自动打款，
+     * 保留待发放状态转运营人工兜底；重做走 applyRedo 链路，不在超时命中兑现范围。</p>
+     */
+    private void fulfillCompensation(Orders orders, PromiseRecord record) {
+        Integer type = record.getCompensateType();
+        if (PromiseCompensateTypeEnum.COUPON.getType().equals(type)) {
+            grantCompensationCoupon(orders, record);
+            return;
+        }
+        if (PromiseCompensateTypeEnum.REFUND.getType().equals(type)
+                || PromiseCompensateTypeEnum.FREE.getType().equals(type)) {
+            String way = PromiseCompensateTypeEnum.REFUND.getType().equals(type) ? "退款" : "免单";
+            log.warn("[承诺补偿] 订单 {} 补偿方式为{}，支付测试模式不自动打款，转运营人工兜底 recordId={}",
+                    orders.getId(), way, record.getId());
+        }
+    }
+
+    /**
+     * 定向发放补偿券：成功推进到已发放，异常置发放失败，不向上抛出阻断主流程。
+     */
+    private void grantCompensationCoupon(Orders orders, PromiseRecord record) {
+        Long activityId = cfgLong("promise.compensateCouponActivityId", orders.getCityCode(), null);
+        if (activityId == null) {
+            record.setState(PromiseStateEnum.FAILED.getState());
+            record.setUpdateTime(LocalDateTime.now());
+            updateById(record);
+            log.error("[承诺补偿] 未配置补偿活动id（promise.compensateCouponActivityId），订单 {} 券补偿置为发放失败",
+                    orders.getId());
+            return;
+        }
+        int validityDays = cfgInt("promise.couponValidityDays", orders.getCityCode(), 30);
+        CompensationCouponReqDTO reqDTO = new CompensationCouponReqDTO();
+        reqDTO.setUserId(orders.getUserId());
+        reqDTO.setActivityId(activityId);
+        reqDTO.setDiscountAmount(record.getCompensateValue());
+        reqDTO.setValidityDays(validityDays);
+        reqDTO.setName("超时补偿券");
+        reqDTO.setOrdersId(orders.getId());
+        reqDTO.setCityCode(orders.getCityCode());
+        try {
+            couponApi.grantCompensationCoupon(reqDTO);
+            record.setState(PromiseStateEnum.ISSUED.getState());
+            log.info("[承诺补偿] 券发放成功订单 {} 面额 {}", orders.getId(), record.getCompensateValue());
+        } catch (Exception e) {
+            record.setState(PromiseStateEnum.FAILED.getState());
+            log.error("[承诺补偿] 券发放失败订单 {}，转人工补偿", orders.getId(), e);
+        }
+        record.setUpdateTime(LocalDateTime.now());
+        updateById(record);
     }
 }

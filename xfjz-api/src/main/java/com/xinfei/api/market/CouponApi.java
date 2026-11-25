@@ -1,8 +1,10 @@
 package com.xinfei.api.market;
 
+import com.xinfei.api.market.dto.request.CompensationCouponReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
+import com.xinfei.api.market.dto.response.CompensationCouponResDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -47,4 +49,13 @@ public interface CouponApi {
      */
     @GetMapping("/count-unused")
     Integer countUnusedByUserId(@org.springframework.web.bind.annotation.RequestParam("userId") Long userId);
+
+    /**
+     * 承诺补偿定向赠券：为指定用户落一张无门槛直减补偿券（PRM-001，内部接口）
+     *
+     * @param reqDTO 受赠用户、面额、活动id、有效期天数、来源订单
+     * @return 落库券信息（券id、面额、有效期）
+     */
+    @PostMapping("/grant-compensation")
+    CompensationCouponResDTO grantCompensationCoupon(@RequestBody CompensationCouponReqDTO reqDTO);
 }
