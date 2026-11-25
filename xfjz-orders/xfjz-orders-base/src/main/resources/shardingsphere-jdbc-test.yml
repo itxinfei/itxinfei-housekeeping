@@ -6,19 +6,25 @@ mode:
 dataSources:
   xfjz_orders_0:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://mysql.yjy-public-xzb-java-test.svc.cluster.local:20005/xfjz_orders_1?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    username: root
-    password: eD3+qH0|cF5(
+    url: jdbc:mysql://192.168.20.88:3306/xfjz_orders_0?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xfjz
+    password: "123456"
   xfjz_orders_1:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://mysql.yjy-public-xzb-java-test.svc.cluster.local:20005/xfjz_orders_2?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    username: root
-    password: eD3+qH0|cF5(
+    url: jdbc:mysql://192.168.20.88:3306/xfjz_orders_1?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xfjz
+    password: "123456"
   xfjz_orders_2:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://mysql.yjy-public-xzb-java-test.svc.cluster.local:20005/xfjz_orders_3?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    username: root
-    password: eD3+qH0|cF5(
+    url: jdbc:mysql://192.168.20.88:3306/xfjz_orders_2?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xfjz
+    password: "123456"
+  # 历史订单库（orders-history 服务使用，单库不分片）
+  xfjz_orders_history:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mysql://192.168.20.88:3306/xfjz_orders_history?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xfjz
+    password: "123456"
 rules:
   - !TRANSACTION
     defaultType: BASE
@@ -55,6 +61,15 @@ rules:
           standard:
             shardingColumn: db_shard_id
             shardingAlgorithmName: biz_snapshot_database_inline
+      # 历史订单表：位于独立库 xfjz_orders_history，单节点不分片
+      history_orders:
+        actualDataNodes: xfjz_orders_history.history_orders
+      history_orders_serve:
+        actualDataNodes: xfjz_orders_history.history_orders_serve
+      stat_day:
+        actualDataNodes: xfjz_orders_history.stat_day
+      stat_hour:
+        actualDataNodes: xfjz_orders_history.stat_hour
     shardingAlgorithms:
       # 订单-分库算法
       orders_database_inline:
