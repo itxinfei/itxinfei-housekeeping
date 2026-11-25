@@ -81,6 +81,12 @@ public class EvaluationAndOrdersResDTO {
 
     private Integer scoreLevel;
 
+    @Schema(description = "审核状态，0待审，1通过，2驳回")
+    private Integer auditStatus;
+
+    @Schema(description = "审核备注/驳回原因")
+    private String auditRemark;
+
 
 
     @Schema(description = "评价内容")

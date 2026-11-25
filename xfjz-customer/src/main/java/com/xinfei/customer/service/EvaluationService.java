@@ -5,6 +5,7 @@ import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationAppendReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationAuditReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationOperationPageReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationReplyReqDTO;
@@ -140,4 +141,12 @@ public interface EvaluationService {
      * @param id 评价id
      */
     void deleteByOperation(String id);
+
+    /**
+     * 运营端审核评价（GAP-EVL-001 人工队列）：通过/驳回，记录审核人与备注。
+     *
+     * @param id  评价id
+     * @param req 审核请求（结果、备注）
+     */
+    void audit(String id, EvaluationAuditReqDTO req);
 }

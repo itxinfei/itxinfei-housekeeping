@@ -34,6 +34,7 @@ import com.xinfei.customer.model.domain.ServeProvider;
 import com.xinfei.customer.model.dto.EvaluationSubmitDTO;
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationAppendReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationAuditReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationOperationPageReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationReplyReqDTO;
@@ -145,6 +146,21 @@ public class EvaluationServiceImpl implements EvaluationService {
      * 未删除
      */
     private static final int NOT_DELETED = 0;
+
+    /**
+     * 审核状态：待审（GAP-EVL-001 人工队列）
+     */
+    private static final int AUDIT_PENDING = 0;
+
+    /**
+     * 审核状态：通过
+     */
+    private static final int AUDIT_PASSED = 1;
+
+    /**
+     * 审核状态：驳回
+     */
+    private static final int AUDIT_REJECTED = 2;
 
     /**
      * 发表评价
@@ -287,6 +303,9 @@ public class EvaluationServiceImpl implements EvaluationService {
         if (containsContactPhone(evaluationSubmitDTO.getContent())) {
             throw new BadRequestException("评价内容不能包含手机号等联系方式");
         }
+        // 人工审核队列（GAP-EVL-001）：首评带图先审后展示，纯文字直接通过；图片机审留待对接第三方
+        evaluation.setAuditStatus(ArrayUtil.isNotEmpty(evaluationSubmitDTO.getPictureArray())
+                ? AUDIT_PENDING : AUDIT_PASSED);
         evaluationMapper.insert(evaluation);
     }
 
@@ -395,6 +414,8 @@ public class EvaluationServiceImpl implements EvaluationService {
                 .eq(StrUtil.isNotBlank(evaluationPageByTargetReqDTO.getTargetId()), Evaluation::getTargetId, evaluationPageByTargetReqDTO.getTargetId())
                 //只查询好评
                 .eq(Evaluation::getScoreLevel, 3)
+                //公开口碑墙仅展示审核通过的评价（GAP-EVL-001）
+                .eq(Evaluation::getAuditStatus, AUDIT_PASSED)
                 .eq(Evaluation::getIsDeleted, NOT_DELETED);
         //排序：1按评价时间，2按热度
         if (ObjectUtil.equal(2, evaluationPageByTargetReqDTO.getSortBy())) {
@@ -700,6 +721,13 @@ public class EvaluationServiceImpl implements EvaluationService {
             update.setAppendContent(StrUtil.isBlank(content) ? null : content);
             update.setAppendPictureArray(pictureStr);
             update.setAppendTime(now);
+            // 追评新增图片需重新进入人工审核；纯文字追评保持原审核状态（GAP-EVL-001）
+            if (ArrayUtil.isNotEmpty(pictures)) {
+                update.setAuditStatus(AUDIT_PENDING);
+                update.setAuditBy(null);
+                update.setAuditTime(null);
+                update.setAuditRemark(null);
+            }
             evaluationMapper.updateById(update);
         }
         return new BooleanResDTO(true);
@@ -714,6 +742,7 @@ public class EvaluationServiceImpl implements EvaluationService {
                 .eq(StrUtil.isNotBlank(req.getTargetTypeId()), Evaluation::getTargetTypeId, req.getTargetTypeId())
                 .eq(StrUtil.isNotBlank(req.getTargetId()), Evaluation::getTargetId, req.getTargetId())
                 .eq(ObjectUtil.isNotNull(req.getScoreLevel()), Evaluation::getScoreLevel, req.getScoreLevel())
+                .eq(ObjectUtil.isNotNull(req.getAuditStatus()), Evaluation::getAuditStatus, req.getAuditStatus())
                 .and(StrUtil.isNotBlank(req.getKeyword()), w -> w
                         .like(Evaluation::getContent, req.getKeyword())
                         .or().like(Evaluation::getTargetName, req.getKeyword())
@@ -773,6 +802,38 @@ public class EvaluationServiceImpl implements EvaluationService {
         }
         evaluation.setIsDeleted(DELETED);
         evaluationMapper.updateById(evaluation);
+    }
+
+    /**
+     * 运营端审核评价（GAP-EVL-001 人工队列）：通过/驳回，记录审核人与备注。
+     */
+    @Override
+    public void audit(String id, EvaluationAuditReqDTO req) {
+        if (StrUtil.isBlank(id)) {
+            throw new BadRequestException("评价信息缺失");
+        }
+        if (ObjectUtil.isNull(req)
+                || (!ObjectUtil.equal(AUDIT_PASSED, req.getStatus()) && !ObjectUtil.equal(AUDIT_REJECTED, req.getStatus()))) {
+            throw new BadRequestException("审核结果不合法");
+        }
+        String remark = StrUtil.trim(req.getRemark());
+        if (ObjectUtil.equal(AUDIT_REJECTED, req.getStatus()) && StrUtil.isBlank(remark)) {
+            throw new BadRequestException("驳回时需填写原因");
+        }
+        Evaluation evaluation = evaluationMapper.selectById(id);
+        if (null == evaluation || ObjectUtil.equal(DELETED, evaluation.getIsDeleted())) {
+            throw new ForbiddenOperationException("评价不存在");
+        }
+        CurrentUserInfo currentUser = UserContext.currentUser();
+        String auditor = ObjectUtil.isNull(currentUser) ? null : currentUser.getName();
+        // 通过时清空驳回原因；用 UpdateWrapper 显式 set null，规避 MP 默认忽略空字段不更新
+        var updateWrapper = Wrappers.<Evaluation>lambdaUpdate()
+                .eq(Evaluation::getId, evaluation.getId())
+                .set(Evaluation::getAuditStatus, req.getStatus())
+                .set(Evaluation::getAuditBy, auditor)
+                .set(Evaluation::getAuditTime, LocalDateTime.now())
+                .set(Evaluation::getAuditRemark, ObjectUtil.equal(AUDIT_PASSED, req.getStatus()) ? null : remark);
+        evaluationMapper.update(null, updateWrapper);
     }
 
     /**
@@ -853,6 +914,7 @@ public class EvaluationServiceImpl implements EvaluationService {
         List<Evaluation> list = evaluationMapper.selectList(Wrappers.lambdaQuery(Evaluation.class)
                 .eq(Evaluation::getTargetTypeId, serveProviderTargetTypeId())
                 .eq(Evaluation::getTargetId, String.valueOf(serveProviderId))
+                .eq(Evaluation::getAuditStatus, AUDIT_PASSED)
                 .eq(Evaluation::getIsDeleted, NOT_DELETED));
         if (CollUtil.isEmpty(list)) {
             serveProviderService.updateScoreById(serveProviderId, 5.0, "0.0%");
@@ -898,6 +960,10 @@ public class EvaluationServiceImpl implements EvaluationService {
         evaluationResDTO.setReplyContent(evaluation.getReplyContent());
         evaluationResDTO.setReplyTime(ObjectUtil.isNull(evaluation.getReplyTime()) ? null : DateUtil.date(evaluation.getReplyTime()));
         evaluationResDTO.setReplyBy(evaluation.getReplyBy());
+        evaluationResDTO.setAuditStatus(evaluation.getAuditStatus());
+        evaluationResDTO.setAuditBy(evaluation.getAuditBy());
+        evaluationResDTO.setAuditTime(ObjectUtil.isNull(evaluation.getAuditTime()) ? null : DateUtil.date(evaluation.getAuditTime()));
+        evaluationResDTO.setAuditRemark(evaluation.getAuditRemark());
         evaluationResDTO.setIsTop(0);
 
         EvaluationResDTO.HotIndexStatistics statistics = new EvaluationResDTO.HotIndexStatistics();
@@ -969,6 +1035,8 @@ public class EvaluationServiceImpl implements EvaluationService {
 
             dto.setTotalScore(e.getTotalScore());
             dto.setScoreLevel(e.getScoreLevel());
+            dto.setAuditStatus(e.getAuditStatus());
+            dto.setAuditRemark(e.getAuditRemark());
             dto.setContent(e.getContent());
             dto.setPictureArray(StrUtil.isBlank(e.getPictureArray()) ? null : e.getPictureArray().split(","));
             dto.setAppendContent(e.getAppendContent());
