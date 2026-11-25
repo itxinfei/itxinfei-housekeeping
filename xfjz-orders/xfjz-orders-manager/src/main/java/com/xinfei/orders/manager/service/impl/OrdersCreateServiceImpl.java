@@ -22,6 +22,7 @@ import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
 import com.xinfei.api.foundations.ServeApi;
 import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
 import com.xinfei.api.market.CouponApi;
+import com.xinfei.api.market.dto.response.CouponShareSnapshotDTO;
 import com.xinfei.api.market.PassApi;
 import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
@@ -154,6 +155,9 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
 
     @Resource
     private CouponApi couponApi;
+
+    @Resource
+    private com.xinfei.orders.base.config.CouponShareRateResolver couponShareRateResolver;
 
     @Resource
     private PassApi passApi;
@@ -413,12 +417,52 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
                 .thirdOrderId(tradeStatusMsg.getTransactionId())
                 .payStatus(OrderPayStatusEnum.PAY_SUCCESS.getStatus())
                 .build();
+        // 券分摊快照（20-Sprint4 §4.3/§4.4）：支付时点固化券实抵/发行方/基线比例，结算只读快照
+        fillCouponShareSnapshot(orders, orderSnapshotDTO);
         orderStateMachine.changeStatus(orders.getUserId(), String.valueOf(orders.getId()), OrderStatusChangeEventEnum.PAYED, orderSnapshotDTO);
         // 区域调度参数快照（GAP-DISP-001，决策 3）：支付成功即固化 config_region 与 serve.price，
         // 派单/退款/评价只读快照，在途订单不受后续配置变更影响
         saveRegionConfigSnapshot(orders);
         // 订单分流
         ordersDiversionService.diversion(orders);
+    }
+
+    /**
+     * 填充券分摊快照三字段：市场域权威值优先，缺失/异常按平台券+订单优惠额兜底并告警。
+     * 无券订单不写（结算侧视为无券分摊）。
+     *
+     * @param orders   订单
+     * @param snapshot 待写入状态机的订单快照
+     */
+    private void fillCouponShareSnapshot(Orders orders, OrderSnapshotDTO snapshot) {
+        if (ObjectUtil.isEmpty(orders.getCouponId())) {
+            return;
+        }
+        Integer issuer = null;
+        BigDecimal paid = null;
+        try {
+            CouponShareSnapshotDTO cs = couponApi.getByOrdersId(orders.getId());
+            if (cs != null && cs.getCouponId() != null) {
+                issuer = cs.getIssuerType();
+                paid = cs.getUsedAmount();
+            } else {
+                log.error("[券分摊] 支付成功但市场域未查到已核销券，按平台券兜底 orderId={}, couponId={}",
+                        orders.getId(), orders.getCouponId());
+            }
+        } catch (Exception e) {
+            log.error("[券分摊] 查询市场域券分摊信息失败，按平台券+订单优惠额兜底 orderId={}, err={}",
+                    orders.getId(), e.getMessage(), e);
+        }
+        // 红线5：发行方缺失=平台券处理并告警；实抵额缺失用订单优惠额兜底
+        if (issuer == null) {
+            issuer = 1;
+        }
+        if (paid == null) {
+            paid = orders.getDiscountAmount();
+        }
+        snapshot.setCouponIssuer(issuer);
+        snapshot.setCouponPaid(paid);
+        snapshot.setCouponShareRate(couponShareRateResolver.resolveBaseline(issuer, orders.getCityCode()));
     }
 
     /**
