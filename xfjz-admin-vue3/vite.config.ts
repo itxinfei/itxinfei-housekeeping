@@ -39,8 +39,9 @@ export default ({ mode }: ConfigEnv): UserConfig => {
       vueJsx(),
       viteMockServe({
         mockPath: 'mock',
-        localEnabled: true,
-        prodEnabled: true,
+        // 仅 mock 模式启用假数据；dev:pro/development 走真实后端
+        localEnabled: mode === 'mock',
+        prodEnabled: mode === 'mock',
         supportTs: true,
         logger: true,
         injectCode: `

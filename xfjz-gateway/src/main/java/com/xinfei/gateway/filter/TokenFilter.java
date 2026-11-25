@@ -1,7 +1,12 @@
 package com.xinfei.gateway.filter;
 
 
+import cn.dev33.satoken.SaManager;
+import cn.dev33.satoken.context.SaTokenContext;
 import cn.dev33.satoken.exception.NotLoginException;
+import cn.dev33.satoken.reactor.model.SaRequestForReactor;
+import cn.dev33.satoken.reactor.model.SaResponseForReactor;
+import cn.dev33.satoken.reactor.model.SaStorageForReactor;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.util.IdUtil;
 import com.xinfei.common.constants.ErrorInfo;
@@ -42,8 +47,22 @@ public class TokenFilter implements GatewayFilter {
         this.applicationProperties = applicationProperties;
     }
 
+    /**
+     * Sa-Token 全局上下文默认是 ThreadLocal 实现，响应式链路里必须由过滤器显式塞入 modelBox，
+     * 否则 StpUtil.checkLogin() 会抛 “SaTokenContext 上下文尚未初始化”。
+     */
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        SaTokenContext saTokenContext = SaManager.getSaTokenContext();
+        saTokenContext.setContext(
+                new SaRequestForReactor(exchange.getRequest()),
+                new SaResponseForReactor(exchange.getResponse()),
+                new SaStorageForReactor(exchange));
+        return doFilter(exchange, chain)
+                .doFinally(signalType -> saTokenContext.clearContext());
+    }
+
+    private Mono<Void> doFilter(ServerWebExchange exchange, GatewayFilterChain chain) {
 
         // 1.黑名单和白名单校验
         // 1.1.黑名单校验
