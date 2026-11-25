@@ -1,0 +1,151 @@
+<!-- 列表表格：统一表格属性、分页、空态、排序图标；业务列渲染用同名插槽透传（见 DESIGN.md 第 9 节） -->
+<template>
+  <div class="baseList bg-wt min-h">
+    <div class="tableBoxs">
+      <t-config-provider :global-config="globalLocale">
+        <t-table
+          :data="props.listData"
+          :columns="props.columns"
+          :row-key="props.rowKey"
+          vertical-align="middle"
+          :hover="true"
+          :multiple-sort="props.multipleSort"
+          :pagination="paginationProp"
+          :disable-data-page="!paginationProp"
+          :loading="dataLoading"
+          :sort="sort"
+          show-size-changer
+          :hide-sort-tips="true"
+          :show-sort-column-bg-color="true"
+          table-layout="fixed"
+          table-content-width="100%"
+          @page-change="onPageChange"
+          @sort-change="sortChange"
+        >
+          <template #empty>
+            <NoData></NoData>
+          </template>
+          <template
+            v-for="name in passThroughSlots"
+            #[name]="scope"
+          >
+            <slot :name="name" v-bind="scope" />
+          </template>
+        </t-table>
+      </t-config-provider>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, useSlots, watch } from 'vue'
+import { CaretDownSmallIcon } from 'tdesign-icons-vue-next'
+import NoData from '@/components/noData/index.vue'
+
+interface Props {
+  columns?: any[]
+  listData?: any[] | Record<string, any>
+  pagination?: Record<string, any>
+  rowKey?: string
+  sortBy?: string
+  // 默认是否倒序（多数页面不传）
+  sortDesc?: boolean
+  multipleSort?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  columns: () => [],
+  listData: () => [],
+  pagination: () => ({}),
+  rowKey: 'id',
+  sortBy: 'createTime',
+  sortDesc: false,
+  multipleSort: false
+})
+
+const emit = defineEmits([
+  'fetchData',
+  'handleSortChange',
+  'onPageChange',
+  'handleClickDetail'
+])
+
+const slots = useSlots()
+// 除空态外的插槽原样透传给 t-table
+const passThroughSlots = computed(() => Object.keys(slots).filter((n) => n !== 'empty'))
+
+const dataLoading = ref(true)
+const sort = ref<any[]>([{ sortBy: props.sortBy, descending: props.sortDesc }])
+
+const globalLocale = ref({
+  table: {
+    sortIcon: (h: any) => h && h(CaretDownSmallIcon)
+  }
+})
+
+const paginationProp = computed(() => {
+  const p = props.pagination
+  if (!p || !p.total || p.total <= 10) return null
+  return {
+    ...p,
+    defaultCurrent: Math.max(p.defaultCurrent || 1, 1),
+    defaultPageSize: p.defaultPageSize || 10
+  }
+})
+
+watch(
+  () => props.listData,
+  () => {
+    dataLoading.value = false
+  }
+)
+
+const sortChange = (val: any) => {
+  sort.value = val
+  emit('handleSortChange', val)
+}
+
+const onPageChange = (val: any) => {
+  if (props.pagination) {
+    props.pagination.defaultCurrent = val.current
+    props.pagination.defaultPageSize = val.pageSize
+  }
+  emit('onPageChange', {
+    defaultCurrent: val.current,
+    defaultPageSize: val.pageSize
+  })
+}
+
+defineExpose({ dataLoading })
+</script>
+
+<style lang="less" scoped>
+.baseList {
+  min-height: 300px;
+}
+
+:deep(.t-table__filter-icon) {
+  display: none;
+}
+
+:deep(.t-table td) {
+  height: 48px;
+}
+
+// 分页右对齐 + 固定列右侧留白（全站统一）
+:deep(.t-table__pagination) {
+  justify-content: flex-end;
+  padding-right: var(--space-main);
+}
+
+:deep(.t-table--column-fixed) {
+  .t-table__header .t-table__cell--fixed-right {
+    padding-right: var(--space-main);
+    text-align: right;
+  }
+
+  .t-table__cell--fixed-right {
+    text-align: right;
+  }
+}
+</style>
