@@ -34,7 +34,8 @@ public enum TradingEnum {
     BASIC_REFUND_COUNT_OUT_FAIL(1027, "退款次数超出限制，最多20次"),
     TRADING_QUERY_PARAM_ERROR(1028, "查询交易单错误，交易单号为空"),
     REFUND_QUERY_PARAM_ERROR(1029, "查询退款单错误，订单号或交易单号至少传递一个"),
-    REFUND_DURING(1030, "退款进行中");
+    REFUND_DURING(1030, "退款进行中"),
+    REFUND_AMOUNT_INVALID(1031, "退款金额必须大于0");
 
     private final Integer code;
     private final Integer status;
