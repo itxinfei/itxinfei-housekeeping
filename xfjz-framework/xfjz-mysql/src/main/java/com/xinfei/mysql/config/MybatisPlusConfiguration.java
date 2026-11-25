@@ -4,6 +4,8 @@ import com.xinfei.common.handler.UserInfoHandler;
 import com.xinfei.mysql.interceptor.MyBatisAutoFillInterceptor;
 import com.xinfei.mysql.properties.MybatisPlusProperties;
 import com.baomidou.mybatisplus.annotation.DbType;
+import com.baomidou.mybatisplus.core.incrementer.DefaultIdentifierGenerator;
+import com.baomidou.mybatisplus.core.incrementer.IdentifierGenerator;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.DynamicTableNameInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
@@ -33,5 +35,15 @@ public class MybatisPlusConfiguration {
         // 4.字段填充插件
         interceptor.addInnerInterceptor(new MyBatisAutoFillInterceptor(userInfoHandler));
         return interceptor;
+    }
+
+    /**
+     * 兜底注册唯一 ID 生成器：MyBatis-Plus 自带的 IdentifierGeneratorAutoConfiguration
+     * 同时依赖 spring-cloud InetUtils 的 Bean，缺该 Bean 时整条自动装配失效（订单号生成器注入失败）。
+     */
+    @Bean
+    @ConditionalOnMissingBean(IdentifierGenerator.class)
+    public IdentifierGenerator identifierGenerator() {
+        return new DefaultIdentifierGenerator();
     }
 }

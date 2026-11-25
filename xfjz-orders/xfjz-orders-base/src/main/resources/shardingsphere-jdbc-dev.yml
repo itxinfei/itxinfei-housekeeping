@@ -1,23 +1,25 @@
+databaseName: xinfei-orders
+mode:
+  type: Standalone
+  repository:
+    type: MEMORY
 dataSources:
   xinfei-orders-0:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    jdbcUrl: jdbc:mysql://192.168.20.88:3306/xinfei-orders-0?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    username: xfjz
+    url: jdbc:mysql://192.168.20.88:3306/xinfei-orders-0?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xf
     password: "123456"
   xinfei-orders-1:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    jdbcUrl: jdbc:mysql://192.168.20.88:3306/xinfei-orders-1?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    username: xfjz
+    url: jdbc:mysql://192.168.20.88:3306/xinfei-orders-1?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xf
     password: "123456"
   xinfei-orders-2:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    jdbcUrl: jdbc:mysql://192.168.20.88:3306/xinfei-orders-2?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    username: xfjz
+    url: jdbc:mysql://192.168.20.88:3306/xinfei-orders-2?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xf
     password: "123456"
 rules:
-- !TRANSACTION
-  defaultType: BASE
-  providerType: Seata
 - !SHARDING
   tables:
     orders:

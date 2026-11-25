@@ -31,8 +31,9 @@
             </exclusions>
         </dependency>
         <dependency>
+            <!-- Seata 2.x 官方坐标 org.apache.seata；版本由父 pom ${seata.version} 统一为 2.6.0 -->
+            <groupId>org.apache.seata</groupId>
             <artifactId>seata-spring-boot-starter</artifactId>
-            <groupId>io.seata</groupId>
             <exclusions>
                 <exclusion>
                     <groupId>org.antlr</groupId>
