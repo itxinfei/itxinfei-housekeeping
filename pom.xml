@@ -180,11 +180,7 @@
                 <version>${aspectj.version}</version>
             </dependency>
             <!-- Hibernate Validator（SB4 BOM 管理，保留覆盖） -->
-            <dependency>
-                <groupId>org.hibernate.validator</groupId>
-                <artifactId>hibernate-validator</artifactId>
-                <version>9.0.0.Final</version>
-            </dependency>
+            <!-- hibernate-validator 版本由 Spring Boot 4.1.3 BOM 管理，不写死 -->
             <!-- Hutool -->
             <dependency>
                 <groupId>cn.hutool</groupId>

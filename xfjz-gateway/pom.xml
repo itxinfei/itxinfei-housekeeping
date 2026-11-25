@@ -50,7 +50,7 @@
         <dependency>
             <groupId>org.hibernate.validator</groupId>
             <artifactId>hibernate-validator</artifactId>
-            <version>8.0.3.Final</version>
+            <!-- 版本交由 Spring Boot BOM 管理 -->
         </dependency>
         <!--sa-token 权限认证（响应式网关）-->
         <dependency>
