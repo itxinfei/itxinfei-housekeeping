@@ -1,26 +1,29 @@
 package com.xinfei.mvc.config;
 
+import com.xinfei.mvc.serialize.Jackson3BigDecimalSerializer;
+import com.xinfei.mvc.serialize.Jackson3LocalDateTimeSerializer;
 import com.xinfei.mvc.serialize.Jackson3ToStringSerializer;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import tools.jackson.databind.BeanDescription;
-import tools.jackson.databind.JavaType;
-import tools.jackson.databind.SerializationConfig;
-import tools.jackson.databind.ValueSerializer;
-import tools.jackson.databind.ser.Serializers;
+import tools.jackson.databind.module.SimpleModule;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.time.LocalDateTime;
 
 /**
  * Jackson 序列化全局配置。
  *
  * <p>Spring Boot 4 默认装配 Jackson3（{@code tools.jackson}）的 {@code JsonMapper}，
- * 这里通过 {@link JsonMapperBuilderCustomizer} 把 Long / BigInteger 序列化为字符串，
- * 避免雪花 ID 超过 JS 安全整数范围（2^53）后在前端被 Number 精度截断。
+ * 这里通过 {@link JsonMapperBuilderCustomizer} 注册全局类型序列化器：
+ * <ul>
+ *     <li>Long / BigInteger 转字符串，避免雪花 ID 超过 JS 安全整数范围（2^53）被 Number 截断；</li>
+ *     <li>LocalDateTime 输出 {@code yyyy-MM-dd HH:mm:ss}；</li>
+ *     <li>BigDecimal 保留两位小数（向下取整）后输出字符串。</li>
+ * </ul>
  *
  * @author itxinfei
  */
@@ -29,24 +32,19 @@ import java.math.BigInteger;
 public class JsonConfig {
 
     /**
-     * Long / BigInteger 转字符串，防止大整数前端精度丢失。
+     * 全局类型序列化器定制。
      *
      * @return Jackson3 mapper 定制器
      */
     @Bean
-    public JsonMapperBuilderCustomizer longToStringJsonCustomizer() {
-        return builder -> builder.serializerFactory(
-                builder.serializerFactory().withAdditionalSerializers(new Serializers.Base() {
-                    @Override
-                    public ValueSerializer<?> findSerializer(SerializationConfig config, JavaType type,
-                                                             BeanDescription.Supplier supplier, JsonFormat.Value format) {
-                        Class<?> rawClass = type.getRawClass();
-                        if (rawClass == Long.class || rawClass == long.class || rawClass == BigInteger.class) {
-                            return Jackson3ToStringSerializer.INSTANCE;
-                        }
-                        return null;
-                    }
-                })
-        );
+    public JsonMapperBuilderCustomizer globalJsonCustomizer() {
+        return builder -> {
+            SimpleModule module = new SimpleModule("xfjz-global-serializers");
+            module.addSerializer(Long.class, Jackson3ToStringSerializer.INSTANCE);
+            module.addSerializer(BigInteger.class, Jackson3ToStringSerializer.INSTANCE);
+            module.addSerializer(BigDecimal.class, Jackson3BigDecimalSerializer.INSTANCE);
+            module.addSerializer(LocalDateTime.class, Jackson3LocalDateTimeSerializer.INSTANCE);
+            builder.addModule(module);
+        };
     }
 }
