@@ -5,6 +5,7 @@ import com.xinfei.common.model.dto.PageQueryDTO;
 import com.xinfei.mvc.utils.UserContext;
 import com.xinfei.trade.model.dto.request.SettlementAdjustReqDTO;
 import com.xinfei.trade.model.dto.request.SettlementPayReqDTO;
+import com.xinfei.trade.model.dto.response.SettlementDetailResDTO;
 import com.xinfei.trade.model.dto.response.SettlementResDTO;
 import com.xinfei.trade.service.SettlementService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -44,6 +45,13 @@ public class OperationSettlementController {
                                              @RequestParam(value = "status", required = false) Integer status,
                                              @RequestParam(value = "subjectType", required = false) Integer subjectType) {
         return settlementService.pageOperationSettlements(query, status, subjectType);
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "运营结算单详情（表头 + 明细），跳过主体归属校验")
+    @Parameter(name = "id", description = "结算单 id", required = true)
+    public SettlementDetailResDTO detail(@PathVariable("id") Long id) {
+        return settlementService.detail(id, null, null);
     }
 
     @PostMapping("/{id}/pay")

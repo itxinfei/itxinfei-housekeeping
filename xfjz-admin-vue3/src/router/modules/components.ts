@@ -57,6 +57,16 @@ const normalRouter = [
           singles: true
         }
       },
+      {
+        path: 'settlementList',
+        name: 'settlementList',
+        component: () => import('@/pages/order/settlementList/index.vue'),
+        meta: {
+          title: '结算管理',
+          // 用来修改当出现子菜单在active状态不会激活父元素的active状态
+          singles: true
+        }
+      },
       // {
       //   path: 'dispatchList',
       //   name: 'dispatchList',
