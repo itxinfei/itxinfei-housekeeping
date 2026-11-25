@@ -2085,6 +2085,27 @@ button {
 }
 
 // ===== 设计规范层（见 DESIGN.md）=====
+// 弹窗内提示条（info 语义，浅底深字，不描边）
+.dialog-tips {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-base);
+  line-height: 22px;
+  color: var(--text-body);
+  background: rgba(3, 152, 255, 0.08);
+  border-radius: var(--radius-sm);
+
+  .t-icon {
+    margin-top: 3px;
+    font-size: 16px;
+    color: var(--state-info);
+    flex: none;
+  }
+}
+
 // 表单控件/按钮继承全局字体栈（原生 button 默认 Arial，中文会回落到不一致的字体）
 button,
 input,
