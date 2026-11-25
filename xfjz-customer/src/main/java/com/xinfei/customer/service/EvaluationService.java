@@ -2,9 +2,12 @@ package com.xinfei.customer.service;
 
 import com.xinfei.api.customer.dto.request.EvaluationSubmitReqDTO;
 import com.xinfei.common.model.CurrentUserInfo;
+import com.xinfei.common.model.PageResult;
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationAppendReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationOperationPageReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationReplyReqDTO;
 import com.xinfei.customer.model.dto.request.LikeOrCancelReqDTO;
 import com.xinfei.customer.model.dto.response.*;
 
@@ -115,4 +118,26 @@ public interface EvaluationService {
      * @param req 追评请求（订单id、追评内容、图片）
      */
     BooleanResDTO append(EvaluationAppendReqDTO req);
+
+    /**
+     * 运营端分页查询评价列表（全等级、支持类型/对象/等级/关键词/时间窗）。
+     *
+     * @param req 运营分页查询请求
+     * @return 分页评价列表
+     */
+    PageResult<EvaluationResDTO> pageOperation(EvaluationOperationPageReqDTO req);
+
+    /**
+     * 运营端回复评价。
+     *
+     * @param req 回复请求（评价id、回复内容）
+     */
+    void reply(EvaluationReplyReqDTO req);
+
+    /**
+     * 运营端删除评价（逻辑删除，放开评价人本人限制）。
+     *
+     * @param id 评价id
+     */
+    void deleteByOperation(String id);
 }
