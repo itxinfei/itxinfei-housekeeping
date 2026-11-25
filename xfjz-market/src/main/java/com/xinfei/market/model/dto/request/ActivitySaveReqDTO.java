@@ -109,6 +109,14 @@ public class ActivitySaveReqDTO {
 
     private java.util.List<Long> serveItemIds;
 
+    @Schema(description = "活动来源：1平台（默认）、2机构；机构活动将作为机构券参与结算分摊")
+
+    private Integer sourceType;
+
+    @Schema(description = "发行机构id（sourceType=2 时必填）")
+
+    private Long institutionId;
+
 
     public void check() {
 
@@ -171,6 +179,11 @@ public class ActivitySaveReqDTO {
 
             throw new BadRequestException("发放开始时间不能早于当前时间");
 
+        }
+
+        // 机构活动必须指定发行机构，否则券无法定责分摊
+        if (ObjectUtils.isNotNull(sourceType) && sourceType == 2 && ObjectUtils.isNull(institutionId)) {
+            throw new BadRequestException("机构活动必须指定发行机构");
         }
 
     }

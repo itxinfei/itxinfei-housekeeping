@@ -6,6 +6,7 @@ import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
 import com.xinfei.api.market.dto.response.CompensationCouponResDTO;
+import com.xinfei.api.market.dto.response.CouponShareSnapshotDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
 import com.xinfei.market.service.ICouponService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -72,5 +73,19 @@ public class InnerCouponController implements CouponApi {
     @Operation(summary = "承诺补偿定向赠券（内部接口）")
     public CompensationCouponResDTO grantCompensationCoupon(@RequestBody CompensationCouponReqDTO reqDTO) {
         return couponService.grantCompensationCoupon(reqDTO);
+    }
+
+    @Override
+    @GetMapping("/by-order")
+    @Operation(summary = "按订单号查已核销券分摊信息（内部接口）")
+    public CouponShareSnapshotDTO getByOrdersId(@org.springframework.web.bind.annotation.RequestParam("ordersId") Long ordersId) {
+        return couponService.getShareSnapshotByOrdersId(ordersId);
+    }
+
+    @Override
+    @GetMapping("/{id}")
+    @Operation(summary = "按券id查券分摊信息（内部接口）")
+    public CouponShareSnapshotDTO getById(@org.springframework.web.bind.annotation.PathVariable("id") Long id) {
+        return couponService.getShareSnapshotById(id);
     }
 }

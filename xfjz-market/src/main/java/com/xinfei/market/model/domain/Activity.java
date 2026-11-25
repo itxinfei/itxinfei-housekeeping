@@ -124,5 +124,15 @@ public class Activity implements Serializable {
      */
     private String serveItemIds;
 
+    /**
+     * 活动来源：1平台、2机构（发券时复制到 coupon.issuer_type）
+     */
+    private Integer sourceType;
+
+    /**
+     * 发行机构id（source_type=2 时必填）
+     */
+    private Long institutionId;
+
 
 }

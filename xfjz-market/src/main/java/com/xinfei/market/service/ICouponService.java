@@ -5,6 +5,7 @@ import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
 import com.xinfei.api.market.dto.response.CompensationCouponResDTO;
+import com.xinfei.api.market.dto.response.CouponShareSnapshotDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.market.model.domain.Coupon;
@@ -127,4 +128,20 @@ public interface ICouponService extends IService<Coupon> {
      * @return 落库券信息（券id、面额、有效期）
      */
     CompensationCouponResDTO grantCompensationCoupon(CompensationCouponReqDTO reqDTO);
+
+    /**
+     * 按订单号查已核销券分摊信息（支付成功时固化快照用，内部接口）
+     *
+     * @param ordersId 订单号
+     * @return 券分摊快照；未查到返回 null
+     */
+    CouponShareSnapshotDTO getShareSnapshotByOrdersId(Long ordersId);
+
+    /**
+     * 按券id查券分摊信息（对账/补算用，内部接口）
+     *
+     * @param id 优惠券id
+     * @return 券分摊快照；未查到返回 null
+     */
+    CouponShareSnapshotDTO getShareSnapshotById(Long id);
 }

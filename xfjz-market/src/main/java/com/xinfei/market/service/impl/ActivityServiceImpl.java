@@ -124,6 +124,13 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
             }
             activity.setStatus(oldActivity.getStatus());
             activity.setCreateTime(oldActivity.getCreateTime());
+            // 来源/发行机构：请求未回传时保留原值，避免编辑平台字段时误清机构属性
+            if (ObjectUtils.isNull(activity.getSourceType())) {
+                activity.setSourceType(oldActivity.getSourceType());
+            }
+            if (ObjectUtils.isNull(activity.getInstitutionId())) {
+                activity.setInstitutionId(oldActivity.getInstitutionId());
+            }
             // 已领取数量 = 总量 - 剩余库存；总量上调时差额补入库存，下调时库存不低于 0
             Integer oldTotal = NumberUtils.null2Zero(oldActivity.getTotalNum());
             Integer oldStock = NumberUtils.null2Zero(oldActivity.getStockNum());

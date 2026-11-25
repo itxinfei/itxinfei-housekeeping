@@ -9,6 +9,7 @@ import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
 import com.xinfei.api.market.dto.response.CompensationCouponResDTO;
+import com.xinfei.api.market.dto.response.CouponShareSnapshotDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
 import com.xinfei.api.customer.CommonUserApi;
 import com.xinfei.api.customer.dto.response.CommonUserResDTO;
@@ -294,6 +295,8 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
                 .set(Coupon::getStatus, CouponStatusEnum.USED.getStatus())
                 .set(Coupon::getUseTime, now)
                 .set(Coupon::getOrdersId, String.valueOf(reqDTO.getOrdersId()))
+                // 实抵额落库：支付成功时快照 coupon_paid 的权威来源
+                .set(Coupon::getUsedAmount, discount)
                 .update();
         if (!updated) {
             throw new CommonException("优惠券核销失败，请重试");
@@ -368,6 +371,8 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
                 .set(Coupon::getStatus, CouponStatusEnum.NO_USE.getStatus())
                 .set(Coupon::getUseTime, null)
                 .set(Coupon::getOrdersId, null)
+                // 回退即清空实抵额，避免下次误用旧值
+                .set(Coupon::getUsedAmount, null)
                 .update();
         if (!updated) {
             return;
@@ -488,6 +493,17 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         coupon.setAmountCondition(activity.getAmountCondition());
         coupon.setValidityTime(validityTime);
         coupon.setStatus(CouponStatusEnum.NO_USE.getStatus());
+        // 发行方随活动：机构活动发机构券；历史活动无来源时兼容为平台券并告警
+        Integer sourceType = activity.getSourceType();
+        if (ObjectUtils.isNotNull(sourceType) && sourceType == 2) {
+            coupon.setIssuerType(2);
+            coupon.setIssuerId(activity.getInstitutionId());
+        } else {
+            if (ObjectUtils.isNotNull(sourceType)) {
+                log.warn("[抢券落库] 活动来源缺失，按平台券处理 activityId={}", activityId);
+            }
+            coupon.setIssuerType(1);
+        }
         coupon.setCreateTime(now);
         coupon.setUpdateTime(now);
         save(coupon);
@@ -511,14 +527,14 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
 
         // 幂等：同一用户同一来源订单已有未使用补偿券，直接返回，避免重复发放
         if (ordersId != null) {
-            Coupon existed = lambdaQuery()
+            List<Coupon> existedList = lambdaQuery()
                     .eq(Coupon::getUserId, userId)
                     .eq(Coupon::getOrdersId, String.valueOf(ordersId))
                     .eq(Coupon::getStatus, CouponStatusEnum.NO_USE.getStatus())
-                    .last("limit 1")
-                    .one();
-            if (existed != null) {
-                return toCompensationRes(existed);
+                    // 不用 last("limit 1")：全局分页拦截器会再追加 LIMIT，叠加成非法 SQL
+                    .list();
+            if (!existedList.isEmpty()) {
+                return toCompensationRes(existedList.get(0));
             }
         }
 
@@ -563,6 +579,17 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         coupon.setValidityTime(validityTime);
         coupon.setStatus(CouponStatusEnum.NO_USE.getStatus());
         coupon.setOrdersId(ordersId == null ? null : String.valueOf(ordersId));
+        // 补偿券继承活动发行方；历史活动无来源时兼容为平台券并告警
+        Integer sourceType = activity.getSourceType();
+        if (ObjectUtils.isNotNull(sourceType) && sourceType == 2) {
+            coupon.setIssuerType(2);
+            coupon.setIssuerId(activity.getInstitutionId());
+        } else {
+            if (ObjectUtils.isNotNull(sourceType)) {
+                log.warn("[补偿赠券] 活动来源缺失，按平台券处理 activityId={}", activity.getId());
+            }
+            coupon.setIssuerType(1);
+        }
         coupon.setCreateTime(now);
         coupon.setUpdateTime(now);
         save(coupon);
@@ -570,6 +597,47 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         log.info("[补偿赠券] 发放成功 userId={} ordersId={} amount={} couponId={}",
                 userId, ordersId, discountAmount, coupon.getId());
         return toCompensationRes(coupon);
+    }
+
+    @Override
+    public CouponShareSnapshotDTO getShareSnapshotByOrdersId(Long ordersId) {
+        if (ObjectUtils.isNull(ordersId)) {
+            return null;
+        }
+        // 不用 last(limit)：全局分页拦截器会再追加 LIMIT，叠加成非法 SQL（同 foundations P0-2 教训）
+        List<Coupon> coupons = lambdaQuery()
+                .eq(Coupon::getOrdersId, String.valueOf(ordersId))
+                .eq(Coupon::getStatus, CouponStatusEnum.USED.getStatus())
+                .list();
+        if (coupons.size() > 1) {
+            log.warn("[券分摊] 同单存在多张已核销券，本期按首张处理 ordersId={}, size={}", ordersId, coupons.size());
+        }
+        return toShareSnapshot(coupons.isEmpty() ? null : coupons.get(0));
+    }
+
+    @Override
+    public CouponShareSnapshotDTO getShareSnapshotById(Long id) {
+        if (ObjectUtils.isNull(id)) {
+            return null;
+        }
+        return toShareSnapshot(baseMapper.selectById(id));
+    }
+
+    /**
+     * 券实体转分摊快照；发行方缺失时兼容为平台券（结算红线：不得读当前配置）
+     */
+    private CouponShareSnapshotDTO toShareSnapshot(Coupon coupon) {
+        if (coupon == null) {
+            return null;
+        }
+        CouponShareSnapshotDTO dto = new CouponShareSnapshotDTO();
+        dto.setCouponId(coupon.getId());
+        dto.setActivityId(coupon.getActivityId());
+        dto.setIssuerType(ObjectUtils.isNull(coupon.getIssuerType()) ? 1 : coupon.getIssuerType());
+        dto.setIssuerId(coupon.getIssuerId());
+        dto.setUsedAmount(coupon.getUsedAmount());
+        dto.setStatus(coupon.getStatus());
+        return dto;
     }
 
     /**

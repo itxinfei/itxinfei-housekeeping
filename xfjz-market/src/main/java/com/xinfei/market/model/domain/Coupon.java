@@ -87,6 +87,7 @@ public class Coupon implements Serializable {
      * 使用时间
      */
     private LocalDateTime useTime;
+
     /**
      * 优惠券状态，1:未使用，2:已使用，3:已过期
      */
@@ -96,6 +97,21 @@ public class Coupon implements Serializable {
      * 订单id
      */
     private String ordersId;
+
+    /**
+     * 券发行方：1平台、2机构（缺失按平台券处理并告警）
+     */
+    private Integer issuerType;
+
+    /**
+     * 发行机构id（issuer_type=2 时必填，平台券为 null）
+     */
+    private Long issuerId;
+
+    /**
+     * 本券实际抵扣额（核销时写入，回退清空；用于支付时快照 coupon_paid）
+     */
+    private BigDecimal usedAmount;
 
     /**
      * 创建时间
