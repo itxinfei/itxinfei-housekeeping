@@ -46,7 +46,7 @@ spring:
       config:
         namespace: ${NACOS_NAMESPACE}
 mysql:
-  db-name: xinfei-foundations
+  db-name: xfjz_foundations
 mybatis:
   mapper-locations: mapper/*.xml
   type-aliases-package: com.xinfei.foundations.mapper

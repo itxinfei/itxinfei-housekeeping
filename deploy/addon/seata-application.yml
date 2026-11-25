@@ -23,7 +23,7 @@ seata:
     nacos:
       application: seata-server
       server-addr: 192.168.20.88:8848
-      namespace: xinfei-jz
+      namespace: xfjz
       group: DEFAULT_GROUP
       cluster: default
       username: nacos

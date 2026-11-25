@@ -16,14 +16,14 @@ import urllib.parse
 import urllib.request
 
 NACOS = os.environ.get("NACOS_ADDR", "http://127.0.0.1:8848")
-NS = os.environ.get("NACOS_NAMESPACE", "xinfei-jz")
+NS = os.environ.get("NACOS_NAMESPACE", "xfjz")
 BACKUP = os.environ.get("NACOS_BACKUP", os.path.join(os.path.dirname(os.path.abspath(__file__)), "nacos-backup"))
 
 REPLACEMENTS = [
     ("192.168.20.130", "192.168.20.88"),
     ("192.168.20.131", "192.168.20.88"),
     ("192.168.20.133", "192.168.20.88"),
-    ("username: xfjz", "username: xf"),
+    ("username: xf", "username: xfjz"),
     ("endpoint: http://192.168.20.88:9005", "endpoint: http://192.168.20.88:9000"),
     ("access-key: xinfei", "access-key: minioadmin"),
     ('secret-key: "12345678"', 'secret-key: "itxinfei123"'),
@@ -52,7 +52,7 @@ def post(path: str, params: dict, timeout: int = 20) -> dict:
 
 def ensure_namespace() -> bool:
     r = post("/nacos/v3/admin/core/namespace", {
-        "namespaceId": NS, "namespaceName": NS, "namespaceDesc": "xinfei-jz 家政",
+        "namespaceId": NS, "namespaceName": "心飞家政", "namespaceDesc": "xfjz business config",
     })
     print("namespace:", r["body"][:160])
     # 已存在时接口返回 400，视为就绪

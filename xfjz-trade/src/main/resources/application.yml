@@ -63,7 +63,7 @@ xinfei:
 
 #################     项目独有配置     #################
 mysql:
-  db-name: xinfei-trade
+  db-name: xfjz_trade
 mybatis:
   mapper-locations: mapper/*.xml
   type-aliases-package: com.xinfei.trade.mapper
