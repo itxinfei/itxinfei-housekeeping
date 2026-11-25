@@ -2,15 +2,18 @@ package com.xinfei.customer.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.IdcardUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.xinfei.api.customer.dto.request.InstitutionStaffAddReqDTO;
 import com.xinfei.api.customer.dto.request.InstitutionStaffPageQueryReqDTO;
 import com.xinfei.api.customer.dto.response.InstitutionStaffResDTO;
 import com.xinfei.api.orders.OrdersServeApi;
 import com.xinfei.api.orders.dto.response.InstitutionStaffServeCountResDTO;
+import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.BeanUtils;
+import com.xinfei.common.utils.StringUtils;
 import com.xinfei.customer.mapper.InstitutionStaffMapper;
 import com.xinfei.customer.model.domain.InstitutionStaff;
 import com.xinfei.customer.model.dto.request.InstitutionStaffUpsertReqDTO;
@@ -28,6 +31,7 @@ import jakarta.annotation.Resource;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * <p>
@@ -39,6 +43,10 @@ import java.util.List;
  */
 @Service
 public class InstitutionStaffServiceImpl extends ServiceImpl<InstitutionStaffMapper, InstitutionStaff> implements IInstitutionStaffService {
+
+    /** 中国大陆手机号：1 开头，第二位 3-9，共 11 位 */
+    private static final Pattern PHONE_PATTERN = Pattern.compile("^1[3-9]\\d{9}$");
+
     @Resource
     private OrdersServeApi ordersServeApi;
 
@@ -49,6 +57,8 @@ public class InstitutionStaffServiceImpl extends ServiceImpl<InstitutionStaffMap
      */
     @Override
     public void add(InstitutionStaffUpsertReqDTO institutionStaffUpsertReqDTO) {
+        validateStaff(institutionStaffUpsertReqDTO.getName(),
+                institutionStaffUpsertReqDTO.getPhone(), institutionStaffUpsertReqDTO.getIdCardNo());
         InstitutionStaff institutionStaff = BeanUtil.toBean(institutionStaffUpsertReqDTO, InstitutionStaff.class);
         institutionStaff.setCertificationImgs(institutionStaffUpsertReqDTO.getCertificationImgs());
         institutionStaff.setInstitutionId(UserContext.currentUserId());
@@ -58,6 +68,8 @@ public class InstitutionStaffServiceImpl extends ServiceImpl<InstitutionStaffMap
 
     @Override
     public void add(InstitutionStaffAddReqDTO institutionStaffAddReqDTO) {
+        validateStaff(institutionStaffAddReqDTO.getName(),
+                institutionStaffAddReqDTO.getPhone(), institutionStaffAddReqDTO.getIdCardNo());
         InstitutionStaff institutionStaff = BeanUtil.toBean(institutionStaffAddReqDTO, InstitutionStaff.class);
         institutionStaff.setCode(IdUtil.getSnowflakeNextIdStr());
         baseMapper.insert(institutionStaff);
@@ -71,11 +83,35 @@ public class InstitutionStaffServiceImpl extends ServiceImpl<InstitutionStaffMap
      */
     @Override
     public void update(Long id, InstitutionStaffUpsertReqDTO institutionStaffUpsertReqDTO) {
+        validateStaff(institutionStaffUpsertReqDTO.getName(),
+                institutionStaffUpsertReqDTO.getPhone(), institutionStaffUpsertReqDTO.getIdCardNo());
         InstitutionStaff institutionStaff = BeanUtil.toBean(institutionStaffUpsertReqDTO, InstitutionStaff.class);
         institutionStaff.setCertificationImgs(institutionStaffUpsertReqDTO.getCertificationImgs());
         institutionStaff.setInstitutionId(UserContext.currentUserId());
         institutionStaff.setId(id);
         baseMapper.updateById(institutionStaff);
+    }
+
+    /**
+     * 员工档案本地校验：姓名/手机号/身份证格式。
+     *
+     * @param name     姓名
+     * @param phone    手机号
+     * @param idCardNo 身份证号
+     */
+    private void validateStaff(String name, String phone, String idCardNo) {
+        if (StringUtils.isEmpty(name)) {
+            throw new BadRequestException("姓名不能为空");
+        }
+        if (StringUtils.isEmpty(phone) || !PHONE_PATTERN.matcher(phone.trim()).matches()) {
+            throw new BadRequestException("请输入正确的手机号");
+        }
+        if (StringUtils.isEmpty(idCardNo)) {
+            throw new BadRequestException("身份证号不能为空");
+        }
+        if (!IdcardUtil.isValidCard(idCardNo.trim())) {
+            throw new BadRequestException("身份证号格式不正确");
+        }
     }
 
     /**
