@@ -12,8 +12,10 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.customer.AddressBookApi;
+import com.xinfei.api.customer.DashboardApi;
 import com.xinfei.api.customer.InstitutionStaffApi;
 import com.xinfei.api.customer.ServeProviderApi;
+import com.xinfei.api.customer.dto.response.DashboardPendingCountResDTO;
 import com.xinfei.api.customer.dto.response.AddressBookResDTO;
 import com.xinfei.api.customer.dto.response.InstitutionStaffResDTO;
 import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
@@ -44,6 +46,7 @@ import com.xinfei.mysql.utils.PageUtils;
 import com.xinfei.orders.base.config.OrderStateMachine;
 import com.xinfei.orders.base.enums.EvaluationStatusEnum;
 import com.xinfei.orders.base.enums.OrderPayStatusEnum;
+import com.xinfei.orders.base.enums.OrderRefundStatusEnum;
 import com.xinfei.orders.base.enums.OrderStatusChangeEventEnum;
 import com.xinfei.orders.base.enums.OrderStatusEnum;
 import com.xinfei.orders.base.enums.ServeStatusEnum;
@@ -62,6 +65,7 @@ import com.xinfei.orders.manager.model.dto.request.OrdersPayReqDTO;
 import com.xinfei.orders.manager.model.dto.request.PlaceOrderReqDTO;
 import com.xinfei.orders.manager.model.dto.request.ExceptionOrderPageReqDTO;
 import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
+import com.xinfei.orders.manager.model.dto.response.OperationDashboardSummaryResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOverTimeCountResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersPayResDTO;
@@ -81,12 +85,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.annotation.Resource;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static com.xinfei.common.constants.ErrorInfo.Code.TRADE_FAILED;
@@ -153,6 +159,8 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     private OrdersDispatchMapper ordersDispatchMapper;
     @Resource
     private OrdersSeizeApi ordersSeizeApi;
+    @Resource
+    private DashboardApi dashboardApi;
 
 
     @Override
@@ -179,6 +187,11 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
      */
     private static final long SERVE_OVERTIME_GRACE_MINUTES = 30L;
 
+    /**
+     * 待接单临近阈值（小时）：派单中且距预约不足该值计入待接单。
+     */
+    private static final long ACCEPT_PENDING_HOURS = 2L;
+
     @Override
     public OperationOverTimeCountResDTO countOverTime() {
         LocalDateTime now = LocalDateTime.now();
@@ -197,6 +210,66 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
         long dispatch = dispatchOverTime == null ? 0L : dispatchOverTime;
         long serve = serveOverTime == null ? 0L : serveOverTime;
         return new OperationOverTimeCountResDTO(dispatch, serve, dispatch + serve);
+    }
+
+    @Override
+    public OperationDashboardSummaryResDTO dashboardSummary() {
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime todayStart = LocalDate.now().atStartOfDay();
+
+        // 今日订单量：今日 00:00 起创建（含取消）
+        Long todayOrderCount = baseMapper.selectCount(
+                Wrappers.<Orders>lambdaQuery().ge(Orders::getCreateTime, todayStart));
+
+        // 今日成交额：今日支付成功订单实付合计
+        List<Orders> paidOrders = baseMapper.selectList(Wrappers.<Orders>lambdaQuery()
+                .isNotNull(Orders::getPayTime).ge(Orders::getPayTime, todayStart)
+                .select(Orders::getRealPayAmount));
+        BigDecimal todayGmv = paidOrders.stream()
+                .map(Orders::getRealPayAmount).filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // 待接单：派单中且距预约不足 2 小时
+        Long pendingAcceptCount = baseMapper.selectCount(Wrappers.<Orders>lambdaQuery()
+                .eq(Orders::getOrdersStatus, OrderStatusEnum.DISPATCHING.getStatus())
+                .le(Orders::getServeStartTime, now.plusHours(ACCEPT_PENDING_HOURS)));
+
+        // 退款失败
+        Long refundFailCount = baseMapper.selectCount(Wrappers.<Orders>lambdaQuery()
+                .eq(Orders::getRefundStatus, OrderRefundStatusEnum.REFUND_FAIL.getStatus()));
+
+        // 活跃服务者：今日有接单（服务单创建）或完成（实际完成）行为，按服务者去重
+        List<OrdersServe> activeServes = ordersServeManagerService.lambdaQuery()
+                .and(w -> w.ge(OrdersServe::getCreateTime, todayStart)
+                        .or().ge(OrdersServe::getRealServeEndTime, todayStart))
+                .select(OrdersServe::getServeProviderId)
+                .list();
+        long activeProviderCount = activeServes.stream()
+                .map(OrdersServe::getServeProviderId).filter(Objects::nonNull).distinct().count();
+
+        // 跨域指标：customer 待审核认证 + 差评待处理；远程失败兜底 0，不阻断看板
+        long pendingCertCount = 0L;
+        long badReviewPendingCount = 0L;
+        try {
+            DashboardPendingCountResDTO pending = dashboardApi.pendingCounts();
+            if (pending != null) {
+                pendingCertCount = pending.getPendingCertCount() == null ? 0L : pending.getPendingCertCount();
+                badReviewPendingCount = pending.getBadReviewPendingCount() == null ? 0L : pending.getBadReviewPendingCount();
+            }
+        } catch (Exception e) {
+            log.warn("看板 customer 域待办计数获取失败，兜底为 0", e);
+        }
+
+        OperationDashboardSummaryResDTO dto = new OperationDashboardSummaryResDTO();
+        dto.setTodayOrderCount(todayOrderCount == null ? 0L : todayOrderCount);
+        dto.setTodayGmv(todayGmv);
+        dto.setPendingAcceptCount(pendingAcceptCount == null ? 0L : pendingAcceptCount);
+        dto.setOverTimeCount(countOverTime());
+        dto.setPendingCertCount(pendingCertCount);
+        dto.setRefundFailCount(refundFailCount == null ? 0L : refundFailCount);
+        dto.setActiveProviderCount(activeProviderCount);
+        dto.setBadReviewPendingCount(badReviewPendingCount);
+        return dto;
     }
 
     @Override

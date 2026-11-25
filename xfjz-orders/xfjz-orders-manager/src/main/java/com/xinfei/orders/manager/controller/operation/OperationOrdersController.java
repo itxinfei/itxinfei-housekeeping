@@ -24,6 +24,7 @@ import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 
 import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
 
+import com.xinfei.orders.manager.model.dto.response.OperationDashboardSummaryResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOverTimeCountResDTO;
 
@@ -154,6 +155,17 @@ public class OperationOrdersController {
     public OperationOverTimeCountResDTO overTimeCount() {
 
         return ordersManagerService.countOverTime();
+
+    }
+
+
+    @GetMapping("/dashboard-summary")
+
+    @Operation(summary = "运营看板首页汇总（OP-DASH-001 全量指标）")
+
+    public OperationDashboardSummaryResDTO dashboardSummary() {
+
+        return ordersManagerService.dashboardSummary();
 
     }
 
