@@ -51,6 +51,16 @@
 - `jwt-key` 值形如 `xfjz-customer-jwt-key`：换成随机串会让已签发 token 全部失效，生产上线前统一替换
 - `xfjz-publics` 里 `bucket-name: xfjz`：服务启动时自动建桶（`MinioStorageServiceImpl` 有 makeBucket 逻辑），不用手工建
 
+## 四·补、运行态与二次复检（2026-11-25）
+
+命名迁移完成后做过一次独立复检，结论记在这里，避免后人重复劳动或误判：
+
+- **数据库层全过**：9 库 138 表与改名前备份逐库比对一致；旧库 `xinfei-%` 计数 0；账号 `xfjz` 只有 `USAGE ON *.*` + 9 条库级授权，越权查别人的库被 `ERROR 1142` 拒
+- **Nacos 全过**：`xfjz` 空间 16 条，旧名扫描唯一命中 `shared-rabbitmq.yaml` 的 `username: xf`——那是 RabbitMQ 账号，**不许改**
+- **test 分片曾错位，已修**（commit `2a07f57`）：原 `shardingsphere-jdbc-test.yml` 三个节点 URL 整体错一格（`_0` 连 `_1` 库、`_2` 连不存在的 `_3`），账号 root、指向 K8s 测试集群，且缺历史库数据源。现三份 yml 结构统一：数据源 `_0/_1/_2/history`，账号 `xfjz`，指向 `192.168.20.88`
+- **运行态仍是旧的**：10 个服务进程跑着改名前的 jar，`target/classes` 里 `application*.yml` 还是 `xinfei-jz`。**改完 yml 不等于生效**，必须停服务 → `mvn clean package` → 重启。服务在跑时 `mvn package` 会报 `Unable to rename jar to .jar.original`，先停再打
+- **并发是真实存在的**：复检期间仓库被另一进程推了 2 个 commit。进仓库先 `git pull`，改完先看 `git log` 有没有别人动过同一批文件
+
 ## 五、待办（未完成，别当成已完成）
 
 - `xfjz_health` 库只有脚本原型（`sql/xfjz_health.sql`），实例里没建
