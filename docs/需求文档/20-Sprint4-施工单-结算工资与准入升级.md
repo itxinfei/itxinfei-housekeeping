@@ -243,6 +243,8 @@ ALTER TABLE settlement_item
   MODIFY COLUMN item_type TINYINT NOT NULL COMMENT '1订单收入 2退款扣回 3罚金 4人工调整 5平台补贴 6券分摊';
 
 -- 券分摊必须在支付时快照，故 biz_snapshot 增 3 字段
+-- 【修正 2026-11-25】实测 biz_snapshot 是状态机通用快照表（biz_data 存 JSON），并无固定业务列；
+-- 不应执行下列 ALTER。三个字段改为 OrderSnapshotDTO 的属性写入 biz_data（见 06 方案 §四）。
 ALTER TABLE biz_snapshot
   ADD COLUMN coupon_paid DECIMAL(12,2) NOT NULL DEFAULT 0 COMMENT '券实际抵扣额',
   ADD COLUMN coupon_issuer TINYINT NOT NULL DEFAULT 1 COMMENT '券发行方 1平台 2机构',
@@ -250,6 +252,8 @@ ALTER TABLE biz_snapshot
 ```
 
 > **`biz_snapshot` 是分片表**（`db_shard_id % 3`），一条 `ALTER` 只改命中库的物理表，必须按 `actual-data-nodes` 逐库执行（同 `16` S1-A1 的红线）。漏一个库，该库订单结算时读不到 `coupon_share_rate`，会按 0 分摊——静默算错，查账时才发现。
+>
+> **该红线对 JSON 快照同样成立**：三字段落在哪个分片的快照行里，取决于下单时的 `db_shard_id`；结算读取必须回原分片取，不能跨库聚合。
 
 ### 4.6 A3 本期落地状态（2026-11-23）
 
