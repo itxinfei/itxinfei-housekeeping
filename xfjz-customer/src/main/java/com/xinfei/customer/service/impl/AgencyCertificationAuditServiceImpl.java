@@ -1,6 +1,7 @@
 package com.xinfei.customer.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.IdcardUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -8,8 +9,10 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.common.enums.EnableStatusEnum;
+import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.common.model.PageResult;
+import com.xinfei.common.utils.StringUtils;
 import com.xinfei.customer.enums.CertificationStatusEnum;
 import com.xinfei.customer.mapper.AgencyCertificationAuditMapper;
 import com.xinfei.customer.model.domain.AgencyCertification;
@@ -55,6 +58,8 @@ public class AgencyCertificationAuditServiceImpl extends ServiceImpl<AgencyCerti
     @Override
     @Transactional
     public void applyCertification(AgencyCertificationAuditAddReqDTO agencyCertificationAuditAddReqDTO) {
+        // 提交前本地校验：材料完整性 + 法人身份证格式（实名二要素/人脸核验待供应商接入，见 C-3）
+        validateBeforeApply(agencyCertificationAuditAddReqDTO);
         //1.新增申请资质认证记录
         AgencyCertificationAudit agencyCertificationAudit = BeanUtil.toBean(agencyCertificationAuditAddReqDTO, AgencyCertificationAudit.class);
         baseMapper.insert(agencyCertificationAudit);
@@ -73,6 +78,34 @@ public class AgencyCertificationAuditServiceImpl extends ServiceImpl<AgencyCerti
             agencyCertificationService.save(agencyCertification);
         }
 
+    }
+
+    /**
+     * 提交机构认证前本地校验：材料完整、法人身份证格式。
+     * 法人身份证号不做跨机构唯一限制；实名真实性核验待供应商接入后补充。
+     */
+    private void validateBeforeApply(AgencyCertificationAuditAddReqDTO req) {
+        if (req == null) {
+            throw new BadRequestException("认证信息不能为空");
+        }
+        if (StringUtils.isEmpty(req.getName())) {
+            throw new BadRequestException("企业名称不能为空");
+        }
+        if (StringUtils.isEmpty(req.getIdNumber())) {
+            throw new BadRequestException("统一社会信用代码不能为空");
+        }
+        if (StringUtils.isEmpty(req.getLegalPersonName())) {
+            throw new BadRequestException("法人姓名不能为空");
+        }
+        if (StringUtils.isEmpty(req.getLegalPersonIdCardNo())) {
+            throw new BadRequestException("法人身份证号不能为空");
+        }
+        if (!IdcardUtil.isValidCard(req.getLegalPersonIdCardNo().trim())) {
+            throw new BadRequestException("法人身份证号格式不正确");
+        }
+        if (StringUtils.isEmpty(req.getBusinessLicense())) {
+            throw new BadRequestException("请上传营业执照");
+        }
     }
 
     /**
