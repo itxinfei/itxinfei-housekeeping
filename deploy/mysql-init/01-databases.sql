@@ -1,20 +1,27 @@
 -- 心飞家政 · 初始化脚本（MySQL 首次启动时执行）
--- 业务库（utf8mb4 / utf8mb4_general_ci）
-CREATE DATABASE IF NOT EXISTS `xinfei-customer`       DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-CREATE DATABASE IF NOT EXISTS `xinfei-foundations`    DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-CREATE DATABASE IF NOT EXISTS `xinfei-market`         DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-CREATE DATABASE IF NOT EXISTS `xinfei-trade`          DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-CREATE DATABASE IF NOT EXISTS `xinfei-orders-0`      DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-CREATE DATABASE IF NOT EXISTS `xinfei-orders-1`      DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-CREATE DATABASE IF NOT EXISTS `xinfei-orders-2`      DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-CREATE DATABASE IF NOT EXISTS `xinfei-orders-history` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+-- 命名口径：库名 = 项目代号 + 微服务子域（xfjz-orders → xfjz_orders），账号 = 库名
+-- 禁止 GRANT ALL ON *.*，一律按库授权
+CREATE DATABASE IF NOT EXISTS `xfjz_orders`         DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS `xfjz_orders_0`       DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS `xfjz_orders_1`       DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS `xfjz_orders_2`       DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS `xfjz_orders_history` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS `xfjz_trade`          DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS `xfjz_customer`       DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS `xfjz_foundations`    DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS `xfjz_market`         DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 
--- 服务账号（手册口径：xfjz / 123456，全库权限）
+-- 服务账号：xfjz / 123456（dev 档），只授本项目的 9 个库
 CREATE USER IF NOT EXISTS 'xfjz'@'%' IDENTIFIED BY '123456';
-GRANT ALL PRIVILEGES ON *.* TO 'xfjz'@'%';
+GRANT ALL PRIVILEGES ON `xfjz_orders`.*         TO 'xfjz'@'%';
+GRANT ALL PRIVILEGES ON `xfjz_orders_0`.*       TO 'xfjz'@'%';
+GRANT ALL PRIVILEGES ON `xfjz_orders_1`.*       TO 'xfjz'@'%';
+GRANT ALL PRIVILEGES ON `xfjz_orders_2`.*       TO 'xfjz'@'%';
+GRANT ALL PRIVILEGES ON `xfjz_orders_history`.* TO 'xfjz'@'%';
+GRANT ALL PRIVILEGES ON `xfjz_trade`.*          TO 'xfjz'@'%';
+GRANT ALL PRIVILEGES ON `xfjz_customer`.*       TO 'xfjz'@'%';
+GRANT ALL PRIVILEGES ON `xfjz_foundations`.*    TO 'xfjz'@'%';
+GRANT ALL PRIVILEGES ON `xfjz_market`.*         TO 'xfjz'@'%';
 FLUSH PRIVILEGES;
 
--- Nacos 配置库
-CREATE DATABASE IF NOT EXISTS `nacos_xinfei` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
-USE `nacos_xinfei`;
-SOURCE /docker-entrypoint-initdb.d/nacos-schema.sql;
+-- Nacos 3.3 standalone 使用内嵌 Derby，不再建 MySQL 配置库（旧 nacos_xinfei 已被配置中心迁移替代）

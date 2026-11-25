@@ -1,0 +1,64 @@
+# xfjz 项目约定（心飞家政）
+
+> 本文件是仓库级约定，供人和 AI agent 读取。**改动前先读，改完对照。**
+
+## 一、命名已定版，禁止回退
+
+库名、账号、Nacos 命名空间在 2026-11-25 完成统一，之后**不得改回旧名**：
+
+| 旧名（已废弃并已 DROP） | 现名（唯一合法） |
+| --- | --- |
+| `xinfei-orders` | `xfjz_orders`（ShardingSphere 逻辑库） |
+| `xinfei-orders-0/-1/-2` | `xfjz_orders_0/_1/_2` |
+| `xinfei-orders-history` | `xfjz_orders_history` |
+| `xinfei-trade` | `xfjz_trade` |
+| `xinfei-customer` | `xfjz_customer` |
+| `xinfei-foundations` | `xfjz_foundations` |
+| `xinfei-market` | `xfjz_market` |
+| 账号 `xf`（MySQL） | 账号 `xfjz`（只授上面 9 个库） |
+| Nacos namespace `xinfei-jz` | `xfjz` |
+
+规则一句话：**项目代号即全部**。库名 = `xfjz_<微服务子域>`，账号 = 库名，Nacos namespace = `xfjz`，对象存储桶 = `xfjz`，Redis key 前缀 = `xfjz:`。
+
+禁止行为：
+
+- 禁止把 `xfjz_*` 改回 `xinfei-*`。旧库已删除，改回去会 `Unknown database`
+- 禁止给库名加前缀后缀（`xf_xfjz`、`xfjz_db`、`xfjz_prod`）
+- 禁止把 Nacos namespace 改回 `xinfei-jz`（那份配置是旧库名，已不再维护）
+- 禁止使用 `GRANT ALL ON *.*`，一律按库授权
+
+## 二、配置落点（改名/换库时必须同步改的 7 处）
+
+1. `xfjz-orders/xfjz-orders-base/src/main/resources/shardingsphere-jdbc-{dev,test,prod}.yml`
+   —— `databaseName`、`dataSources` 的 key 与 `url`、`actualDataNodes`、`algorithm-expression`、`username`
+2. 各服务 `src/main/resources/application.yml` 的 `mysql.db-name`
+3. Nacos `xfjz` 命名空间下 `shared-mysql.yaml`（`username`）与各服务专属 yaml
+4. Nacos `shared-tidb.yaml`（orders-history 专用数据源，直连 `xfjz_orders_history`）
+5. `deploy/mysql-init/01-databases.sql`
+6. `sql/*.sql` 建表脚本的 `USE` / 库名
+7. 各服务 `application-dev.yml` 的 `spring.cloud.nacos.*.namespace`
+8. **运行环境变量**：prod profile 的 `application-prod.yml` 里 Nacos 四项全是 `${NACOS_ADDR}` 这类占位符，没有默认值，实际值来自 IDE Run Configuration 或启动脚本。本地 IDEA 里若写过 `NACOS_NAMESPACE=xinfei-jz`，必须改成 `xfjz`，否则改了 yml 也不生效
+
+## 三、端口与账号
+
+- 端口：`xfjz` 占 **11500–11510**（gateway 11500、customer 11502、publics 11503、orders-manager 11504、trade 11505、orders-seize 11506、orders-dispatch 11507、orders-history 11508、foundations 11509、market 11510）。不要再往 8521 段分配
+- MySQL：`192.168.20.88:3306`，账号 `xfjz` / `123456`，库见上表
+- Nacos：`192.168.20.88:8848`，账号 `nacos` / `123456`，namespace `xfjz`
+
+## 四、存量例外（知道就好，别顺手改）
+
+- Seata 事务组仍叫 `xinfei_tx_group`：已在 Seata namingserver 注册映射，要改必须先改 namingserver 再改 yaml，否则事务起不来
+- `jwt-key` 值形如 `xfjz-customer-jwt-key`：换成随机串会让已签发 token 全部失效，生产上线前统一替换
+- `xfjz-publics` 里 `bucket-name: xfjz`：服务启动时自动建桶（`MinioStorageServiceImpl` 有 makeBucket 逻辑），不用手工建
+
+## 五、待办（未完成，别当成已完成）
+
+- `xfjz_health` 库只有脚本原型（`sql/xfjz_health.sql`），实例里没建
+- 支付宝/微信商户号仍是 0（`xfjz-orders-manager.yaml` 的 `trade.ali-enterprise-id` / `wechat-enterprise-id`）
+- 小程序 `appId` / `secret`、高德 `key` 均为空
+
+## 六、提交约定
+
+- commit 中文 `type: 简述`（`feat:` / `fix:` / `chore:` / `docs:` / `refactor:`）
+- 一次改动 ≤ 10–15 个文件；跨服务改造分开提交
+- 改配置的提交，在正文里写明"影响哪些服务、是否需要重启"

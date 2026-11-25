@@ -4,7 +4,7 @@ Navicat MySQL Data Transfer
 Source Server         : 192.168.101.68
 Source Server Version : 80026
 Source Host           : 192.168.101.68:3306
-Source Database       : xinfei-orders-history
+Source Database       : xfjz_orders_history
 
 Target Server Type    : MYSQL
 Target Server Version : 80026

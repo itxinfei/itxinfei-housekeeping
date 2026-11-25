@@ -1,29 +1,35 @@
-databaseName: xinfei-orders
+databaseName: xfjz_orders
 mode:
   type: Standalone
   repository:
     type: MEMORY
 dataSources:
-  xinfei-orders-0:
+  xfjz_orders_0:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://192.168.20.88:3306/xinfei-orders-0?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    username: xf
+    url: jdbc:mysql://192.168.20.88:3306/xfjz_orders_0?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xfjz
     password: "123456"
-  xinfei-orders-1:
+  xfjz_orders_1:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://192.168.20.88:3306/xinfei-orders-1?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    username: xf
+    url: jdbc:mysql://192.168.20.88:3306/xfjz_orders_1?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xfjz
     password: "123456"
-  xinfei-orders-2:
+  xfjz_orders_2:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://192.168.20.88:3306/xinfei-orders-2?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    username: xf
+    url: jdbc:mysql://192.168.20.88:3306/xfjz_orders_2?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xfjz
+    password: "123456"
+  # 历史订单库（orders-history 服务使用，单库不分片）
+  xfjz_orders_history:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mysql://192.168.20.88:3306/xfjz_orders_history?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: xfjz
     password: "123456"
 rules:
 - !SHARDING
   tables:
     orders:
-      actualDataNodes: xinfei-orders-${0..2}.orders_${0..2}
+      actualDataNodes: xfjz_orders_${0..2}.orders_${0..2}
       tableStrategy:
         standard:
           shardingColumn: id
@@ -33,7 +39,7 @@ rules:
           shardingColumn: user_id
           shardingAlgorithmName: orders_database_inline
     orders_serve:
-      actualDataNodes: xinfei-orders-${0..2}.orders_serve_${0..2}
+      actualDataNodes: xfjz_orders_${0..2}.orders_serve_${0..2}
       tableStrategy:
         standard:
           shardingColumn: id
@@ -43,7 +49,7 @@ rules:
           shardingColumn: serve_provider_id
           shardingAlgorithmName: orders_serve_database_inline
     biz_snapshot:
-      actualDataNodes: xinfei-orders-${0..2}.biz_snapshot_${0..2}
+      actualDataNodes: xfjz_orders_${0..2}.biz_snapshot_${0..2}
       tableStrategy:
         standard:
           shardingColumn: biz_id
@@ -52,13 +58,22 @@ rules:
         standard:
           shardingColumn: db_shard_id
           shardingAlgorithmName: biz_snapshot_database_inline
+    # 历史订单表：位于独立库 xfjz_orders_history，单节点不分片
+    history_orders:
+      actualDataNodes: xfjz_orders_history.history_orders
+    history_orders_serve:
+      actualDataNodes: xfjz_orders_history.history_orders_serve
+    stat_day:
+      actualDataNodes: xfjz_orders_history.stat_day
+    stat_hour:
+      actualDataNodes: xfjz_orders_history.stat_hour
   shardingAlgorithms:
     # 订单-分库算法
     orders_database_inline:
       type: INLINE
       props:
         # 分库算法表达式
-        algorithm-expression: xinfei-orders-${user_id % 3}
+        algorithm-expression: xfjz_orders_${user_id % 3}
         # 分库支持范围查询
         allow-range-query-with-inline-sharding: true
     # 订单-分表算法
@@ -74,7 +89,7 @@ rules:
       type: INLINE
       props:
         # 分库算法表达式
-        algorithm-expression: xinfei-orders-${serve_provider_id % 3}
+        algorithm-expression: xfjz_orders_${serve_provider_id % 3}
         # 允许范围查询
         allow-range-query-with-inline-sharding: true
     # 服务单-分表算法
@@ -90,7 +105,7 @@ rules:
       type: INLINE
       props:
         # 分库算法表达式
-        algorithm-expression: xinfei-orders-${db_shard_id % 3}
+        algorithm-expression: xfjz_orders_${db_shard_id % 3}
         # 允许范围查询
         allow-range-query-with-inline-sharding: true
     # 快照-分表算法

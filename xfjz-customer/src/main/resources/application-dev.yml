@@ -5,9 +5,9 @@ spring:
       password: "123456"
       server-addr: 192.168.20.88:8848
       config:
-        namespace: xinfei-jz
+        namespace: xfjz
       discovery:
-        namespace: xinfei-jz
+        namespace: xfjz
         ip: ${ACCESS_IP:}
 
 #################     日志配置     #################

@@ -47,7 +47,7 @@ spring:
       config:
         namespace: ${NACOS_NAMESPACE}
 mysql:
-  db-name: xinfei-market
+  db-name: xfjz_market
 mybatis:
   mapper-locations: mapper/*.xml
   type-aliases-package: com.xinfei.market.mapper

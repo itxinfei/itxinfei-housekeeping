@@ -50,7 +50,7 @@ spring:
 
 #################     项目独有配置     #################
 mysql:
-  db-name: xinfei-customer
+  db-name: xfjz_customer
 mybatis:
   mapper-locations: mapper/*.xml
   type-aliases-package: com.xinfei.customer.mapper
