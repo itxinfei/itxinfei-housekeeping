@@ -23,104 +23,127 @@
       top: -5px;
       left: 1px;
     }
-    //最下侧功能栏
-    .navUserCont{
-      // border-top: 1px solid var(--color-border2);
-      height: 65px;
+    //最下侧功能栏：用户信息 + 退出 / 收起
+    .navUserCont {
+      height: 64px;
       box-sizing: border-box;
-      line-height: 28px;
-      padding: 12.5px 12px 15.5px 21px;
+      padding: 0 12px 0 16px;
+
+      .account-row {
+        height: 100%;
+        align-items: center;
+        gap: 8px;
+      }
+
       .header-user-account {
+        flex: 1;
+        min-width: 0;
         font-size: 14px;
         color: var(--color-bk3);
-        display: flex;
-        align-items: center;
-        .baseInfo{
-          padding: 2px 6px;
-            // 头像大小
-          .header-user-avatar {
-            width: 21px;
-            height: 21px;
-            // 对齐
-            vertical-align: text-bottom;
-            margin-right: 6px;
-          }
-        }
-        .splitLine {
-          height: 12px;
-          width: 1px;
-          background-color: var(--color-bk3);
-          display: inline-block;
-          margin: 0 7px 0 4px;
-          position: relative;
-        }
-        .logoutBox {
-          width: 36px;
-          height: 36px;
+
+        .baseInfo {
           display: flex;
-             // 退出
-          .header-user-logout{
-            width: 36px;
-            height: 36px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            .icon{
-              position: relative;
-              bottom: 3px;
-            }
+          align-items: center;
+          gap: 8px;
+          min-width: 0;
+          margin-left: -6px;
+          padding: 4px 6px;
+          border-radius: 6px;
+
+          .header-user-avatar {
+            flex: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+          }
+
+          .header-user-name {
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            line-height: 20px;
+            color: var(--color-bk3);
           }
         }
       }
-      .header-user-list{
-        width: 36px;
-        height: 36px;
-        text-align: center;
-        line-height: 36px;
+
+      .account-actions {
         display: flex;
-        justify-content: center;
+        flex: none;
+        align-items: center;
+        gap: 4px;
+
+        &.is-compact {
+          flex-direction: column;
+          gap: 8px;
+        }
       }
-  
-      .header-user-list>span{
+
+      .account-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-      }
-      .collapsed-icon {
-        width: 20px;
-        height: 20px;
-        vertical-align: initial;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--color-bk3);
         cursor: pointer;
+        transition: background-color 0.15s cubic-bezier(0.38, 0, 0.24, 1),
+          color 0.15s cubic-bezier(0.38, 0, 0.24, 1);
+
+        svg {
+          display: block;
+        }
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.045);
+          color: var(--color-bk1);
+        }
+
+        &:active {
+          background: rgba(0, 0, 0, 0.08);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--color-main);
+          outline-offset: 2px;
+        }
+
+        &.is-logout:hover {
+          background: var(--color-bk12);
+          color: var(--color-main);
+        }
+
+        &.is-logout:active {
+          background: #ffe2df;
+        }
       }
     }
+    //折叠后：纵向图标组
     .put {
-      border-top: 0;
       width: 64px;
-      height: 90px;
-      margin: 10px 12px 10px 21px;
-      padding: 0;
-      .header-user-logout {
-        padding: 2px;
-        width: 36px;
-        height: 36px;
-        display: flex;
+      height: auto;
+      margin: 8px auto 12px;
+      padding: 8px 0;
+      border-top: 0;
+      box-sizing: border-box;
+
+      .account-actions.is-compact {
         justify-content: center;
-        align-items: center;
-      }
-      div {
-        flex-direction: column;
-        div {
-          margin-bottom: 10px;
-          height: 100%;
-          line-height: normal;
-        }
       }
     }
     .t-default-menu__inner .t-menu--scroll{
       padding-bottom: 0px;
       padding-left: 0;
       padding-right: 0;
+      // 菜单项右侧余量会撑出 8px 横向滚动，纵向滚动保留
+      overflow-x: hidden;
       // padding-top: 36px;
     }
   }
@@ -131,20 +154,14 @@
     }
 
     .navUserCont{
-      margin-left: 0px;
-      // height: 102px;
-      border:none;
-      padding-top: 5px;
-      .fx-sb{
+      width: 64px;
+      height: auto;
+      margin: 0 auto 12px;
+      padding: 8px 0;
+      border: none;
+
+      .account-actions.is-compact {
         align-items: center;
-        .header-user-account{
-          .header-user-avatar {
-            width: 32px;
-            height: 32px;
-            padding: 6px;
-            margin-right: 0px;
-          }
-        }
       }
     }
   }

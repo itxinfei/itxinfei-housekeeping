@@ -337,14 +337,15 @@ li.t-menu__item {
   }
 
   // 暗黑模式 - end
+  // 侧边栏占位（高 0，只用于撑高度）：宽度跟随容器，避免固定 232 撑出横向滚动条
   &-side-nav-placeholder {
-    flex: 1 1 232px;
-    min-width: 232px;
+    flex: 1 1 0;
+    min-width: 0;
     transition: all 0.3s;
 
     &-hidden {
-      flex: 1 1 72px;
-      min-width: 72px;
+      flex: 1 1 0;
+      min-width: 0;
       transition: all 0.3s;
     }
   }

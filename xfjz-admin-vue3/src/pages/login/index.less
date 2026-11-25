@@ -27,7 +27,8 @@
 }
 
 .form-area {
-  margin-top: 56px;
+  margin: auto 0;
+  padding: 32px 0;
 
   .title {
     font-size: 28px;
@@ -39,7 +40,7 @@
   .subtitle {
     margin-top: 8px;
     font-size: 14px;
-    color: var(--text-caption);
+    color: var(--text-body);
   }
 }
 
@@ -47,56 +48,57 @@
   margin-top: 24px;
   font-size: 12px;
   line-height: 18px;
-  color: var(--text-caption);
+  color: var(--text-body);
 }
 
 .copyright {
   margin-top: auto;
   padding-top: 40px;
   font-size: 12px;
-  color: var(--text-caption);
+  color: var(--text-body);
 }
-
-// 右侧品牌形象
+// 右侧品牌形象：居中主张文案，纯色遮罩保证对比度
 .brand-showcase {
   position: relative;
   flex: 1;
   min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px;
   background-image: url('@/assets/img_denglu-bg@2x.webp');
   background-size: cover;
   background-position: center;
 
-  // 品牌色遮罩：保证文字对比度
+  // 深色纯色遮罩：品牌色只留给文字与强调元素
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(25, 25, 25, 0.78) 0%,
-      rgba(247, 67, 70, 0.55) 100%
-    );
+    background: rgba(17, 17, 17, 0.66);
   }
 
   .showcase-inner {
-    position: absolute;
-    left: 64px;
-    right: 64px;
-    bottom: 80px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
     color: var(--text-inverse);
 
     h2 {
-      font-size: 34px;
-      line-height: 44px;
+      font-size: 36px;
+      line-height: 1.32;
       font-weight: 600;
-      letter-spacing: 0;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
     }
 
     p {
       margin-top: 16px;
       font-size: 15px;
-      line-height: 22px;
-      color: rgba(255, 255, 255, 0.82);
+      line-height: 24px;
+      color: rgba(255, 255, 255, 0.78);
     }
   }
 }
