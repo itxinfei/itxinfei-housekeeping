@@ -2,6 +2,7 @@
 <template>
   <div class="baseList bg-wt min-h">
     <div class="tableBoxs">
+      <slot name="before"></slot>
       <t-config-provider :global-config="globalLocale">
         <t-table
           :data="props.listData"
@@ -9,6 +10,7 @@
           :row-key="props.rowKey"
           vertical-align="middle"
           :hover="true"
+          :select-on-row-click="props.selectOnRowClick"
           :multiple-sort="props.multipleSort"
           :pagination="paginationProp"
           :disable-data-page="!paginationProp"
@@ -51,6 +53,10 @@ interface Props {
   // 默认是否倒序（多数页面不传）
   sortDesc?: boolean
   multipleSort?: boolean
+  // 整行可选中
+  selectOnRowClick?: boolean
+  // 是否带默认排序（个别页面无排序）
+  withSort?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -60,7 +66,9 @@ const props = withDefaults(defineProps<Props>(), {
   rowKey: 'id',
   sortBy: 'createTime',
   sortDesc: false,
-  multipleSort: false
+  multipleSort: false,
+  selectOnRowClick: false,
+  withSort: true
 })
 
 const emit = defineEmits([
@@ -72,10 +80,14 @@ const emit = defineEmits([
 
 const slots = useSlots()
 // 除空态外的插槽原样透传给 t-table
-const passThroughSlots = computed(() => Object.keys(slots).filter((n) => n !== 'empty'))
+const passThroughSlots = computed(() =>
+  Object.keys(slots).filter((n) => n !== 'empty' && n !== 'before')
+)
 
 const dataLoading = ref(true)
-const sort = ref<any[]>([{ sortBy: props.sortBy, descending: props.sortDesc }])
+const sort = ref<any[] | undefined>(
+  props.withSort ? [{ sortBy: props.sortBy, descending: props.sortDesc }] : undefined
+)
 
 const globalLocale = ref({
   table: {

@@ -36,6 +36,7 @@ const props = defineProps({
 const emit = defineEmits(['handleClickFreeze', 'handleSortChange', 'onPageChange'])
 </script>
 
+<style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
 .headPortrait {
   display: flex;

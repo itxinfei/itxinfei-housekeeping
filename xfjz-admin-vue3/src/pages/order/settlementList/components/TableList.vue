@@ -36,6 +36,7 @@ const emit = defineEmits([
 ])
 </script>
 
+<style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
 .net-amount {
   font-weight: 600;
