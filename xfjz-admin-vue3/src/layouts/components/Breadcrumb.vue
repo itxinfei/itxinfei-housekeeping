@@ -13,7 +13,7 @@
         {{ item.title }}
       </t-breadcrumbItem>
     </t-breadcrumb>
-    <div class="fresh" @click="handleRefresh"><span></span>刷新</div>
+    <div class="fresh" @click="handleRefresh"><t-icon name="refresh" />刷新</div>
   </div>
 </template>
 
@@ -63,7 +63,8 @@ const handleRefresh = () => {
 </script>
 <style scoped lang="less">
 .tdesign-breadcrumb {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
+  font-size: var(--font-sm);
 }
 .breadcrumbItem {
   /* 将第一项设置为不可点击 */
@@ -87,15 +88,20 @@ const handleRefresh = () => {
   .fresh {
     display: flex;
     align-items: center;
+    gap: 4px;
     cursor: pointer;
-    height: 22px;
-    span {
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      background-image: url('@/assets/btn_shuaxin@2x.png');
-      background-size: 100% 100%;
-      margin-right: 7px;
+    height: 20px;
+    font-size: var(--font-sm);
+    color: var(--text-body);
+    border-radius: var(--radius-sm);
+    padding: 0 4px;
+
+    &:hover {
+      color: var(--brand);
+    }
+
+    .t-icon {
+      font-size: 16px;
     }
   }
 }

@@ -396,15 +396,19 @@ li.t-menu__item {
 
 // 表格顶部
 .t-table th {
-  font-family: PingFangSC;
   color: var(--color-bk1);
   font-weight: 500;
   background-color: var(--color-tableHeader-bg) !important;
   padding-left: var(--space-main);
+  padding-right: var(--space-main);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .t-table td {
   padding-left: var(--space-main);
+  padding-right: var(--space-main);
+  color: var(--color-bk3);
+  border-color: var(--color-border);
 }
 
 .t-table--column-resizable:not(.t-table--bordered) thead.t-table__header:hover th:not(:last-child) {
@@ -417,16 +421,11 @@ li.t-menu__item {
 
 // 表格行hover
 .t-table--hoverable tbody tr:hover {
-  background-color: var(--color-bk10);
+  background-color: var(--fill-hover);
 }
 
 .tableBoxs .t-table__body tr.t-table__empty-row:hover {
   background-color: rgba(255, 255, 255, 0);
-}
-
-.t-table td {
-  color: var(--color-bk3);
-  border-color: var(--color-border);
 }
 
 .t-table__ellipsis {
@@ -435,18 +434,18 @@ li.t-menu__item {
 
 // 表格顶栏
 .t-table__header {
-  height: 50px;
-  border-radius: 4px 4px 0 0;
+  height: 48px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 
   tr {
-    border-radius: 4px 4px 0 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   }
 }
 
-// 列表页面容器：统一页面底色与内边距（令牌取值，见 DESIGN.md）
+// 列表页面容器：外层 content 已给 24 内边距，这里不再叠加左右留白（否则出现 48 双内边距）
 .base-up-wapper {
   min-height: 100%;
-  padding: var(--space-4) var(--space-5);
+  padding: 0 0 var(--space-4);
   background-color: var(--surface-page);
   box-sizing: border-box;
 }
@@ -629,13 +628,17 @@ li.t-menu__item {
 }
 
 // 表单输入框
+.t-input {
+  border-color: var(--line-strong);
+}
+
 .t-input__inner {
   color: var(--color-bk1);
 }
 
 // 表单placeholder颜色
 .t-input__inner::-webkit-input-placeholder {
-  color: var(--color-bk4);
+  color: var(--text-placeholder);
 }
 
 // 整体按钮
@@ -698,7 +701,7 @@ button {
 .t-date-picker__cell--active .t-date-picker__cell-inner {
   color: rgba(255, 255, 255, 0.9) !important;
   background-color: var(--color-main) !important;
-  border-radius: 3px;
+  border-radius: var(--radius-md);
 }
 
 .t-date-picker__cell:hover .t-date-picker__cell-inner {
@@ -732,10 +735,7 @@ button {
     color: var(--color-bk1);
   }
 }
-// 日期区间选择器tag
-.t-button .t-button__text {
-  color: var(--color-main);
-}
+// 按钮文字颜色交给 TDesign 的 variant 规则（见 DESIGN.md 第 5 节）
 
 // 日期时间选择器日期
 .t-date-picker__cell-inner {
@@ -752,34 +752,10 @@ button {
   box-shadow: inset 0 0 0 1px var(--color-main);
 }
 
-// 列表筛选框按钮
-.t-table__filter--bottom-buttons {
-  .t-button {
-    .t-button__text {
-      color: var(--color-bk1);
-      // 设置最后一个按钮的颜色
-    }
-  }
-
-  // 设置第二个t-button下的t-button__text的颜色
-  .t-button:nth-child(2) .t-button__text {
-    color: rgba(255, 255, 255, 0.9);
-  }
-}
-
-// 弹窗底部按钮
-.t-dialog__footer {
-  .t-button {
-    .t-button__text {
-      color: var(--color-bk1);
-      // 设置最后一个按钮的颜色
-    }
-  }
-
-  // 设置第二个t-button下的t-button__text的颜色
-  .t-button:nth-child(2) .t-button__text {
-    color: rgba(255, 255, 255, 0.9);
-  }
+// 列表筛选框 / 弹窗底部按钮：不再按 nth-child 猜顺序上色，交给 variant
+.t-table__filter--bottom-buttons .t-button,
+.t-dialog__footer .t-button {
+  border-radius: var(--radius-md);
 }
 
 .formFooter {
@@ -795,49 +771,55 @@ button {
 }
 
 // 弹窗标题
+.t-dialog {
+  border-radius: var(--radius-lg);
+}
+
 .t-dialog--default {
   padding: 0;
 }
 
 // 弹窗头部
 .t-dialog__header {
-  height: 60px;
+  height: auto;
+  min-height: 48px;
   background: var(--color-bk10);
-  border-radius: 8px 8px 0 0;
-  padding: 19.5px 25px 19.5px 24px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 12px 24px;
 
   // 通知提示框标题
   .t-dialog__header-content {
-    font-family: PingFangSC-SNaNpxibold;
     font-weight: 600;
-    font-size: 16px;
-    color: var(--color-black);
+    font-size: var(--font-lg);
+    color: var(--text-title);
   }
 
   .t-dialog__close {
     color: var(--color-bk3);
-    width: 28px;
-    height: 28px;
+    width: var(--control-sm);
+    height: var(--control-sm);
+    border-radius: var(--radius-sm);
 
     // 将svg的宽高设置为24px
     svg {
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
     }
 
     &:hover {
-      background: #e1e6f0;
+      background: var(--fill-hover);
+      color: var(--text-title);
     }
 
     &:active {
-      background: #cdd3e0;
+      background: var(--line-strong);
     }
   }
 }
 
 //弹层底部按钮
 .t-dialog__footer {
-  padding: 0 40px 40px;
+  padding: 0 24px 24px;
 }
 
 .dialog-footer {
@@ -877,7 +859,7 @@ button {
 }
 
 .t-dialog__body {
-  padding: 32px;
+  padding: 24px;
   color: var(--color-bk3);
 }
 
@@ -938,7 +920,7 @@ button {
   height: 32px;
   background: #ffffff;
   border: 1px solid #dcdcdc;
-  border-radius: 3px;
+  border-radius: var(--radius-md);
   color: var(--color-bk1);
   padding: 5px 16px;
   margin-top: 10px;
@@ -1583,27 +1565,22 @@ button {
   }
 
   .t-form:not(.t-form-inline) .t-form__item:last-of-type {
-    margin-top: var(--space-main);
-    padding: 0 15px !important;
+    margin-top: var(--space-4);
   }
 
   .t-form .searchBtn {
-    margin-top: var(--space-main);
+    margin-top: var(--space-4);
   }
 
-  .t-col {
-    button {
-      margin: 0 8px;
-      &:first-child {
-        margin-left: 15px;
-      }
-    }
-  }
-
+  // 搜索按钮：统一 8px 间距、右对齐（DESIGN.md 第 5 节）
   .searchBtn {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
 
     button {
       display: inline-block;
+      margin: 0;
     }
   }
 
@@ -1745,15 +1722,14 @@ button {
 //按钮点击，hover样式
 .btn-hover-active {
   cursor: pointer;
+  border-radius: var(--radius-sm);
 
   &:hover {
-    background: #eaeaea;
-    border-radius: 3px;
+    background: var(--fill-hover);
   }
 
   &:active {
-    background: #eaeaea;
-    border-radius: 3px;
+    background: var(--fill-hover);
   }
 }
 
@@ -2109,6 +2085,24 @@ button {
 }
 
 // ===== 设计规范层（见 DESIGN.md）=====
+// 表单控件/按钮继承全局字体栈（原生 button 默认 Arial，中文会回落到不一致的字体）
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+// 列表页表格：行高 48、分页右对齐（各页 TableList 不再重复声明）
+.t-table td {
+  height: 48px;
+}
+
+.t-table__pagination {
+  justify-content: flex-end;
+  padding-right: var(--space-main);
+}
+
 // 选中 / 焦点 / 光标
 ::selection {
   background: var(--brand-tint);

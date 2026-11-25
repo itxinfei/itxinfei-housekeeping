@@ -8,6 +8,7 @@
         marginTop: props.PhotoMt + 'px',
         marginBottom: props.PhotoMb + 'px'
       }"
+      alt="暂无数据"
     />
     <p
       :style="{
@@ -23,43 +24,43 @@ const props = defineProps({
   // 是否显示
   photoWidth: {
     type: Number,
-    default: 220
+    default: 140
   },
   photoHeight: {
     type: Number,
-    default: 200
+    default: 128
   },
   PhotoMt: {
     type: Number,
-    default: 60
+    default: 24
   },
   PhotoMb: {
     type: Number,
-    default: 30
+    default: 12
   },
   pMb: {
     type: Number,
-    default: 75
+    default: 0
   },
   content: {
     type: String,
-    default: '暂无内容哦～'
+    default: '暂无数据'
   }
 })
 </script>
 <style lang="less" scoped>
 .noData {
-  text-align: center;
-  img {
-    width: 220px;
-    height: 200px;
-    margin-top: 60px;
-    margin-bottom: 30px;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) 0;
+
   p {
+    margin: 0;
     text-align: center;
-    color: var(--color-black);
-    margin-bottom: 75px;
+    font-size: var(--font-base);
+    color: var(--text-body);
   }
 }
 </style>
