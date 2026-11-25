@@ -5,8 +5,8 @@
       <slot name="before"></slot>
       <t-config-provider :global-config="globalLocale">
         <t-table
-          :data="props.listData"
-          :columns="props.columns"
+          :data="tableData"
+          :columns="tableColumns"
           :row-key="props.rowKey"
           vertical-align="middle"
           :hover="true"
@@ -90,9 +90,22 @@ const passThroughSlots = computed(() =>
 )
 
 const dataLoading = ref(true)
+
+// 表格数据归一化：父级可能传数组、分页对象（{ list } / { data }）或空值，
+// t-table 内部会直接展开 data，非数组会导致整页白屏，这里统一收敛为数组
+const tableData = computed(() => {
+  const d: any = props.listData
+  if (Array.isArray(d)) return d
+  if (d && Array.isArray(d.list)) return d.list
+  if (d && Array.isArray(d.data)) return d.data
+  return []
+})
+
 const sort = ref<any[] | undefined>(
   props.withSort ? [{ sortBy: props.sortBy, descending: props.sortDesc }] : undefined
 )
+// 列定义同样收敛为数组，避免父级传空值导致 t-table 内部展开报错
+const tableColumns = computed(() => (Array.isArray(props.columns) ? props.columns : []))
 
 const globalLocale = ref({
   table: {
