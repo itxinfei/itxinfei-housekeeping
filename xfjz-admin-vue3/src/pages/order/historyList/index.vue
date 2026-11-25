@@ -128,14 +128,16 @@ const fetchData = async (val) => {
       if (res.code === 200) {
         listData.value = res.data.list
         pagination.value.total = Number(res.data.total)
-        dataLoading.value = false
       } else {
-        dataLoading.value = false
-        MessagePlugin.error(res.data.msg)
+        MessagePlugin.error(res.msg || res.data?.msg || '查询失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('查询失败')
+    })
+    .finally(() => {
+      dataLoading.value = false
     })
 }
 // 关闭弹窗

@@ -133,11 +133,16 @@ const fetchData = async (val) => {
       if (res.code === 200) {
         listData.value = res.data.list
         pagination.value.total = Number(res.data.total)
-        dataLoading.value = false
+      } else {
+        MessagePlugin.error(res.msg || res.data?.msg || '查询失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('查询失败')
+    })
+    .finally(() => {
+      dataLoading.value = false
     })
 }
 const fetchData2 = async (val) => {
@@ -147,11 +152,16 @@ const fetchData2 = async (val) => {
       if (res.code === 200) {
         DialogFormData.value = res.data.list
         pagination.value.total = Number(res.data.total)
-        dataLoading.value = false
+      } else {
+        MessagePlugin.error(res.msg || res.data?.msg || '查询失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('查询失败')
+    })
+    .finally(() => {
+      dataLoading.value = false
     })
 }
 // 关闭弹窗
@@ -162,11 +172,12 @@ const getRegionOpenList = async () => {
       if (res.code === 200) {
         cityList.value = res.data
       } else {
-        MessagePlugin.error(res.message)
+        MessagePlugin.error(res.msg || res.data?.msg || '查询失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('查询失败')
     })
 }
 const handleClose = () => {
@@ -199,11 +210,12 @@ const getServiceTypeSimpleList = async () => {
       if (res.code === 200) {
         typeSelect.value = res.data
       } else {
-        MessagePlugin.error(res.message)
+        MessagePlugin.error(res.msg || res.data?.msg || '查询失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('查询失败')
     })
 }
 // 打开退款弹窗
@@ -220,16 +232,17 @@ const handleSubmit = async (val) => {
     cancelReason: val.description
   })
     .then((res) => {
-      if (res.data.code === 200) {
+      if (res.code === 200) {
         MessagePlugin.success('退款成功')
         visible.value = false
         fetchData(requestData.value)
       } else {
-        MessagePlugin.error(res.data.msg)
+        MessagePlugin.error(res.msg || res.data?.msg || '操作失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 翻页
