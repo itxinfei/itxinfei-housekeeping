@@ -539,6 +539,7 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
                 .id(ticket.getId())
                 .ticketNo(ticket.getTicketNo())
                 .ordersId(ticket.getOrdersId())
+                .ordersCode(ticket.getOrdersCode())
                 .type(ticket.getType())
                 .typeDesc(type == null ? null : type.getDesc())
                 .status(ticket.getStatus())
