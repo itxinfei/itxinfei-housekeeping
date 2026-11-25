@@ -129,3 +129,9 @@
 - 表格上方内容（tab、批量按钮）走 `#before` 插槽；其余业务列插槽（`#op`、`#updateTime`…）同名透传给 `t-table`
 - 事件名沿用各页原有：`handleSortChange` / `onPageChange` / `handleClickDetail` / `selectChange` 等，父页面零改动
 - 页面级样式（`.description`、`.headPortrait` 等）仍在包装文件里 `src="../../index.less"` 引入
+
+**迁移状态（2026-11-25）**
+
+- 已统一到 `baseTableList`：orderList / afterSaleList / settlementList / refundList / historyList / dispatchList / custom.management / personnel.information / personnel.authentication / institution.authentication / institution.information / service.ServiceList / serviceType / region（含子表）/ couponList / passList / reply.index / sensitiveWord / config（主表 + 变更历史抽屉），exceptionList 同步接入 `baseSearchForm`
+- 例外：`order/settlementList/components/detailDialog.vue` 的结算明细表保留原生 `t-table`——它在弹窗内、行数少，`baseTableList` 的 `min-height: 300px` 会把弹窗撑高
+- 无路由（菜单不可达，代码已统一）：`/institution/authentication`、`/order/dispatchList`、`/order/refundList` 的路由在 `src/router/modules/components.ts` 里仍是注释状态
