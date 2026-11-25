@@ -59,6 +59,7 @@ const handleDetail = (val: any) => {
 }
 </script>
 
+<style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
 .updateTime {
   display: flex;
