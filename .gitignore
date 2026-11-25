@@ -114,3 +114,7 @@ build-adapt.err
 ### 本地环境变量 ###
 .env
 .env.local
+
+# 本地页面巡检临时脚本
+inspect-pages.ps1
+
