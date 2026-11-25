@@ -39,6 +39,8 @@ CREATE TABLE `activity` (
   `is_deleted` tinyint NOT NULL DEFAULT '0' COMMENT '逻辑删除',
   `city_codes` varchar(500) DEFAULT NULL COMMENT '适用城市编码，逗号分隔；空=全城通用（GAP-MK-006）',
   `serve_item_ids` varchar(500) DEFAULT NULL COMMENT '适用服务项id，逗号分隔；空=全服务项通用（GAP-MK-006）',
+  `source_type` tinyint NOT NULL DEFAULT '1' COMMENT '活动来源 1平台 2机构（券分摊，见 sql/xfjz_coupon_share_snapshot.sql）',
+  `institution_id` bigint DEFAULT NULL COMMENT '发行机构id（source_type=2 时必填）',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
@@ -95,6 +97,9 @@ CREATE TABLE `coupon` (
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint NOT NULL DEFAULT '0' COMMENT '逻辑删除',
+  `issuer_type` tinyint NOT NULL DEFAULT '1' COMMENT '券发行方 1平台 2机构（券分摊，缺失按平台券处理并告警）',
+  `issuer_id` bigint DEFAULT NULL COMMENT '发行机构id（issuer_type=2 时必填，平台券为NULL）',
+  `used_amount` decimal(10,2) DEFAULT NULL COMMENT '本券实际抵扣额（核销时写入，回退清空）',
   PRIMARY KEY (`id`) USING BTREE,
   KEY `user_my_query_index` (`user_id`,`status`) USING BTREE COMMENT '用户查询我的优惠券快捷索引'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
