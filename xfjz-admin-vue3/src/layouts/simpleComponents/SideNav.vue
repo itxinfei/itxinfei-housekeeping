@@ -33,9 +33,9 @@
           <img
             v-if="!collapsed"
             class="logofull"
-            src="@/assets/logBlackTemFull.png"
+            src="@/assets/logo-xinfei-horizontal-reverse.png"
           />
-          <img v-if="collapsed" class="logo" src="@/assets/logBlackTem.png" />
+          <img v-if="collapsed" class="logo" src="@/assets/logo-xinfei-avatar.png" />
         </span>
       </template>
       <menu-content :nav-data="menu" />
