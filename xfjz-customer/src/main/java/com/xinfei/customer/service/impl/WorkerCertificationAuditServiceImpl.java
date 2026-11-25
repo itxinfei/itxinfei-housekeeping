@@ -1,6 +1,7 @@
 package com.xinfei.customer.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.IdcardUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -8,8 +9,10 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.common.enums.EnableStatusEnum;
+import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.common.model.PageResult;
+import com.xinfei.common.utils.StringUtils;
 import com.xinfei.customer.enums.CertificationStatusEnum;
 import com.xinfei.customer.mapper.WorkerCertificationAuditMapper;
 import com.xinfei.customer.model.domain.AgencyCertificationAudit;
@@ -55,6 +58,8 @@ public class WorkerCertificationAuditServiceImpl extends ServiceImpl<WorkerCerti
     @Override
     @Transactional
     public void applyCertification(WorkerCertificationAuditAddReqDTO workerCertificationAuditAddReqDTO) {
+        // 提交前本地校验：材料完整性 + 身份证格式 + 身份证唯一绑定（实名二要素/人脸核验待供应商接入，见 C-3）
+        validateBeforeApply(workerCertificationAuditAddReqDTO);
         //1.新增申请资质认证记录
         WorkerCertificationAudit workerCertificationAudit = BeanUtil.toBean(workerCertificationAuditAddReqDTO, WorkerCertificationAudit.class);
         //默认未审核
@@ -72,6 +77,37 @@ public class WorkerCertificationAuditServiceImpl extends ServiceImpl<WorkerCerti
             workerCertification.setId(serveProviderId);
             workerCertification.setCertificationStatus(CertificationStatusEnum.PROGRESSING.getStatus());//认证中
             workerCertificationService.save(workerCertification);
+        }
+    }
+
+    /**
+     * 提交认证前本地校验：材料完整、身份证格式、身份证号唯一绑定。
+     * 仅做本地规则校验，不接公安二要素/人脸核验；供应商接入后在此补充实名真实性校验。
+     */
+    private void validateBeforeApply(WorkerCertificationAuditAddReqDTO req) {
+        if (req == null) {
+            throw new BadRequestException("认证信息不能为空");
+        }
+        if (StringUtils.isEmpty(req.getName())) {
+            throw new BadRequestException("姓名不能为空");
+        }
+        if (StringUtils.isEmpty(req.getIdCardNo())) {
+            throw new BadRequestException("身份证号不能为空");
+        }
+        if (!IdcardUtil.isValidCard(req.getIdCardNo().trim())) {
+            throw new BadRequestException("身份证号格式不正确");
+        }
+        if (StringUtils.isEmpty(req.getFrontImg()) || StringUtils.isEmpty(req.getBackImg())
+                || StringUtils.isEmpty(req.getCertificationMaterial())) {
+            throw new BadRequestException("请上传完整认证材料（身份证正反面与证明资料）");
+        }
+        // 同一身份证号最多绑定 1 个服务人员账号，排除本人
+        Long boundCount = workerCertificationService.lambdaQuery()
+                .eq(WorkerCertification::getIdCardNo, req.getIdCardNo().trim())
+                .ne(WorkerCertification::getId, req.getServeProviderId())
+                .count();
+        if (boundCount != null && boundCount > 0) {
+            throw new BadRequestException("该身份证号已绑定其他服务人员账号，疑似重复注册");
         }
     }
 
