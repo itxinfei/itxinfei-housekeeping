@@ -121,7 +121,11 @@
 ```
 
 - 统一 `vertical-align` / `hover` / `fixed` 布局 / 排序图标 / 空态 `NoData` / 行高 48 / 分页右对齐；`pagination.total <= 10` 自动隐藏分页
+- **数据必须收敛成数组**：`listData` 支持数组、`{ list }`、`{ data }`，`columns` 非数组时退化为空数组。`t-table` 内部会直接展开 `data`，传对象或 `undefined` 会抛 `Invalid attempt to spread non-iterable` 并**连带整页白屏**，这条是在 2026-11-25 白屏事故后固化的
 - `multipleSort`、`selectOnRowClick`、`withSort`、`sortBy`、`sortDesc`、`rowKey` 按页传
+- `selectedRowKeys`：需要受控选中行时传，配合 `@select-change`；不传由表格自管
+- `emptyText`：空态文案（默认"暂无数据"）；要改图文间距用 `#empty` 插槽整段覆盖
+- `maxHeight` / `scroll`：长列表固定高度与虚拟滚动（领取记录、申请记录）
 - 表格上方内容（tab、批量按钮）走 `#before` 插槽；其余业务列插槽（`#op`、`#updateTime`…）同名透传给 `t-table`
-- 事件名沿用各页原有：`handleSortChange` / `onPageChange` / `handleClickDetail` 等，父页面零改动
+- 事件名沿用各页原有：`handleSortChange` / `onPageChange` / `handleClickDetail` / `selectChange` 等，父页面零改动
 - 页面级样式（`.description`、`.headPortrait` 等）仍在包装文件里 `src="../../index.less"` 引入
