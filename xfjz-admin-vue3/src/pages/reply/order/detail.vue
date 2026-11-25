@@ -560,7 +560,6 @@ const transferText = (text) => {
   padding: 26.3px 40px 14px 40px;
 
   .title {
-    font-family: PingFangSC-SNaNpxibold;
     font-weight: 600;
     font-size: 18px;
     color: #20232a;
@@ -619,7 +618,6 @@ const transferText = (text) => {
   margin-top: 20px;
 
   .title {
-    font-family: PingFangSC-SNaNpxibold;
     font-weight: 600;
     font-size: 18px;
     color: #20232a;
@@ -649,7 +647,6 @@ const transferText = (text) => {
           // 文字垂直居中
           line-height: 26px;
           height: 26px;
-          font-family: PingFangSC-SNaNpxibold;
           font-weight: 600;
           font-size: 14px;
           color: var(--color-bk1);
@@ -796,7 +793,6 @@ const transferText = (text) => {
           .right2 {
             width: 100%;
             .user {
-              font-family: PingFangSC-SNaNpxibold;
               font-weight: 600;
               font-size: 14px;
               color: var(--color-bk1);
@@ -925,7 +921,6 @@ const transferText = (text) => {
 
     .head {
       height: 20px;
-      font-family: PingFangSC-SNaNpxibold;
       font-weight: 600;
       font-size: 14px;
       color: var(--color-bk3);
@@ -966,7 +961,7 @@ const transferText = (text) => {
     color: var(--color-bk3);
     padding-left: 8px;
     padding-right: 8px;
-    border-radius: 3px;
+    border-radius: var(--radius-md);
     height: 24px;
     line-height: 24px;
     cursor: pointer;

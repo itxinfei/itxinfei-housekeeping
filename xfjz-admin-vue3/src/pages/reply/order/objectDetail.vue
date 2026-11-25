@@ -777,7 +777,6 @@ const confirmComments = async () => {
     justify-content: space-between;
     margin-left: 6.3px;
     .name {
-      font-family: PingFangSC-SNaNpxibold;
       font-weight: 600;
       font-size: 18px;
       color: var(--color-bk2);
@@ -824,7 +823,6 @@ const confirmComments = async () => {
         .user {
           font-size: 14px;
           color: var(--color-bk3);
-          font-family: PingFangSC-SNaNpxibold;
           font-weight: 600;
           height: 20px;
           span {

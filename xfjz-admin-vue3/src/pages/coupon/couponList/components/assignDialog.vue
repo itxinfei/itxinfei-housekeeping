@@ -252,7 +252,6 @@ defineExpose({
       justify-content: center;
       align-items: center;
       .num {
-        font-family: PingFangSC-SNaNpxibold;
         font-weight: 600;
         font-size: 30px;
         height: 42px;

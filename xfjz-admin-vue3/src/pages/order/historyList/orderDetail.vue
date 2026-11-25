@@ -727,7 +727,6 @@ watch(
         }
         span {
           min-width: 42px;
-          font-family: PingFangSC-SNaNpxibold;
           font-weight: 600;
           display: inline-block;
           color: var(--color-bk1);

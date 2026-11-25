@@ -163,7 +163,7 @@ defineExpose({
     color: var(--color-bk3);
     padding-left: 8px;
     padding-right: 8px;
-    border-radius: 3px;
+    border-radius: var(--radius-md);
     cursor: pointer;
   }
 }
