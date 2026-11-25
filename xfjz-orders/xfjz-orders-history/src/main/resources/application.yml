@@ -33,6 +33,7 @@ spring:
       - optional:nacos:shared-redis-cluster.yaml
       - optional:nacos:shared-xxl-job.yaml
       - optional:nacos:shared-tidb.yaml
+      - optional:nacos:shared-spring-seata.yaml
       - optional:nacos:shared-rabbitmq.yaml
       - optional:nacos:xfjz-orders-history.yaml
   cloud:

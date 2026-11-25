@@ -26,4 +26,35 @@
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
     </properties>
+
+    <!--
+        JDK 11+ 不再内置 JAXB 实现；ShardingSphere 5.4（javax 命名空间）加载 standalone
+        JDBC 仓储 SQL 时需要 com.sun.xml.bind.v2.ContextFactory。Boot BOM 默认管理
+        jaxb 4.x（jakarta 包名），必须在本层锁定为 JAXB 2.3.x，否则 orders 各服务启动报
+        "Implementation of JAXB-API has not been found on module path or classpath"。
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.glassfish.jaxb</groupId>
+                <artifactId>jaxb-runtime</artifactId>
+                <version>2.3.9</version>
+            </dependency>
+            <dependency>
+                <groupId>com.sun.xml.bind</groupId>
+                <artifactId>jaxb-impl</artifactId>
+                <version>2.3.9</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.xml.bind</groupId>
+                <artifactId>jakarta.xml.bind-api</artifactId>
+                <version>2.3.3</version>
+            </dependency>
+            <dependency>
+                <groupId>com.sun.activation</groupId>
+                <artifactId>jakarta.activation</artifactId>
+                <version>1.2.2</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 </project>

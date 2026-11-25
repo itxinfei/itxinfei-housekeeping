@@ -29,7 +29,8 @@
         </dependency>
         <dependency>
             <groupId>io.minio</groupId>
-            $18.5.17</version>
+            <artifactId>minio</artifactId>
+            <version>8.5.17</version>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>

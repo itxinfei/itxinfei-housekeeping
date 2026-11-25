@@ -1,6 +1,7 @@
 package com.xinfei.foundations.model.domain;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
@@ -103,7 +104,9 @@ public class SysConfig implements Serializable {
 
     /**
      * 是否敏感：0否 1是（不回显明文，仅超管可改）
+     * <p>SENSITIVE 是 MySQL 8.x 保留字，列名必须反引号包裹，否则 INSERT 报语法错误</p>
      */
+    @TableField("`sensitive`")
     private Boolean sensitive;
 
     /**

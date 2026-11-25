@@ -6,11 +6,14 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.FullyQualifiedAnnotationBeanNameGenerator;
 import org.springframework.context.annotation.Import;
 
 @Configuration
 @ComponentScan({"com.xinfei.orders.base.service","com.xinfei.orders.base.handler","com.xinfei.orders.base.config"})
-@MapperScan("com.xinfei.orders.base.mapper")
+// 用全限定 bean 名，避免与各 orders 服务中同名 Mapper 接口（如 HistoryOrdersSyncMapper）撞名
+@MapperScan(basePackages = "com.xinfei.orders.base.mapper",
+        nameGenerator = FullyQualifiedAnnotationBeanNameGenerator.class)
 @Import({OrderStateMachine.class})
 @EnableConfigurationProperties({DispatchProperties.class, ExecutorProperties.class})
 public class AutoImportConfiguration {

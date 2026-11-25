@@ -91,7 +91,7 @@ public class SysConfigServiceImpl implements ISysConfigService {
         for (ConfigKeyDefinition def : ConfigKeyDefinition.values()) {
             Long count = sysConfigMapper.selectCount(new LambdaQueryWrapper<SysConfig>()
                     .eq(SysConfig::getConfigKey, def.getKey())
-                    .eq(SysConfig::getScopeType, ConfigScopeType.GLOBAL)
+                    .eq(SysConfig::getScopeType, expectedScope(def))
                     .apply("(scope_value is null or scope_value = '')"));
             if (count == null || count == 0) {
                 boolean sensitiveChannel = ConfigKeyDefinition.SENSITIVE_CHANNEL_KEYS.contains(def.getKey());
@@ -122,12 +122,20 @@ public class SysConfigServiceImpl implements ISysConfigService {
         for (ConfigKeyDefinition def : ConfigKeyDefinition.values()) {
             Long count = sysConfigMapper.selectCount(new LambdaQueryWrapper<SysConfig>()
                     .eq(SysConfig::getConfigKey, def.getKey())
-                    .eq(SysConfig::getScopeType, ConfigScopeType.GLOBAL));
+                    .eq(SysConfig::getScopeType, expectedScope(def)));
             if (count == null || count == 0) {
                 throw new CommonException("必需配置项缺失：" + def.getKey() + "，拒绝启动");
             }
         }
         subscribeChangeEvent();
+    }
+
+    /**
+     * 该 key 的登记范围：渠道敏感 key 落 CHANNEL，其余落 GLOBAL（种子与启动校验必须用同一口径）
+     */
+    private String expectedScope(ConfigKeyDefinition def) {
+        return ConfigKeyDefinition.SENSITIVE_CHANNEL_KEYS.contains(def.getKey())
+                ? ConfigScopeType.CHANNEL : ConfigScopeType.GLOBAL;
     }
 
     private String toJson(List<String> options) {
