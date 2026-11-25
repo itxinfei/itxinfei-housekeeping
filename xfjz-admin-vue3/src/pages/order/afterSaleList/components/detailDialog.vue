@@ -252,7 +252,7 @@ async function handleAccept() {
       await loadDetail(detail.value.id)
       emit('fetchData')
     } else {
-      MessagePlugin.error(res.message || '受理失败')
+      MessagePlugin.error(res.msg || res.message || '受理失败')
     }
   } catch (err) {
     console.error(err)
@@ -279,7 +279,7 @@ async function submitReply() {
       await loadDetail(detail.value.id)
       emit('fetchData')
     } else {
-      MessagePlugin.error(res.message || '回复失败')
+      MessagePlugin.error(res.msg || res.message || '回复失败')
     }
   } catch (err) {
     console.error(err)
@@ -319,7 +319,7 @@ async function submitResolve() {
       await loadDetail(detail.value.id)
       emit('fetchData')
     } else {
-      MessagePlugin.error(res.message || '结案失败')
+      MessagePlugin.error(res.msg || res.message || '结案失败')
     }
   } catch (err) {
     console.error(err)
