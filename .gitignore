@@ -110,3 +110,7 @@ bak.sql
 *.err
 *.out
 build-adapt.err
+
+### 本地环境变量 ###
+.env
+.env.local
