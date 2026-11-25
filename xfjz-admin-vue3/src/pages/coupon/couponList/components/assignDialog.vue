@@ -259,7 +259,6 @@ defineExpose({
         color: var(--color-bk1);
       }
       .title {
-        font-family: PingFangSC-Regular;
         font-weight: 400;
         font-size: 14px;
         height: 22px;

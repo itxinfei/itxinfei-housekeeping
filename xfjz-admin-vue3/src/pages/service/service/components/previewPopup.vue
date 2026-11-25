@@ -85,7 +85,6 @@ watch(props, () => {
     width: 274.5px;
     height: 35px;
     line-height: 35px;
-    font-family: PingFangSC-Medium;
     font-weight: 500;
     font-size: 13px;
     color: #0f0f0f;
@@ -109,7 +108,6 @@ watch(props, () => {
       }
       .titleBox {
         width: 274.5px;
-        font-family: PingFangSC-Medium;
         font-weight: 500;
         color: var(--color-bk1);
         font-size: 14px;
@@ -127,7 +125,6 @@ watch(props, () => {
             line-height: 20px;
           }
           .name {
-            font-family: PingFangSC-Medium;
             font-weight: 500;
             font-size: 14px;
           }

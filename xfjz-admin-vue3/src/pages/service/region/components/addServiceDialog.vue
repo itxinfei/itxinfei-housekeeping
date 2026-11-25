@@ -369,7 +369,6 @@ defineExpose({
       span {
         color: var(--color-bk3);
         font-size: 13px;
-        font-family: PingFangSC-Regular;
         font-weight: 400;
       }
       // :deep(.t-checkbox__input) {
@@ -381,7 +380,6 @@ defineExpose({
       // }
       :deep(.t-checkbox__label) {
         margin-left: 9px;
-        font-family: PingFangSC-Regular;
         font-weight: 400;
         font-size: 13px;
         color: var(--color-bk1);
@@ -403,7 +401,6 @@ defineExpose({
     margin-left: 37px;
   }
   .title {
-    font-family: PingFangSC-Medium;
     font-weight: 500;
     font-size: 14px;
     padding-left: 29.5px;
@@ -455,7 +452,6 @@ defineExpose({
         margin-right: 0;
       }
       span {
-        font-family: PingFangSC-Regular;
         font-weight: 400;
         font-size: 14px;
         line-height: 14px;

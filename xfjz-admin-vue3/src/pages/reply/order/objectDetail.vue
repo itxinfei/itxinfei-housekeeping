@@ -768,7 +768,6 @@ const confirmComments = async () => {
   padding: 38.2px 48px 32.3px 36px;
   border-radius: 2px 2px 0 0;
   .name {
-    font-family: PingFangSC-Semibold;
     font-weight: 600;
     font-size: 15px;
   }
@@ -841,7 +840,6 @@ const confirmComments = async () => {
           .Top {
             background: #39d395;
             border-radius: 2px;
-            font-family: PingFangSC-Regular;
             font-weight: 400;
             font-size: 13px;
             color: #ffffff;
@@ -856,7 +854,6 @@ const confirmComments = async () => {
           margin-top: 21px;
           margin-bottom: 15px;
           span {
-            font-family: PingFangSC-Regular;
             font-weight: 400;
             font-size: 12px;
             color: #58637d;
@@ -968,7 +965,6 @@ const confirmComments = async () => {
             border-radius: 4px;
             // 禁止点击
             pointer-events: none;
-            font-family: PingFangSC-Regular;
             font-weight: 400;
             font-size: 14px;
             color: var(--color-bk4);
@@ -998,7 +994,6 @@ const confirmComments = async () => {
               margin-top: 20px;
               margin-bottom: 30px;
               span {
-                font-family: PingFangSC-Regular;
                 font-weight: 400;
                 font-size: 12px;
                 color: #58637d;

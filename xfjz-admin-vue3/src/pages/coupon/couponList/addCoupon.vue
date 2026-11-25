@@ -281,7 +281,6 @@ watch(
         padding-top: 37px;
         .title {
           height: 22px;
-          font-family: PingFangSC-Medium;
           font-weight: 600;
           font-size: 18px;
           color: var(--color-bk1);
@@ -343,7 +342,6 @@ watch(
 }
 :deep(.t-input .t-input__suffix:not(:empty)) {
   height: 22px;
-  font-family: PingFangSC-Regular;
   font-weight: 400;
   font-size: 14px;
   color: #595959;
