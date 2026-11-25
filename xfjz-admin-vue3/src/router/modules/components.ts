@@ -47,6 +47,16 @@ const normalRouter = [
           singles: true
         }
       },
+      {
+        path: 'afterSaleList',
+        name: 'afterSaleList',
+        component: () => import('@/pages/order/afterSaleList/index.vue'),
+        meta: {
+          title: '售后工单',
+          // 用来修改当出现子菜单在active状态不会激活父元素的active状态
+          singles: true
+        }
+      },
       // {
       //   path: 'dispatchList',
       //   name: 'dispatchList',
