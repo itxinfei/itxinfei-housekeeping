@@ -135,6 +135,18 @@ public class EvaluationResDTO {
 
     private String replyBy;
 
+    @Schema(description = "审核状态，0：待审，1：通过，2：驳回")
+    private Integer auditStatus;
+
+    @Schema(description = "审核人")
+    private String auditBy;
+
+    @Schema(description = "审核时间")
+    private Date auditTime;
+
+    @Schema(description = "审核备注/驳回原因")
+    private String auditRemark;
+
 
 
     @Schema(description = "是否置顶，0为取消置顶，1为置顶")

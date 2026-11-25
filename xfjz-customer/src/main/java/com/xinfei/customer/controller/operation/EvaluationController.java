@@ -8,6 +8,7 @@ import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.common.model.PageResult;
 
 import com.xinfei.customer.model.dto.request.AuditReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationAuditReqDTO;
 
 import com.xinfei.customer.model.dto.request.EvaluationOperationPageReqDTO;
 
@@ -115,6 +116,18 @@ public class EvaluationController {
     public void delete(@PathVariable("id") String id) {
 
         evaluationService.deleteByOperation(id);
+
+    }
+
+
+    @PostMapping("/audit/{id}")
+
+    @Operation(summary = "运营端审核评价（通过/驳回）")
+    @Parameters({@Parameter(name = "id", description = "评价id", required = true)})
+
+    public void audit(@PathVariable("id") String id, @RequestBody EvaluationAuditReqDTO req) {
+
+        evaluationService.audit(id, req);
 
     }
 

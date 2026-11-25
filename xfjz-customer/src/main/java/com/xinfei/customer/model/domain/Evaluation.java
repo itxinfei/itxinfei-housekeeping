@@ -143,6 +143,26 @@ public class Evaluation implements Serializable {
     private String replyBy;
 
     /**
+     * 审核状态，0：待审，1：通过，2：驳回（GAP-EVL-001 人工队列）
+     */
+    private Integer auditStatus;
+
+    /**
+     * 审核人
+     */
+    private String auditBy;
+
+    /**
+     * 审核时间
+     */
+    private LocalDateTime auditTime;
+
+    /**
+     * 审核备注/驳回原因
+     */
+    private String auditRemark;
+
+    /**
      * 是否已删除，0：未删除，1：已删除
      */
     private Integer isDeleted;

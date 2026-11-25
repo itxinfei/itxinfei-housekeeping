@@ -25,6 +25,9 @@ public class EvaluationOperationPageReqDTO extends PageQueryDTO {
     @Schema(description = "评价等级，1：差评，2：中评，3：好评")
     private Integer scoreLevel;
 
+    @Schema(description = "审核状态，0：待审，1：通过，2：驳回")
+    private Integer auditStatus;
+
     @Schema(description = "关键词，匹配评价内容/对象名称/评价人昵称")
     private String keyword;
 
