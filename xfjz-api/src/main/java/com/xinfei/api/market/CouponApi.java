@@ -5,6 +5,7 @@ import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
 import com.xinfei.api.market.dto.response.CompensationCouponResDTO;
+import com.xinfei.api.market.dto.response.CouponShareSnapshotDTO;
 import com.xinfei.api.market.dto.response.CouponUseResDTO;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -58,4 +59,22 @@ public interface CouponApi {
      */
     @PostMapping("/grant-compensation")
     CompensationCouponResDTO grantCompensationCoupon(@RequestBody CompensationCouponReqDTO reqDTO);
+
+    /**
+     * 按订单号查已核销券信息（支付成功/结算读取快照用，内部接口）
+     *
+     * @param ordersId 订单号
+     * @return 券分摊快照；未查到返回 null
+     */
+    @GetMapping("/by-order")
+    CouponShareSnapshotDTO getByOrdersId(@org.springframework.web.bind.annotation.RequestParam("ordersId") Long ordersId);
+
+    /**
+     * 按券id查发行方与实抵额（对账/补算用，内部接口）
+     *
+     * @param id 优惠券id
+     * @return 券分摊快照；未查到返回 null
+     */
+    @GetMapping("/{id}")
+    CouponShareSnapshotDTO getById(@org.springframework.web.bind.annotation.PathVariable("id") Long id);
 }
