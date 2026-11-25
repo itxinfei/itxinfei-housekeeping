@@ -1,30 +1,27 @@
 <!-- 次卡模板与发放（MK-CARD-001） -->
 <template>
   <div class="base-up-wapper bgTable">
-    <!-- 工具栏 -->
-    <div class="pass-toolbar">
-      <span class="text-muted">
-        支付暂缓期间次卡由运营手动发放；折扣率按模板快照计算（如 0.90 = 九折）
-      </span>
-      <t-button theme="primary" @click="openAdd">新增模板</t-button>
-    </div>
-    <!-- end -->
-    <!-- 模板表格 -->
-    <t-table
-      :data="listData"
+    <base-table-list
       :columns="columns"
-      row-key="id"
+      :list-data="listData"
       :loading="loading"
-      hover
+      :with-sort="false"
+      row-key="id"
     >
+      <!-- 工具栏 -->
+      <template #before>
+        <div class="pass-toolbar">
+          <span class="text-muted">
+            支付暂缓期间次卡由运营手动发放；折扣率按模板快照计算（如 0.90 = 九折）
+          </span>
+          <t-button theme="primary" @click="openAdd">新增模板</t-button>
+        </div>
+      </template>
       <template #discountRate="{ row }">
         <span>{{ formatDiscount(row.discountRate) }}</span>
       </template>
       <template #status="{ row }">
-        <t-tag
-          :theme="row.status === 1 ? 'success' : 'default'"
-          variant="light"
-        >
+        <t-tag :theme="row.status === 1 ? 'success' : 'default'" variant="light">
           {{ row.status === 1 ? '启用' : '禁用' }}
         </t-tag>
       </template>
@@ -37,8 +34,7 @@
           >删除</t-link
         >
       </template>
-    </t-table>
-    <!-- end -->
+    </base-table-list>
   </div>
   <!-- 新增模板弹窗 -->
   <t-dialog
@@ -53,11 +49,7 @@
         <t-input v-model="form.name" placeholder="如：10 次保洁卡" clearable />
       </t-form-item>
       <t-form-item label="总次数">
-        <t-input-number
-          v-model="form.totalCount"
-          :min="1"
-          style="width: 160px"
-        />
+        <t-input-number v-model="form.totalCount" :min="1" style="width: 160px" />
       </t-form-item>
       <t-form-item label="折扣率">
         <t-input-number
@@ -72,11 +64,7 @@
         >
       </t-form-item>
       <t-form-item label="有效天数">
-        <t-input-number
-          v-model="form.validDays"
-          :min="1"
-          style="width: 160px"
-        />
+        <t-input-number v-model="form.validDays" :min="1" style="width: 160px" />
       </t-form-item>
       <t-form-item label="状态">
         <t-select v-model="form.status" style="width: 160px">
@@ -110,17 +98,17 @@
       />
       <t-button theme="primary" @click="fetchUsers">查询</t-button>
     </div>
-    <t-table
-      :data="userList"
+    <base-table-list
       :columns="userColumns"
-      row-key="id"
+      :list-data="userList"
       :loading="userLoading"
-      hover
+      :with-sort="false"
+      row-key="id"
     >
       <template #op="{ row }">
         <t-link theme="primary" @click="selectUser(row)">选择</t-link>
       </template>
-    </t-table>
+    </base-table-list>
     <p class="grant-selected">
       已选用户：<span class="word-text">{{
         selectedUser.nickname || '未选择'
@@ -154,6 +142,7 @@ import {
   grantPass
 } from '@/api/pass'
 import { getCustomList } from '@/api/custom'
+import BaseTableList from '@/components/baseTableList/index.vue'
 
 const listData = ref<any[]>([])
 const loading = ref(false)
