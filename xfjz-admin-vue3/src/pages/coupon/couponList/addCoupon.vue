@@ -171,6 +171,7 @@ const fetchData = async (val) => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 // 提交
@@ -210,6 +211,7 @@ const updateData = async (val) => {
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('操作失败')
     })
 }
 const rules = {
