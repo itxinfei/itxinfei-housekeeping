@@ -17,6 +17,7 @@ import com.xinfei.orders.manager.model.dto.request.PlaceOrderReqDTO;
 import com.xinfei.orders.manager.model.dto.request.ExceptionOrderPageReqDTO;
 import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
+import com.xinfei.orders.manager.model.dto.response.OperationOverTimeCountResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersPayResDTO;
 import com.xinfei.orders.manager.model.dto.response.PlaceOrderResDTO;
 
@@ -165,6 +166,13 @@ public interface IOrdersManagerService extends IService<Orders> {
      * @return 进行中订单数量
      */
     Integer countInProgressByUserId(Long userId);
+
+    /**
+     * 运营看板超时订单计数：派单超时 + 服务超时（仅提醒，不自动取消/记违约）。
+     *
+     * @return 超时订单计数
+     */
+    OperationOverTimeCountResDTO countOverTime();
 
     /**
      * 运营人工指派服务者/机构：复用抢单核心校验与扣库存链路

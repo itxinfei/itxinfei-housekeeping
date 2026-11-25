@@ -25,6 +25,7 @@ import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
 
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
+import com.xinfei.orders.manager.model.dto.response.OperationOverTimeCountResDTO;
 
 import com.xinfei.orders.manager.service.IOrdersManagerService;
 
@@ -142,6 +143,17 @@ public class OperationOrdersController {
     public void assign(@RequestBody OrderAssignReqDTO reqDTO) {
 
         ordersManagerService.assign(reqDTO);
+
+    }
+
+
+    @GetMapping("/over-time-count")
+
+    @Operation(summary = "运营看板超时订单计数（派单超时 + 服务超时，仅提醒）")
+
+    public OperationOverTimeCountResDTO overTimeCount() {
+
+        return ordersManagerService.countOverTime();
 
     }
 

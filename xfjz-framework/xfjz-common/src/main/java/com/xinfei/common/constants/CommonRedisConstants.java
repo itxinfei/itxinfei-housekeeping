@@ -23,5 +23,9 @@ public class CommonRedisConstants {
          * 校验失败锁定标记（锁定期内存在），format: phone + bussinessType
          */
         public static final String CODE_LOCK = "PHONE:CODE:LOCK_%s";
+        /**
+         * 通知类短信最近一条下发留痕，format: phone（假通道排查用，接真实通道后改落库表）
+         */
+        public static final String NOTIFY_LAST = "PHONE:NOTIFY:LAST_%s";
     }
 }

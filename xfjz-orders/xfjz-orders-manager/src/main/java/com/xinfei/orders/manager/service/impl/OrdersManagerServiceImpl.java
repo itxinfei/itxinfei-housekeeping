@@ -46,6 +46,7 @@ import com.xinfei.orders.base.enums.EvaluationStatusEnum;
 import com.xinfei.orders.base.enums.OrderPayStatusEnum;
 import com.xinfei.orders.base.enums.OrderStatusChangeEventEnum;
 import com.xinfei.orders.base.enums.OrderStatusEnum;
+import com.xinfei.orders.base.enums.ServeStatusEnum;
 import com.xinfei.orders.base.mapper.OrdersDispatchMapper;
 import com.xinfei.orders.base.mapper.OrdersMapper;
 import com.xinfei.orders.base.model.domain.Orders;
@@ -62,6 +63,7 @@ import com.xinfei.orders.manager.model.dto.request.PlaceOrderReqDTO;
 import com.xinfei.orders.manager.model.dto.request.ExceptionOrderPageReqDTO;
 import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
+import com.xinfei.orders.manager.model.dto.response.OperationOverTimeCountResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersPayResDTO;
 import com.xinfei.orders.manager.model.dto.response.PlaceOrderResDTO;
 import com.xinfei.orders.manager.porperties.TradeProperties;
@@ -170,6 +172,31 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
                         OrderStatusEnum.NO_SERVE.getStatus(),
                         OrderStatusEnum.SERVING.getStatus()));
         return Math.toIntExact(baseMapper.selectCount(queryWrapper));
+    }
+
+    /**
+     * 服务超时宽限（分钟）：实际开始晚于预约该值记服务超时，仅作看板提醒，不自动取消/记违约。
+     */
+    private static final long SERVE_OVERTIME_GRACE_MINUTES = 30L;
+
+    @Override
+    public OperationOverTimeCountResDTO countOverTime() {
+        LocalDateTime now = LocalDateTime.now();
+        // 派单超时：派单中且已过预约时间
+        Long dispatchOverTime = baseMapper.selectCount(Wrappers.<Orders>lambdaQuery()
+                .eq(Orders::getOrdersStatus, OrderStatusEnum.DISPATCHING.getStatus())
+                .lt(Orders::getServeStartTime, now));
+        // 服务超时：待服务/服务中，已实际上门，且实际开始晚于预约 30 分钟
+        Long serveOverTime = ordersServeManagerService.lambdaQuery()
+                .in(OrdersServe::getServeStatus,
+                        ServeStatusEnum.NO_SERVED.getStatus(), ServeStatusEnum.SERVING.getStatus())
+                .isNotNull(OrdersServe::getRealServeStartTime)
+                .apply("real_serve_start_time > DATE_ADD(serve_start_time, INTERVAL {0} MINUTE)",
+                        SERVE_OVERTIME_GRACE_MINUTES)
+                .count();
+        long dispatch = dispatchOverTime == null ? 0L : dispatchOverTime;
+        long serve = serveOverTime == null ? 0L : serveOverTime;
+        return new OperationOverTimeCountResDTO(dispatch, serve, dispatch + serve);
     }
 
     @Override
