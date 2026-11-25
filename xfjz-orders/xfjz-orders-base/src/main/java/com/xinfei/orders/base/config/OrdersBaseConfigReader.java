@@ -53,4 +53,17 @@ public class OrdersBaseConfigReader {
             return fallback;
         }
     }
+
+    /**
+     * 读取小数配置（如券分摊比例，精度 decimal(5,4)）
+     */
+    public java.math.BigDecimal getDecimal(String key, String cityCode, java.math.BigDecimal fallback) {
+        try {
+            String value = sysConfigApi.get(key, cityCode);
+            return value == null || value.isBlank() ? fallback : new java.math.BigDecimal(value.trim());
+        } catch (Exception e) {
+            log.warn("读取小数配置失败，使用兜底值：key={}, fallback={}", key, fallback, e);
+            return fallback;
+        }
+    }
 }

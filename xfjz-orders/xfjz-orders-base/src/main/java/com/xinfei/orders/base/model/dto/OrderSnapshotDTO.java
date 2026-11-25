@@ -452,6 +452,27 @@ public class OrderSnapshotDTO extends StateMachineSnapshot {
 
 
 
+    /**
+     * 券实际抵扣额（市场域 used_amount，权威值）
+     */
+    private BigDecimal couponPaid;
+
+
+
+    /**
+     * 券发行方：1平台、2机构（缺失=1，并告警）
+     */
+    private Integer couponIssuer;
+
+
+
+    /**
+     * 支付时点快照的机构分摊比例；机构维度由分配阶段二次覆盖
+     */
+    private BigDecimal couponShareRate;
+
+
+
 
 
     @Override
