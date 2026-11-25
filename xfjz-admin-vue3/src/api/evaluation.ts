@@ -22,3 +22,11 @@ export function evaluationDelete(id) {
     url: `/customer/operation/evaluation/${id}`
   })
 }
+
+// 运营端审核评价（通过/驳回）
+export function evaluationAudit(id, data) {
+  return request.post({
+    url: `/customer/operation/evaluation/audit/${id}`,
+    data
+  })
+}

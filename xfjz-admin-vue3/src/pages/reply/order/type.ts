@@ -79,6 +79,8 @@ export interface DetailDataType {
     itemName: string
   }> // 评价评分
   scoreLevel: number // 评价评分
+  auditStatus?: number // 审核状态，0 待审，1 通过，2 驳回
+  auditRemark?: string // 审核备注/驳回原因
   statistics: {
     replyNumber: number
     likeNumber: number

@@ -46,10 +46,16 @@ export const COLUMNS = [
       )
   },
   {
+    title: '审核状态',
+    width: 100,
+    minWidth: '100px',
+    colKey: 'auditStatus'
+  },
+  {
     align: 'left',
     fixed: 'right',
-    width: 160,
-    minWidth: '160px',
+    width: 220,
+    minWidth: '220px',
     colKey: 'op',
     title: '操作'
   }

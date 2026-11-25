@@ -101,8 +101,22 @@
         <template #score_array="{ row }">
           <div v-if="row.totalScore" class="name">{{ row.totalScore }}分</div>
         </template>
+        <!-- 审核状态 -->
+        <template #auditStatus="{ row }">
+          <t-tag :theme="auditTheme(row.auditStatus)" variant="light">
+            {{ auditLabel(row.auditStatus) }}
+          </t-tag>
+        </template>
         <!-- 在操作栏添加回复、删除、查看三种操作 -->
         <template #op="{ row }">
+          <template v-if="row.auditStatus === 0">
+            <a class="font-bt" @click="handleAudit(row, 1)">通过</a>
+            <a
+              :class="'btn-dl line btn-split-right text-forbidden'"
+              @click="handleAudit(row, 2)"
+              >驳回</a
+            >
+          </template>
           <a class="font-bt" @click="handleSetupContract(row)">回复</a>
           <a
             :class="'btn-dl line btn-split-right text-forbidden'"
@@ -163,7 +177,8 @@ const emit = defineEmits([
   'handleClickDelete',
   'getActiveId',
   'handleClickSetTop',
-  'handlePageChange'
+  'handlePageChange',
+  'handleAudit'
 ])
 
 // 路由
@@ -242,6 +257,21 @@ const handleSetupContract = (val) => {
 // 点击删除
 const handleClickDelete = (row) => {
   emit('handleClickDelete', row)
+}
+// 审核状态文案与配色（0 待审，1 通过，2 驳回）
+const auditLabel = (status) => {
+  if (status === 1) return '已通过'
+  if (status === 2) return '已驳回'
+  return '待审核'
+}
+const auditTheme = (status) => {
+  if (status === 1) return 'success'
+  if (status === 2) return 'danger'
+  return 'warning'
+}
+// 审核操作：通过/驳回，转交父组件处理
+const handleAudit = (row, status) => {
+  emit('handleAudit', row, status)
 }
 // 翻页重新请求数据
 const onPageChange = (val) => {

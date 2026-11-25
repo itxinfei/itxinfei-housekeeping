@@ -29,6 +29,7 @@
       @fetchData="fetchData"
       @getActiveId="getActiveId"
       @handlePageChange="handlePageChange"
+      @handleAudit="handleAudit"
     ></tableList>
     <!-- end -->
     <!-- 新增，编辑弹窗 -->
@@ -51,6 +52,25 @@
       @handle-delete="handleDelete"
       @handle-close="handleClose"
     ></Delete>
+    <!-- 驳回原因弹层 -->
+    <t-dialog
+      :visible="auditDialogVisible"
+      header="驳回评价"
+      width="480px"
+      @confirm="confirmReject"
+      @close="auditDialogVisible = false"
+    >
+      <t-form label-width="90px">
+        <t-form-item label="驳回原因">
+          <t-textarea
+            v-model="auditRemark"
+            placeholder="必填，将作为驳回原因展示"
+            :maxlength="255"
+            :autosize="{ minRows: 3, maxRows: 6 }"
+          />
+        </t-form-item>
+      </t-form>
+    </t-dialog>
   </div>
 </template>
 
@@ -59,7 +79,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ref, reactive, watchEffect } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import moment from 'moment'
-import { evaluationPage, evaluationReply, evaluationDelete } from '@/api/evaluation'
+import { evaluationPage, evaluationReply, evaluationDelete, evaluationAudit } from '@/api/evaluation'
 import DialogForm from '@/components/editDialog/index.vue' // 新增,编辑弹窗.
 import Delete from '@/components/Delete/index.vue' // 删除弹层
 import tableList from './components/TableList.vue' // 表格
@@ -81,6 +101,9 @@ const deleteText = ref('此操作将永久删除这条评价，是否继续？')
 const title = ref('新建') // 弹窗标题
 const replyType = ref('0') // 评价类型id
 const dialogConfirmVisible = ref(false) // 控制确认弹层显示隐藏
+const auditDialogVisible = ref(false) // 驳回原因弹层
+const auditRow = ref({} as DetailDataType) // 当前审核评价
+const auditRemark = ref('') // 驳回原因
 const route = useRoute()
 const router = useRouter()
 const url = ref('')
@@ -98,6 +121,7 @@ const searchForm = ref({
   replyType: replyType.value,
   infoType: 1,
   scoreLevel: '',
+  auditStatus: '',
   targetId: '',
   minEvaluationTime: '',
   maxEvaluationTime: ''
@@ -106,6 +130,7 @@ const searchForm = ref({
 const requestData = ref({
   targetTypeId: replyType.value,
   scoreLevel: '',
+  auditStatus: '',
   targetId: '',
   minEvaluationTime: '',
   maxEvaluationTime: '',
@@ -116,6 +141,7 @@ const requestData = ref({
 const resetData = ref({
   targetTypeId: replyType.value,
   scoreLevel: '',
+  auditStatus: '',
   targetId: '',
   minEvaluationTime: '',
   maxEvaluationTime: '',
@@ -210,6 +236,7 @@ const handleSearch = (val) => {
     val.scoreLevel = ''
   }
   requestData.value.scoreLevel = val.scoreLevel
+  requestData.value.auditStatus = val.auditStatus || ''
   requestData.value.targetId = val.targetId
   // 如果val.updateTime不为空数组，再将其添加到requestData中，否则不添加，因为后端不接受空数组
   if (val.updateTime.length !== 0) {
@@ -236,6 +263,9 @@ const fetchData = async (val) => {
       targetTypeId: TYPE_MAP[val.targetTypeId] || val.targetTypeId,
       targetId: val.targetId || undefined,
       scoreLevel: val.scoreLevel || undefined,
+      auditStatus: val.auditStatus === '' || val.auditStatus === undefined
+        ? undefined
+        : val.auditStatus,
       minTime: val.minEvaluationTime || undefined,
       maxTime: val.maxEvaluationTime || undefined,
       pageNo: val.pageNo,
@@ -295,6 +325,41 @@ const handleDelete = async () => {
 const handleClickDelete = (row) => {
   deleteData.value = row
   dialogDeleteVisible.value = true
+}
+// 审核：status 1 通过 / 2 驳回；驳回先填原因
+const handleAudit = (row, status) => {
+  if (status === 1) {
+    doAudit(row, 1, '')
+    return
+  }
+  auditRow.value = row
+  auditRemark.value = ''
+  auditDialogVisible.value = true
+}
+// 确认驳回
+const confirmReject = async () => {
+  const remark = auditRemark.value.trim()
+  if (!remark) {
+    MessagePlugin.warning('驳回需填写原因')
+    return
+  }
+  await doAudit(auditRow.value, 2, remark)
+}
+// 调用审核接口
+const doAudit = async (row, status, remark) => {
+  try {
+    const res = await evaluationAudit(row.id, { status, remark })
+    if (res.code === 200) {
+      MessagePlugin.success(status === 1 ? '已通过' : '已驳回')
+      auditDialogVisible.value = false
+      fetchData(requestData.value)
+    } else {
+      MessagePlugin.error(`审核失败,${res.msg || ''}`)
+    }
+  } catch (err) {
+    console.error(err)
+    MessagePlugin.error('审核失败')
+  }
 }
 // 回复评论
 const replayComment = async (val) => {
