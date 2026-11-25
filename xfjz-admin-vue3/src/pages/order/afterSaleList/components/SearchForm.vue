@@ -1,85 +1,29 @@
-<!-- 售后工单搜索表单区域 -->
+<!-- 售后工单搜索区（复用 baseSearchForm） -->
 <template>
-  <div class="formBox bg-wt">
-    <t-form ref="form" :data="formData" :label-width="70">
-      <t-row>
-        <t-col>
-          <t-form-item label="工单状态：" name="status" :label-width="88">
-            <t-select
-              v-model="formData.status"
-              class="form-item-content wt-160"
-              :options="TICKET_STATUS"
-              placeholder="请选择"
-              clearable
-            />
-          </t-form-item>
-        </t-col>
-        <t-col>
-          <t-form-item label="工单类型：" name="type" :label-width="88">
-            <t-select
-              v-model="formData.type"
-              class="form-item-content wt-160"
-              :options="TICKET_TYPE"
-              placeholder="请选择"
-              clearable
-            />
-          </t-form-item>
-        </t-col>
-        <t-col>
-          <t-form-item label="城市编码：" name="cityCode" :label-width="88">
-            <t-input
-              v-model="formData.cityCode"
-              class="form-item-content wt-160"
-              type="search"
-              placeholder="请输入"
-              clearable
-            />
-          </t-form-item>
-        </t-col>
-        <t-col>
-          <t-form-item label="仅看超首响：" name="overdueOnly" :label-width="98">
-            <t-switch v-model="formData.overdueOnly" />
-          </t-form-item>
-        </t-col>
-        <t-col class="searchBtn">
-          <button class="bt-grey wt-60" @click="handleReset()">重置</button>
-          <button class="bt wt-60" @click="handleSearch()">搜索</button>
-        </t-col>
-      </t-row>
-    </t-form>
-  </div>
+  <base-search-form :fields="fields" :initial="initial" @search="onSearch" />
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 import { TICKET_STATUS, TICKET_TYPE } from '../constants'
-
-const formData = ref({
-  status: '',
-  type: '',
-  cityCode: '',
-  overdueOnly: false
-})
-const searchForm = {
-  status: '',
-  type: '',
-  cityCode: '',
-  overdueOnly: false
-}
+import BaseSearchForm from '@/components/baseSearchForm/index.vue'
 
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
-const handleReset = () => {
-  formData.value = { ...searchForm }
-  emit('handleSearch', formData.value)
+const fields = [
+  { key: 'status', label: '工单状态：', type: 'select', options: TICKET_STATUS, labelWidth: 88 },
+  { key: 'type', label: '工单类型：', type: 'select', options: TICKET_TYPE, labelWidth: 88 },
+  { key: 'cityCode', label: '城市编码：', type: 'input', inputType: 'search', labelWidth: 88 },
+  { key: 'overdueOnly', label: '仅看超首响：', type: 'switch', labelWidth: 98 }
+]
+
+const initial = {
+  status: '',
+  type: '',
+  cityCode: '',
+  overdueOnly: false
 }
-const handleSearch = () => {
-  emit('handleSearch', formData.value)
+
+const onSearch = (data: Record<string, any>) => {
+  emit('handleSearch', data)
 }
 </script>
-
-<style lang="less" scoped>
-.wt-160 {
-  width: 160px;
-}
-</style>

@@ -1,59 +1,10 @@
-<!-- 搜索表单区域 -->
+<!-- 服务人员审核搜索区（复用 baseSearchForm） -->
 <template>
-  <div class="formBox bg-wt">
-    <t-form ref="form" :data="formData" :label-width="70">
-      <t-row>
-        <t-col>
-          <t-form-item label="真实姓名：" name="name">
-            <t-input
-              v-model="formData.name"
-              class="form-item-content"
-              type="search"
-              placeholder="请输入"
-              clearable
-            />
-          </t-form-item>
-        </t-col>
-        <t-col>
-          <t-form-item label="身份证号：" name="idCardNo">
-            <t-input
-              v-model="formData.idCardNo"
-              class="form-item-content"
-              type="search"
-              placeholder="请输入"
-              clearable
-            />
-          </t-form-item>
-        </t-col>
-        <t-col>
-          <t-form-item label="审核状态：" name="auditStatus">
-            <t-radio-group v-model="formData.auditStatus">
-              <t-radio :value="2">全部</t-radio>
-              <t-radio :value="1">已审核</t-radio>
-              <t-radio :value="0">未审核</t-radio>
-            </t-radio-group>
-          </t-form-item>
-        </t-col>
-        <t-col>
-          <t-form-item label="认证状态：" name="certificationStatus">
-            <t-radio-group v-model="formData.certificationStatus">
-              <t-radio :value="1">全部</t-radio>
-              <t-radio :value="2">认证通过</t-radio>
-              <t-radio :value="3">认证失败</t-radio>
-            </t-radio-group>
-          </t-form-item>
-        </t-col>
-        <t-col class="searchBtn">
-          <button class="bt-grey wt-60" @click="handleReset()">重置</button>
-          <button class="bt wt-60" @click="handleSearch()">搜索</button>
-        </t-col>
-      </t-row>
-    </t-form>
-  </div>
+  <base-search-form :fields="fields" :initial="initial" @search="onSearch" />
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import BaseSearchForm from '@/components/baseSearchForm/index.vue'
 
 defineProps({
   initSearch: {
@@ -62,36 +13,45 @@ defineProps({
   },
   typeSelect: {
     type: Array,
-    default: () => {
-      return []
-    }
+    default: () => []
   }
 })
-// 表单数据
-const formData = ref({
-  name: '',
-  idCardNo: '',
-  auditStatus: 2,
-  certificationStatus: 1
-})
-// 触发父组件的方法
+
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
-// 表单数据
-const searchForm = {
+
+const fields = [
+  { key: 'name', label: '真实姓名：', type: 'input', inputType: 'search' },
+  { key: 'idCardNo', label: '身份证号：', type: 'input', inputType: 'search' },
+  {
+    key: 'auditStatus',
+    label: '审核状态：',
+    type: 'radio',
+    options: [
+      { value: 2, label: '全部' },
+      { value: 1, label: '已审核' },
+      { value: 0, label: '未审核' }
+    ]
+  },
+  {
+    key: 'certificationStatus',
+    label: '认证状态：',
+    type: 'radio',
+    options: [
+      { value: 1, label: '全部' },
+      { value: 2, label: '认证通过' },
+      { value: 3, label: '认证失败' }
+    ]
+  }
+]
+
+const initial = {
   name: '',
   idCardNo: '',
   auditStatus: 2,
   certificationStatus: 1
 }
-// 重置表单
-const handleReset = () => {
-  formData.value = { ...searchForm }
-  emit('handleSearch', formData.value)
-}
-// 搜索表单
-const handleSearch = () => {
-  emit('handleSearch', formData.value)
+
+const onSearch = (data: Record<string, any>) => {
+  emit('handleSearch', data)
 }
 </script>
-
-<style lang="less" scoped src="../../index.less"></style>
