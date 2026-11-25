@@ -9,47 +9,23 @@
     </div>
     <!-- end -->
     <!-- 搜索区 -->
-    <t-form :data="searchData" :label-width="70" class="search-box">
-      <t-row>
-        <t-col>
-          <t-form-item label="城市：" name="cityCode">
-            <t-select
-              v-model="searchData.cityCode"
-              class="form-item-content"
-              :options="cityOptions"
-              placeholder="全部城市"
-              clearable
-            />
-          </t-form-item>
-        </t-col>
-        <t-col>
-          <t-form-item label="服务名称：" name="serveItemName">
-            <t-input
-              v-model="searchData.serveItemName"
-              class="form-item-content"
-              type="search"
-              placeholder="请输入服务项名称"
-              clearable
-              @enter="handleSearch"
-            />
-          </t-form-item>
-        </t-col>
-        <t-col class="search-btn">
-          <t-button theme="primary" @click="handleSearch">查询</t-button>
-          <t-button variant="outline" @click="handleReset">重置</t-button>
-        </t-col>
-      </t-row>
-    </t-form>
+    <base-search-form
+      :fields="searchFields"
+      label-width="60px"
+      @search="onSearch"
+      @reset="onSearch"
+    />
     <!-- end -->
     <!-- 表格 -->
-    <t-table
-      :data="listData"
+    <base-table-list
       :columns="columns"
-      row-key="id"
+      :list-data="listData"
+      :pagination="pagination"
       :loading="loading"
-      hover
-      :pagination="tablePagination"
-      @page-change="onPageChange"
+      :with-sort="false"
+      row-key="id"
+      empty-text="暂无转人工订单"
+      @on-page-change="onPageChange"
     >
       <template #realPayAmount="{ row }">
         <span>{{ formatAmount(row.realPayAmount) }}</span>
@@ -74,10 +50,7 @@
           >取消订单</t-link
         >
       </template>
-      <template #empty>
-        <span class="text-muted">暂无转人工订单</span>
-      </template>
-    </t-table>
+    </base-table-list>
     <!-- end -->
     <!-- 重新派单确认 -->
     <t-dialog
@@ -206,6 +179,8 @@ import {
   servicePersonList,
   serviceInstitutionList
 } from '@/api/service'
+import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import BaseTableList from '@/components/baseTableList/index.vue'
 
 const listData = ref<any[]>([])
 const loading = ref(false)
@@ -216,9 +191,22 @@ const searchData = ref<{ cityCode: string; serveItemName: string }>({
 })
 const pagination = ref({ current: 1, pageSize: 10, total: 0 })
 
-const tablePagination = computed(() =>
-  pagination.value.total <= 10 ? null : pagination.value
-)
+// 搜索区字段（城市选项异步加载后自动刷新）
+const searchFields = computed(() => [
+  {
+    key: 'cityCode',
+    label: '城市',
+    type: 'select',
+    options: cityOptions.value,
+    placeholder: '全部城市'
+  },
+  {
+    key: 'serveItemName',
+    label: '服务名称',
+    type: 'input',
+    placeholder: '请输入服务项名称'
+  }
+])
 
 const columns = [
   { colKey: 'id', title: '订单号', width: 110 },
@@ -330,10 +318,13 @@ function handleSearch() {
   fetchData()
 }
 
-function handleReset() {
-  searchData.value = { cityCode: '', serveItemName: '' }
-  pagination.value.current = 1
-  fetchData()
+// 搜索区（baseSearchForm）回调：写入条件后回到第一页重新拉数
+function onSearch(form: any) {
+  searchData.value = {
+    cityCode: form?.cityCode || '',
+    serveItemName: form?.serveItemName || ''
+  }
+  handleSearch()
 }
 
 function onPageChange(val: any) {
