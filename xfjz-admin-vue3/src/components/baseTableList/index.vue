@@ -20,6 +20,8 @@
           :hide-sort-tips="true"
           :show-sort-column-bg-color="true"
           table-layout="fixed"
+          :max-height="props.maxHeight"
+          :scroll="props.scroll"
           table-content-width="100%"
           @page-change="onPageChange"
           @sort-change="sortChange"
@@ -57,6 +59,9 @@ interface Props {
   selectOnRowClick?: boolean
   // 是否带默认排序（个别页面无排序）
   withSort?: boolean
+  // 固定高度 / 虚拟滚动（申请记录等长列表）
+  maxHeight?: string | number
+  scroll?: Record<string, any>
 }
 
 const props = withDefaults(defineProps<Props>(), {
