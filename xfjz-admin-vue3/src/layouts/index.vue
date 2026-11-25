@@ -2,9 +2,9 @@
 <template>
   <div class="appBox" :class="settingStore.isSidebarCompact ? 'compact' : ''">
     <EaseRequest v-if="settingStore.showApiModal"></EaseRequest>
-    <div :class="`${setting.style.value} ${setting.layout.value}`">
+    <div :class="`${setting.style.value} ${effectiveLayout}`">
       <!-- 左右 -->
-      <template v-if="setting.layout.value === 'side'">
+      <template v-if="effectiveLayout === 'side'">
         <t-layout key="side" :class="mainLayoutCls">
           <t-aside><layout-side-nav /></t-aside>
           <t-layout>
@@ -38,6 +38,13 @@ const mainLayoutCls = computed(() => [
     't-layout--with-sider': settingStore.showSidebar
   }
 ])
+// 布局兼容：模板当前只实现了 side 布局，本地持久化的 layout 若为未实现取值（如 top）会导致整页不渲染，统一回退 side
+const IMPLEMENTED_LAYOUTS = ['side']
+const effectiveLayout = computed(() =>
+  IMPLEMENTED_LAYOUTS.includes(setting.layout.value)
+    ? setting.layout.value
+    : 'side'
+)
 // 添加新路由
 const appendNewRoute = () => {
   const {
