@@ -227,10 +227,8 @@ public class DefaultDocumentOperations implements DocumentOperations {
         builder.from(pageQueryDTO.calFrom().intValue());
         builder.size(pageQueryDTO.getPageSize().intValue());
 
-        SearchRequest searchRequest = new SearchRequest.Builder().build();
         try {
-
-            SearchResponse<T> search = elasticsearchClient.search(searchRequest, targetClass);
+            SearchResponse<T> search = elasticsearchClient.search(builder.build(), targetClass);
             long total = search.hits().total().value();
             List<T> data = search.hits().hits().stream().map(Hit::source).collect(Collectors.toList());
             return PageResult.of(data,Integer.parseInt(pageQueryDTO.getPageSize()+""),pageQueryDTO.getPageNo(),total);
