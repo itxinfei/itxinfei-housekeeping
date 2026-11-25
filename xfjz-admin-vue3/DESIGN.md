@@ -97,3 +97,31 @@
 - **面包屑**：13px、下间距 16、路径灰 `--color-bk3`；刷新用 `t-icon refresh`，不再用 png。
 - **空态**（`components/noData`）：图 140×128、文案 14 `--text-body`、整体垂直居中；默认文案「暂无数据」，不再口语化。
 - **圆角**：全站 3px 圆角已收敛为 `--radius-md`（6）；标签/小徽标保持 `--radius-sm`（4）。
+
+## 10. 列表页组件（第三批，2026-11-25）
+
+列表页只保留业务内容，外壳一律复用通用组件，页面内不再重复写 `t-table` 属性、分页逻辑、空态和栅格。
+
+**搜索区 `src/components/baseSearchForm`**
+
+```vue
+<base-search-form :fields="fields" :initial="initial" :inject="inject" @search="onSearch" />
+```
+
+- `fields`：`{ key, label, type: 'input' | 'select' | 'date-range' | 'switch' | 'radio', options, inputType, placeholder, labelWidth }`
+- `initial`：重置基准值；`inject`：路由/父级带入的初值（变化即重置）；`resetToken`：随它变化重置（如切换 tab）
+- `searchOnReset`：默认 true（重置即搜索），只清空的页面传 false
+- 复杂字段（区间限制、`@pick`、校验）用 `#field-<key>="{ formData }"` 插槽接管，`formData` 已透出
+- 栅格与按钮（33.3% / 50% / 100% 断点、间距 8）在组件内，页面不再写
+
+**表格 `src/components/baseTableList`**
+
+```vue
+<base-table-list :columns="COLUMNS" :list-data="listData" :pagination="pagination" row-key="id" />
+```
+
+- 统一 `vertical-align` / `hover` / `fixed` 布局 / 排序图标 / 空态 `NoData` / 行高 48 / 分页右对齐；`pagination.total <= 10` 自动隐藏分页
+- `multipleSort`、`selectOnRowClick`、`withSort`、`sortBy`、`sortDesc`、`rowKey` 按页传
+- 表格上方内容（tab、批量按钮）走 `#before` 插槽；其余业务列插槽（`#op`、`#updateTime`…）同名透传给 `t-table`
+- 事件名沿用各页原有：`handleSortChange` / `onPageChange` / `handleClickDetail` 等，父页面零改动
+- 页面级样式（`.description`、`.headPortrait` 等）仍在包装文件里 `src="../../index.less"` 引入
