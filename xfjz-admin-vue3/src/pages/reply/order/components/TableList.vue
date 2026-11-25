@@ -41,7 +41,7 @@
         <!-- 评价昵称 -->
         <template #name="{ row }">
           <div class="name">
-            <span>{{ row.evaluatorInfo.name }}</span>
+            <span>{{ row.evaluatorInfo?.nickName || '-' }}</span>
           </div>
         </template>
         <!-- end -->
@@ -101,8 +101,9 @@
         <template #score_array="{ row }">
           <div v-if="row.totalScore" class="name">{{ row.totalScore }}分</div>
         </template>
-        <!-- 在操作栏添加删除、编辑、查看三种操作 -->
+        <!-- 在操作栏添加回复、删除、查看三种操作 -->
         <template #op="{ row }">
+          <a class="font-bt" @click="handleSetupContract(row)">回复</a>
           <a
             :class="'btn-dl line btn-split-right text-forbidden'"
             @click="handleClickDelete(row)"

@@ -59,14 +59,16 @@ import { useRoute, useRouter } from 'vue-router'
 import { ref, reactive, watchEffect } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import moment from 'moment'
-import { getList } from '@/api/list'
+import { evaluationPage, evaluationReply, evaluationDelete } from '@/api/evaluation'
 import DialogForm from '@/components/editDialog/index.vue' // 新增,编辑弹窗.
 import Delete from '@/components/Delete/index.vue' // 删除弹层
 import tableList from './components/TableList.vue' // 表格
 import searchFormBox from './components/SearchForm.vue' // 搜索框表单
 import switchBar from '@/components/switchBar/switchBartop.vue' // tab切换组件
-// import { deleteComments, replayComments } from '@/api/detail'
 import { DetailDataType } from './type'
+
+// 前端 tab（0 服务项 / 1 服务人员）→ 后端评价类型 id（6 服务项 / 7 师傅机构）
+const TYPE_MAP: Record<string, string> = { '0': '6', '1': '7' }
 
 const initSearchId = ref('') // 初始化搜索框的值
 const deleteData = ref({} as DetailDataType)
@@ -158,14 +160,14 @@ const getTableBar = () => {
   // }
 }
 // tab切换
-// tab切换
 const changeId = (val) => {
   replyType.value = val
   pagination.value.targetType = val
   searchForm.value.replyType = val
-  requestData.value.targetTypeId = val
-  resetData.value.targetTypeId = val
-  fetchData(resetData.value)
+  const mapped = TYPE_MAP[val] || val
+  requestData.value.targetTypeId = mapped
+  resetData.value.targetTypeId = mapped
+  // 列表加载由 watchEffect 监听 replyType 变化后统一触发，避免重复请求
 }
 // 表单内容
 const formData = ref({ ...searchForm }) // 表单内容
@@ -230,21 +232,24 @@ const handleReset = () => {
 const fetchData = async (val) => {
   dataLoading.value = true
   try {
-    // await getList(val)
-    //   .then((res: any) => {
-    //     if (res.code === 200) {
-    //       listData.value = res.data.list
-    //       pagination.value.total = Number(res.data.total)
-    //     }
-    //   })
-    //   .catch((err) => {
-    //     console.error(err)
-    //     if (err === 'refreshToken') {
-    //       fetchData(val)
-    //     } else {
-    //       dataLoading.value = false
-    //     }
-    //   })
+    const res = await evaluationPage({
+      targetTypeId: TYPE_MAP[val.targetTypeId] || val.targetTypeId,
+      targetId: val.targetId || undefined,
+      scoreLevel: val.scoreLevel || undefined,
+      minTime: val.minEvaluationTime || undefined,
+      maxTime: val.maxEvaluationTime || undefined,
+      pageNo: val.pageNo,
+      pageSize: val.pageSize
+    })
+    if (res.code === 200) {
+      listData.value = res.data.list || []
+      pagination.value.total = Number(res.data.total)
+    } else {
+      MessagePlugin.error(res.msg || '评价列表加载失败')
+    }
+  } catch (err) {
+    console.error(err)
+    MessagePlugin.error('评价列表加载失败')
   } finally {
     dataLoading.value = false
   }
@@ -272,23 +277,19 @@ const handleSetupContract = (val) => {
 }
 // 确认删除
 const handleDelete = async () => {
-  // await deleteComments(deleteData.value.id, replyType.value)
-  //   .then((res) => {
-  //     if (res.code === 200) {
-  //       fetchData(requestData.value)
-  //       dialogDeleteVisible.value = false
-  //       MessagePlugin.success('删除成功')
-  //     } else {
-  //       MessagePlugin.error(`删除失败,${res.msg}可能已被删除，请刷新后重试`)
-  //     }
-  //   })
-  //   .catch((err) => {
-  //     if (err === 'refreshToken') {
-  //       handleDelete()
-  //     } else {
-  //       MessagePlugin.error(`删除失败,${err}`)
-  //     }
-  //   })
+  try {
+    const res = await evaluationDelete(deleteData.value.id)
+    if (res.code === 200) {
+      MessagePlugin.success('删除成功')
+      dialogDeleteVisible.value = false
+      fetchData(requestData.value)
+    } else {
+      MessagePlugin.error(`删除失败,${res.msg || '可能已被删除，请刷新后重试'}`)
+    }
+  } catch (err) {
+    console.error(err)
+    MessagePlugin.error('删除失败')
+  }
 }
 // 点击删除
 const handleClickDelete = (row) => {
@@ -297,28 +298,27 @@ const handleClickDelete = (row) => {
 }
 // 回复评论
 const replayComment = async (val) => {
-  // 校验输入框的内容
-  replyData.value.ownerId = DialogFormData.value.ownerId
-  replyData.value.evaluationId = DialogFormData.value.id
-  replyData.value.parentId = 0
-  replyData.value.content = val
-  // await replayComments(replyType.value, replyData.value)
-  //   .then((res) => {
-  //     if (res.code === 200) {
-  //       MessagePlugin.success('回复成功')
-  //       fetchData(requestData.value)
-  //       edit.value.onClickCloseBtn()
-  //     } else {
-  //       MessagePlugin.error(`回复失败,${res.msg}`)
-  //     }
-  //   })
-  //   .catch((err) => {
-  //     if (err === 'refreshToken') {
-  //       replayComment(val)
-  //     } else {
-  //       console.error(err)
-  //     }
-  //   })
+  const content = (val || '').trim()
+  if (!content) {
+    MessagePlugin.warning('回复内容不能为空')
+    return
+  }
+  try {
+    const res = await evaluationReply({
+      id: DialogFormData.value.id,
+      replyContent: content
+    })
+    if (res.code === 200) {
+      MessagePlugin.success('回复成功')
+      fetchData(requestData.value)
+      edit.value.onClickCloseBtn()
+    } else {
+      MessagePlugin.error(`回复失败,${res.msg || ''}`)
+    }
+  } catch (err) {
+    console.error(err)
+    MessagePlugin.error('回复失败')
+  }
 }
 // 获取选中项的ID
 const getActiveId = (val) => {
@@ -340,34 +340,31 @@ watchEffect(() => {
   } else {
     url.value = route.path
   }
-  if (replyType.value === '0') {
-    getTableBar()
-    if (localStorage.getItem('targetId')) {
-      replyType.value = localStorage.getItem('targetTypeId').toString()
-      requestData.value.targetTypeId = localStorage
-        .getItem('targetTypeId')
-        .toString()
-      requestData.value.targetId = localStorage.getItem('targetId').toString()
-      initSearchId.value = localStorage.getItem('targetId').toString()
-      fetchData(requestData.value)
-      // 清除localStorage中的targetId
-      localStorage.removeItem('targetId')
-      localStorage.removeItem('targetTypeId')
-    }
-    if (route.query.targetId) {
-      replyType.value = route.query.targetTypeId.toString()
-      requestData.value.targetTypeId = route.query.targetTypeId.toString()
-      requestData.value.targetId = route.query.targetId.toString()
-      initSearchId.value = route.query.targetId.toString()
-      fetchData(requestData.value)
-      // 清除query中的name
-      router.replace({
-        path: route.path,
-        query: {}
-      })
-    } else {
-      fetchData(requestData.value)
-    }
+  getTableBar()
+  if (localStorage.getItem('targetId')) {
+    replyType.value = localStorage.getItem('targetTypeId').toString()
+    requestData.value.targetTypeId = localStorage
+      .getItem('targetTypeId')
+      .toString()
+    requestData.value.targetId = localStorage.getItem('targetId').toString()
+    initSearchId.value = localStorage.getItem('targetId').toString()
+    fetchData(requestData.value)
+    // 清除localStorage中的targetId
+    localStorage.removeItem('targetId')
+    localStorage.removeItem('targetTypeId')
+  } else if (route.query.targetId) {
+    replyType.value = route.query.targetTypeId.toString()
+    requestData.value.targetTypeId = route.query.targetTypeId.toString()
+    requestData.value.targetId = route.query.targetId.toString()
+    initSearchId.value = route.query.targetId.toString()
+    fetchData(requestData.value)
+    // 清除query中的name
+    router.replace({
+      path: route.path,
+      query: {}
+    })
+  } else {
+    fetchData(requestData.value)
   }
 })
 </script>
