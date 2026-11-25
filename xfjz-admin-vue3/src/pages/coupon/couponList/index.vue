@@ -150,10 +150,15 @@ const fetchData = async (val) => {
         listData.value = res.data.list
         pagination.value.total = Number(res.data.total)
         dataLoading.value = false
+      } else {
+        MessagePlugin.error(res.msg || '活动列表加载失败')
+        dataLoading.value = false
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('活动列表加载失败')
+      dataLoading.value = false
     })
 }
 // 获取领取记录数据
@@ -165,10 +170,15 @@ const fetchData2 = async (val) => {
         DialogFormData.value = res.data.list
         pagination2.value.total = Number(res.data.total)
         dataLoading.value = false
+      } else {
+        MessagePlugin.error(res.msg || '领取记录加载失败')
+        dataLoading.value = false
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('领取记录加载失败')
+      dataLoading.value = false
     })
 }
 // 关闭弹窗
@@ -179,11 +189,12 @@ const getCouponNumDetail = async (val) => {
       if (res.code === 200) {
         receiveData.value = res.data
       } else {
-        MessagePlugin.error(res.msg)
+        MessagePlugin.error(res.msg || res.data?.msg || '活动详情加载失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('活动详情加载失败')
     })
 }
 // 关闭弹窗
@@ -208,11 +219,12 @@ const handleSubmit = async () => {
         visible.value = false
         fetchData(requestData.value)
       } else {
-        MessagePlugin.error(res.data.msg)
+        MessagePlugin.error(res.msg || res.data?.msg || '撤销失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('撤销失败')
     })
 }
 // 翻页
@@ -225,7 +237,7 @@ const onPageChange = (val) => {
 const onAssignPageChange = (val) => {
   requestData2.value.pageNo = val.defaultCurrent
   requestData2.value.pageSize = val.defaultPageSize
-  fetchData2(requestData.value)
+  fetchData2(requestData2.value)
 }
 // 点击指派
 const handleClickAssign = (row) => {

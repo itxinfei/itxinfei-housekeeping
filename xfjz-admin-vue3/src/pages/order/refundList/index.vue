@@ -45,6 +45,7 @@
 import { ref, onMounted, watch } from 'vue'
 import { forEach } from 'lodash'
 import { useRoute } from 'vue-router'
+import { MessagePlugin } from 'tdesign-vue-next'
 import { getOrderList } from '@/api/order'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
@@ -130,11 +131,16 @@ const fetchData = async (val) => {
       if (res.code === 200) {
         listData.value = res.data.list
         pagination.value.total = Number(res.data.total)
-        dataLoading.value = false
+      } else {
+        MessagePlugin.error(res.msg || res.data?.msg || '查询失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('查询失败')
+    })
+    .finally(() => {
+      dataLoading.value = false
     })
 }
 // 关闭弹窗

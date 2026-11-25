@@ -233,9 +233,12 @@ async function loadDetail(id) {
       detail.value = res.data
       settlement.value = res.data.settlement || {}
       items.value = res.data.items || []
+    } else {
+      MessagePlugin.error(res.message || res.msg || '查询详情失败')
     }
   } catch (err) {
     console.error(err)
+    MessagePlugin.error('查询详情失败')
   }
 }
 

@@ -26,6 +26,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { MessagePlugin } from 'tdesign-vue-next'
 import { getSettlementList } from '@/api/settlement'
 import tableList from './components/TableList.vue'
 import searchFormBox from './components/SearchForm.vue'
@@ -81,11 +82,15 @@ const fetchData = async (val) => {
       if (res.code === 200) {
         listData.value = res.data.list
         pagination.value.total = Number(res.data.total)
-        dataLoading.value = false
+      } else {
+        MessagePlugin.error(res.msg || res.data?.msg || '查询失败')
       }
     })
     .catch((err) => {
       console.error(err)
+      MessagePlugin.error('查询失败')
+    })
+    .finally(() => {
       dataLoading.value = false
     })
 }
