@@ -11,6 +11,7 @@
           vertical-align="middle"
           :hover="true"
           :select-on-row-click="props.selectOnRowClick"
+          :selected-row-keys="props.selectedRowKeys"
           :multiple-sort="props.multipleSort"
           :pagination="paginationProp"
           :disable-data-page="!paginationProp"
@@ -25,9 +26,12 @@
           table-content-width="100%"
           @page-change="onPageChange"
           @sort-change="sortChange"
+          @select-change="onSelectChange"
         >
           <template #empty>
-            <NoData></NoData>
+            <slot name="empty">
+              <NoData :content="props.emptyText"></NoData>
+            </slot>
           </template>
           <template
             v-for="name in passThroughSlots"
@@ -57,11 +61,15 @@ interface Props {
   multipleSort?: boolean
   // 整行可选中
   selectOnRowClick?: boolean
+  // 受控选中行（不传则表格自行管理）
+  selectedRowKeys?: any[]
   // 是否带默认排序（个别页面无排序）
   withSort?: boolean
   // 固定高度 / 虚拟滚动（申请记录等长列表）
   maxHeight?: string | number
   scroll?: Record<string, any>
+  // 空态文案（需要自定义图文间距时用 #empty 插槽覆盖）
+  emptyText?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -73,14 +81,16 @@ const props = withDefaults(defineProps<Props>(), {
   sortDesc: false,
   multipleSort: false,
   selectOnRowClick: false,
-  withSort: true
+  withSort: true,
+  emptyText: '暂无数据'
 })
 
 const emit = defineEmits([
   'fetchData',
   'handleSortChange',
   'onPageChange',
-  'handleClickDetail'
+  'handleClickDetail',
+  'selectChange'
 ])
 
 const slots = useSlots()
@@ -144,6 +154,10 @@ const onPageChange = (val: any) => {
     defaultCurrent: val.current,
     defaultPageSize: val.pageSize
   })
+}
+
+const onSelectChange = (value: any, ctx: any) => {
+  emit('selectChange', value, ctx)
 }
 
 defineExpose({ dataLoading })

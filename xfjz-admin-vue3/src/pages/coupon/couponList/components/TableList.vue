@@ -1,87 +1,67 @@
-<!-- 优惠券列表和领取记录列表 -->
+<!-- 优惠券列表与领取记录表格（复用 baseTableList；tab 切换列集与数据源） -->
 <template>
-  <div class="baseList bg-wt min-h">
-    <div class="tableBoxs">
+  <base-table-list
+    :columns="tableColumns"
+    :list-data="tableData"
+    :pagination="paginationData"
+    :row-key="rowKey"
+    :select-on-row-click="true"
+    :multiple-sort="true"
+    sort-by="updateTime"
+    :max-height="tableHeight"
+    @handle-sort-change="(v) => emit('handleSortChange', v)"
+    @on-page-change="(v) => emit('onPageChange', v)"
+  >
+    <template #before>
       <div class="newBox">
         <button
-          v-if="activeStatus !== 1"
+          v-if="props.activeStatus !== 1"
           class="bt newBoxbutton"
           @click="handleBuild"
         >
           新增优惠券
         </button>
       </div>
-      <t-config-provider :global-config="globalLocale">
-        <t-table
-          :data="data"
-          :columns="tableColumns"
-          :row-key="rowKey"
-          vertical-align="middle"
-          :hover="true"
-          :pagination="
-            pagination.total <= 10 || !pagination.total ? null : pagination
-          "
-          select-on-row-click
-          :disable-data-page="pagination.total <= 10"
-          :loading="dataLoading"
-          :sort="sort"
-          :max-height="height"
-          show-size-changer
-          :hide-sort-tips="true"
-          :show-sort-column-bg-color="true"
-          table-layout="fixed"
-          :multiple-sort="true"
-          table-content-width="100%"
-          @page-change="onPageChange"
-          @sort-change="sortChange"
-        >
-          <!-- 空页面 -->
-          <template #empty>
-            <NoData
-              :photo-mt="props.activeStatus == 1 ? 0 : 60"
-              :photo-mb="props.activeStatus == 1 ? 0 : 30"
-              :p-mb="props.activeStatus == 1 ? 50 : 75"
-              :content="'暂无领取记录哦~'"
-            ></NoData>
-          </template>
-          <!-- 在操作栏添加删除、编辑、查看三种操作 -->
-          <template #op="{ row }">
-            <a
-              :class="
-                row.status === 3 || row.status === 4
-                  ? 'text-forbidden font-bt btn-split-right'
-                  : 'font-bt btn-split-right'
-              "
-              @click="handleClickCancel(row)"
-              >撤销</a
-            >
-            <a
-              :class="
-                row.status !== 1
-                  ? 'text-forbidden font-bt line'
-                  : 'font-bt line'
-              "
-              @click="handleDetail(row)"
-              >编辑</a
-            >
-            <a class="font-bt btn-split-left" @click="handleClickAssign(row)"
-              >领取记录</a
-            >
-          </template>
-          <!-- end -->
-          <!-- 地址添加文字过多悬浮hover -->
-          <template #serveAddress="{ row }">
-            <div class="description">
-              <span>{{ row.serveAddress }}</span>
-              <span v-if="row.serveAddress.length > 36" class="hover">{{
-                row.serveAddress
-              }}</span>
-            </div>
-          </template>
-        </t-table>
-      </t-config-provider>
-    </div>
-  </div>
+    </template>
+    <!-- 空态：领取记录与列表文案、间距不同 -->
+    <template #empty>
+      <NoData
+        :photo-mt="props.activeStatus === 1 ? 0 : 60"
+        :photo-mb="props.activeStatus === 1 ? 0 : 30"
+        :p-mb="props.activeStatus === 1 ? 50 : 75"
+        :content="props.activeStatus === 1 ? '暂无领取记录哦~' : '暂无数据'"
+      ></NoData>
+    </template>
+    <!-- 操作列：撤销 / 编辑 / 领取记录 -->
+    <template #op="{ row }">
+      <a
+        :class="
+          row.status === 3 || row.status === 4
+            ? 'text-forbidden font-bt btn-split-right'
+            : 'font-bt btn-split-right'
+        "
+        @click="handleClickCancel(row)"
+        >撤销</a
+      >
+      <a
+        :class="row.status !== 1 ? 'text-forbidden font-bt line' : 'font-bt line'"
+        @click="handleDetail(row)"
+        >编辑</a
+      >
+      <a class="font-bt btn-split-left" @click="handleClickAssign(row)"
+        >领取记录</a
+      >
+    </template>
+    <!-- 地址文字过多悬浮 -->
+    <template #serveAddress="{ row }">
+      <div class="description">
+        <span>{{ row.serveAddress }}</span>
+        <span v-if="row.serveAddress && row.serveAddress.length > 36" class="hover">{{
+          row.serveAddress
+        }}</span>
+      </div>
+    </template>
+  </base-table-list>
 </template>
 
 <script lang="ts">
@@ -91,43 +71,35 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { CaretDownSmallIcon } from 'tdesign-icons-vue-next' // 排序图表
 import { COLUMNS, PERSON_COLUMNS } from '../constants'
 import NoData from '@/components/noData/index.vue'
-// 接收父组件传递的值
+import BaseTableList from '@/components/baseTableList/index.vue'
+
 const props = defineProps({
   listData: {
-    type: Object,
-    default: () => {
-      return {}
-    }
+    type: [Object, Array],
+    default: () => []
   },
   pagination: {
     type: Object,
-    default: () => {
-      return {}
-    }
+    default: () => ({})
   },
   DialogFormData: {
-    type: Object,
-    default: () => {
-      return {}
-    }
+    type: [Object, Array],
+    default: () => []
   },
   AssignPagination: {
     type: Object,
-    default: () => {
-      return {}
-    }
+    default: () => ({})
   },
   activeStatus: {
     type: Number,
     default: 0
   }
 })
-// 发送事件给父组件
+
 const emit = defineEmits([
   'handleBuild',
   'handleClickCancel',
@@ -135,98 +107,37 @@ const emit = defineEmits([
   'onPageChange',
   'handleClickAssign'
 ])
-const height = ref('auto')
-// 监听器赋值
-watch(props, () => {
-  dataLoading.value = false
 
-  // 弹窗里面的列表
-  if (props.activeStatus === 1) {
-    tableColumns.value = PERSON_COLUMNS
-    data.value = props.DialogFormData
-    pagination.value = props.AssignPagination
-    pagination.value.current =
-      props.AssignPagination.defaultCurrent === 1
-        ? 1
-        : props.AssignPagination.defaultCurrent
-    pagination.value.pageSize =
-      props.AssignPagination.defaultPageSize === 1
-        ? 1
-        : props.AssignPagination.defaultPageSize
-    height.value = '335'
-  } else {
-    // 列表
-    tableColumns.value = COLUMNS
-    data.value = props.listData
-    pagination.value = props.pagination
-    pagination.value.current =
-      props.pagination.defaultCurrent === 1
-        ? 1
-        : props.pagination.defaultCurrent
-    pagination.value.pageSize =
-      props.pagination.defaultPageSize === 1
-        ? 1
-        : props.pagination.defaultPageSize
-    height.value = 'auto'
-  }
-})
-const tableColumns = ref([])
-// 行key
-const rowKey = ref('id')
-// 路由
 const router = useRouter()
-// 排序
-const sort = ref([
-  {
-    sortBy: 'updateTime'
-  }
-]) // 排序
-const globalLocale = ref({
-  table: {
-    sortIcon: (h) => h && h(CaretDownSmallIcon)
-  }
-}) // 排序图标
-const data: any = ref([])
-// 分页器
-const pagination: any = ref({
-  defaultPageSize: 10,
-  total: 0,
-  defaultCurrent: 1 // 默认当前页
-})
-// 加载状态
-const dataLoading = ref(true)
 
-// 排序
-const sortChange = (val) => {
-  sort.value = val
-  emit('handleSortChange', val)
-}
+// tab 0：优惠券列表；tab 1：领取记录（固定高度）
+const isAssignTab = computed(() => props.activeStatus === 1)
+const tableColumns = computed(() => (isAssignTab.value ? PERSON_COLUMNS : COLUMNS))
+const tableData = computed(() =>
+  isAssignTab.value ? props.DialogFormData : props.listData
+)
+const paginationData = computed(() =>
+  isAssignTab.value ? props.AssignPagination : props.pagination
+)
+const tableHeight = computed(() => (isAssignTab.value ? '335' : undefined))
+const rowKey = 'id'
 
-// 查看详情
-const handleDetail = (val) => {
+// 编辑：跳转编辑页
+const handleDetail = (val: any) => {
   router.push(`/coupon/couponList/editCoupon/${val.id}`)
 }
-// 点击取消，暂未开发使用
-const handleClickCancel = (row: { rowIndex: any }) => {
+const handleClickCancel = (row: any) => {
   emit('handleClickCancel', row)
 }
-const handleClickAssign = (row: { rowIndex: any }) => {
+const handleClickAssign = (row: any) => {
   emit('handleClickAssign', row)
-}
-// 点击翻页
-const onPageChange = (val) => {
-  pagination.value.defaultCurrent = val.current
-  pagination.value.defaultPageSize = val.pageSize
-  emit('onPageChange', {
-    defaultCurrent: val.current,
-    defaultPageSize: val.pageSize
-  })
 }
 // 新增优惠券
 const handleBuild = () => {
   router.push('/coupon/couponList/addCoupon')
 }
 </script>
+
 <style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
 .baseList {
