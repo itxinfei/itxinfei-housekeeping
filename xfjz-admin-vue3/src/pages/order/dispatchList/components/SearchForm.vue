@@ -1,119 +1,64 @@
-<!-- 搜索表单区域 -->
+<!-- 派单列表搜索区（复用 baseSearchForm，服务类型/城市由父级传入） -->
 <template>
-  <div class="formBox bg-wt">
-    <t-form ref="form" :data="formData" :label-width="70">
-      <t-row>
-        <t-col>
-          <t-form-item label="服务类型：" name="name">
-            <t-select
-              v-model="formData.serveTypeId"
-              class="form-item-content"
-              :options="typeSelectList"
-              placeholder="请选择"
-              clearable
-            />
-          </t-form-item>
-        </t-col>
-        <t-col>
-          <t-form-item label="服务名称：" name="name">
-            <t-input
-              v-model="formData.contactsName"
-              class="form-item-content"
-              type="search"
-              placeholder="请输入"
-              clearable
-            />
-          </t-form-item>
-        </t-col>
-        <t-col class="searchBtn">
-          <button class="bt-grey wt-60" @click="handleReset()">重置</button>
-          <button class="bt wt-60" @click="handleSearch()">搜索</button>
-        </t-col>
-        <t-col class="citySelect">
-          <t-form-item label="" name="name" label-width="0">
-            <t-select
-              v-model="formData.cityCode"
-              class="form-item-content"
-              :options="citySelectList"
-              placeholder="请选择"
-              clearable
-            />
-          </t-form-item>
-        </t-col>
-      </t-row>
-    </t-form>
-  </div>
+  <base-search-form
+    :fields="fields"
+    :initial="initial"
+    :inject="inject"
+    @search="onSearch"
+  />
 </template>
 
 <script setup lang="ts">
-import { ref, watchEffect } from 'vue'
-import { forEach } from 'lodash'
-import { ORDER_STATUS } from '@/constants'
+import { computed } from 'vue'
+import BaseSearchForm from '@/components/baseSearchForm/index.vue'
 
 const props = defineProps({
   typeSelect: {
     type: Array,
-    default: () => {
-      return []
-    }
+    default: () => []
   },
   cityList: {
     type: Array,
-    default: () => {
-      return []
-    }
+    default: () => []
   }
 })
-const typeSelectList = ref([]) // 服务类型下拉框数据
-const citySelectList = ref([]) // 城市下拉框数据
-// 表单数据
-const formData = ref({
-  serveTypeId: '',
-  contactsName: '',
-  cityCode: ''
-})
-// 触发父组件的方法
+
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
-// 表单数据
-const searchForm = {
-  serveTypeId: '',
-  contactsName: '',
-  cityCode: ''
-}
-// 重置表单
-const handleReset = () => {
-  formData.value = { ...searchForm }
-  formData.value.cityCode = props.cityList[0]?.cityCode
-  emit('handleSearch', formData.value)
-}
-// 搜索表单
-const handleSearch = () => {
-  emit('handleSearch', formData.value)
-}
-watchEffect(() => {
-  typeSelectList.value = props.typeSelect.map((item) => {
-    return {
+
+const fields = computed(() => [
+  {
+    key: 'serveTypeId',
+    label: '服务类型：',
+    type: 'select',
+    options: props.typeSelect.map((item: any) => ({
       label: item.name,
       value: item.id
-    }
-  })
-  citySelectList.value = props.cityList.map((item) => {
-    return {
+    }))
+  },
+  { key: 'contactsName', label: '服务名称：', type: 'input', inputType: 'search' },
+  {
+    key: 'cityCode',
+    label: '城市：',
+    type: 'select',
+    options: props.cityList.map((item: any) => ({
       label: item.name,
       value: item.cityCode
-    }
-  })
-  formData.value.cityCode = props.cityList[0]?.cityCode
-})
-</script>
-
-<style lang="less" scoped src="../../index.less"></style>
-<style lang="less" scoped>
-.formBox {
-  position: relative;
-  .citySelect {
-    position: absolute;
-    right: 8px;
+    }))
   }
+])
+
+const initial = {
+  serveTypeId: '',
+  contactsName: '',
+  cityCode: ''
 }
-</style>
+
+// 默认选中首个城市
+const inject = computed(() => ({
+  cityCode: props.cityList[0]?.cityCode || ''
+}))
+
+const onSearch = (data: Record<string, any>) => {
+  emit('handleSearch', data)
+}
+</script>
