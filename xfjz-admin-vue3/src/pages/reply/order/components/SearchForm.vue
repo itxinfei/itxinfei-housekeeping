@@ -23,6 +23,17 @@
             />
           </t-form-item>
         </t-col>
+        <t-col>
+          <t-form-item label="审核状态：" name="auditStatus">
+            <t-select
+              v-model="formData.auditStatus"
+              class="form-item-content"
+              :options="EVAL_AUDIT_STATUS"
+              placeholder="请选择"
+              clearable
+            />
+          </t-form-item>
+        </t-col>
         <!-- 选择日期区间-->
         <t-col>
           <t-form-item label="评价时间：" name="type">
@@ -46,7 +57,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 // import { forEach } from 'lodash'
-import { Score } from '@/constants'
+import { Score, EVAL_AUDIT_STATUS } from '@/constants'
 
 const props = defineProps({
   replyType: {
@@ -61,6 +72,7 @@ const props = defineProps({
 // 表单数据
 const formData = ref({
   scoreLevel: '',
+  auditStatus: '',
   targetId: '',
   updateTime: []
 })
@@ -81,6 +93,7 @@ const targetId = ref('评价对象编号：')
 // 搜索表单
 const searchForm = {
   scoreLevel: '',
+  auditStatus: '',
   targetId: '',
   updateTime: []
 }

@@ -111,6 +111,12 @@ export const AUDIT_STATUS = [
   { value: 0, label: '待审核' },
   { value: 1, label: '已审核' }
 ]
+// 评价审核状态（GAP-EVL-001 人工队列）：0 待审，1 通过，2 驳回
+export const EVAL_AUDIT_STATUS = [
+  { value: 0, label: '待审核' },
+  { value: 1, label: '已通过' },
+  { value: 2, label: '已驳回' }
+]
 // 驳回原因
 export const REJECT_REASON = [
   { value: 0, label: '公司信息不完整或不准确' },
