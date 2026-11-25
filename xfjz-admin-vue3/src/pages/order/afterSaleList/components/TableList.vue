@@ -1,44 +1,21 @@
-<!-- 售后工单表格组件 -->
+<!-- 售后工单表格（复用 baseTableList） -->
 <template>
-  <div class="baseList bg-wt min-h">
-    <div class="tableBoxs">
-      <t-config-provider :global-config="globalLocale">
-        <t-table
-          :data="data"
-          :columns="COLUMNS"
-          :row-key="rowKey"
-          vertical-align="middle"
-          :hover="true"
-          :pagination="pagination.total <= 10 || !pagination.total ? null : pagination"
-          :selected-row-keys="selectedRowKeys"
-          :disable-data-page="pagination.total <= 10"
-          :loading="dataLoading"
-          :sort="sort"
-          show-size-changer
-          :hide-sort-tips="true"
-          :show-sort-column-bg-color="true"
-          table-layout="fixed"
-          table-content-width="100%"
-          @page-change="onPageChange"
-          @sort-change="sortChange"
-        >
-          <template #empty>
-            <NoData></NoData>
-          </template>
-          <template #op2="{ row }">
-            <a class="font-bt" @click="handleClickDetail(row)">查看</a>
-          </template>
-        </t-table>
-      </t-config-provider>
-    </div>
-  </div>
+  <base-table-list
+    :columns="COLUMNS"
+    :list-data="props.listData"
+    :pagination="props.pagination"
+    @handle-sort-change="(v) => emit('handleSortChange', v)"
+    @on-page-change="(v) => emit('onPageChange', v)"
+  >
+    <template #op2="{ row }">
+      <a class="font-bt" @click="emit('handleClickDetail', row)">查看</a>
+    </template>
+  </base-table-list>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { CaretDownSmallIcon } from 'tdesign-icons-vue-next'
 import { COLUMNS } from '../constants'
-import NoData from '@/components/noData/index.vue'
+import BaseTableList from '@/components/baseTableList/index.vue'
 
 const props = defineProps({
   listData: {
@@ -57,57 +34,4 @@ const emit = defineEmits([
   'onPageChange',
   'handleClickDetail'
 ])
-
-const selectedRowKeys = ref([])
-const tableColumns = ref([])
-const rowKey = ref('id')
-const sort = ref([{ sortBy: 'createTime' }])
-const globalLocale = ref({
-  table: {
-    sortIcon: (h) => h && h(CaretDownSmallIcon)
-  }
-})
-const data: any = ref([])
-const pagination: any = ref({
-  defaultPageSize: 10,
-  total: 0,
-  defaultCurrent: 1
-})
-const dataLoading = ref(true)
-
-watch(props, () => {
-  dataLoading.value = false
-  tableColumns.value = COLUMNS
-  data.value = props.listData
-  pagination.value = props.pagination
-})
-
-const sortChange = (val) => {
-  sort.value = val
-  emit('handleSortChange', val)
-}
-
-const handleClickDetail = (row) => {
-  emit('handleClickDetail', row)
-}
-
-const onPageChange = (val) => {
-  pagination.value.defaultCurrent = val.current
-  pagination.value.defaultPageSize = val.pageSize
-  emit('onPageChange', {
-    defaultCurrent: val.current,
-    defaultPageSize: val.pageSize
-  })
-}
 </script>
-
-<style lang="less" scoped>
-.baseList {
-  :deep(.t-table td) {
-    height: 64px !important;
-  }
-}
-:deep(.t-table__filter-icon) {
-  display: none;
-}
-</style>
