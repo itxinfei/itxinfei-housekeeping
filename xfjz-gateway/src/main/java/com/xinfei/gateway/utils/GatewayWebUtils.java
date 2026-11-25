@@ -86,12 +86,11 @@ public class GatewayWebUtils {
 
     }
     /**
-     * 请求header中设置
-     *
-     * @param exchange
-     * @param headerName
-     * @param headerValue
+     * @deprecated 内部 mutate 出的新 exchange 未回传、也未传给过滤链，请求头实际不会带到下游，请勿使用。
+     * 需要向下游透传请求头时，在过滤器内自行 `exchange.mutate().request(b -> b.header(...)).build()`
+     * 并把新 exchange 传给 `chain.filter(...)`。
      */
+    @Deprecated
     public static void setRequestHeader(ServerWebExchange exchange, String headerName, String headerValue) {
         exchange.mutate()
                 .request(builder -> builder.header(headerName, headerValue))
@@ -99,11 +98,9 @@ public class GatewayWebUtils {
     }
 
     /**
-     * 设置多个请求header
-     *
-     * @param exchange
-     * @param headers  headers中包含header名称和header值，headers的数量是偶数，header名称在前，header值在后，该字段不能传控
+     * @deprecated 同 {@link #setRequestHeader}，mutate 结果未生效，请勿使用。
      */
+    @Deprecated
     public static void setManyRequestHeader(ServerWebExchange exchange, String... headers) {
 
         ServerWebExchange.Builder mutate = exchange.mutate();

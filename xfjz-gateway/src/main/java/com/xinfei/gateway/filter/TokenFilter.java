@@ -111,16 +111,16 @@ public class TokenFilter implements GatewayFilter {
         // 5.用户id和用户类型向后传递
         String userInfo = Base64Utils.encodeStr(JsonUtils.toJsonStr(currentUserInfo));
 
-        // 5.1.设置用户信息向下传递
-        GatewayWebUtils.setRequestHeader(exchange,
-                HeaderConstants.USER_INFO, userInfo);
-        // 5.2.设置用户类型向下传递
-        GatewayWebUtils.setRequestHeader(exchange,
-                HeaderConstants.USER_TYPE, currentUserInfo.getUserType() + "");
-        // 5.3.请求id
-        GatewayWebUtils.setRequestHeader(exchange, HeaderConstants.REQUEST_ID, IdUtil.getSnowflakeNextIdStr());
+        // 5.1 一次性塞入向下游透传的用户信息/用户类型/请求id；必须用 mutate 后的新 exchange 传给过滤链，
+        // 否则请求头不会带到下游服务（GAP：受理人/回复人身份未落库根因）
+        ServerWebExchange mutated = exchange.mutate()
+                .request(builder -> builder
+                        .header(HeaderConstants.USER_INFO, userInfo)
+                        .header(HeaderConstants.USER_TYPE, currentUserInfo.getUserType() + "")
+                        .header(HeaderConstants.REQUEST_ID, IdUtil.getSnowflakeNextIdStr()))
+                .build();
         // 6.请求放行
-        return chain.filter(exchange);
+        return chain.filter(mutated);
     }
 
     /**
