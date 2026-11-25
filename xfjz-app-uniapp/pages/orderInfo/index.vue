@@ -189,6 +189,12 @@
       >
       <view
         class="btn-gray"
+        @click="handleReport(info.data.id)"
+        v-if="[2].includes(info.data.serveStatus)"
+        >现场上报</view
+      >
+      <view
+        class="btn-gray"
         v-if="[4].includes(info.data.serveStatus)"
         @click="handleDelete(info.data.id)"
         >删除订单</view
@@ -353,6 +359,12 @@ const handleServeRecord = (id, status) => {
       'info' +
       '&status' +
       status,
+  });
+};
+//跳转到现场异常上报
+const handleReport = (serveId) => {
+  uni.navigateTo({
+    url: '/pages/afterSaleReport/index?serveId=' + serveId,
   });
 };
 //删除订单

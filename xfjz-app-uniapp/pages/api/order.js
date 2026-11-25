@@ -106,3 +106,10 @@ export const getEvaluateList = (params) =>
     method: 'get',
     params
   })
+// 服务者现场异常上报（复用售后工单）
+export const reportAfterSale = (params) =>
+  request({
+    url: `/orders-manager/worker/after-sale/tickets/report`,
+    method: 'post',
+    params
+  })
