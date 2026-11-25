@@ -10,6 +10,9 @@ import cn.hutool.core.util.ObjectUtil;
 import com.xinfei.api.customer.ServeProviderApi;
 import com.xinfei.api.customer.ServeSkillApi;
 import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
+import com.xinfei.api.publics.NotifySmsApi;
+import com.xinfei.api.publics.dto.request.NotifySmsSendReqDTO;
+import com.xinfei.common.enums.NotifySmsTypeEnum;
 import com.xinfei.api.foundations.RegionApi;
 import com.xinfei.api.foundations.dto.response.ConfigRegionInnerResDTO;
 import com.xinfei.common.constants.ErrorInfo;
@@ -64,7 +67,9 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -143,6 +148,12 @@ public class OrdersSeizeServiceImpl extends ServiceImpl<OrdersSeizeMapper, Order
 
     @Resource
     private OrdersBaseConfigReader configReader;
+
+    @Resource
+    private NotifySmsApi notifySmsApi;
+
+    /** 通知文案服务时间展示格式 */
+    private static final DateTimeFormatter NOTIFY_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     /**
      * 抢单锁定时长配置键（GAP-CFG-001），默认 300 秒，区间 30–600 秒。
@@ -470,6 +481,9 @@ public class OrdersSeizeServiceImpl extends ServiceImpl<OrdersSeizeMapper, Order
             return;
         }
 
+        // 接单成功通知（假通道短信）；通知失败不阻断接单主流程
+        notifyAccepted(ordersServe);
+
         // 3.当前订单数量
         serveProviderSyncService.countServeTimesAndAcceptanceNum(serveProviderId, serveProviderType);
 
@@ -487,6 +501,29 @@ public class OrdersSeizeServiceImpl extends ServiceImpl<OrdersSeizeMapper, Order
         Orders orders = ordersMapper.selectById(ordersSeize.getId());
         orderStateMachine.changeStatus(orders.getUserId(),String.valueOf(ordersSeize.getId()), OrderStatusChangeEventEnum.DISPATCH);
 
+    }
+
+    /**
+     * 接单成功通知（假通道短信）：通知被接单的服务者/机构；通知失败不阻断接单链路。
+     */
+    private void notifyAccepted(OrdersServe ordersServe) {
+        try {
+            ServeProviderResDTO provider = serveProviderApi.getDetail(ordersServe.getServeProviderId());
+            if (provider == null || StringUtils.isEmpty(provider.getPhone())) {
+                return;
+            }
+            Map<String, Object> params = new HashMap<>();
+            params.put("orderNo", String.valueOf(ordersServe.getId()));
+            params.put("serveTime", ordersServe.getServeStartTime() == null ? ""
+                    : NOTIFY_TIME_FORMAT.format(ordersServe.getServeStartTime()));
+            NotifySmsSendReqDTO req = new NotifySmsSendReqDTO();
+            req.setPhone(provider.getPhone());
+            req.setType(NotifySmsTypeEnum.ORDER_ACCEPTED.getCode());
+            req.setParams(params);
+            notifySmsApi.send(req);
+        } catch (Exception e) {
+            log.warn("接单成功通知发送失败，不阻断接单链路：serveId={}", ordersServe.getId(), e);
+        }
     }
 
 

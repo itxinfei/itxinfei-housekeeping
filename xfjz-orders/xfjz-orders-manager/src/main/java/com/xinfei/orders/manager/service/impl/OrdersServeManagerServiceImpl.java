@@ -9,8 +9,13 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.customer.EvaluationApi;
 import com.xinfei.api.customer.InstitutionStaffApi;
+import com.xinfei.api.customer.ServeProviderApi;
 import com.xinfei.api.customer.dto.response.EvaluationScoreResDTO;
 import com.xinfei.api.customer.dto.response.InstitutionStaffResDTO;
+import com.xinfei.api.customer.dto.response.ServeProviderResDTO;
+import com.xinfei.api.publics.NotifySmsApi;
+import com.xinfei.api.publics.dto.request.NotifySmsSendReqDTO;
+import com.xinfei.common.enums.NotifySmsTypeEnum;
 import com.xinfei.api.foundations.RegionApi;
 import com.xinfei.api.foundations.ServeItemApi;
 import com.xinfei.api.foundations.ServeTypeApi;
@@ -53,6 +58,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -121,6 +127,13 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
     private IBreachRecordService breachRecordService;
     @Resource
     private EvaluationApi evaluationApi;
+    @Resource
+    private ServeProviderApi serveProviderApi;
+    @Resource
+    private NotifySmsApi notifySmsApi;
+
+    /** 通知文案服务时间展示格式 */
+    private static final DateTimeFormatter NOTIFY_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     @Resource
     private com.xinfei.orders.base.service.INewbieCheckService newbieCheckService;
     @Resource
@@ -408,6 +421,8 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
 
         // 2.删除服务单
         deleteByIdAndServeProviderId(ordersServe.getId(), ordersServe.getServeProviderId());
+        // 通知服务者服务单已取消（假通道短信），失败不阻断主流程
+        notifyCanceled(ordersServe);
         // 3.重新分流
         Orders orders = ordersManagerService.queryById(ordersServe.getId());
         ordersDiversionService.diversion(orders);
@@ -442,6 +457,8 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
         if (!update) {
             throw new DbRuntimeException("操作失败");
         }
+        // 通知服务者服务单已取消（假通道短信），失败不阻断主流程
+        notifyCanceled(ordersServe);
         // 3.服务时间重新统计
         serveProviderSyncService.countServeTimesAndAcceptanceNum(ordersServe.getServeProviderId(), ordersServe.getServeProviderType());
         // 4.清理缓存
@@ -637,6 +654,27 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
         breachRecord.setOrdersId(orders.getId());
         breachRecord.setBreachDay(DateUtils.getDay());
         return breachRecord;
+    }
+
+    /**
+     * 服务单取消通知（假通道短信）：通知被取消服务单的服务者/机构；通知失败不阻断取消链路。
+     */
+    private void notifyCanceled(OrdersServe ordersServe) {
+        try {
+            ServeProviderResDTO provider = serveProviderApi.getDetail(ordersServe.getServeProviderId());
+            if (provider == null || StringUtils.isEmpty(provider.getPhone())) {
+                return;
+            }
+            Map<String, Object> params = new HashMap<>();
+            params.put("orderNo", String.valueOf(ordersServe.getId()));
+            NotifySmsSendReqDTO req = new NotifySmsSendReqDTO();
+            req.setPhone(provider.getPhone());
+            req.setType(NotifySmsTypeEnum.ORDER_CANCELED.getCode());
+            req.setParams(params);
+            notifySmsApi.send(req);
+        } catch (Exception e) {
+            log.warn("服务单取消通知发送失败，不阻断取消链路：serveId={}", ordersServe.getId(), e);
+        }
     }
 
     @Override
