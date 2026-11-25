@@ -95,6 +95,11 @@ public class BeforePayHandlerImpl implements BeforePayHandler {
             throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NOT_FOUND.getValue());
         }
 
+        //退款金额必须非空且大于0，避免 null 触发 NPE 或 0/负数退款入库
+        if (ObjectUtil.isNull(refundAmount) || NumberUtil.isLessOrEqual(refundAmount, BigDecimal.ZERO)) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.REFUND_AMOUNT_INVALID.getValue());
+        }
+
         if (trading.getTradingState() != TradingStateEnum.YJS) {
             throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_REFUND_FAIL.getValue());
         }
