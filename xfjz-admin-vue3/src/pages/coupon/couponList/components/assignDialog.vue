@@ -286,7 +286,7 @@ defineExpose({
     &::-webkit-scrollbar {
       width: 4px;
       height: 4px;
-      border-radius: 2px;
+      border-radius: var(--radius-xs);
       // background-color: var(--scrollbar-thumb);
     }
     &::-webkit-scrollbar-thumb {

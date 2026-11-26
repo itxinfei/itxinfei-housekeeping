@@ -766,7 +766,7 @@ const confirmComments = async () => {
 <style lang="less" scoped>
 .detail-comment {
   padding: 38.2px 48px 32.3px 36px;
-  border-radius: 2px 2px 0 0;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
   .name {
     font-weight: 600;
     font-size: 15px;
@@ -839,7 +839,7 @@ const confirmComments = async () => {
           color: var(--color-bk3);
           .Top {
             background: #39d395;
-            border-radius: 2px;
+            border-radius: var(--radius-xs);
             font-weight: 400;
             font-size: var(--font-sm);
             color: var(--color-white);
