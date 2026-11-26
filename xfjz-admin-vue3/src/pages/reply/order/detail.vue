@@ -486,7 +486,7 @@ const handleEmoji = (content) => {
           item,
           `<img data-v-1fd959d1="" width="20" height="20" src="${
             ImgList.filter((item1) => item1.id === item)[0].src
-          }" alt="" class="emoji-icon" style="vertical-align: text-top;">`
+          }" alt="" class="emoji-icon">`
         )
       }
     })

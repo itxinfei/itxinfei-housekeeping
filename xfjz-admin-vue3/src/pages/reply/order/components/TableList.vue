@@ -146,7 +146,7 @@ const handleEmoji = (content?: string) => {
       if (hit) {
         newContent = newContent.replace(
           item,
-          `<img data-v-1fd959d1="" width="20" height="20" src="${hit.src}" alt="" class="emoji-icon" style="vertical-align: text-top;">`
+          `<img data-v-1fd959d1="" width="20" height="20" src="${hit.src}" alt="" class="emoji-icon">`
         )
       }
     })

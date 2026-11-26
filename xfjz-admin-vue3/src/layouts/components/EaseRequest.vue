@@ -13,7 +13,7 @@
       ref="form"
       :data="requestData"
       reset-type="initial"
-      style="max-width: 100%"
+      class="request-form"
     >
       <t-tabs
         v-model="defaultValue"
@@ -401,6 +401,11 @@ const closeModal = () => {
 }
 </script>
 <style scoped lang="less">
+// 请求表单铺满弹窗宽度（原为模板内联样式）
+.request-form {
+  max-width: 100%;
+}
+
 :deep(.t-dialog__position.t-dialog--top) {
   padding-top: 5vh;
   .t-dialog {
