@@ -28,7 +28,7 @@ import java.util.List;
  * @since 2026-11-23
  */
 @RestController
-@RequestMapping("/market/coupon")
+@RequestMapping("/inner/coupon")
 @Tag(name = "内部接口 - 优惠券相关接口")
 public class InnerCouponController implements CouponApi {
 

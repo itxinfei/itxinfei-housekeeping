@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.math.BigDecimal;
 import java.util.List;
 
-@FeignClient(contextId = "xfjz-market", value = "xfjz-market", path = "/market/coupon")
+@FeignClient(contextId = "xfjz-market", value = "xfjz-market", path = "/market/inner/coupon")
 public interface CouponApi {
 
     @GetMapping("/available")
