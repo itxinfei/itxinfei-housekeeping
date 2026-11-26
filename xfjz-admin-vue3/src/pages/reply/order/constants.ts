@@ -49,7 +49,17 @@ export const COLUMNS = [
     title: '审核状态',
     width: 100,
     minWidth: '100px',
-    colKey: 'auditStatus'
+    colKey: 'auditStatus',
+    // 0 待审核 1 已通过 2 已驳回
+    cell: (h, { row }) => {
+      const statusList = {
+        0: { label: '待审核', cls: 0 },
+        1: { label: '已通过', cls: 2 },
+        2: { label: '已驳回', cls: 1 }
+      }
+      const item = statusList[row.auditStatus] || { label: '-', cls: 3 }
+      return h('span', { class: `status-dot status-dot-${item.cls}` }, item.label)
+    }
   },
   {
     align: 'left',

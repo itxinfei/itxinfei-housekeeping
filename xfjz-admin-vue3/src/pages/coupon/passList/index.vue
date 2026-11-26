@@ -176,7 +176,7 @@ const columns = [
   { colKey: 'validDays', title: '有效天数', width: 100 },
   { colKey: 'status', title: '状态', width: 90, cell: 'status' },
   { colKey: 'createTime', title: '创建时间', width: 190, cell: 'createTime' },
-  { colKey: 'op', title: '操作', width: 130, cell: 'op' }
+  { colKey: 'op', title: '操作', width: 130, fixed: 'right', cell: 'op' }
 ]
 
 const userColumns = [

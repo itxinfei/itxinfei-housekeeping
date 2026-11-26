@@ -23,17 +23,15 @@
     </template>
     <template #contactsPhone="{ row }">
       <span>
-        {{ row.contactsPhone.slice(0, 4) + ' ' + row.contactsPhone.slice(4, 7) + ' ' + row.contactsPhone.slice(7, 11) }}
+        {{
+          row.contactsPhone
+            ? row.contactsPhone.slice(0, 4) + ' ' + row.contactsPhone.slice(4, 7) + ' ' + row.contactsPhone.slice(7, 11)
+            : '-'
+        }}
       </span>
     </template>
     <template #op2="{ row }">
       <a :class="row.saleStatus === 2 ? 'text-forbidden font-bt' : 'font-bt'" @click="emit('handleClickDetail', row)">查看</a>
-    </template>
-    <template #serveAddress="{ row }">
-      <div class="description">
-        <span>{{ row.serveAddress }}</span>
-        <span v-if="row.serveAddress.length > 36" class="hover">{{ row.serveAddress }}</span>
-      </div>
     </template>
   </base-table-list>
 </template>

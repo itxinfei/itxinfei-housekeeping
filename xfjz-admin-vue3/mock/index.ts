@@ -66,14 +66,24 @@ export default [
           createTime: `2026-11-${String(10 + i).padStart(2, '0')} 10:2${i}:00`,
           serveAddress:
             '浙江省杭州市西湖区文三路 XXX 号 XX 小区 X 幢 X 单元 XXX 室',
-          ordersStatus: [100, 200, 300, 400, 500, 600, 700][i % 7],
+          ordersStatus: [100, 0, 300, 400, 500, 600, 700][i % 7],
+          // -1 未设置 0 休息中 1 接单中
+          canPickUp: [1, 1, 0, -1][i % 4],
+          distance: (1 + i * 0.8).toFixed(1),
+          serveProviderStaffName: ['王秀兰', '李建国', '张美玲'][i % 3],
+          serveProviderStaffPhone: `139****${String(2000 + i)}`,
+          serveProviderName: ['杭州安心家政服务有限公司', '武汉洁净到家服务有限公司'][i % 2],
+          // 0 未超时 1 已超时转人工
+          isTransferManual: i % 4 === 0 ? 1 : 0,
           serveStartTime: `2026-11-${String(12 + i).padStart(2, '0')} 09:00:00`,
           contactsName: ['张女士', '李先生', '王阿姨', '赵先生'][i % 4],
           contactsPhone: `138****${String(1000 + i)}`,
           totalAmount: (88 + i * 10).toFixed(2),
           realPayAmount: (86.5 + i * 10).toFixed(2),
-          payStatus: i % 3 === 0 ? 2 : 4,
-          refundStatus: i % 5 === 0 ? 2 : ''
+          // 交易状态由订单状态派生：待支付(0) 则未支付(2)，其余视为已支付(4)
+          payStatus: [100, 0, 300, 400, 500, 600, 700][i % 7] === 0 ? 2 : 4,
+          refundStatus: i % 5 === 0 ? 2 : '',
+          updateTime: `2026-11-${String(10 + i).padStart(2, '0')} 12:3${i}:00`
         }))
       }
     })
@@ -776,6 +786,9 @@ export default [
           discountRate: 90,
           serveAddress:
             '浙江省杭州市西湖区文三路 XXX 号 XX 小区 X 幢 X 单元 XXX 室（仅限主城区使用，超出范围需补差价）',
+          serveAddressName: ['全场通用', '仅限主城区', '指定服务项可用'][i % 3],
+          targetTypeName: ['全部用户', '新客专享', '会员用户'][i % 3],
+          limitPerUser: [1, 2, 3][i % 3],
           distributeStartTime: '2026-11-01 00:00:00',
           distributeEndTime: '2026-11-30 23:59:59',
           validityDays: 30,

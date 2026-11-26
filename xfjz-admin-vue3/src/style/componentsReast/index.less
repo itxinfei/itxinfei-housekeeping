@@ -775,6 +775,12 @@ button {
   border-radius: var(--radius-lg);
 }
 
+// 弹窗主体：内容超过一屏时内部滚动，避免底部按钮落在视口外
+.t-dialog__body {
+  max-height: var(--dialog-body-max);
+  overflow-y: auto;
+}
+
 .t-dialog--default {
   padding: 0;
 }
