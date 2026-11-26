@@ -87,12 +87,10 @@
   height: 260rpx;
 }
 .must{
-  color: #f74346;
+  color: var(--brand);
   font-size: 32rpx;
-  font-face: PingFangSC;
   font-weight: 600;
   line-height: 0;
   letter-spacing: 0.32rpx;
-  paragraph-spacing: 0;
   text-align: left;
 }
