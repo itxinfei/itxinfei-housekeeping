@@ -366,10 +366,10 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
                 .lt(Orders::getCreateTime, LocalDateTime.now().minusMinutes(payTimeoutMinutes))
                 .gt(Orders::getId, 0)
                 .gt(Orders::getUserId, 0)
-                .orderByAsc(Orders::getCreateTime)
-                .last("LIMIT " + count);
-
-        List<Orders> ordersList = baseMapper.selectList(queryWrapper);
+                .orderByAsc(Orders::getCreateTime);
+        // 不用 last("LIMIT N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        int maxRows = count == null ? 0 : Math.max(1, count);
+        List<Orders> ordersList = baseMapper.selectList(queryWrapper).stream().limit(maxRows).toList();
         if (ObjectUtil.isEmpty(ordersList)) {
             return Collections.emptyList();
         }

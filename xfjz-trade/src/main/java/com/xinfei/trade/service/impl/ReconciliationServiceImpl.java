@@ -269,9 +269,10 @@ public class ReconciliationServiceImpl implements ReconciliationService {
                 .eq(ReconciliationDiff::getBizType, diff.getBizType())
                 .eq(diff.getRefundNo() == null, ReconciliationDiff::getTradingOrderNo, diff.getTradingOrderNo())
                 .eq(diff.getRefundNo() != null, ReconciliationDiff::getRefundNo, diff.getRefundNo())
-                .eq(ReconciliationDiff::getHandleStatus, ReconcileHandleStatusEnum.OPEN.getCode())
-                .last("LIMIT 1");
-        ReconciliationDiff exist = reconciliationDiffMapper.selectOne(wrapper);
+                .eq(ReconciliationDiff::getHandleStatus, ReconcileHandleStatusEnum.OPEN.getCode());
+        // 不用 last("LIMIT 1")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）
+        List<ReconciliationDiff> existList = reconciliationDiffMapper.selectList(wrapper);
+        ReconciliationDiff exist = existList.isEmpty() ? null : existList.get(0);
         if (exist != null) {
             exist.setDiffType(diff.getDiffType());
             exist.setChannelState(diff.getChannelState());
@@ -288,9 +289,10 @@ public class ReconciliationServiceImpl implements ReconciliationService {
     public List<ReconciliationDiff> listDiff(String handleStatus, Integer limit) {
         LambdaQueryWrapper<ReconciliationDiff> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(handleStatus != null, ReconciliationDiff::getHandleStatus, handleStatus)
-                .orderByDesc(ReconciliationDiff::getCreateTime)
-                .last("LIMIT " + (limit == null || limit <= 0 ? 100 : limit));
-        return reconciliationDiffMapper.selectList(wrapper);
+                .orderByDesc(ReconciliationDiff::getCreateTime);
+        // 不用 last("LIMIT N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        int maxRows = limit == null || limit <= 0 ? 100 : limit;
+        return reconciliationDiffMapper.selectList(wrapper).stream().limit(maxRows).toList();
     }
 
     @Override

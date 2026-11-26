@@ -48,9 +48,9 @@ public class RefundRecordServiceImpl extends ServiceImpl<RefundRecordMapper, Ref
         count = NumberUtil.max(count, 10);
         LambdaQueryWrapper<RefundRecord> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(RefundRecord::getRefundStatus, refundStatus)
-                .orderByAsc(RefundRecord::getCreateTime)
-                .last("LIMIT " + count);
-        return list(queryWrapper);
+                .orderByAsc(RefundRecord::getCreateTime);
+        // 不用 last("LIMIT N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        return list(queryWrapper).stream().limit(count).toList();
     }
 
     @Override
@@ -60,8 +60,8 @@ public class RefundRecordServiceImpl extends ServiceImpl<RefundRecordMapper, Ref
         queryWrapper.eq(RefundRecord::getRefundStatus, refundStatus)
                 .ge(RefundRecord::getCreateTime, start)
                 .lt(RefundRecord::getCreateTime, end)
-                .orderByAsc(RefundRecord::getCreateTime)
-                .last("LIMIT " + count);
-        return list(queryWrapper);
+                .orderByAsc(RefundRecord::getCreateTime);
+        // 不用 last("LIMIT N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        return list(queryWrapper).stream().limit(count).toList();
     }
 }

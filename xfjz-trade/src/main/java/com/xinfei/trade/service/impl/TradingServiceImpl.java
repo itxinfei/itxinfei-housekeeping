@@ -89,11 +89,9 @@ public class TradingServiceImpl extends ServiceImpl<TradingMapper, Trading> impl
 
                 .eq(Trading::getEnableFlag, Constants.YES)
 
-                .orderByAsc(Trading::getCreateTime)
-
-                .last("LIMIT " + count);
-
-        return list(queryWrapper);
+                .orderByAsc(Trading::getCreateTime);
+        // 不用 last("LIMIT N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        return list(queryWrapper).stream().limit(count).toList();
 
     }
 
@@ -201,9 +199,9 @@ public class TradingServiceImpl extends ServiceImpl<TradingMapper, Trading> impl
                 .eq(Trading::getEnableFlag, Constants.YES)
                 .ge(Trading::getCreateTime, start)
                 .lt(Trading::getCreateTime, end)
-                .orderByAsc(Trading::getCreateTime)
-                .last("LIMIT " + count);
-        return list(queryWrapper);
+                .orderByAsc(Trading::getCreateTime);
+        // 不用 last("LIMIT N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        return list(queryWrapper).stream().limit(count).toList();
     }
 
 }

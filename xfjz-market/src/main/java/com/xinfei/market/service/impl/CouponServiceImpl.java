@@ -137,9 +137,8 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         lambdaQueryWrapper.orderByDesc(Coupon::getId);
         // 查询条数限制：C 端滚动分页每页条数读参数中心 common.page.listSize，兜底 10
         int listSize = configReader.getInt("common.page.listSize", null, 10);
-        lambdaQueryWrapper.last(" limit " + listSize + " ");
-        // 3.查询数据(数据中只含id)
-        List<Coupon> couponsOnlyId = baseMapper.selectList(lambdaQueryWrapper);
+        // 不用 last(" limit N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        List<Coupon> couponsOnlyId = baseMapper.selectList(lambdaQueryWrapper).stream().limit(listSize).toList();
         //判空
         if (CollUtils.isEmpty(couponsOnlyId)) {
             return new ArrayList<>();
@@ -184,9 +183,9 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
                     .select(Coupon::getId)
                     .eq(Coupon::getStatus, CouponStatusEnum.NO_USE.getStatus())
                     .le(Coupon::getValidityTime, now)
-                    .orderByAsc(Coupon::getId)
-                    .last(" limit " + batchSize);
-            List<Coupon> expired = baseMapper.selectList(wrapper);
+                    .orderByAsc(Coupon::getId);
+            // 不用 last(" limit N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+            List<Coupon> expired = baseMapper.selectList(wrapper).stream().limit(batchSize).toList();
             if (CollUtils.isEmpty(expired)) {
                 break;
             }

@@ -78,9 +78,8 @@ public class HistoryOrdersServeServiceImpl extends ServiceImpl<HistoryOrdersServ
         lambdaQueryWrapper.select(HistoryOrdersServe::getId);
         // 1.5.查询条数限制：C 端滚动分页每页条数读参数中心 common.page.listSize，兜底 10
         int listSize = configReader.getInt("common.page.listSize", null, 10);
-        lambdaQueryWrapper.last(" limit " + listSize + " ");
-        // 1.6.列表查询
-        List<HistoryOrdersServe> historyOrdersServes = baseMapper.selectList(lambdaQueryWrapper);
+        // 1.6.列表查询；不用 last(" limit N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3），条数限制改由内存截断
+        List<HistoryOrdersServe> historyOrdersServes = baseMapper.selectList(lambdaQueryWrapper).stream().limit(listSize).toList();
 
         // 1.7.判空
         if(CollUtils.isEmpty(historyOrdersServes)) {
