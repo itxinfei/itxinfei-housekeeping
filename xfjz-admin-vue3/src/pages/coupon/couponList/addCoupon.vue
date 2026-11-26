@@ -285,11 +285,11 @@ watch(
           font-size: 18px;
           color: var(--color-bk1);
           line-height: 22px;
-          margin-bottom: 30px;
+          margin-bottom: var(--space-6);
         }
         .cardBox {
           display: flex;
-          margin-bottom: 20px;
+          margin-bottom: var(--space-4);
           .left {
             margin-right: 25px;
           }
@@ -331,7 +331,7 @@ watch(
   display: block;
 }
 :deep(.t-radio-group .t-radio) {
-  margin-right: 30px;
+  margin-right: var(--space-6);
   &:last-child {
     margin-right: 0;
   }

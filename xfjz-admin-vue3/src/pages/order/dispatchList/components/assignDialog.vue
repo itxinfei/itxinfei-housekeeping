@@ -266,12 +266,12 @@ defineExpose({
 }
 :deep(.t-table) {
   th {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
   }
   td {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
   }
 }
 :deep(.t-pagination) {

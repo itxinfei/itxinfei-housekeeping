@@ -343,7 +343,7 @@ async function submitResolve() {
   max-height: 540px;
   overflow-y: auto;
   .card {
-    padding: 20px 0;
+    padding: var(--space-4) 0;
     background: var(--color-white);
     border-bottom: 1px solid var(--line);
     &:last-child {
@@ -377,7 +377,7 @@ async function submitResolve() {
       margin-left: 31.5px;
     }
     .tag {
-      margin-bottom: 20px;
+      margin-bottom: var(--space-4);
       .label {
         width: 72px;
         display: inline-block;
@@ -394,7 +394,7 @@ async function submitResolve() {
   .imgList {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: var(--space-2);
   }
   .op {
     margin-top: var(--space-5);

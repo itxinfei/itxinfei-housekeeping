@@ -125,7 +125,7 @@ watch(
     .body {
       padding: 0 var(--space-6);
       padding-right: 22px;
-      margin-right: 10px;
+      margin-right: var(--space-2);
       margin-top: var(--space-6);
       margin-bottom: var(--space-6);
       max-height: 454px;
@@ -149,7 +149,7 @@ watch(
         }
       }
       .card {
-        padding: 20px 0;
+        padding: var(--space-4) 0;
         background: var(--color-white);
         border-bottom: 1px solid var(--line);
         display: flex;
@@ -178,7 +178,7 @@ watch(
             margin-left: 31.5px;
           }
           .tag {
-            margin-bottom: 30px;
+            margin-bottom: var(--space-6);
             &:nth-child(6) {
               margin-bottom: 0;
             }
@@ -191,7 +191,7 @@ watch(
               color: var(--text-body);
               letter-spacing: 0;
               text-align: justify;
-              margin-right: 20px;
+              margin-right: var(--space-4);
             }
             .item {
               font-weight: 400;
@@ -204,7 +204,7 @@ watch(
       }
     }
     .footBox {
-      padding: 20px var(--space-6);
+      padding: var(--space-5) var(--space-6);
       display: flex;
       justify-content: flex-end;
       .bt {
@@ -232,10 +232,10 @@ watch(
   max-height: 78.7px;
 }
 .mb-10 {
-  margin-bottom: 10px;
+  margin-bottom: var(--space-2);
 }
 .mb-5 {
-  margin-bottom: 5px;
+  margin-bottom: var(--space-1);
 }
 :deep(.t-form:not(.t-form-inline) .t-form__item:last-of-type) {
   position: relative;

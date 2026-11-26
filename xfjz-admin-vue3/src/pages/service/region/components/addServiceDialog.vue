@@ -298,7 +298,7 @@ defineExpose({
 
     .typeTag {
       margin-right: 18px;
-      padding-top: 10px;
+      padding-top: var(--space-2);
       color: var(--color-bk1);
       font-weight: 500;
       letter-spacing: 0.16px;
@@ -412,7 +412,7 @@ defineExpose({
     width: 303px;
     height: 278px;
     padding-left: 29.5px;
-    padding-top: 5px;
+    padding-top: var(--space-1);
     display: flex;
     box-sizing: content-box;
     flex-wrap: wrap;
@@ -447,7 +447,7 @@ defineExpose({
       align-items: center;
       justify-content: space-between;
       margin-right: 22px;
-      margin-bottom: 15px;
+      margin-bottom: var(--space-4);
       &:nth-child(2n) {
         margin-right: 0;
       }

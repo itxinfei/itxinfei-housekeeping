@@ -420,11 +420,11 @@ watch(
         font-size: 18px;
         color: var(--color-bk1);
         line-height: 22px;
-        margin-bottom: 30px;
+        margin-bottom: var(--space-6);
       }
       .cardBox {
         display: flex;
-        margin-bottom: 10px;
+        margin-bottom: var(--space-2);
         .left {
           width: 48%;
           height: 100%;
@@ -444,7 +444,7 @@ watch(
         }
       }
       .footBox {
-        margin-top: 30px;
+        margin-top: var(--space-6);
         display: flex;
         justify-content: center;
         .updateInfo {
@@ -469,13 +469,13 @@ watch(
   display: block;
 }
 :deep(.t-radio-group .t-radio) {
-  margin-right: 30px;
+  margin-right: var(--space-6);
   &:last-child {
     margin-right: 0;
   }
 }
 .label {
-  margin-bottom: 10px;
+  margin-bottom: var(--space-2);
   display: flex;
   align-items: center;
   .star {
@@ -507,7 +507,7 @@ watch(
       line-height: 17px;
       box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
       border-radius: var(--radius-sm);
-      padding: 15px;
+      padding: var(--space-4);
       color: var(--color-bk1);
       word-break: break-all;
       z-index: 100;

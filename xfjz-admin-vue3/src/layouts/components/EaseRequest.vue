@@ -454,7 +454,7 @@ const closeModal = () => {
     border-color: #cccccc;
     border-collapse: collapse;
     width: 100%;
-    margin-top: 20px;
+    margin-top: var(--space-4);
     td {
       padding: 3px 6px;
     }
@@ -464,9 +464,9 @@ const closeModal = () => {
       .formBox {
         padding: 0px;
         display: flex;
-        margin-top: 20px;
+        margin-top: var(--space-4);
         .t-button {
-          margin-left: 10px;
+          margin-left: var(--space-2);
           :deep(.t-button__text) {
             color: var(--color-white);
           }
@@ -488,7 +488,7 @@ const closeModal = () => {
     label {
       display: block;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
+      padding-bottom: var(--space-2);
     }
   }
 }

@@ -782,21 +782,21 @@ const confirmComments = async () => {
     }
   }
   .allReply {
-    margin-top: 20px;
+    margin-top: var(--space-4);
   }
   .comment {
     margin-top: 35.7px;
-    padding-bottom: 10px;
+    padding-bottom: var(--space-2);
     .title {
       font-size: var(--font-lg);
       color: var(--color-bk3);
       border-bottom: 1px solid var(--color-black);
-      padding-left: 20px;
-      padding-right: 20px;
+      padding-left: var(--space-4);
+      padding-right: var(--space-4);
     }
     .body {
       .card1 {
-        padding-left: 20px;
+        padding-left: var(--space-4);
         padding-right: var(--space-4);
         box-sizing: border-box;
         display: flex;
@@ -825,8 +825,8 @@ const confirmComments = async () => {
           font-weight: 600;
           height: 20px;
           span {
-            margin-right: 5px;
-            margin-left: 5px;
+            margin-right: var(--space-1);
+            margin-left: var(--space-1);
             font-weight: 600;
             font-size: var(--font-base);
             color: var(--color-bk4);
@@ -852,7 +852,7 @@ const confirmComments = async () => {
           display: flex;
           justify-content: space-between;
           margin-top: 21px;
-          margin-bottom: 15px;
+          margin-bottom: var(--space-4);
           span {
             font-weight: 400;
             font-size: var(--font-xs);
@@ -941,7 +941,7 @@ const confirmComments = async () => {
         .Contract {
           padding-top: 7px;
           padding-right: 17px;
-          padding-bottom: 15px;
+          padding-bottom: var(--space-4);
           overflow: auto;
           display: none;
           .btn-submit {
@@ -991,8 +991,8 @@ const confirmComments = async () => {
             .foot2 {
               display: flex;
               justify-content: space-between;
-              margin-top: 20px;
-              margin-bottom: 30px;
+              margin-top: var(--space-4);
+              margin-bottom: var(--space-6);
               span {
                 font-weight: 400;
                 font-size: var(--font-xs);
@@ -1112,8 +1112,8 @@ const confirmComments = async () => {
   :deep(.t-textarea__inner) {
     border: 0;
     box-shadow: none;
-    padding-left: 15px;
-    padding-top: 15px;
+    padding-left: var(--space-4);
+    padding-top: var(--space-4);
     &:focus {
       box-shadow: none;
     }

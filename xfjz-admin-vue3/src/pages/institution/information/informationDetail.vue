@@ -496,14 +496,14 @@ const serviceData = async () => {
     font-size: 18px;
     font-weight: 600;
     color: var(--color-bk1);
-    margin-bottom: 30px;
+    margin-bottom: var(--space-6);
   }
   .body {
     // display: flex;
     width: 100%;
     .card {
       display: flex;
-      margin-bottom: 30px;
+      margin-bottom: var(--space-6);
       &:last-child {
         margin-bottom: 6px;
       }
@@ -561,7 +561,7 @@ const serviceData = async () => {
     }
   }
   .authentication {
-    padding-top: 20px;
+    padding-top: var(--space-4);
     display: flex;
     padding-left: 26px;
     // 宽占满容器
@@ -571,7 +571,7 @@ const serviceData = async () => {
     }
     .authTag {
       display: flex;
-      margin-bottom: 30px;
+      margin-bottom: var(--space-6);
       .authLabel {
         width: 112px;
         margin-right: 36px;

@@ -608,14 +608,14 @@ const transferText = (text) => {
     background-color: var(--color-bk7);
     display: flex;
     justify-content: space-between;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-4);
     width: 100%;
   }
 }
 
 .contentBody {
   padding: 30px 40px 30px 40px;
-  margin-top: 20px;
+  margin-top: var(--space-4);
 
   .title {
     font-weight: 600;
@@ -631,7 +631,7 @@ const transferText = (text) => {
     .detailHead {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: var(--space-2);
 
       .user {
         display: flex;
@@ -691,7 +691,7 @@ const transferText = (text) => {
 
       .top {
         height: 20px;
-        margin-bottom: 10px;
+        margin-bottom: var(--space-2);
         display: flex;
         justify-content: space-between;
 
@@ -808,11 +808,11 @@ const transferText = (text) => {
           .foot2 {
             display: flex;
             justify-content: space-between;
-            margin-top: 20px;
-            margin-bottom: 30px;
+            margin-top: var(--space-4);
+            margin-bottom: var(--space-6);
             color: var(--color-bk3);
             &:last-child {
-              margin-bottom: 10px;
+              margin-bottom: var(--space-2);
             }
             span {
               font-weight: 400;
@@ -914,7 +914,7 @@ const transferText = (text) => {
     padding-top: 21.7px;
     padding-left: 43px;
     padding-bottom: 26px;
-    margin-left: 20px;
+    margin-left: var(--space-4);
     // 居中
     margin: 0 auto;
 
@@ -930,7 +930,7 @@ const transferText = (text) => {
       width: 70.3%;
 
       :deep(.t-form__item) {
-        margin-bottom: 20px;
+        margin-bottom: var(--space-4);
       }
 
       :deep(.t-textarea__inner) {
@@ -940,7 +940,7 @@ const transferText = (text) => {
   }
 }
 .fastReply {
-  margin-right: 10px;
+  margin-right: var(--space-2);
 }
 .disabled {
   span {
@@ -955,7 +955,7 @@ const transferText = (text) => {
   font-size: var(--font-xs);
 
   span {
-    margin-right: 10px;
+    margin-right: var(--space-2);
     background-color: var(--color-bk7);
     color: var(--color-bk3);
     padding-left: var(--space-2);
@@ -996,7 +996,7 @@ const transferText = (text) => {
 
 .submit {
   margin-bottom: 0;
-  margin-top: 5px;
+  margin-top: var(--space-1);
 }
 
 .bt-back {
