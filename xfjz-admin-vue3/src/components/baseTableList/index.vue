@@ -120,10 +120,19 @@ const dataLoading = ref(true)
 // t-table 内部会直接展开 data，非数组会导致整页白屏，这里统一收敛为数组
 const tableData = computed(() => {
   const d: any = props.listData
-  if (Array.isArray(d)) return d
-  if (d && Array.isArray(d.list)) return d.list
-  if (d && Array.isArray(d.data)) return d.data
-  return []
+  const arr: any[] = Array.isArray(d)
+    ? d
+    : d && Array.isArray(d.list)
+    ? d.list
+    : d && Array.isArray(d.data)
+    ? d.data
+    : []
+  // 页面普遍用 row-key="index"，后端不返回 index 时每行 key 都是 undefined，
+  // t-table 会按重复 key 处理，实测十行只渲染三行，这里补当页序号兜底
+  if (props.rowKey !== 'index') return arr
+  return arr.map((row, i) =>
+    row && row.index === undefined ? { ...row, index: i } : row
+  )
 })
 
 const sort = ref<any[] | undefined>(
@@ -215,6 +224,11 @@ defineExpose({ dataLoading })
 .baseList {
   min-height: 300px;
 
+  // 固定列在横滚边缘会溢出 2-3px，露出相邻列的状态色块；整块裁掉，避免卡片右边缘出现彩色碎条
+  .tableBoxs {
+    overflow: hidden;
+  }
+
   // 弹窗内的表格：不撑最小高度，高度随内容
   &.min-h-auto {
     min-height: auto;
@@ -240,6 +254,19 @@ defineExpose({ dataLoading })
   padding-right: var(--space-main);
 }
 
+:deep(.t-table) {
+  // 图片/图标列：各页原来靠私有 less（如 .tdesign-demo-image-viewer__ui-image--img）定尺寸，
+  // 组件化后 scoped 样式命中不到插槽内容，实测图标 0×0 不可见、破图 alt 文本还把行高撑到 50+
+  img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+  }
+}
+
 :deep(.t-table--column-fixed) {
   .t-table__header .t-table__cell--fixed-right {
     padding-right: var(--space-main);
@@ -250,6 +277,12 @@ defineExpose({ dataLoading })
     text-align: right;
     // 操作列内容不折行：列宽偏窄时"查看"两个字曾被拆成上下两行
     white-space: nowrap;
+
+    // 操作列多个链接之间统一间距：各页原来靠私有 .btn-split-* 类补 padding，
+    // 组件化之后 scoped 样式命中不到表格内部，实测间距为 0，三个操作挤成一团
+    a + a {
+      margin-left: var(--space-3);
+    }
   }
 }
 </style>
