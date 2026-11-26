@@ -462,8 +462,9 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         }
 
         // 修改订单状态和支付状态
+        LocalDateTime payTime = LocalDateTime.now();
         OrderSnapshotDTO orderSnapshotDTO = OrderSnapshotDTO.builder()
-                .payTime(LocalDateTime.now())
+                .payTime(payTime)
                 .tradingOrderNo(tradeStatusMsg.getTradingOrderNo())
                 .tradingChannel(tradeStatusMsg.getTradingChannel())
                 .thirdOrderId(tradeStatusMsg.getTransactionId())
@@ -472,6 +473,9 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         // 券分摊快照（20-Sprint4 §4.3/§4.4）：支付时点固化券实抵/发行方/基线比例，结算只读快照
         fillCouponShareSnapshot(orders, orderSnapshotDTO);
         orderStateMachine.changeStatus(orders.getUserId(), String.valueOf(orders.getId()), OrderStatusChangeEventEnum.PAYED, orderSnapshotDTO);
+        // 状态机只改库不刷新当前实例，此处按落库值回填，否则分流写 orders_seize 时 pay_time 仍是 null
+        orders.setPayTime(payTime);
+        orders.setPayStatus(OrderPayStatusEnum.PAY_SUCCESS.getStatus());
         // 区域调度参数快照（GAP-DISP-001，决策 3）：支付成功即固化 config_region 与 serve.price，
         // 派单/退款/评价只读快照，在途订单不受后续配置变更影响
         saveRegionConfigSnapshot(orders);
