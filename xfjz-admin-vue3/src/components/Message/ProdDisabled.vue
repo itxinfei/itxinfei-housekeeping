@@ -87,7 +87,7 @@ const handleClose = () => {
   text-align: center;
   padding-bottom: var(--space-6);
 }
-:deep(.bt) {
+.bt {
   width: 60px;
   margin: 0 auto;
   color: var(--color-black);

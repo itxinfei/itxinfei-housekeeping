@@ -595,7 +595,7 @@ const serviceData = async () => {
           margin-right: 25px;
           color: var(--color-bk3);
         }
-        :deep(.tdesign-demo-image-viewer__ui-image) {
+        .tdesign-demo-image-viewer__ui-image {
           width: 60px;
           height: 60px;
           background: var(--color-white);

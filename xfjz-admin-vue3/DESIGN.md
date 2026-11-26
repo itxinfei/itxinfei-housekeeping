@@ -179,6 +179,7 @@
 **`:deep()` 的处理边界（2026-11-26 分级后定）**
 
 - **不做整体清理**：187 处里绝大多数目标是 tdesign 内部元素（`.t-table td`、`.t-dialog__body`、`.t-textarea__limit`、`.t-form__item`），这些元素由子组件渲染、不在当前 scope，必须穿透才能改。硬删只会让样式静默失效
+- **目标是本组件模板里的元素就不要写 `:deep()`**：这类"伪穿透"共清掉 5 处（4 个详情页的 `.tdesign-demo-image-viewer__ui-image`、`ProdDisabled` 的 `.bt`）。判断方法：`class="目标类"` 是否出现在同一文件的 `<template>` 里；出现即本组件渲染、带本组件 scope id，直接写类名更强也更快（`.cls[data-v]` 不再依赖祖先）。反例是 `baseSearchForm` 的 `.form-item-content`：那些节点由调用页面的 slot 传入，带的是父页面 scope id，必须保留 `:deep()`
 - **同一穿透类跨多文件≠可以收敛**：实测 `.t-dialog__body` 的 7 处规则内容各不相同（`padding: 0` + 内嵌表格、固定 318×634 预览弹窗、`border-bottom` 分隔…），搬进全局基座会互相覆盖。全局基座只放"所有弹窗都要的"（如 `--dialog-body-max` 高度上限），页面局部布局留在页面
 - **只清两类**：① 目标是本组件自己的元素却套了 `:deep`（判断方法：该类在本文件模板里 `grep` 得到，如 `.searchBtn`）；② 目标类已无模板引用（死规则）。这两类删掉才安全
 - **页面级 less 里的 `:deep` 有效前提**：文件必须通过 `<style lang="less" scoped src="../../index.less">` 引入；若被全局 `@import` 引入，`:deep(...)` 会原样输出成无效选择器、整条规则被浏览器丢弃
