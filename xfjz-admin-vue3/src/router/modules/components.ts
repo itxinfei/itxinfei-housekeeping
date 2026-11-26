@@ -48,6 +48,16 @@ const normalRouter = [
         }
       },
       {
+        path: 'createOrder',
+        name: 'createOrder',
+        component: () => import('@/pages/order/createOrder/index.vue'),
+        meta: {
+          title: '代客下单',
+          // 用来修改当出现子菜单在active状态不会激活父元素的active状态
+          singles: true
+        }
+      },
+      {
         path: 'afterSaleList',
         name: 'afterSaleList',
         component: () => import('@/pages/order/afterSaleList/index.vue'),

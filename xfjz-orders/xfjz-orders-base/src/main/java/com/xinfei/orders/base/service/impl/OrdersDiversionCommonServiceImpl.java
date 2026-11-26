@@ -5,12 +5,14 @@ import com.xinfei.api.foundations.ServeApi;
 import com.xinfei.api.foundations.dto.response.ConfigRegionInnerResDTO;
 import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
 import com.xinfei.common.utils.*;
+import com.xinfei.orders.base.constants.RedisConstants;
 import com.xinfei.orders.base.mapper.OrdersDispatchMapper;
 import com.xinfei.orders.base.mapper.OrdersSeizeMapper;
 import com.xinfei.orders.base.model.domain.Orders;
 import com.xinfei.orders.base.model.domain.OrdersDispatch;
 import com.xinfei.orders.base.model.domain.OrdersSeize;
 import com.xinfei.orders.base.service.IOrdersDiversionCommonService;
+import com.xinfei.orders.base.utils.RedisUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -92,6 +94,11 @@ public class OrdersDiversionCommonServiceImpl implements IOrdersDiversionCommonS
                 .isTimeOut(BooleanUtils.toInt(between.toMinutes() < diversionInterval))
                 .purNum(orders.getPurNum()).build();
         ordersSeizeMapper.insert(ordersSeize);
+        // 抢单库存随抢单池记录一起落 Redis：原先仅靠 canal 订阅 binlog 回写库存，canal 未部署时库存恒为空，
+        // 师傅抢单必然返回“单子已经被抢走了”。此处补写幂等，canal 正常时由 putIfAbsent 保底不会重复加库存
+        String resourceStockKey = String.format(RedisConstants.RedisKey.ORDERS_RESOURCE_STOCK,
+                RedisUtils.getCityIndex(orders.getCityCode()));
+        redisTemplate.opsForHash().putIfAbsent(resourceStockKey, orders.getId(), 1);
         //当前时间与服务预约时间的间隔 小于指定间隔则插入派单表
         if (between.toMinutes() < diversionInterval) {
             OrdersDispatch ordersDispatch = OrdersDispatch.builder()

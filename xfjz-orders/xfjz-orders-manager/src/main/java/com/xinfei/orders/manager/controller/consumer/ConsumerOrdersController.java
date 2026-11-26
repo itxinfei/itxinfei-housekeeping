@@ -94,6 +94,9 @@ public class ConsumerOrdersController {
 
     public PlaceOrderResDTO place(@RequestBody PlaceOrderReqDTO placeOrderReqDTO) {
 
+        // C 端不允许指定客户 id，防止替他人下单
+        placeOrderReqDTO.setConsumerUserId(null);
+
         return ordersCreateService.placeOrder(placeOrderReqDTO);
 
     }

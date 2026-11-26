@@ -53,3 +53,19 @@ export function assignExceptionOrder(value: any) {
     data: value
   })
 }
+
+// 运营代客下单（必须带 consumerUserId 指定客户）
+export function placeOperationOrder(value: any) {
+  return request.post({
+    url: '/orders-manager/operation/orders/place',
+    data: value
+  })
+}
+
+// 运营代客支付（pay.realEnabled=false 时走沙箱直通，不产生真实扣款）
+export function payOperationOrder(id, value: any) {
+  return request.put({
+    url: `/orders-manager/operation/orders/pay/${id}`,
+    data: value
+  })
+}

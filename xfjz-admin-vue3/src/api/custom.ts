@@ -18,3 +18,11 @@ export function customFreeze(data: customFreezeRequest) {
     data
   })
 }
+
+// 按客户查地址列表（代客下单选择服务地址）
+export function getAddressByUser(userId) {
+  return request.get({
+    url: '/customer/operation/address-book/by-user',
+    params: { userId }
+  })
+}

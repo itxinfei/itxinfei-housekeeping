@@ -59,5 +59,11 @@ public class PlaceOrderReqDTO {
 
     private Long passId;
 
+
+
+    @Schema(description = "客户id（仅运营代客下单使用；C 端接口会强制清空，防止越权替他人下单）")
+
+    private Long consumerUserId;
+
 }
 
