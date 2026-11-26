@@ -470,7 +470,6 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
                         AfterSaleStatusEnum.WAIT_ACCEPT.getStatus(),
                         AfterSaleStatusEnum.PROCESSING.getStatus(),
                         AfterSaleStatusEnum.WAIT_SUPPLY.getStatus())
-                .last("limit 1")
                 .list();
         return list.isEmpty() ? null : list.get(0).getTicketNo();
     }
@@ -483,7 +482,6 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
                         AfterSaleStatusEnum.WAIT_ACCEPT.getStatus(),
                         AfterSaleStatusEnum.PROCESSING.getStatus(),
                         AfterSaleStatusEnum.WAIT_SUPPLY.getStatus())
-                .last("limit 1")
                 .list();
         return list.isEmpty() ? null : list.get(0);
     }

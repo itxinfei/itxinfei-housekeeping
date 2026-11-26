@@ -40,6 +40,7 @@ import org.springframework.transaction.annotation.Transactional;
 import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -218,11 +219,12 @@ public class WorkerCertificationAuditServiceImpl extends ServiceImpl<WorkerCerti
      */
     @Override
     public RejectReasonResDTO queryCurrentUserLastRejectReason() {
+        // 不用 last("limit 1")：与分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；改用 selectList 取首张，避免同 provider 多条时 selectOne 抛 TooManyResults
         LambdaQueryWrapper<WorkerCertificationAudit> queryWrapper = Wrappers.<WorkerCertificationAudit>lambdaQuery()
                 .eq(WorkerCertificationAudit::getServeProviderId, UserContext.currentUserId())
-                .orderByDesc(WorkerCertificationAudit::getCreateTime)
-                .last("limit 1");
-        WorkerCertificationAudit workerCertificationAudit = baseMapper.selectOne(queryWrapper);
-        return new RejectReasonResDTO(workerCertificationAudit.getRejectReason());
+                .orderByDesc(WorkerCertificationAudit::getCreateTime);
+        List<WorkerCertificationAudit> list = baseMapper.selectList(queryWrapper);
+        WorkerCertificationAudit workerCertificationAudit = list.isEmpty() ? null : list.get(0);
+        return new RejectReasonResDTO(workerCertificationAudit == null ? null : workerCertificationAudit.getRejectReason());
     }
 }

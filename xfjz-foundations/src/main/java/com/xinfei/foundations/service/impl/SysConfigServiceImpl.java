@@ -442,7 +442,10 @@ public class SysConfigServiceImpl implements ISysConfigService {
             wrapper.eq(ConfigChangeLog::getConfigKey, key.trim());
         }
         wrapper.orderByDesc(ConfigChangeLog::getCreateTime);
-        List<ConfigChangeLog> logs = configChangeLogMapper.selectList(wrapper.last("limit " + (limit == null || limit <= 0 ? 100 : Math.min(limit, 500))));
+        // 不用 last("limit N")：与分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        int maxRows = limit == null || limit <= 0 ? 100 : Math.min(limit, 500);
+        List<ConfigChangeLog> logs = configChangeLogMapper.selectList(wrapper)
+                .stream().limit(maxRows).collect(java.util.stream.Collectors.toList());
         logs.sort(Comparator.comparing(ConfigChangeLog::getCreateTime).reversed());
         return logs;
     }

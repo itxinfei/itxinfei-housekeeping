@@ -588,11 +588,11 @@ public class EvaluationServiceImpl implements EvaluationService {
      */
     @Override
     public EvaluationResDTO queryByTargetTypeIdAndOrdersId(CurrentUserInfo currentUserInfo, String targetTypeId, Long ordersId) {
+        // 不用 last("limit 1")：与分页拦截器叠加成非法 SQL（见 05 清单 P1-3）
         List<Evaluation> list = evaluationMapper.selectList(Wrappers.lambdaQuery(Evaluation.class)
                 .eq(Evaluation::getTargetTypeId, targetTypeId)
                 .eq(Evaluation::getRelationId, String.valueOf(ordersId))
-                .eq(Evaluation::getIsDeleted, NOT_DELETED)
-                .last("limit 1"));
+                .eq(Evaluation::getIsDeleted, NOT_DELETED));
         if (CollUtil.isEmpty(list)) {
             return null;
         }
