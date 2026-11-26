@@ -505,7 +505,7 @@ watch(
       font-size: var(--font-xs);
       background-color: var(--color-white);
       line-height: 17px;
-      box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
+      box-shadow: var(--shadow-tooltip);
       border-radius: var(--radius-sm);
       padding: var(--space-4);
       color: var(--color-bk1);
