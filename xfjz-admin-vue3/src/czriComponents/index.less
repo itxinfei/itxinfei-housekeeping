@@ -1,11 +1,11 @@
 // 穿梭框重置样式
 .t-transfer {
     .t-transfer__operations {
-        margin: auto 12px;
-        gap:0;
+        margin: auto var(--space-3);
+        gap: 0;
         min-width: 25px;
         .t-button{
-            margin-bottom: 16px;
+            margin-bottom: var(--space-4);
         }
     }
 
@@ -99,8 +99,8 @@
             color: var(--color-bk2);
             border-radius: 2px;
             font-weight: 600;
-            padding: 0 18px 0 12px;
-            margin-bottom: 24px;
+            padding: 0 18px 0 var(--space-3);
+            margin-bottom: var(--space-5);
             display: flex;
         }
 
@@ -109,12 +109,12 @@
                 min-height: 65px;
                 max-height: 100px;
                 line-height: 20px;
-                padding: 12px 18px 12px 12px;
+                padding: var(--space-3) 18px var(--space-3) var(--space-3);
                 background: var(--color-white);
                 color: var(--color-bk3);
                 box-shadow: 0 2px 13px 0 rgba(0, 0, 0, 0.07);
                 border-radius: 2px;
-                margin-bottom: 24px;
+                margin-bottom: var(--space-5);
                 position: relative;
                 align-items: center;
                 justify-content: center;
@@ -137,7 +137,7 @@
                             border: 0 none;
                             color: var(--color-main);
                             padding: 0;
-                            font-size: 14px;
+                            font-size: var(--font-base);
                             font-weight: 400;
                         }
                     }
@@ -156,7 +156,7 @@
             img {
                 width: 32px;
                 height: 32px;
-                border-radius: 4px;
+                border-radius: var(--radius-sm);
                 vertical-align: middle;
 
             }
@@ -233,7 +233,7 @@
         display: inline-block;
         width: 21px;
         height: 20px;
-        margin: 0 16px 0 0;
+        margin: 0 var(--space-4) 0 0;
 
         &.up {
             background: url(./assets/btn-up.png) no-repeat;
@@ -303,7 +303,7 @@
     }
     .dialog-footer {
         padding-right: 18px;
-        padding-top: 32px;
+        padding-top: var(--space-6);
     }
 }
 .sortBox{
@@ -313,7 +313,7 @@
     }
 }
 .t-table__async-loading{
-    padding-top: 8px;
+    padding-top: var(--space-2);
 }
 // 弹框样式
 .dialogBox {
@@ -325,16 +325,16 @@
             top: 50%;
             transform: translate(-50%, -50%);
         .t-form {
-            padding-bottom: 24px;
+            padding-bottom: var(--space-5);
 
             .bt {
-                margin-left: 16px;
+                margin-left: var(--space-4);
             }
         }
 
         .t-dialog__body {
-            padding-left: 32px;
-            padding-right: 32px;
+            padding-left: var(--space-6);
+            padding-right: var(--space-6);
             padding-bottom: 0;
             .t-form{
                 display: block;
@@ -371,7 +371,7 @@
     }
 
     .headBox {
-        margin-bottom: 24px;
+        margin-bottom: var(--space-5);
     }
 
     &.dialogTable {
@@ -384,7 +384,7 @@
         }
     }
     .dialog-footer{
-        padding-top: 32px;
+        padding-top: var(--space-6);
     }
     .t-table__pagination{
         padding: 20px 11px 0 0;
@@ -455,6 +455,6 @@
 .heighta {
     height: 383px;
     // .t-table__content{
-    //     height:350px;
+    //     height: 350px;
     // }
 }

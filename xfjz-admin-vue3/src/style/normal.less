@@ -27,28 +27,28 @@
     .navUserCont {
       height: 64px;
       box-sizing: border-box;
-      padding: 0 12px 0 16px;
+      padding: 0 var(--space-3) 0 var(--space-4);
 
       .account-row {
         height: 100%;
         align-items: center;
-        gap: 8px;
+        gap: var(--space-2);
       }
 
       .header-user-account {
         flex: 1;
         min-width: 0;
-        font-size: 14px;
+        font-size: var(--font-base);
         color: var(--color-bk3);
 
         .baseInfo {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--space-2);
           min-width: 0;
           margin-left: -6px;
-          padding: 4px 6px;
-          border-radius: 6px;
+          padding: var(--space-1) 6px;
+          border-radius: var(--radius-md);
 
           .header-user-avatar {
             flex: none;
@@ -74,11 +74,11 @@
         display: flex;
         flex: none;
         align-items: center;
-        gap: 4px;
+        gap: var(--space-1);
 
         &.is-compact {
           flex-direction: column;
-          gap: 8px;
+          gap: var(--space-2);
         }
       }
 
@@ -90,7 +90,7 @@
         align-items: center;
         justify-content: center;
         border: 0;
-        border-radius: 6px;
+        border-radius: var(--radius-md);
         background: transparent;
         color: var(--color-bk3);
         cursor: pointer;
@@ -129,8 +129,8 @@
     .put {
       width: 64px;
       height: auto;
-      margin: 8px auto 12px;
-      padding: 8px 0;
+      margin: var(--space-2) auto var(--space-3);
+      padding: var(--space-2) 0;
       border-top: 0;
       box-sizing: border-box;
 
@@ -156,8 +156,8 @@
     .navUserCont{
       width: 64px;
       height: auto;
-      margin: 0 auto 12px;
-      padding: 8px 0;
+      margin: 0 auto var(--space-3);
+      padding: var(--space-2) 0;
       border: none;
 
       .account-actions.is-compact {

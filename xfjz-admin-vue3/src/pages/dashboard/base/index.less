@@ -2,7 +2,7 @@
 
 .home-wrapper {
   :deep(.t-card__header-wrapper) {
-    font-size: 14px;
+    font-size: var(--font-base);
     font-weight: 400;
     color: var(--text-title);
   }
@@ -46,7 +46,7 @@
 
     .leftCard,
     .rightCard {
-      padding: 20px 24px;
+      padding: 20px var(--space-5);
       height: 166px;
       background-color: var(--surface-card);
       border-radius: var(--radius-lg);
@@ -57,13 +57,13 @@
         display: flex;
         align-items: center;
         margin-bottom: 25px;
-        font-size: 14px;
+        font-size: var(--font-base);
         font-weight: 400;
         color: var(--text-title);
 
         .description {
           display: flex;
-          margin-left: 4px;
+          margin-left: var(--space-1);
 
           .beizhu {
             display: inline-block;
@@ -81,7 +81,7 @@
             display: none;
             width: 334px;
             padding: 15px;
-            font-size: 12px;
+            font-size: var(--font-xs);
             line-height: 17px;
             color: var(--text-title);
             word-break: break-all;
@@ -137,14 +137,14 @@
 
               span {
                 margin-left: 2px;
-                font-size: 14px;
+                font-size: var(--font-base);
               }
             }
 
             .title {
               height: 22px;
               margin-bottom: 13px;
-              font-size: 14px;
+              font-size: var(--font-base);
               font-weight: 400;
               line-height: 22px;
               color: var(--text-caption);
@@ -199,22 +199,22 @@
 
 // ---- 经营分析（operate.vue）----
 .operate {
-  margin-left: 4px;
-  margin-bottom: 12px;
-  font-size: 16px;
+  margin-left: var(--space-1);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-lg);
   font-weight: 600;
   color: var(--text-title);
 
   span {
-    margin-left: 8px;
-    font-size: 12px;
+    margin-left: var(--space-2);
+    font-size: var(--font-xs);
     font-weight: 400;
     color: var(--text-caption);
   }
 }
 
 .statistics {
-  padding: 16px 20px;
+  padding: var(--space-4) 20px;
   margin-bottom: 20px;
   background-color: var(--surface-card);
   border-radius: var(--radius-lg);
@@ -224,7 +224,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 12px;
+    gap: var(--space-3);
 
     .bt {
       display: inline-block;
