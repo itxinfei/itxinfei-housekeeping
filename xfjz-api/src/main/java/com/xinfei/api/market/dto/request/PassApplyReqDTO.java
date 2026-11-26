@@ -28,4 +28,7 @@ public class PassApplyReqDTO {
 
     @Schema(description = "订单总金额")
     private BigDecimal totalAmount;
+
+    @Schema(description = "本单上门费（orders 快照值，用于拆分折扣/免上门）")
+    private BigDecimal visitFee;
 }

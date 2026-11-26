@@ -73,6 +73,11 @@ public class ServeItem implements Serializable {
     private BigDecimal referencePrice;
 
     /**
+     * 每单上门费（007 方案：按单不按件，下单时快照进 orders.visit_fee）
+     */
+    private BigDecimal visitFee;
+
+    /**
      * 排序字段
      */
     private Integer sortNum;
