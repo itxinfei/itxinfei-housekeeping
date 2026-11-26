@@ -32,28 +32,53 @@ ALTER TABLE pass_write_off
 
 -- ---------------------------------------------------------------------------
 -- 3) orders 库：订单侧三字段快照
---    注意：orders 为 ShardingSphere 逻辑库，物理上是下面三张分片表，
---    以下三条 ALTER 需在【三个库】分别执行（xfjz_orders_0 / _1 / _2），
---    不要 USE xfjz_orders 整体执行。
+--    注意：orders 是 ShardingSphere 逻辑表，物理上是每个库里的
+--    orders_0 / orders_1 / orders_2 三张分表，且各库都有一张同名的遗留空表
+--    `orders`（非分表，禁止对其执行）。所以必须按【3 库 × 3 分表 = 9 张】
+--    逐张执行，共 9 条 ALTER。不要 USE xfjz_orders 整体执行。
 -- ---------------------------------------------------------------------------
 
--- 3.1) xfjz_orders_0
+-- 3.1) xfjz_orders_0 的三张分表
 USE xfjz_orders_0;
-ALTER TABLE orders
+ALTER TABLE orders_0
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
+    ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
+ALTER TABLE orders_1
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
+    ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
+ALTER TABLE orders_2
     ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
     ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
     ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
 
--- 3.2) xfjz_orders_1
+-- 3.2) xfjz_orders_1 的三张分表
 USE xfjz_orders_1;
-ALTER TABLE orders
+ALTER TABLE orders_0
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
+    ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
+ALTER TABLE orders_1
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
+    ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
+ALTER TABLE orders_2
     ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
     ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
     ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
 
--- 3.3) xfjz_orders_2
+-- 3.3) xfjz_orders_2 的三张分表
 USE xfjz_orders_2;
-ALTER TABLE orders
+ALTER TABLE orders_0
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
+    ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
+ALTER TABLE orders_1
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
+    ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
+ALTER TABLE orders_2
     ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
     ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
     ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
@@ -65,9 +90,11 @@ ALTER TABLE orders
 --   ALTER TABLE pass_template DROP COLUMN free_visit_fee;
 --   ALTER TABLE pass_user    DROP COLUMN free_visit_fee;
 --   ALTER TABLE pass_write_off DROP COLUMN free_visit_fee_amount;
--- USE xfjz_orders_0; ALTER TABLE orders DROP COLUMN visit_fee, DROP COLUMN pass_discount_amount, DROP COLUMN free_visit_fee_amount;
--- USE xfjz_orders_1; ALTER TABLE orders DROP COLUMN visit_fee, DROP COLUMN pass_discount_amount, DROP COLUMN free_visit_fee_amount;
--- USE xfjz_orders_2; ALTER TABLE orders DROP COLUMN visit_fee, DROP COLUMN pass_discount_amount, DROP COLUMN free_visit_fee_amount;
+-- USE xfjz_orders_0; ALTER TABLE orders_0 DROP COLUMN visit_fee, DROP COLUMN pass_discount_amount, DROP COLUMN free_visit_fee_amount;
+--                        ALTER TABLE orders_1 DROP COLUMN visit_fee, DROP COLUMN pass_discount_amount, DROP COLUMN free_visit_fee_amount;
+--                        ALTER TABLE orders_2 DROP COLUMN visit_fee, DROP COLUMN pass_discount_amount, DROP COLUMN free_visit_fee_amount;
+-- USE xfjz_orders_1; （同上，对 orders_0 / orders_1 / orders_2 各执行一次）
+-- USE xfjz_orders_2; （同上，对 orders_0 / orders_1 / orders_2 各执行一次）
 --
 -- 存量说明：新列全部 NOT NULL DEFAULT 0。历史订单没有上门费概念，
 -- discountAmount 含义不变；结算对老次卡单按 discountAmount 兜底（见 07 方案 §五）。
