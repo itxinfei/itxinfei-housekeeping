@@ -81,7 +81,7 @@ watch(props, () => {
     display: none;
   }
   .headBox {
-    background-color: #fff;
+    background-color: var(--color-white);
     width: 274.5px;
     height: 35px;
     line-height: 35px;
@@ -113,7 +113,7 @@ watch(props, () => {
         font-size: 14px;
         padding: 16px 15px 20px;
         box-sizing: border-box;
-        background-color: #fff;
+        background-color: var(--color-white);
         margin-top: -6px;
         margin-bottom: 16px;
         display: flex;

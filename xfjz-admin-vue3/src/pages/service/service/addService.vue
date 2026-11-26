@@ -486,7 +486,7 @@ const rules = ref({
       .leftBox {
         width: 48%;
         height: 100%;
-        background-color: #fff;
+        background-color: var(--color-white);
         margin-right: 100px;
         .upbutton {
           margin-top: 24px;
@@ -495,7 +495,7 @@ const rules = ref({
       .rightBox {
         width: 48%;
         height: 100%;
-        background-color: #fff;
+        background-color: var(--color-white);
         :deep(.t-button .t-button__text) {
           color: var(--color-bk2);
         }
