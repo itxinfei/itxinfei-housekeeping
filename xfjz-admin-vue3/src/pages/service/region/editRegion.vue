@@ -419,6 +419,10 @@ watch(
     .regionService {
       margin-top: 26px;
     }
+    // 顶部已有 topBox 留白，子表不再叠加列表页默认上内边距
+    .baseList {
+      padding-top: 0;
+    }
   }
 }
 :deep(.t-input.t-is-error) {
