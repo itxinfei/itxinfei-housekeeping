@@ -123,7 +123,7 @@
                 <t-input v-model="resolveForm.refundNo" placeholder="先走既有退款流程，填写退款单号" />
               </t-form-item>
               <t-form-item v-if="resolveForm.closeResult === 3" label="补偿金额：">
-                <t-input-number v-model="resolveForm.compensateAmount" :min="0" :step="0.01" style="width: 180px" placeholder="补偿金额（元）" />
+                <t-input-number v-model="resolveForm.compensateAmount" :min="0" :step="0.01" class="amount-input" placeholder="补偿金额（元）" />
               </t-form-item>
               <t-form-item label="结案说明：">
                 <t-textarea
@@ -331,6 +331,11 @@ async function submitResolve() {
 </script>
 
 <style lang="less" scoped>
+// 结案补偿金额输入框宽度（原为模板内联样式）
+.amount-input {
+  width: var(--input-num-width);
+}
+
 .body {
   padding: 0 var(--space-6);
   margin-top: var(--space-5);

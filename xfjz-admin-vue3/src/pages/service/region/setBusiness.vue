@@ -33,9 +33,8 @@
                 >
                 <t-input
                   v-model.number="requestData.staffReceiveOrderMax"
-                  class="form-item-content"
+                  class="form-item-content biz-input"
                   placeholder="请输入"
-                  :style="{ minWidth: '134px' }"
                   suffix="单"
                   clearable
                 />
@@ -54,9 +53,8 @@
                 >
                 <t-input
                   v-model.number="requestData.institutionReceiveOrderMax"
-                  class="form-item-content"
+                  class="form-item-content biz-input"
                   placeholder="请输入"
-                  :style="{ minWidth: '134px' }"
                   suffix="单"
                   clearable
                 />
@@ -78,9 +76,8 @@
                 >
                 <t-input
                   v-model.number="requestData.staffServeRadius"
-                  class="form-item-content"
+                  class="form-item-content biz-input"
                   placeholder="请输入"
-                  :style="{ minWidth: '134px' }"
                   suffix="公里"
                   clearable
                 />
@@ -91,10 +88,9 @@
                 >
                 <t-input
                   v-model.number="requestData.seizeTimeoutInterval"
-                  class="form-item-content"
+                  class="form-item-content biz-input"
                   placeholder="请输入"
                   suffix="分钟"
-                  :style="{ minWidth: '134px' }"
                   clearable
                 />
               </t-form-item>
@@ -112,9 +108,8 @@
                 >
                 <t-input
                   v-model.number="requestData.institutionServeRadius"
-                  class="form-item-content"
+                  class="form-item-content biz-input"
                   placeholder="请输入"
-                  :style="{ minWidth: '134px' }"
                   suffix="公里"
                   clearable
                 />
@@ -136,10 +131,9 @@
                 >
                 <t-input
                   v-model.number="one"
-                  class="form-item-content"
+                  class="form-item-content biz-input"
                   placeholder="请输入"
                   disabled
-                  :style="{ minWidth: '134px' }"
                   suffix="公里"
                   clearable
                 />
@@ -179,10 +173,9 @@
                 >
                 <t-input
                   v-model.number="one"
-                  class="form-item-content"
+                  class="form-item-content biz-input"
                   placeholder="请输入"
                   disabled
-                  :style="{ minWidth: '134px' }"
                   suffix="公里"
                   clearable
                 />
@@ -197,10 +190,9 @@
                 >
                 <t-input
                   v-model.number="requestData.dispatchPerRoundInterval"
-                  class="form-item-content"
+                  class="form-item-content biz-input"
                   placeholder="请输入"
                   suffix="秒"
-                  :style="{ minWidth: '134px' }"
                   clearable
                 />
               </t-form-item>
@@ -395,6 +387,11 @@ watch(
 </script>
 
 <style lang="less" scoped>
+// 业务参数列的输入框最小宽度（原为模板内联样式）
+.biz-input {
+  min-width: var(--field-min-width);
+}
+
 .contentBox {
   padding: 80px 100px 50px;
   min-height: 674px;
