@@ -42,6 +42,11 @@ public class ServeAggregationResDTO {
     private BigDecimal price;
 
     /**
+     * 每单上门费（07 方案：订单总额 = 服务费 + 上门费；结算补贴口径的事实源）
+     */
+    private BigDecimal visitFee;
+
+    /**
      * 是否是热门
      */
     private Integer isHot;

@@ -124,6 +124,21 @@ public class Orders implements Serializable {
     private Long passId;
 
     /**
+     * 本单上门费快照（07 方案：下单时从服务项复制；按单不按件）
+     */
+    private BigDecimal visitFee;
+
+    /**
+     * 次卡折扣中平台承担部分（07 方案：结算 item_type=5 读）
+     */
+    private BigDecimal passDiscountAmount;
+
+    /**
+     * 免掉的上门费（07 方案：平台承担，结算 item_type=5 读）
+     */
+    private BigDecimal freeVisitFeeAmount;
+
+    /**
      * 城市编码
      */
     private String cityCode;

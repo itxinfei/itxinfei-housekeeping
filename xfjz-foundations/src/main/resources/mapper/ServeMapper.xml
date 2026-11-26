@@ -122,6 +122,7 @@
             serve.id,
             serve.city_code,
             serve.price,
+            item.visit_fee,
             serve.is_hot,
             serve.hot_time_stamp,
             serve.sale_status,

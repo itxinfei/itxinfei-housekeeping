@@ -24,6 +24,7 @@ import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
 import com.xinfei.api.market.CouponApi;
 import com.xinfei.api.market.dto.response.CouponShareSnapshotDTO;
 import com.xinfei.api.market.PassApi;
+import com.xinfei.api.market.dto.response.PassApplyResDTO;
 import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.request.CouponUseReqDTO;
 import com.xinfei.api.market.dto.request.PassApplyReqDTO;
@@ -277,9 +278,17 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         orders.setPrice(serveResDTO.getPrice());
         // 城市编码
         orders.setCityCode(serveResDTO.getCityCode());
-        // 计算
-        // 订单总金额 价格 * 购买数量
-        orders.setTotalAmount(orders.getPrice().multiply(new BigDecimal(orders.getPurNum())));
+        // 计算（07 方案：订单总额 = 服务费 + 每单上门费；折扣只作用于服务费）
+        BigDecimal visitFee = serveResDTO.getVisitFee() == null ? BigDecimal.ZERO : serveResDTO.getVisitFee();
+        if (visitFee.compareTo(BigDecimal.ZERO) < 0) {
+            visitFee = BigDecimal.ZERO;
+        }
+        orders.setVisitFee(visitFee);
+        // 补贴拆分先置 0，次卡核销后由 addWithPass 回填
+        orders.setPassDiscountAmount(BigDecimal.ZERO);
+        orders.setFreeVisitFeeAmount(BigDecimal.ZERO);
+        // 订单总金额 服务费（价格 * 购买数量）+ 上门费
+        orders.setTotalAmount(orders.getPrice().multiply(new BigDecimal(orders.getPurNum())).add(visitFee));
         // 优惠金额 当前默认0
         orders.setDiscountAmount(BigDecimal.ZERO);
         // 实付金额 订单总金额 - 优惠金额
@@ -790,12 +799,19 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         passApplyReqDTO.setPassId(passId);
         passApplyReqDTO.setOrdersId(orders.getId());
         passApplyReqDTO.setTotalAmount(orders.getTotalAmount());
+        // 07 方案：带上本单上门费，由 market 拆分折扣/免上门
+        passApplyReqDTO.setVisitFee(orders.getVisitFee());
         // 次卡核销（失败随全局事务回滚）
-        BigDecimal discountAmount = passApi.apply(passApplyReqDTO);
-        if (discountAmount == null) {
+        PassApplyResDTO passApplyResDTO = passApi.apply(passApplyReqDTO);
+        if (passApplyResDTO == null || passApplyResDTO.getDiscountAmount() == null) {
             throw new CommonException("次卡核销失败，请重试");
         }
-        orders.setDiscountAmount(discountAmount);
+        BigDecimal freeVisit = passApplyResDTO.getFreeVisitFeeAmount() == null
+                ? BigDecimal.ZERO : passApplyResDTO.getFreeVisitFeeAmount();
+        orders.setDiscountAmount(passApplyResDTO.getDiscountAmount());
+        // 拆分快照：结算 item_type=5 取这两项（平台承担部分）
+        orders.setPassDiscountAmount(passApplyResDTO.getDiscountAmount().subtract(freeVisit));
+        orders.setFreeVisitFeeAmount(freeVisit);
         // 记录次卡快照（MK-CARD-001），供结算/对账按单分摊
         orders.setPassId(passId);
         orders.setRealPayAmount(NumberUtils.sub(orders.getTotalAmount(), orders.getDiscountAmount()));
