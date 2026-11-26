@@ -25,7 +25,7 @@ function toHome() {
     width: 220px;
     height: 200px;
     margin-top: 206px;
-    margin-bottom: 30px;
+    margin-bottom: var(--space-6);
   }
   p {
     text-align: center;
