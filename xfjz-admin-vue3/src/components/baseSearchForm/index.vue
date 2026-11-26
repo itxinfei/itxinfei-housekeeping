@@ -3,7 +3,11 @@
   <div class="formBox bg-wt">
     <t-form ref="formRef" :data="formData" :label-width="labelWidth">
       <t-row>
-        <t-col v-for="field in fields" :key="field.key">
+        <t-col
+          v-for="field in fields"
+          :key="field.key"
+          :class="{ 'col-wide': field.type === 'date-range' }"
+        >
           <t-form-item
             :label="field.label"
             :name="field.key"
@@ -147,6 +151,11 @@ defineExpose({ formData, resetData })
   :deep(.form-item-content) {
     width: 100%;
   }
+  // 日期区间控件自带两个日期输入，列宽不足时占位文字被截成"2026-05-2…"，
+  // 给它撑满整列宽度
+  :deep(.t-row > .t-col.col-wide .t-date-range-picker) {
+    width: 100%;
+  }
 
   :deep(.searchBtn) {
     display: flex;
@@ -173,6 +182,11 @@ defineExpose({ formData, resetData })
 @media screen and (max-width: 900px) {
   .formBox :deep(.t-row > .t-col) {
     max-width: 50%;
+  }
+
+  // 窄屏下日期区间独占一行，两个日期输入才放得下
+  .formBox :deep(.t-row > .t-col.col-wide) {
+    max-width: 100%;
   }
 }
 

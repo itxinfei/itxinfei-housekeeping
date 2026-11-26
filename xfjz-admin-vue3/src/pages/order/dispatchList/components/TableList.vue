@@ -59,14 +59,6 @@
         >查看</a
       >
     </template>
-    <template #serveAddress="{ row }">
-      <div class="description">
-        <span>{{ row.serveAddress }}</span>
-        <span v-if="row.serveAddress && row.serveAddress.length > 36" class="hover">{{
-          row.serveAddress
-        }}</span>
-      </div>
-    </template>
   </base-table-list>
 </template>
 

@@ -24,12 +24,6 @@
       >
       <a class="op-btn" @click="handleDetail(row)">查看</a>
     </template>
-    <template #serveAddress="{ row }">
-      <div class="description">
-        <span>{{ row.serveAddress }}</span>
-        <span v-if="row.serveAddress.length > 36" class="hover">{{ row.serveAddress }}</span>
-      </div>
-    </template>
   </base-table-list>
 </template>
 
@@ -96,12 +90,6 @@ const handleDetail = (val: any) => {
     color: var(--text-caption);
     cursor: not-allowed;
     pointer-events: none;
-  }
-
-  & + & {
-    margin-left: var(--space-2);
-    padding-left: var(--space-2);
-    border-left: 1px solid var(--line);
   }
 }
 </style>

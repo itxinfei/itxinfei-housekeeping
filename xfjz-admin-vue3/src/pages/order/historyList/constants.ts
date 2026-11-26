@@ -4,6 +4,7 @@ export const COLUMNS = [
   {
     title: '订单编号',
     align: 'left',
+    fixed: 'left',
     width: 200,
     minWidth: '200px',
     colKey: 'id'

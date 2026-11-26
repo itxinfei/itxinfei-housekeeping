@@ -1047,8 +1047,8 @@ export default [
           serveProviderStaffPhone: `137****${String(3000 + i)}`,
           totalAmount: (128 + i * 10).toFixed(2),
           realPayAmount: (118 + i * 10).toFixed(2),
-          // 2 未支付 4 已支付
-          payStatus: i % 4 === 0 ? 2 : 4,
+          // 2 未支付 4 已支付：按订单状态派生，只有待支付(0)才是未支付
+          payStatus: [500, 500, 600, 700, 0, 100, 200][i % 7] === 0 ? 2 : 4,
           // 1 退款中 2 退款成功 3 退款失败
           refundStatus: i % 6 === 0 ? 2 : ''
         }))
