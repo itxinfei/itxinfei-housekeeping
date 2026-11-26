@@ -1,7 +1,11 @@
 package com.xinfei.market.controller.operation;
 
 import com.xinfei.common.expcetions.BadRequestException;
+import com.xinfei.common.model.PageResult;
 import com.xinfei.market.model.domain.PassTemplate;
+import com.xinfei.market.model.dto.request.PassUserPageQueryReqDTO;
+import com.xinfei.market.model.dto.response.PassUserLedgerResDTO;
+import com.xinfei.market.model.dto.response.PassWriteOffResDTO;
 import com.xinfei.market.service.IPassService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -10,6 +14,7 @@ import jakarta.annotation.Resource;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -66,5 +71,18 @@ public class OperationPassController {
     public void grant(@NotNull(message = "userId不能为空") @RequestParam("userId") Long userId,
                       @NotNull(message = "templateId不能为空") @RequestParam("templateId") Long templateId) {
         passService.grant(userId, templateId);
+    }
+
+    @GetMapping("/ledger")
+    @Operation(summary = "次卡持有台账分页（按用户/模板/状态筛选）")
+    public PageResult<PassUserLedgerResDTO> ledger(PassUserPageQueryReqDTO reqDTO) {
+        return passService.ledgerPage(reqDTO);
+    }
+
+    @GetMapping("/{id}/records")
+    @Operation(summary = "某张次卡的核销/回退流水")
+    @Parameter(name = "id", description = "用户次卡id", required = true)
+    public List<PassWriteOffResDTO> records(@PathVariable("id") Long id) {
+        return passService.listWriteOffs(id);
     }
 }

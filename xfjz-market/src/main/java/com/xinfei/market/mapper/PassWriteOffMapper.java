@@ -2,7 +2,13 @@ package com.xinfei.market.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.xinfei.market.model.domain.PassWriteOff;
+import com.xinfei.market.model.dto.response.PassWriteOffCountDTO;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+
+import java.util.Collection;
+import java.util.List;
 
 /**
  * <p>
@@ -14,4 +20,19 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface PassWriteOffMapper extends BaseMapper<PassWriteOff> {
+
+    /**
+     * 按用户次卡分组统计未回退的核销条数（台账「额度与流水是否一致」校验用）
+     *
+     * @param passUserIds 用户次卡id集合
+     * @return 分组统计结果
+     */
+    @Select("<script>"
+            + "SELECT pass_user_id AS passUserId, COUNT(*) AS cnt FROM pass_write_off "
+            + "WHERE is_rollback = 0 AND pass_user_id IN "
+            + "<foreach collection='passUserIds' item='id' open='(' separator=',' close=')'>#{id}</foreach> "
+            + "GROUP BY pass_user_id"
+            + "</script>")
+    List<PassWriteOffCountDTO> countUnrolledByPassUserIds(@Param("passUserIds") Collection<Long> passUserIds);
+
 }

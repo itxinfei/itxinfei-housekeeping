@@ -1,13 +1,17 @@
 package com.xinfei.market.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.market.dto.request.PassApplyReqDTO;
 import com.xinfei.api.market.dto.response.PassApplyResDTO;
 import com.xinfei.api.market.dto.response.PassUserResDTO;
 import com.xinfei.common.expcetions.CommonException;
+import com.xinfei.common.model.PageResult;
 import com.xinfei.market.config.MarketConfigReader;
 import com.xinfei.market.mapper.PassTemplateMapper;
 import com.xinfei.market.mapper.PassUserMapper;
@@ -15,6 +19,10 @@ import com.xinfei.market.mapper.PassWriteOffMapper;
 import com.xinfei.market.model.domain.PassTemplate;
 import com.xinfei.market.model.domain.PassUser;
 import com.xinfei.market.model.domain.PassWriteOff;
+import com.xinfei.market.model.dto.request.PassUserPageQueryReqDTO;
+import com.xinfei.market.model.dto.response.PassUserLedgerResDTO;
+import com.xinfei.market.model.dto.response.PassWriteOffCountDTO;
+import com.xinfei.market.model.dto.response.PassWriteOffResDTO;
 import com.xinfei.market.service.IPassService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -25,6 +33,9 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -240,5 +251,46 @@ public class PassServiceImpl extends ServiceImpl<PassUserMapper, PassUser> imple
         PassTemplate update = new PassTemplate();
         update.setId(id).setIsDeleted(1).setUpdateTime(LocalDateTime.now());
         passTemplateMapper.updateById(update);
+    }
+
+    @Override
+    public PageResult<PassUserLedgerResDTO> ledgerPage(PassUserPageQueryReqDTO reqDTO) {
+        LambdaQueryWrapper<PassUser> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Objects.nonNull(reqDTO.getUserId()), PassUser::getUserId, reqDTO.getUserId())
+                .eq(Objects.nonNull(reqDTO.getTemplateId()), PassUser::getTemplateId, reqDTO.getTemplateId())
+                .eq(Objects.nonNull(reqDTO.getStatus()), PassUser::getStatus, reqDTO.getStatus())
+                .eq(PassUser::getIsDeleted, NOT_DELETED)
+                .orderByDesc(PassUser::getId);
+        Page<PassUser> page = baseMapper.selectPage(
+                new Page<>(reqDTO.getPageNo().intValue(), reqDTO.getPageSize().intValue()), wrapper);
+
+        List<PassUser> records = page.getRecords();
+        if (CollUtil.isEmpty(records)) {
+            return PageResult.of(List.of(), reqDTO.getPageSize().intValue(), page.getPages(), page.getTotal());
+        }
+
+        // 未回退核销条数：已用次数与它不等说明额度与流水不一致，标记异常
+        List<Long> passUserIds = records.stream().map(PassUser::getId).toList();
+        Map<Long, Long> unrolledCntMap = passWriteOffMapper.countUnrolledByPassUserIds(passUserIds).stream()
+                .collect(Collectors.toMap(PassWriteOffCountDTO::getPassUserId,
+                        PassWriteOffCountDTO::getCnt, (a, b) -> b));
+
+        List<PassUserLedgerResDTO> list = records.stream().map(user -> {
+            PassUserLedgerResDTO dto = BeanUtil.toBean(user, PassUserLedgerResDTO.class);
+            int usedCount = user.getTotalCount() - user.getRemainCount();
+            dto.setUsedCount(usedCount);
+            dto.setAbnormal(unrolledCntMap.getOrDefault(user.getId(), 0L) != usedCount);
+            return dto;
+        }).toList();
+        return PageResult.of(list, reqDTO.getPageSize().intValue(), page.getPages(), page.getTotal());
+    }
+
+    @Override
+    public List<PassWriteOffResDTO> listWriteOffs(Long passUserId) {
+        List<PassWriteOff> list = passWriteOffMapper.selectList(
+                new LambdaQueryWrapper<PassWriteOff>()
+                        .eq(PassWriteOff::getPassUserId, passUserId)
+                        .orderByDesc(PassWriteOff::getId));
+        return BeanUtil.copyToList(list, PassWriteOffResDTO.class);
     }
 }
