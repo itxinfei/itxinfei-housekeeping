@@ -1,0 +1,23 @@
+{
+  "extends": [],
+  "customSyntax": "postcss-scss",
+  "rules": {
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(color|background|background-color|border|border-color|border-top|border-bottom|border-top-color|border-bottom-color|fill|stroke|box-shadow)$/": [
+          "/#[0-9a-fA-F]{3,8}/",
+          "/rgba?\\(/"
+        ]
+      },
+      { "severity": "warning" }
+    ],
+    "declaration-no-important": [true, { "severity": "warning" }]
+  },
+  "ignoreFiles": [
+    "node_modules/**",
+    "unpackage/**",
+    "uni_modules/**",
+    "static/**",
+    "styles/theme.scss"
+  ]
+}
