@@ -249,7 +249,7 @@ const confirmFun = () => {
     align-items: center;
     width: 100%;
     // height: 100%;
-    background-color: #fff;
+    background-color: var(--neutral-color-white);
     border-top-left-radius: 24rpx;
     border-top-right-radius: 24rpx;
     .title {
@@ -261,7 +261,7 @@ const confirmFun = () => {
       width: 100%;
       justify-content: center;
       // border: 1rpx solid red;
-      background-color: #ffffff;
+      background-color: var(--neutral-color-white);
       border-top-left-radius: 24rpx;
       border-top-right-radius: 24rpx;
       /* #ifdef MP-WEIXIN */
@@ -271,7 +271,7 @@ const confirmFun = () => {
 
         font-weight: 600;
         font-size: 32rpx;
-        color: #191919;
+        color: var(--color-black-19);
         letter-spacing: 0.36rpx;
       }
       .sure {
@@ -335,7 +335,7 @@ const confirmFun = () => {
       align-items: center;
       justify-content: flex-end;
       padding-right: 31rpx;
-      background-color: #ffffff;
+      background-color: var(--neutral-color-white);
       .switch {
         background-color: #e6e6e6;
         width: 180rpx;
@@ -374,7 +374,7 @@ const confirmFun = () => {
           z-index: 0;
         }
         .active {
-          color: #ffffff;
+          color: var(--neutral-color-white);
         }
         .lunar {
           left: 90rpx;
@@ -405,10 +405,10 @@ const confirmFun = () => {
   }
 }
 .active {
-  color: #f74346 !important;
+  color: var(--brand) !important;
 }
 .pageFoot {
-  background: #ffffff;
+  background: var(--neutral-color-white);
   box-shadow: 0 0 12rpx 0 #0000001a;
   width: 100%;
   padding-top: 30rpx;
@@ -417,8 +417,8 @@ const confirmFun = () => {
 .confirm {
   width: 408rpx;
   height: 88rpx;
-  background: #f74346;
+  background: var(--brand);
   border-radius: 50rpx;
-  color: #fff;
+  color: var(--neutral-color-white);
 }
 </style>

@@ -13,12 +13,12 @@ uni-app {
 //失败按钮
 .btn-fail{
   background-color: var(--neutral-color-white);
-  color: #E34D59;
-  border: 1px solid #E34D59;
+  color: var(--state-danger);
+  border: 1px solid var(--state-danger);
 }
 //模糊白底按钮
 .btn-ing{
-  background-color: #FFDBDC;
+  background-color: var(--color-red-ffdbdc);
   color: var(--neutral-color-white);
 }
 //绿色成功按钮
@@ -94,7 +94,7 @@ body {
 	padding-top: 172rpx;
 }
 .fontCol {
-	color: #c2c1c1;
+	color: var(--neutral-color-placeholder);
 }
 
 .boxTop {
@@ -590,7 +590,7 @@ body {
 			background-color: transparent;
 			position: relative;
 			.picker-view {
-				background-color: #fff;
+				background-color: var(--neutral-color-white);
 				position: absolute;
 				width: 100%;
 				height: 500rpx;
@@ -600,7 +600,7 @@ body {
 					line-height: 100rpx;
 					font-size: 32rpx;
 					text-align: center;
-					// color: #C2C1C1;
+					// color: var(--neutral-color-placeholder);
 					// border-bottom: 1px solid #EFEFEF;
 					.itemTit {
 						font-size: 28rpx;
@@ -624,7 +624,7 @@ body {
 
 				.btn-left,
 				.btn-right {
-					color: #ffffff;
+					color: var(--neutral-color-white);
 					width: 150upx;
 					height: 90upx;
 					line-height: 90upx;
@@ -685,7 +685,7 @@ body {
 // textareaa样式
 .uni-textarea-placeholder {
 	/*WebKit browsers*/
-	color: #999 !important;
+	color: var(--color-gray-9) !important;
 }
 .uni-textarea-textarea,
 .uni-textarea-placeholder {
@@ -810,7 +810,7 @@ body {
 			margin-left: 75rpx;
 
 			.num {
-				background: #f2f2f2;
+				background: var(--color-gray-f2);
 				flex: 1;
 				display: flex;
 				padding: 0 30rpx 0 0rpx;
@@ -860,7 +860,7 @@ body {
 			align-items: center;
 			justify-content: center;
 			height:auto;
-			background-color: #fff;
+			background-color: var(--neutral-color-white);
 			& > view {
 				height: 120rpx;
 				line-height: 120rpx;
@@ -883,7 +883,7 @@ body {
 		border-top: 12rpx solid #f6f6f6;
 		padding-top: 26rpx;
 		padding-bottom: 40rpx;
-		background: #fff;
+		background: var(--neutral-color-white);
 		text-align: center;
 	}
 }

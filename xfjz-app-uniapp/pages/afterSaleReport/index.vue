@@ -207,7 +207,7 @@ const goBack = () => {
     position: fixed;
     bottom: 0;
     height: 186rpx;
-    background: #ffffff;
+    background: var(--neutral-color-white);
     box-shadow: 0 0 12rpx 0 #0000001a;
     display: flex;
     font-size: 32rpx;
@@ -225,7 +225,7 @@ const goBack = () => {
   }
 }
 .must {
-  color: #f74346;
+  color: var(--brand);
   font-size: 32rpx;
   font-weight: 600;
 }

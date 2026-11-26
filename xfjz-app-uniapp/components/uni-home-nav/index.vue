@@ -136,7 +136,7 @@ const handleLink = (val) => {
 @import url(@/styles/theme.scss);
 // 导航
 .navBox {
-  background-image: linear-gradient(0deg, #f8f8f8 0%, #f74346 50%);
+  background-image: linear-gradient(0deg, var(--color-gray-f8) 0%, var(--brand) 50%);
   height: 320rpx;
   .dialog {
     width: 556rpx;

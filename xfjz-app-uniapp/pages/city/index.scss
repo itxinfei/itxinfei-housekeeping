@@ -36,20 +36,20 @@
   justify-content: center;
   align-items: center;
   font-size: 40rpx;
-  color: #ffffff;
+  color: var(--neutral-color-white);
 }
 
 .content {
   height: 100%;
   width: 100%;
-  background-color: #ffffff;
+  background-color: var(--neutral-color-white);
 }
 
 .header {
   width: 100%;
   position: relative;
   z-index: 8;
-  background-color: #ffffff;
+  background-color: var(--neutral-color-white);
 }
 
 .back_div {
@@ -71,7 +71,7 @@
   height: 60rpx;
   max-height: 60rpx;
   border-radius: 10rpx;
-  background-color: #f5f5f5;
+  background-color: var(--fill-hover);
   padding-left: 20rpx;
   padding-right: 20rpx;
   box-sizing: border-box;
@@ -101,7 +101,7 @@
 .letters {
   position: absolute;
   right: 0;
-  color: #151515;
+  color: var(--color-black-15);
   top: 14%;
   right: 12rpx;
   text-align: center;
@@ -142,7 +142,7 @@
 
     font-weight: 400;
     font-size: 28rpx;
-    color: #888888;
+    color: var(--color-gray-8);
   }
   .position_city {
     width: 100%;
@@ -151,7 +151,7 @@
     box-sizing: border-box;
     display: flex;
     justify-content: space-between;
-    background: #fff;
+    background: var(--neutral-color-white);
     padding-left: 30rpx;
     padding-right: 48rpx;
     .position_city_one {
@@ -174,7 +174,7 @@
 
         font-weight: 400;
         font-size: 28rpx;
-        color: #151515;
+        color: var(--color-black-15);
       }
     }
     .position_city_tag {
@@ -183,7 +183,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #f4f4f4;
+      background-color: var(--neutral-color-background);
       border-radius: 34rpx;
       margin-right: 24rpx;
       font-size: 28rpx;
@@ -193,7 +193,7 @@
       }
     }
     .position_city_tag_active {
-      background-color: #fff;
+      background-color: var(--neutral-color-white);
       border: 2rpx solid var(--color-red-bg);
       color:var(--color-red-bg) ;
     }
@@ -209,19 +209,19 @@
     font-size: 28rpx;
     padding-left: 37rpx;
     box-sizing: border-box;
-    color: #888888;
+    color: var(--color-gray-8);
     padding-top: 38rpx;
   }
   .contents {
     width: 100%;
-    background-color: #fff;
+    background-color: var(--neutral-color-white);
 
     .city-div {
       margin: auto;
       width: 100%;
       padding: 32rpx 0;
       align-items: center;
-      border-bottom: 2rpx solid #f4f4f4;
+      border-bottom: 2rpx solid var(--neutral-color-background);
       .city {
         font-size: 28rpx;
         color: #000000;
@@ -232,8 +232,8 @@
 }
 
 ::v-deep .NavBar {
-  background-color: #fff !important;
+  background-color: var(--neutral-color-white) !important;
 }
 ::v-deep scroll-view {
-  background-color: #fff;
+  background-color: var(--neutral-color-white);
 }
