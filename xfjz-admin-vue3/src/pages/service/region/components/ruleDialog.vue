@@ -92,7 +92,7 @@ watch(
   .t-dialog__body {
     padding: 0;
     .pd {
-      padding: 12px 32px;
+      padding: var(--space-3) var(--space-6);
     }
     .status {
       height: 50px;
@@ -106,7 +106,7 @@ watch(
       }
       .content {
         font-weight: 400;
-        font-size: 14px;
+        font-size: var(--font-base);
         color: var(--color-white);
         letter-spacing: 0.16px;
       }
@@ -165,7 +165,7 @@ watch(
           width: 57px;
           height: 20px;
           font-weight: 600;
-          font-size: 14px;
+          font-size: var(--font-base);
           color: var(--text-title);
           letter-spacing: 0.16px;
           margin-right: 48px;
@@ -192,7 +192,7 @@ watch(
                   display: flex;
                 }
                 .time {
-                  font-size: 14px;
+                  font-size: var(--font-base);
                   color: var(--text-caption);
                 }
               }
@@ -202,7 +202,7 @@ watch(
               display: inline-block;
               height: 20px;
               font-weight: 400;
-              font-size: 14px;
+              font-size: var(--font-base);
               color: var(--text-body);
               letter-spacing: 0;
               text-align: justify;
@@ -210,7 +210,7 @@ watch(
             }
             .item {
               font-weight: 400;
-              font-size: 14px;
+              font-size: var(--font-base);
               color: var(--text-title);
               letter-spacing: 0.16px;
             }
@@ -222,7 +222,7 @@ watch(
       max-height: 540px;
     }
     .footBox {
-      padding: 20px 32px;
+      padding: 20px var(--space-6);
       display: flex;
       justify-content: flex-end;
       .bt {

@@ -788,7 +788,7 @@ const confirmComments = async () => {
     margin-top: 35.7px;
     padding-bottom: 10px;
     .title {
-      font-size: 16px;
+      font-size: var(--font-lg);
       color: var(--color-bk3);
       border-bottom: 1px solid #000;
       padding-left: 20px;
@@ -797,7 +797,7 @@ const confirmComments = async () => {
     .body {
       .card1 {
         padding-left: 20px;
-        padding-right: 16px;
+        padding-right: var(--space-4);
         box-sizing: border-box;
         display: flex;
         border-bottom: 1px solid #ebeef5;
@@ -820,7 +820,7 @@ const confirmComments = async () => {
           width: 100%;
         }
         .user {
-          font-size: 14px;
+          font-size: var(--font-base);
           color: var(--color-bk3);
           font-weight: 600;
           height: 20px;
@@ -828,20 +828,20 @@ const confirmComments = async () => {
             margin-right: 5px;
             margin-left: 5px;
             font-weight: 600;
-            font-size: 14px;
+            font-size: var(--font-base);
             color: var(--color-bk4);
           }
         }
         .content {
           margin-top: 5.2px;
-          font-size: 14px;
+          font-size: var(--font-base);
           line-height: 24px;
           color: var(--color-bk3);
           .Top {
             background: #39d395;
             border-radius: 2px;
             font-weight: 400;
-            font-size: 13px;
+            font-size: var(--font-sm);
             color: var(--color-white);
             letter-spacing: 2px;
             padding: 1px 7px;
@@ -855,7 +855,7 @@ const confirmComments = async () => {
           margin-bottom: 15px;
           span {
             font-weight: 400;
-            font-size: 12px;
+            font-size: var(--font-xs);
             color: #58637d;
           }
           .operation {
@@ -918,7 +918,7 @@ const confirmComments = async () => {
               }
             }
             .delete {
-              margin-right: 16px;
+              margin-right: var(--space-4);
               div {
                 width: 20px;
                 height: 20px;
@@ -962,11 +962,11 @@ const confirmComments = async () => {
             width: 80px;
             top: 91px;
             background: #f3f4f7;
-            border-radius: 4px;
+            border-radius: var(--radius-sm);
             // 禁止点击
             pointer-events: none;
             font-weight: 400;
-            font-size: 14px;
+            font-size: var(--font-base);
             color: var(--color-bk4);
           }
         }
@@ -995,7 +995,7 @@ const confirmComments = async () => {
               margin-bottom: 30px;
               span {
                 font-weight: 400;
-                font-size: 12px;
+                font-size: var(--font-xs);
                 color: #58637d;
               }
               .operation {
@@ -1039,7 +1039,7 @@ const confirmComments = async () => {
                   margin-right: 34.3px;
                 }
                 .delete {
-                  margin-right: 16px;
+                  margin-right: var(--space-4);
                   div {
                     width: 20px;
                     height: 20px;
@@ -1069,7 +1069,7 @@ const confirmComments = async () => {
             img {
               width: 10px;
               height: 10px;
-              margin-left: 4px;
+              margin-left: var(--space-1);
               margin-bottom: 2px;
             }
             .retract {
@@ -1092,8 +1092,8 @@ const confirmComments = async () => {
   padding: 0 7.5px;
 }
 .boxBottom {
-  padding-top: 32px;
-  padding-bottom: 32px;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
   border-top: 1px solid var(--color-border);
   border-radius: 0 0 2px 2px;
   .bt-more {
@@ -1106,7 +1106,7 @@ const confirmComments = async () => {
 }
 .commentText {
   border: 1px solid #d8dde3;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   height: 142px;
   position: relative;
   :deep(.t-textarea__inner) {

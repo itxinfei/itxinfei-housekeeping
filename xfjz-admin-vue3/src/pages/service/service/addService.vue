@@ -489,7 +489,7 @@ const rules = ref({
         background-color: var(--color-white);
         margin-right: 100px;
         .upbutton {
-          margin-top: 24px;
+          margin-top: var(--space-5);
         }
       }
       .rightBox {
@@ -505,7 +505,7 @@ const rules = ref({
       }
     }
     .bottomBox {
-      margin-top: 24px;
+      margin-top: var(--space-5);
       .description {
         :deep(.t-textarea__inner) {
           height: 147px;
@@ -524,7 +524,7 @@ const rules = ref({
 }
 .updateInfo {
   width: 60px;
-  margin-right: 16px;
+  margin-right: var(--space-4);
 }
 // 提示文字
 :deep(.t-upload) {
@@ -533,7 +533,7 @@ const rules = ref({
   }
 }
 :deep(.t-form-item__description) {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-5);
 }
 :deep(.t-input-number.t-is-controls-right) {
   width: auto;

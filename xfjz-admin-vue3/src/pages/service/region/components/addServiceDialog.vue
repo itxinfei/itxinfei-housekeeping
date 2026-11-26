@@ -302,7 +302,7 @@ defineExpose({
       color: var(--color-bk1);
       font-weight: 500;
       letter-spacing: 0.16px;
-      font-size: 14px;
+      font-size: var(--font-base);
       cursor: pointer;
       text-align: center;
       width: 71px;
@@ -325,7 +325,7 @@ defineExpose({
   }
 }
 .middleBox {
-  padding: 25px 32px 25px;
+  padding: 25px var(--space-6) 25px;
   width: 315px;
   border-right: 1px solid #e4e7ed;
   :deep(.noData) {
@@ -368,7 +368,7 @@ defineExpose({
       justify-content: space-between;
       span {
         color: var(--color-bk3);
-        font-size: 13px;
+        font-size: var(--font-sm);
         font-weight: 400;
       }
       // :deep(.t-checkbox__input) {
@@ -381,7 +381,7 @@ defineExpose({
       :deep(.t-checkbox__label) {
         margin-left: 9px;
         font-weight: 400;
-        font-size: 13px;
+        font-size: var(--font-sm);
         color: var(--color-bk1);
         letter-spacing: 0;
         line-height: 14px;
@@ -402,7 +402,7 @@ defineExpose({
   }
   .title {
     font-weight: 500;
-    font-size: 14px;
+    font-size: var(--font-base);
     padding-left: 29.5px;
     color: var(--color-bk1);
     letter-spacing: 0.16px;
@@ -442,7 +442,7 @@ defineExpose({
       height: 40px;
       background: var(--color-white);
       box-shadow: 0 1px 4px 3px #00000008;
-      border-radius: 6px;
+      border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -453,7 +453,7 @@ defineExpose({
       }
       span {
         font-weight: 400;
-        font-size: 14px;
+        font-size: var(--font-base);
         line-height: 14px;
         color: var(--color-bk1);
       }
@@ -472,7 +472,7 @@ defineExpose({
 :deep(.t-dialog__footer) {
   display: flex;
   justify-content: flex-end;
-  padding: 22px 32px 24px;
+  padding: 22px var(--space-6) var(--space-5);
 }
 :deep(.t-dialog__body) {
   border-bottom: 1px solid #e4e7ed;

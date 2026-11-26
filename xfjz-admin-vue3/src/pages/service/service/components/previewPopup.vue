@@ -86,7 +86,7 @@ watch(props, () => {
     height: 35px;
     line-height: 35px;
     font-weight: 500;
-    font-size: 13px;
+    font-size: var(--font-sm);
     color: #0f0f0f;
     text-align: center;
   }
@@ -110,12 +110,12 @@ watch(props, () => {
         width: 274.5px;
         font-weight: 500;
         color: var(--color-bk1);
-        font-size: 14px;
-        padding: 16px 15px 20px;
+        font-size: var(--font-base);
+        padding: var(--space-4) 15px 20px;
         box-sizing: border-box;
         background-color: var(--color-white);
         margin-top: -6px;
-        margin-bottom: 16px;
+        margin-bottom: var(--space-4);
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
@@ -126,11 +126,11 @@ watch(props, () => {
           }
           .name {
             font-weight: 500;
-            font-size: 14px;
+            font-size: var(--font-base);
           }
           .red {
-            margin-top: 4px;
-            font-size: 12px;
+            margin-top: var(--space-1);
+            font-size: var(--font-xs);
             color: #ff4d4f;
             font-weight: bold;
             span {
