@@ -72,8 +72,8 @@
 				line-height: 64rpx;
 			}
 			.city-item.active{
-				border: 2rpx solid #F74145;
-				color: #F74145;
+				border: 2rpx solid var(--brand);
+				color: var(--brand);
 				background-color: white;
 			}
 		}
@@ -96,7 +96,7 @@
 
 		}
     .activeAddress{
-      color: #F74145;
+      color: var(--brand);
     }
 		::v-deep .uni-picker-view-wrapper{
 			.uni-picker-view-mask{
@@ -131,7 +131,7 @@
 		.btn{
 			width: 404rpx;
 			height: 88rpx;
-			background: #F74145;
+			background: var(--brand);
 			border-radius: 44rpx;
 			color:white ;
 			text-align: center;

@@ -275,7 +275,7 @@ const confirmFun = () => {
         letter-spacing: 0.36rpx;
       }
       .sure {
-        color: #eb344a;
+        color: var(--brand);
         font-size: 30rpx;
         padding: 0 30rpx;
       }
@@ -363,7 +363,7 @@ const confirmFun = () => {
           z-index: 1;
         }
         .bg {
-          background-color: #eb344a;
+          background-color: var(--brand);
           color: #333333;
           height: 70rpx;
           border-radius: 40rpx;
