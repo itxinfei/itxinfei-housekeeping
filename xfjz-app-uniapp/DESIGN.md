@@ -92,6 +92,8 @@ npx stylelint "pages/**/*.scss" "components/**/*.vue" --formatter compact
 1. 语法级：`npx sass <file> --no-source-map /dev/null` 全绿（不依赖 uni 环境，本地即可跑）。
 2. 真机级：HBuilderX 运行到微信开发者工具，看改动页面的颜色、间距、文字是否与设计稿一致。**这一级目前没有自动化，涉及视觉变化的改动必须人工过一遍。**
 
+两项目共用一条入口：`pwsh scripts/ui-check.ps1`（仓库根）。它会跑体检分、后台 `stylelint` 的 error 计数、本项目的 scss 语法校验，加 `-Build` 附带后台构建。改完样式先过这一条，再决定要不要开真机。
+
 ## 七、与 admin 端的关系
 
 `xfjz-admin-vue3/DESIGN.md` 是运营后台的规范，两端的**令牌命名与语义保持对齐**（`--brand` 系列、`--state-*`、`--space-*`），但单位不同（后台 `px`，这里 `rpx`），不要互相照搬数值。
