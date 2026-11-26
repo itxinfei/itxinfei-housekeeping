@@ -800,7 +800,7 @@ const confirmComments = async () => {
         padding-right: var(--space-4);
         box-sizing: border-box;
         display: flex;
-        border-bottom: 1px solid #ebeef5;
+        border-bottom: 1px solid var(--line);
         margin-bottom: 31.3px;
         padding-bottom: 13.5px;
         &:last-child {
@@ -961,7 +961,7 @@ const confirmComments = async () => {
             right: 15px;
             width: 80px;
             top: 91px;
-            background: #f3f4f7;
+            background: var(--fill-disabled);
             border-radius: var(--radius-sm);
             // 禁止点击
             pointer-events: none;
@@ -1105,7 +1105,7 @@ const confirmComments = async () => {
   }
 }
 .commentText {
-  border: 1px solid #d8dde3;
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   height: 142px;
   position: relative;

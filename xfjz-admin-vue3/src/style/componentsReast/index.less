@@ -195,6 +195,9 @@
       color: var(--td-text-color-primary);
     }
 
+    // 侧边栏已改白底：早前深色侧边栏留下的 rgba(var(--color-white), 0.8) 写法本身是无效值
+    // （--color-white 是 #ffffff，rgba(#ffffff, .8) 不是合法颜色），浏览器一直丢弃它、靠继承生效。
+    // 删掉才不会误改成白色导致白底上看不见。
     &-logo-normal {
       color: var(--td-brand-color);
       font: var(--td-font-body-large);
@@ -256,14 +259,6 @@
     }
 
     .t-menu__item {
-      .t-menu__content {
-        color: rgba(var(--color-white), 0.8);
-      }
-
-      .t-fake-arrow path {
-        stroke: rgba(var(--color-white), 0.8);
-      }
-
       // 一级菜单hover状态
       &:hover {
         .t-menu__content {
@@ -297,15 +292,6 @@
 
         .t-fake-arrow path {
           stroke: var(--color-bk2);
-        }
-      }
-    }
-
-    // 二级菜单
-    .menuBox {
-      .t-icon {
-        path {
-          fill: rgba(var(--color-white), 0.8);
         }
       }
     }
@@ -675,18 +661,18 @@ button {
 }
 // hover时区间颜色
 .t-date-picker__cell--hover-highlight::after{
-  background-color: #fff0ed;
+  background-color: var(--brand-tint);
 }
 
 // 日期选择器当日样式
 .t-date-picker__cell--now .t-date-picker__cell-inner {
   color: var(--color-main);
-  background-color: #fff0ed;
+  background-color: var(--brand-tint);
 }
 
 // 日期区间背景样式
 .t-date-picker__cell--highlight::before {
-  background-color: #fff0ed;
+  background-color: var(--brand-tint);
 }
 
 // 日期区间字体样式
@@ -962,11 +948,12 @@ button {
 }
 
 // 输入框focus
+// 输入框聚焦：这里的 box-shadow 从来没有生效过——后面 L1912 的 `.t-input:focus`
+// （0,1,1）压过本类（0,1,0），聚焦只显示品牌红边框、不出阴影环。要么两处统一，要么删这里，别只改一边。
 .t-input--focused {
   border-color: var(--color-main);
-  box-shadow: 0 0 0 2px #FFD8D2;
   &:hover{
-    border-color: #F54247;
+    border-color: var(--color-main);
   }
 }
 
@@ -1286,15 +1273,15 @@ button {
   padding: 14px var(--space-4);
   line-height: 17px;
   background: var(--color-white);
-  box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
+  box-shadow: var(--shadow-tooltip);
 }
 
 .t-tooltip--default[data-popper-placement^='bottom'] .t-popup__arrow:before {
-  box-shadow: -1px 0 20px 1px rgba(34, 40, 51, 0.12);
+  box-shadow: var(--shadow-side);
 }
 
 .t-tooltip--default[data-popper-placement^='top'] .t-popup__arrow:before {
-  box-shadow: -1px 0 20px 1px rgba(34, 40, 51, 0.12);
+  box-shadow: var(--shadow-side);
 }
 
 //tab切换样式
@@ -1404,7 +1391,7 @@ button {
   left: 0;
   top: 0;
   opacity: 0;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: var(--mask-image);
   color: var(--td-text-color-anti);
   line-height: 22px;
   transition: 0.2s;
@@ -1978,7 +1965,7 @@ button {
   color: var(--color-main);
 }
 .t-dialog__header .t-dialog__close:hover{
-  background-color: #eaeaea;
+  background-color: var(--color-bk7);
 }
 // 两个radio框的间距
 .t-radio-group .t-radio{
@@ -2005,10 +1992,10 @@ button {
 }
 .t-time-picker__panel-body-scroll-item.t-is-current{
   color: var(--color-main);
-  background-color: #fff0ed;
+  background-color: var(--brand-tint);
 }
 .t-button--variant-base.t-button--theme-primary.t-is-disabled{
-  background-color: #fff0ed;
+  background-color: var(--brand-tint);
 }
 .t-button--variant-base.t-button--theme-primary{
   background-color: var(--color-main);

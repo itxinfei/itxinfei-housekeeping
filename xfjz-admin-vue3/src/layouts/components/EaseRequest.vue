@@ -421,7 +421,7 @@ const closeModal = () => {
     border-radius: var(--radius-sm);
     border: 2px solid transparent;
     background-clip: content-box;
-    background-color: #d9d9d9;
+    background-color: var(--scrollbar-thumb);
   }
 }
 .easeRequest {
@@ -451,7 +451,7 @@ const closeModal = () => {
     margin-left: 0;
   }
   .table {
-    border-color: #cccccc;
+    border-color: var(--line-strong);
     border-collapse: collapse;
     width: 100%;
     margin-top: var(--space-4);
