@@ -28,8 +28,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.annotation.Resource;
 
-import jakarta.validation.constraints.NotNull;
-
 
 
 /**
@@ -60,7 +58,7 @@ public class InnerServeController implements ServeApi {
 
     @Parameters({@Parameter(name = "id", description = "服务项id", required = true)})
 
-    public ServeAggregationResDTO findById(@NotNull(message = "id不能为空") @PathVariable("id") Long id) {
+    public ServeAggregationResDTO findById(@PathVariable("id") Long id) {
 
         return serveService.findServeDetailById(id);
 

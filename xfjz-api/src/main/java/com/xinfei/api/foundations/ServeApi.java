@@ -1,6 +1,7 @@
 package com.xinfei.api.foundations;
 
 import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,6 +13,6 @@ import java.util.List;
 public interface ServeApi {
 
     @GetMapping("/{id}")
-    ServeAggregationResDTO findById(@PathVariable("id") Long id);
+    ServeAggregationResDTO findById(@NotNull(message = "id不能为空") @PathVariable("id") Long id);
 
 }
