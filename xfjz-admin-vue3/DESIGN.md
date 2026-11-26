@@ -182,6 +182,8 @@
 - **目标是本组件模板里的元素就不要写 `:deep()`**：这类"伪穿透"共清掉 5 处（4 个详情页的 `.tdesign-demo-image-viewer__ui-image`、`ProdDisabled` 的 `.bt`）。判断方法：`class="目标类"` 是否出现在同一文件的 `<template>` 里；出现即本组件渲染、带本组件 scope id，直接写类名更强也更快（`.cls[data-v]` 不再依赖祖先）。反例是 `baseSearchForm` 的 `.form-item-content`：那些节点由调用页面的 slot 传入，带的是父页面 scope id，必须保留 `:deep()`
 - **同一穿透类跨多文件≠可以收敛**：实测 `.t-dialog__body` 的 7 处规则内容各不相同（`padding: 0` + 内嵌表格、固定 318×634 预览弹窗、`border-bottom` 分隔…），搬进全局基座会互相覆盖。全局基座只放"所有弹窗都要的"（如 `--dialog-body-max` 高度上限），页面局部布局留在页面
 - **只清两类**：① 目标是本组件自己的元素却套了 `:deep`（判断方法：该类在本文件模板里 `grep` 得到，如 `.searchBtn`）；② 目标类已无模板引用（死规则）。这两类删掉才安全
+- **别把"共享 less 被兄弟组件引入"误判成死规则**：8 个页面级 `pages/*/index.less` 里的 `.tdesign-demo-image-viewer__*`（约 60 行/份）一度被记成"顶层页面 scoped 命中不到插槽内容、疑似死规则"，2026-11-26 复核推翻了这个结论——这些 less 是被 `<style lang="less" scoped src="../../index.less">` 引进 `pages/*/components/TableList.vue` 的，图片元素就在同一个组件模板里渲染，同 scope id，规则**生效中**（dev server 的 cssRules 里能直接读到 `.bgTable .baseList .tdesign-demo-image-viewer__ui-image[data-v-26dbf4bb]`）。判断某条 less 规则是否死掉，要顺着 `src="..."` 找到真正引入它的组件，再比对类名是否在该组件模板里出现，只看"顶层页面"会得出相反结论
+- **确认为死规则的是 `.btn-split-left/right`**：全仓模板零引用（只命中 9 份 less 里的定义与一处注释），18 个块已删；操作列间距现在由 `baseTableList` 的 `a + a { margin-left: var(--space-3) }` 统一接管
 - **页面级 less 里的 `:deep` 有效前提**：文件必须通过 `<style lang="less" scoped src="../../index.less">` 引入；若被全局 `@import` 引入，`:deep(...)` 会原样输出成无效选择器、整条规则被浏览器丢弃
 
 **内联样式的处理边界（2026-11-26 清理后定，全站 24 → 8）**
