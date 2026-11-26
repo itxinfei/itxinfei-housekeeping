@@ -108,7 +108,7 @@
     width: 100%;
     height: 186rpx;
     background-color: var(--neutral-color-white);
-    box-shadow: 0 0 12rpx 0 #0000001a;
+    box-shadow: var(--shadow-soft);
     display: flex;
     align-items: center;
     .btn{

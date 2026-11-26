@@ -409,7 +409,7 @@ const confirmFun = () => {
 }
 .pageFoot {
   background: var(--neutral-color-white);
-  box-shadow: 0 0 12rpx 0 #0000001a;
+  box-shadow: var(--shadow-soft);
   width: 100%;
   padding-top: 30rpx;
   padding-bottom: 30rpx;
