@@ -34,7 +34,7 @@ const emit = defineEmits(); //子组件向父组件事件传递
     background-repeat: no-repeat;
     background-size: contain;
     padding-top: 114rpx !important;
-    margin-bottom: 0px;
+    margin-bottom: 0;
   }
 }
 </style>

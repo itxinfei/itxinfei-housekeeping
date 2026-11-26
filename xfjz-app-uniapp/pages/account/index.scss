@@ -40,7 +40,7 @@
       }
     }
     .placeholder{
-      font-size: 16px;
+      font-size: 32rpx;
       color: var(--color-gray-9);
       font-weight: 200;
     }
@@ -96,13 +96,13 @@
         ::v-deep .uni-file-picker__container{
           height: 200rpx;
           width: 200rpx;
-          margin: 0px;
+          margin: 0;
         }
         ::v-deep .file-picker__box-content{
           background-color: var(--color-gray-eb);
           height: 200rpx;
           width: 200rpx;
-          margin: 0px;
+          margin: 0;
           border-radius: 8rpx!important;
         }
         ::v-deep .file-count{
