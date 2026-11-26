@@ -54,7 +54,7 @@ watch(
   display: flex;
   align-items: center;
   min-width: 300px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   padding-left: 5px;
   padding-right: 5px;
   .title {
@@ -78,7 +78,7 @@ watch(
     line-height: 28px;
     background: var(--color-white);
     box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     font-weight: 500;
     color: var(--color-bk2);
   }
