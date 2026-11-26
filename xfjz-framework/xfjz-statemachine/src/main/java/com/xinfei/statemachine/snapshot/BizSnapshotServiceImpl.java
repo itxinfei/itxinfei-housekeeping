@@ -9,6 +9,8 @@ import com.xinfei.statemachine.mapper.BizSnapshotMapper;
 import com.xinfei.statemachine.model.BizSnapshot;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 /**
  * 业务数据服务层
  *
@@ -49,13 +51,14 @@ public class BizSnapshotServiceImpl implements BizSnapshotService {
     public void save(Long dbShardId, String stateMachineName, String bizId, StatusDefine statusDefine, String bizSnapshot) {
         //幂等（GAP-ORD-003）：同状态机 + 业务 + 状态已有快照时，更新最新一条，避免重复回调/重试重复追加；
         //真正的状态流转（目标状态不同）不受影响，仍会新增一条。
-        BizSnapshot exist = bizSnapshotMapper.selectOne(Wrappers.<BizSnapshot>lambdaQuery()
+        //不用 last("limit 1")：全局分页拦截器会再追加 LIMIT，叠加成非法 SQL（同 foundations P0-2 教训）
+        List<BizSnapshot> existList = bizSnapshotMapper.selectList(Wrappers.<BizSnapshot>lambdaQuery()
                 .eq(BizSnapshot::getStateMachineName, stateMachineName)
                 .eq(BizSnapshot::getBizId, bizId)
                 .eq(BizSnapshot::getState, statusDefine.getCode())
-                .orderByDesc(BizSnapshot::getCreateTime)
-                .last("limit 1"));
-        if (exist != null) {
+                .orderByDesc(BizSnapshot::getCreateTime));
+        if (!existList.isEmpty()) {
+            BizSnapshot exist = existList.get(0);
             exist.setBizData(bizSnapshot);
             bizSnapshotMapper.updateById(exist);
             return;
@@ -90,9 +93,9 @@ public class BizSnapshotServiceImpl implements BizSnapshotService {
                 .eq(ObjectUtil.isNotEmpty(bizId), BizSnapshot::getBizId, bizId)
                 .eq(ObjectUtil.isNotEmpty(state), BizSnapshot::getState, state)
                 .gt(BizSnapshot::getDbShardId, 0)
-                .orderByDesc(BizSnapshot::getCreateTime)
-                .last("limit 1");
-        BizSnapshot bizSnapshot = bizSnapshotMapper.selectOne(queryWrapper);
-        return ObjectUtil.isNotNull(bizSnapshot)?bizSnapshot.getBizData():null;
+                .orderByDesc(BizSnapshot::getCreateTime);
+        //不用 last("limit 1")：全局分页拦截器会再追加 LIMIT，叠加成非法 SQL（同 foundations P0-2 教训）
+        List<BizSnapshot> list = bizSnapshotMapper.selectList(queryWrapper);
+        return list.isEmpty() ? null : list.get(0).getBizData();
     }
 }
