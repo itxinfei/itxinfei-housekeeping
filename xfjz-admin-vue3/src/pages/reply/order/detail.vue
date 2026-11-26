@@ -567,7 +567,7 @@ const transferText = (text) => {
   }
 
   :deep(.t-card) {
-    padding: 8px;
+    padding: var(--space-2);
   }
 
   .headBox {
@@ -596,12 +596,12 @@ const transferText = (text) => {
   }
 
   :deep(.t-card__title) {
-    font-size: 20px;
+    font-size: var(--font-xl);
     font-weight: 500;
   }
 
   &-info-steps {
-    padding-top: 12px;
+    padding-top: var(--space-3);
   }
 
   .tips {
@@ -648,7 +648,7 @@ const transferText = (text) => {
           line-height: 26px;
           height: 26px;
           font-weight: 600;
-          font-size: 14px;
+          font-size: var(--font-base);
           color: var(--color-bk1);
           letter-spacing: 0;
         }
@@ -662,8 +662,8 @@ const transferText = (text) => {
           color: var(--color-bk3);
           span {
             font-weight: 400;
-            font-size: 14px;
-            margin-left: 8px;
+            font-size: var(--font-base);
+            margin-left: var(--space-2);
             line-height: 24px;
           }
 
@@ -701,8 +701,8 @@ const transferText = (text) => {
           color: var(--color-bk3);
           span {
             font-weight: 400;
-            font-size: 14px;
-            margin-right: 8px;
+            font-size: var(--font-base);
+            margin-right: var(--space-2);
             line-height: 24px;
           }
 
@@ -794,13 +794,13 @@ const transferText = (text) => {
             width: 100%;
             .user {
               font-weight: 600;
-              font-size: 14px;
+              font-size: var(--font-base);
               color: var(--color-bk1);
             }
             .content {
               margin-left: 0;
               margin-top: 5.2px;
-              font-size: 14px;
+              font-size: var(--font-base);
               line-height: 24px;
               color: var(--color-bk3);
             }
@@ -816,7 +816,7 @@ const transferText = (text) => {
             }
             span {
               font-weight: 400;
-              font-size: 12px;
+              font-size: var(--font-xs);
             }
             .operation {
               display: flex;
@@ -862,7 +862,7 @@ const transferText = (text) => {
               }
               .delete {
                 span {
-                  font-size: 14px;
+                  font-size: var(--font-base);
                 }
                 div {
                   width: 20px;
@@ -893,7 +893,7 @@ const transferText = (text) => {
           img {
             width: 10px;
             height: 10px;
-            margin-left: 4px;
+            margin-left: var(--space-1);
             margin-bottom: 2px;
           }
           .retract {
@@ -903,7 +903,7 @@ const transferText = (text) => {
       }
       .body {
         margin-bottom: 22px;
-        font-size: 14px;
+        font-size: var(--font-base);
         color: var(--color-bk3);
         line-height: 22px;
       }
@@ -921,7 +921,7 @@ const transferText = (text) => {
     .head {
       height: 20px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: var(--font-base);
       color: var(--color-bk3);
     }
 
@@ -952,14 +952,14 @@ const transferText = (text) => {
 .tip {
   display: flex;
   width: 400px;
-  font-size: 12px;
+  font-size: var(--font-xs);
 
   span {
     margin-right: 10px;
     background-color: var(--color-bk7);
     color: var(--color-bk3);
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
     border-radius: var(--radius-md);
     height: 24px;
     line-height: 24px;
@@ -975,13 +975,13 @@ const transferText = (text) => {
 
 .bt-tip {
   font-weight: 400;
-  font-size: 14px;
+  font-size: var(--font-base);
   color: var(--color-bk3);
 }
 
 .boxBottom {
-  padding-top: 32px;
-  padding-bottom: 32px;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
   border-top: 1px solid var(--color-border);
   border-radius: 0 0 2px 2px;
 }

@@ -730,7 +730,7 @@ watch(
           font-weight: 600;
           display: inline-block;
           color: var(--color-bk1);
-          font-size: 14px;
+          font-size: var(--font-base);
           margin-right: 10px;
           width: auto;
           box-sizing: border-box;
@@ -752,7 +752,7 @@ watch(
       .tagBox {
         display: flex;
         margin-top: 30px;
-        font-size: 14px;
+        font-size: var(--font-base);
         width: 100%;
         .leftBox,
         .rightBox {
@@ -772,7 +772,7 @@ watch(
           :deep(.tdesign-demo-image-viewer__ui-image) {
             width: 100px;
             height: 100px;
-            margin-right: 16px;
+            margin-right: var(--space-4);
           }
         }
         .company {
@@ -780,7 +780,7 @@ watch(
           background: #ffe8e8;
           border-radius: 2px;
           font-weight: 400;
-          font-size: 12px;
+          font-size: var(--font-xs);
           color: var(--brand);
         }
       }

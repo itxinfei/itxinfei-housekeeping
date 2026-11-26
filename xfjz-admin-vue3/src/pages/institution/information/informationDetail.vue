@@ -521,7 +521,7 @@ const serviceData = async () => {
           min-width: 56px;
           height: 20px;
           font-weight: 400;
-          font-size: 14px;
+          font-size: var(--font-base);
           color: var(--color-bk3);
           margin-right: 114px;
           letter-spacing: 0;
@@ -529,7 +529,7 @@ const serviceData = async () => {
         }
         .content {
           font-weight: 400;
-          font-size: 14px;
+          font-size: var(--font-base);
           color: var(--color-bk1);
           letter-spacing: 0;
           text-align: justify;
@@ -539,10 +539,10 @@ const serviceData = async () => {
   }
 }
 .bodyBox {
-  padding: 24px 20px 30px 23px;
+  padding: var(--space-5) 20px 30px 23px;
   min-height: 56vh;
   :deep(.headBox) {
-    padding-bottom: 12px;
+    padding-bottom: var(--space-3);
     margin-bottom: 19.5px;
     // tab
     .sw-box {

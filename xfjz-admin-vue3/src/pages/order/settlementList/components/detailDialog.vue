@@ -400,9 +400,9 @@ async function handleArchive() {
 
 <style lang="less" scoped>
 .body {
-  padding: 0 32px;
-  margin-top: 24px;
-  margin-bottom: 24px;
+  padding: 0 var(--space-6);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-5);
   max-height: 560px;
   overflow-y: auto;
   .card {
@@ -414,14 +414,14 @@ async function handleArchive() {
     }
   }
   .sectionTitle {
-    font-size: 14px;
+    font-size: var(--font-base);
     color: var(--text-body);
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
   .contentText {
-    font-size: 14px;
+    font-size: var(--font-base);
     color: var(--text-title);
-    margin-bottom: 16px;
+    margin-bottom: var(--space-4);
     line-height: 1.6;
   }
   .tagBox {
@@ -441,32 +441,32 @@ async function handleArchive() {
       .label {
         width: 72px;
         display: inline-block;
-        font-size: 14px;
+        font-size: var(--font-base);
         color: var(--text-body);
-        margin-right: 16px;
+        margin-right: var(--space-4);
       }
       .item {
-        font-size: 14px;
+        font-size: var(--font-base);
         color: var(--text-title);
       }
     }
   }
   .disputeReason {
-    margin-top: 8px;
+    margin-top: var(--space-2);
   }
   .op {
-    margin-top: 24px;
+    margin-top: var(--space-5);
     display: flex;
     justify-content: flex-end;
-    gap: 12px;
+    gap: var(--space-3);
   }
   .formPanel {
     width: 100%;
     .opBtns {
       display: flex;
       justify-content: flex-end;
-      gap: 12px;
-      margin-top: 16px;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
     }
   }
 }

@@ -439,7 +439,7 @@ watch(
           background-color: var(--color-white);
           margin-right: 110px;
           .upbutton {
-            margin-top: 24px;
+            margin-top: var(--space-5);
           }
         }
       }
@@ -457,7 +457,7 @@ watch(
         justify-content: center;
         .updateInfo {
           width: 60px;
-          margin-right: 16px;
+          margin-right: var(--space-4);
         }
       }
     }
@@ -495,7 +495,7 @@ watch(
   }
   .description {
     display: flex;
-    margin-left: 4px;
+    margin-left: var(--space-1);
     .beizhu {
       background-image: url('@/assets/icon_beizhu@2x.png');
       background-size: 100% 100%;
@@ -510,11 +510,11 @@ watch(
       width: 334px;
       top: 30px;
       left: 0;
-      font-size: 12px;
+      font-size: var(--font-xs);
       background-color: var(--color-white);
       line-height: 17px;
       box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       padding: 15px;
       color: var(--color-bk1);
       word-break: break-all;
@@ -566,7 +566,7 @@ watch(
 :deep(.t-input .t-input__suffix:not(:empty)) {
   height: 22px;
   font-weight: 400;
-  font-size: 14px;
+  font-size: var(--font-base);
   color: var(--text-body);
   line-height: 22px;
 }

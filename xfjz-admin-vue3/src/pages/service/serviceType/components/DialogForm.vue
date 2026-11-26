@@ -214,7 +214,7 @@ defineExpose({
   align-items: center;
 
   .t-upload__tips {
-    margin-left: 24px;
+    margin-left: var(--space-5);
     width: 227px;
     height: 40px;
     margin-top: 0;

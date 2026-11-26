@@ -120,14 +120,14 @@ watch(
   .t-dialog__body {
     padding: 0;
     .pd {
-      padding: 12px 32px;
+      padding: var(--space-3) var(--space-6);
     }
     .body {
-      padding: 0 32px;
+      padding: 0 var(--space-6);
       padding-right: 22px;
       margin-right: 10px;
-      margin-top: 32px;
-      margin-bottom: 32px;
+      margin-top: var(--space-6);
+      margin-bottom: var(--space-6);
       max-height: 454px;
       overflow-y: scroll;
       scroll-behavior: smooth;
@@ -187,7 +187,7 @@ watch(
               display: inline-block;
               height: 20px;
               font-weight: 400;
-              font-size: 14px;
+              font-size: var(--font-base);
               color: var(--text-body);
               letter-spacing: 0;
               text-align: justify;
@@ -195,7 +195,7 @@ watch(
             }
             .item {
               font-weight: 400;
-              font-size: 14px;
+              font-size: var(--font-base);
               color: var(--text-title);
               letter-spacing: 0.16px;
             }
@@ -204,7 +204,7 @@ watch(
       }
     }
     .footBox {
-      padding: 20px 32px;
+      padding: 20px var(--space-6);
       display: flex;
       justify-content: flex-end;
       .bt {

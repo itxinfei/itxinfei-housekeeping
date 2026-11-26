@@ -332,9 +332,9 @@ async function submitResolve() {
 
 <style lang="less" scoped>
 .body {
-  padding: 0 32px;
-  margin-top: 24px;
-  margin-bottom: 24px;
+  padding: 0 var(--space-6);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-5);
   max-height: 540px;
   overflow-y: auto;
   .card {
@@ -346,14 +346,14 @@ async function submitResolve() {
     }
   }
   .sectionTitle {
-    font-size: 14px;
+    font-size: var(--font-base);
     color: var(--text-body);
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
   }
   .contentText {
-    font-size: 14px;
+    font-size: var(--font-base);
     color: var(--text-title);
-    margin-bottom: 16px;
+    margin-bottom: var(--space-4);
     line-height: 1.6;
     &:last-child {
       margin-bottom: 0;
@@ -376,12 +376,12 @@ async function submitResolve() {
       .label {
         width: 72px;
         display: inline-block;
-        font-size: 14px;
+        font-size: var(--font-base);
         color: var(--text-body);
-        margin-right: 16px;
+        margin-right: var(--space-4);
       }
       .item {
-        font-size: 14px;
+        font-size: var(--font-base);
         color: var(--text-title);
       }
     }
@@ -392,22 +392,22 @@ async function submitResolve() {
     gap: 10px;
   }
   .op {
-    margin-top: 24px;
+    margin-top: var(--space-5);
     display: flex;
     justify-content: flex-end;
-    gap: 12px;
+    gap: var(--space-3);
   }
   .formPanel {
     width: 100%;
     .opBtns {
       display: flex;
       justify-content: flex-end;
-      gap: 12px;
-      margin-top: 16px;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
     }
     .hint {
-      margin-left: 12px;
-      font-size: 12px;
+      margin-left: var(--space-3);
+      font-size: var(--font-xs);
       color: var(--text-placeholder);
     }
   }
