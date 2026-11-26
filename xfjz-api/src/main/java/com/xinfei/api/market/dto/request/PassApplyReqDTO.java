@@ -31,4 +31,7 @@ public class PassApplyReqDTO {
 
     @Schema(description = "本单上门费（orders 快照值，用于拆分折扣/免上门）")
     private BigDecimal visitFee;
+
+    @Schema(description = "阶梯折扣率（S3-A2，orders 侧锁价算好；空或 1.0000 表示无阶梯折扣）")
+    private BigDecimal tierRate;
 }

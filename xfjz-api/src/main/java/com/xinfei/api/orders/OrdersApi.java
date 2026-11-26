@@ -1,5 +1,6 @@
 package com.xinfei.api.orders;
 
+import com.xinfei.api.orders.dto.response.DiscountMyResDTO;
 import com.xinfei.api.orders.dto.response.OrderCouponShareResDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.utils.MyQueryMapEncoder;
@@ -54,6 +55,15 @@ public interface OrdersApi {
      */
     @GetMapping("/countInProgressByUserId")
     Integer countInProgressByUserId(@RequestParam("userId") Long userId);
+
+    /**
+     * 查询我的阶梯折扣（S3-A2）：下单锁价与 C 端展示共用，含还差几单升档
+     *
+     * @param userId 用户id
+     * @return 阶梯折扣视图
+     */
+    @GetMapping("/discount/my")
+    DiscountMyResDTO getMyDiscount(@RequestParam("userId") Long userId);
 
     /**
      * 批量查询订单券分摊快照三字段（结算生成读取，Sprint4 S4-A3）
