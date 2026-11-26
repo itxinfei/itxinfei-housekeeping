@@ -1,6 +1,9 @@
 <!-- 列表表格：统一表格属性、分页、空态、排序图标；业务列渲染用同名插槽透传（见 DESIGN.md 第 9 节） -->
 <template>
-  <div class="baseList bg-wt min-h" :class="`row-h-${props.rowHeight}`">
+  <div
+    class="baseList bg-wt min-h"
+    :class="[`row-h-${props.rowHeight}`, { 'min-h-auto': props.minHeight === 'auto' }]"
+  >
     <div class="tableBoxs">
       <slot name="before"></slot>
       <t-config-provider :global-config="globalLocale">
@@ -78,6 +81,8 @@ interface Props {
   emptyText?: string
   // 行高：默认 48，图文列较多的页面传 64
   rowHeight?: number
+  // 最小高度：默认 300px 撑住页面列表区；弹窗内的表格传 auto，避免把弹窗撑高
+  minHeight?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -91,7 +96,8 @@ const props = withDefaults(defineProps<Props>(), {
   selectOnRowClick: false,
   withSort: true,
   emptyText: '暂无数据',
-  rowHeight: 48
+  rowHeight: 48,
+  minHeight: '300px'
 })
 
 const emit = defineEmits([
@@ -188,6 +194,11 @@ defineExpose({ dataLoading })
 <style lang="less" scoped>
 .baseList {
   min-height: 300px;
+
+  // 弹窗内的表格：不撑最小高度，高度随内容
+  &.min-h-auto {
+    min-height: auto;
+  }
 
   // 行高：默认 48，需要 64 的页面传 row-height=64（不再用 !important 覆盖）
   &.row-h-48 :deep(.t-table td) {
