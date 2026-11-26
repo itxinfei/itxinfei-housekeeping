@@ -1,7 +1,7 @@
 .bgTable {
   .headBox {
     padding-bottom: 9.5px;
-    border-bottom: 1px solid #e8e8e8;
+    border-bottom: 1px solid var(--line);
     margin-bottom: 23.5px;
 
     :deep(.sw-box) {
@@ -36,7 +36,7 @@
     padding: 24px 32px;
     height: 136px;
     margin-bottom: 24px;
-    border-bottom: 1px solid #e8e8e8;
+    border-bottom: 1px solid var(--line);
   }
 
   .t-col-2 {
@@ -201,7 +201,7 @@
         width: 334px;
         max-height: 163px;
         font-size: 12px;
-        background-color: #fff;
+        background-color: var(--color-white);
         line-height: 17px;
         box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
         border-radius: 4px;
@@ -218,7 +218,7 @@
           width: 10px;
           height: 10px;
           transform: rotate(45deg);
-          background-color: #fff;
+          background-color: var(--color-white);
           // box-shadow: 0 0 8px 1px rgba(0, 0, 0, 0.05);
         }
       }
@@ -259,7 +259,7 @@
   height: 32px;
 
   :deep(.t-form__controls) {
-    background: #F74346;
+    background: var(--brand);
     float: right;
     border-radius: 2px;
 
@@ -274,19 +274,19 @@
     .t-input.t-is-readonly {
       width: 100px;
       background: var(--color-main);
-      color: #fff;
+      color: var(--color-white);
 
       .t-input__inner {
-        color: #fff;
+        color: var(--color-white);
 
         &::placeholder {
-          color: #fff;
+          color: var(--color-white);
         }
       }
     }
 
     .t-select .t-fake-arrow {
-      color: #fff;
+      color: var(--color-white);
     }
   }
 }

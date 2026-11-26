@@ -842,7 +842,7 @@ const confirmComments = async () => {
             border-radius: 2px;
             font-weight: 400;
             font-size: 13px;
-            color: #ffffff;
+            color: var(--color-white);
             letter-spacing: 2px;
             padding: 1px 7px;
             margin-right: 3px;

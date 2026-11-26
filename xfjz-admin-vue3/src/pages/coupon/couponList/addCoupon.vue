@@ -300,7 +300,7 @@ watch(
           .right {
             width: calc(50% - 50px);
             height: 100%;
-            background-color: #fff;
+            background-color: var(--color-white);
             .upbutton {
               margin-top: 24px;
             }
@@ -344,7 +344,7 @@ watch(
   height: 22px;
   font-weight: 400;
   font-size: 14px;
-  color: #595959;
+  color: var(--text-body);
   line-height: 22px;
 }
 .mb-0 {

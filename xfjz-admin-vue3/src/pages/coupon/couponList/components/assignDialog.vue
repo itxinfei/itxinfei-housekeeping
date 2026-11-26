@@ -180,7 +180,7 @@ defineExpose({
     .t-table {
       border-radius: 7px;
       th {
-        // background-color: #fff !important;
+        // background-color: var(--color-white) !important;
         border-bottom: none;
         &:first-child {
           border-radius: 8px 0 0 0;
@@ -203,7 +203,7 @@ defineExpose({
           //   #ffffff00 0%,
           //   #6361601a 100%
           // );
-          border-bottom: 1px solid #e8e8e8;
+          border-bottom: 1px solid var(--line);
         }
       }
     }

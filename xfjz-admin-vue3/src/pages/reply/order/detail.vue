@@ -956,7 +956,7 @@ const transferText = (text) => {
 
   span {
     margin-right: 10px;
-    background-color: #e7e7e7;
+    background-color: var(--color-bk7);
     color: var(--color-bk3);
     padding-left: 8px;
     padding-right: 8px;

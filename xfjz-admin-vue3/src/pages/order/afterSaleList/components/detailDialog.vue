@@ -339,20 +339,20 @@ async function submitResolve() {
   overflow-y: auto;
   .card {
     padding: 20px 0;
-    background: #fff;
-    border-bottom: 1px solid #e8e8e8;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--line);
     &:last-child {
       border-bottom: none;
     }
   }
   .sectionTitle {
     font-size: 14px;
-    color: #595959;
+    color: var(--text-body);
     margin-bottom: 8px;
   }
   .contentText {
     font-size: 14px;
-    color: #191919;
+    color: var(--text-title);
     margin-bottom: 16px;
     line-height: 1.6;
     &:last-child {
@@ -366,7 +366,7 @@ async function submitResolve() {
       width: 50%;
     }
     .leftBox {
-      border-right: 1px solid #e8e8e8;
+      border-right: 1px solid var(--line);
     }
     .rightBox {
       margin-left: 31.5px;
@@ -377,12 +377,12 @@ async function submitResolve() {
         width: 72px;
         display: inline-block;
         font-size: 14px;
-        color: #595959;
+        color: var(--text-body);
         margin-right: 16px;
       }
       .item {
         font-size: 14px;
-        color: #191919;
+        color: var(--text-title);
       }
     }
   }
@@ -408,7 +408,7 @@ async function submitResolve() {
     .hint {
       margin-left: 12px;
       font-size: 12px;
-      color: #8c8c8c;
+      color: var(--text-placeholder);
     }
   }
 }

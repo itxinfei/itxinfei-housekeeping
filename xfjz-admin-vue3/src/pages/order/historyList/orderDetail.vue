@@ -714,7 +714,7 @@ watch(
       color: var(--color-bk1);
       font-weight: 600;
       font-size: 18px;
-      color: #191919;
+      color: var(--text-title);
       padding-bottom: 10px;
     }
     .bodyBox {
@@ -742,8 +742,8 @@ watch(
             to left,
             transparent 0%,
             transparent 50%,
-            #e8e8e8 50%,
-            #e8e8e8 100%
+            var(--line) 50%,
+            var(--line) 100%
           );
           background-size: 12px 1px;
           background-repeat: repeat-x;
@@ -781,7 +781,7 @@ watch(
           border-radius: 2px;
           font-weight: 400;
           font-size: 12px;
-          color: #f74346;
+          color: var(--brand);
         }
       }
     }
