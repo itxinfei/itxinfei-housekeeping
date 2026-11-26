@@ -1,6 +1,7 @@
 package com.xinfei.mvc.config;
 
 import com.xinfei.mvc.serialize.Jackson3BigDecimalSerializer;
+import com.xinfei.mvc.serialize.Jackson3LocalDateTimeDeserializer;
 import com.xinfei.mvc.serialize.Jackson3LocalDateTimeSerializer;
 import com.xinfei.mvc.serialize.Jackson3ToStringSerializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -44,6 +45,7 @@ public class JsonConfig {
             module.addSerializer(BigInteger.class, Jackson3ToStringSerializer.INSTANCE);
             module.addSerializer(BigDecimal.class, Jackson3BigDecimalSerializer.INSTANCE);
             module.addSerializer(LocalDateTime.class, Jackson3LocalDateTimeSerializer.INSTANCE);
+            module.addDeserializer(LocalDateTime.class, Jackson3LocalDateTimeDeserializer.INSTANCE);
             builder.addModule(module);
         };
     }
