@@ -66,9 +66,19 @@ unpackage/dist/dev/mp-weixin/app.wxss:2413
 
 方法论记在这里：判断「某段样式到底生不生效」，**看仓库里的真实产物**（`unpackage/dist/dev/mp-weixin`、`app-plus`），不要用通用编译器的裸测试代替——编译器插件各有自己的 style 处理，裸测试的结论套过来会得出相反答案。
 
-**2. `components/gscosmosDateSelect/index.vue` 的 `<style lang="scss" scope>` 少了个 d**
+**2. `components/gscosmosDateSelect/index.vue` 的 `<style lang="scss" scope>` 少了个 d（2026-11-26 已定论：拼写不改，泄漏造成的撞车改掉）**
 
-`scope` 不是 Vue 认的关键字，写了等于没写 `scoped`。后果是该组件全部样式变成**全局泄漏**，里面 `.popup-content`、`.date-select`、`.left`、`.sure` 这些通用类名会污染其他页面。该组件被 `pages/history/index.vue` 用了 2 次，属于真实在用的代码路径。改成 `scoped` 是对的，但泄漏消失后其他页面可能有变化，需要逐页看一遍——产物里没有这个组件的 wxss（`unpackage` 是较早的构建，不含该页），所以这一条没法用产物先行验证。
+`scope` 不是 Vue 认的关键字，写了等于没写 `scoped`，该组件全部样式没有任何作用域隔离。**但结论不是"改成 scoped"**——改成 `scoped` 后，`picker-view` 这类内置组件的标签选择器会失去命中（内置组件不接收 `data-v` 属性），`.calendar` 底下那段 picker 尺寸、`.item` 字号会整块失效。这段没有真机就验不了，所以拼写保持原样。
+
+真正该修的是泄漏带来的**同名撞车**，本轮已处理：
+
+- `.mask` → `.gsc-mask`。`pages/city/index.scss` 里也有一个 `.mask`，语义完全不同（定位锚点，`position: fixed; z-index: 3; top: 40%`），而这个组件的是全屏遮罩 `inset: 0; z-index: 9999`。同权重同选择器，谁后加载谁赢，city 页可能莫名盖一层黑底。
+- 顶层 `.active { color: var(--brand) !important }` → `.calendar .item.active`，去掉 `!important`。`.active` 是全站最通用的状态类名之一，全局强推品牌色会波及任何带 `active` 的节点。
+- `.bottom` 整块（旧版底部阴/阳历切换 UI，含 `.switch`/`.left`/`.right`/`.bg`/`.lunar`/`.solar` 与两条 keyframes）、`.u-mask-zoom` 均模板零引用，已删（81 行）。
+
+前一版这里写的泄漏类名（`.popup-content`、`.date-select`、`.sure`）有误，实际是 `.mask`/`.calendar`/`.content`/`.title`/`.left`/`.sure`/`.close`/`.pageFoot`/`.confirm`，`.popup-content` 和 `.date-select` 不在该组件里。
+
+方法论：**判断全局泄漏要不要紧，看全仓有没有同名类定义在别的文件里**。有 → 撞车，必须改名（`.mask` 就是典型）；没有 → 只是野样式，视觉不打结，收益低可以留，不必为了"干净"去动作用域把样式搞坏。
 
 **3. `!important` 的 120 处：不动**
 
