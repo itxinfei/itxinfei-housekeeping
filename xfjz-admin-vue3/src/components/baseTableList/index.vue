@@ -224,14 +224,14 @@ defineExpose({ dataLoading })
 <style lang="less" scoped>
 .baseList {
   // 高度由 minHeight prop 驱动（默认 300px、列表页传 720px、弹窗传 auto），
-  // 页面不再用 !important 覆盖这个值
+  // 页面不要再用行内硬覆盖改这个值
 
   // 固定列在横滚边缘会溢出 2-3px，露出相邻列的状态色块；整块裁掉，避免卡片右边缘出现彩色碎条
   .tableBoxs {
     overflow: hidden;
   }
 
-  // 行高：默认 48，需要 64 的页面传 row-height=64（不再用 !important 覆盖）
+  // 行高：默认 48，需要 64 的页面传 row-height=64（不要行内硬覆盖）
   &.row-h-48 :deep(.t-table td) {
     height: 48px;
   }

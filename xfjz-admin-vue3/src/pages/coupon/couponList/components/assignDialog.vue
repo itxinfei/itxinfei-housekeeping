@@ -180,7 +180,6 @@ defineExpose({
     .t-table {
       border-radius: 7px;
       th {
-        // background-color: var(--color-white) !important;
         border-bottom: none;
         &:first-child {
           border-radius: 8px 0 0 0;
@@ -238,7 +237,7 @@ defineExpose({
   display: block;
 }
 .t-form:not(.t-form-inline) .t-form__item:last-of-type {
-  padding: 0 !important;
+  padding: 0;
 }
 .statistics {
   padding: 31px 21px;

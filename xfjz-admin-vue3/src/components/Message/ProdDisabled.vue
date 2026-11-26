@@ -60,7 +60,7 @@ const handleClose = () => {
   width: 400px;
 }
 :deep(.t-icon) {
-  display: none !important;
+  display: none;
 }
 :deep(.t-dialog__header) {
   height: 52px;

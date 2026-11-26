@@ -172,8 +172,8 @@ const onCurrencyChange = (count: string[] | number[], countDate: string[]) => {
   display: flex;
   align-items: center;
   .active {
-    background-color: var(--color-main) !important;
-    color: var(--color-white) !important;
+    background-color: var(--color-main);
+    color: var(--color-white);
   }
   .card {
     margin-right: 20px;
