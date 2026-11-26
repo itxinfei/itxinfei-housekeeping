@@ -1,0 +1,75 @@
+-- =============================================================================
+-- 上门费与权益补贴事实源（2026-11-26）
+-- 关联：docs/方案设计/07-上门费与权益补贴事实源方案.md
+-- 口径：只增列、可回滚；禁止重建表、禁止改库名/账号；存量默认 0 不受影响
+-- 目标库：xfjz_foundations（serve_item）、xfjz_market（pass_*）、
+--         xfjz_orders_0 / xfjz_orders_1 / xfjz_orders_2（orders，三张物理分片表各执行一次）
+-- 执行顺序：先 foundations/market，再三张 orders；执行后核对 SHOW COLUMNS
+-- 生效条件：ALTER 只落库不生效业务，需随批 B/C 代码重打 jar 后才改变行为
+-- =============================================================================
+
+-- ---------------------------------------------------------------------------
+-- 1) foundations 库：服务项每单上门费
+-- ---------------------------------------------------------------------------
+USE xfjz_foundations;
+
+ALTER TABLE serve_item
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '每单上门费（0 表示不收，按单不按件）';
+
+-- ---------------------------------------------------------------------------
+-- 2) market 库：次卡免上门费权益 + 核销流水拆分
+-- ---------------------------------------------------------------------------
+USE xfjz_market;
+
+ALTER TABLE pass_template
+    ADD COLUMN free_visit_fee TINYINT NOT NULL DEFAULT 0 COMMENT '1 免上门费';
+
+ALTER TABLE pass_user
+    ADD COLUMN free_visit_fee TINYINT NOT NULL DEFAULT 0 COMMENT '免上门费快照（发放时从模板复制）';
+
+ALTER TABLE pass_write_off
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本次核销免掉的上门费';
+
+-- ---------------------------------------------------------------------------
+-- 3) orders 库：订单侧三字段快照
+--    注意：orders 为 ShardingSphere 逻辑库，物理上是下面三张分片表，
+--    以下三条 ALTER 需在【三个库】分别执行（xfjz_orders_0 / _1 / _2），
+--    不要 USE xfjz_orders 整体执行。
+-- ---------------------------------------------------------------------------
+
+-- 3.1) xfjz_orders_0
+USE xfjz_orders_0;
+ALTER TABLE orders
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
+    ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
+
+-- 3.2) xfjz_orders_1
+USE xfjz_orders_1;
+ALTER TABLE orders
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
+    ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
+
+-- 3.3) xfjz_orders_2
+USE xfjz_orders_2;
+ALTER TABLE orders
+    ADD COLUMN visit_fee DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '本单上门费快照（下单时从服务项复制）',
+    ADD COLUMN pass_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '次卡折扣中平台承担部分（结算 item_type=5 读）',
+    ADD COLUMN free_visit_fee_amount DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '免掉的上门费（平台承担，结算 item_type=5 读）';
+
+-- -----------------------------------------------------------------------------
+-- 回滚（如需，按库分别执行）
+-- USE xfjz_foundations; ALTER TABLE serve_item DROP COLUMN visit_fee;
+-- USE xfjz_market;
+--   ALTER TABLE pass_template DROP COLUMN free_visit_fee;
+--   ALTER TABLE pass_user    DROP COLUMN free_visit_fee;
+--   ALTER TABLE pass_write_off DROP COLUMN free_visit_fee_amount;
+-- USE xfjz_orders_0; ALTER TABLE orders DROP COLUMN visit_fee, DROP COLUMN pass_discount_amount, DROP COLUMN free_visit_fee_amount;
+-- USE xfjz_orders_1; ALTER TABLE orders DROP COLUMN visit_fee, DROP COLUMN pass_discount_amount, DROP COLUMN free_visit_fee_amount;
+-- USE xfjz_orders_2; ALTER TABLE orders DROP COLUMN visit_fee, DROP COLUMN pass_discount_amount, DROP COLUMN free_visit_fee_amount;
+--
+-- 存量说明：新列全部 NOT NULL DEFAULT 0。历史订单没有上门费概念，
+-- discountAmount 含义不变；结算对老次卡单按 discountAmount 兜底（见 07 方案 §五）。
+-- 禁止凭猜回填历史单的 visit_fee / 补贴拆分。
+-- -----------------------------------------------------------------------------
