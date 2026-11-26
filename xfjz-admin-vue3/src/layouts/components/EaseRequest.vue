@@ -446,7 +446,7 @@ const closeModal = () => {
     margin-left: 0;
   }
   .table {
-    border-color: #ccc;
+    border-color: #cccccc;
     border-collapse: collapse;
     width: 100%;
     margin-top: 20px;

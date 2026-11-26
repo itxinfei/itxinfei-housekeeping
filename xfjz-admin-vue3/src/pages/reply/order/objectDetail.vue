@@ -790,7 +790,7 @@ const confirmComments = async () => {
     .title {
       font-size: var(--font-lg);
       color: var(--color-bk3);
-      border-bottom: 1px solid #000;
+      border-bottom: 1px solid var(--color-black);
       padding-left: 20px;
       padding-right: 20px;
     }

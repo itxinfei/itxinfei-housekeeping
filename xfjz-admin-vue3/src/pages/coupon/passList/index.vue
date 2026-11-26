@@ -331,14 +331,14 @@ fetchData()
   margin-bottom: var(--space-4);
 }
 .text-muted {
-  color: var(--td-text-color-placeholder, #bbb);
+  color: var(--td-text-color-placeholder, var(--text-placeholder));
 }
 .delete-link {
   margin-left: var(--space-3);
 }
 .form-tip {
   margin-left: var(--space-3);
-  color: var(--td-text-color-placeholder, #bbb);
+  color: var(--td-text-color-placeholder, var(--text-placeholder));
 }
 .grant-search {
   display: flex;

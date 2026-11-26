@@ -63,7 +63,7 @@ watch(
     cursor: pointer;
     width: 98px;
     margin-right: 0;
-    color: #999;
+    color: var(--text-caption);
     font-size: var(--font-base);
     // 左右居中
     display: flex;
