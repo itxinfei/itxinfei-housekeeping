@@ -268,7 +268,7 @@ const confirmFun = () => {
       margin-top: 0;
       /* #endif */
       .left {
-        font-family: PingFangSC-SNaNpxibold;
+
         font-weight: 600;
         font-size: 32rpx;
         color: #191919;

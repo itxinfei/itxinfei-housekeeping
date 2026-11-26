@@ -1,3 +1,7 @@
+// 必须同时写 page 和 :root：小程序没有 :root，只有 page 是根节点。
+// 只写 :root 时 H5 正常、MP-WEIXIN 下全套令牌取值失败（颜色回落成初始值），
+// 这个坑只在真机上看得见，H5 调试完全发现不了。
+page,
 :root {
 	// ===== 品牌语义令牌（与 admin 端 default.less 对齐，见 DESIGN.md）=====
 	--brand: #F74346;
