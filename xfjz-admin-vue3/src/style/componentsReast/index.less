@@ -208,8 +208,8 @@ li.t-menu__item {
 
   // 暗黑模式
   .modeStyle &-side-nav {
-    background-color: #000000 !important;
-    color: #fff;
+    background-color: var(--color-black) !important;
+    color: var(--color-white);
 
 
     &-mix {
@@ -261,11 +261,11 @@ li.t-menu__item {
 
     .t-menu__item {
       .t-menu__content {
-        color: rgba(#fff, 0.8);
+        color: rgba(var(--color-white), 0.8);
       }
 
       .t-fake-arrow path {
-        stroke: rgba(#fff, 0.8);
+        stroke: rgba(var(--color-white), 0.8);
       }
 
       // 一级菜单hover状态
@@ -309,7 +309,7 @@ li.t-menu__item {
     .menuBox {
       .t-icon {
         path {
-          fill: rgba(#fff, 0.8);
+          fill: rgba(var(--color-white), 0.8);
         }
       }
     }
@@ -333,7 +333,7 @@ li.t-menu__item {
   }
 
   .modeStyle &-header-menu-fixed {
-    background-color: #000000 !important;
+    background-color: var(--color-black) !important;
   }
 
   // 暗黑模式 - end
@@ -508,7 +508,7 @@ li.t-menu__item {
 // 状态0
 .status-dot-0 {
   &::before {
-    background-color: #0398FF;
+    background-color: var(--state-info);
   }
 }
 
@@ -537,12 +537,12 @@ li.t-menu__item {
 
 // 操作区域文字按钮右分割线
 .btn-split-right {
-  border-right: 1px solid #e8e8e8;
+  border-right: 1px solid var(--line);
 }
 
 // 操作区域文字按钮左分割线
 .btn-split-left {
-  border-left: 1px solid #e8e8e8;
+  border-left: 1px solid var(--line);
 }
 
 // 排序箭头
@@ -674,7 +674,7 @@ button {
 
 // 分页器边框
 .t-pagination__number {
-  border: 1px solid #dcdcdc;
+  border: 1px solid var(--line-strong);
   color: var(--color-bk1);
 
   &:hover {
@@ -924,8 +924,8 @@ button {
 .upbtn {
   width: 112px;
   height: 32px;
-  background: #ffffff;
-  border: 1px solid #dcdcdc;
+  background: var(--color-white);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   color: var(--color-bk1);
   padding: 5px 16px;
@@ -1007,10 +1007,10 @@ button {
 // 下拉选择器
 // 下拉选择器选中状态
 .t-select-option.t-is-selected {
-  background: #FFEFEC;
+  background: var(--brand-tint);
   color: var(--color-main);
   &:hover{
-    background: #FFEFEC;
+    background: var(--brand-tint);
   }
 }
 // 下拉选择器hover状态
@@ -1134,11 +1134,11 @@ button {
   .t-icon {
     rect{
       stroke: var(--color-main);
-      fill: #fff;
+      fill: var(--color-white);
     }
     path {
       stroke: var(--color-main);
-      fill: #fff;
+      fill: var(--color-white);
     }
   }
 }
@@ -1189,11 +1189,11 @@ button {
   svg {
     rect{
       stroke: var(--color-main);
-      fill: #fff;
+      fill: var(--color-white);
     }
     path {
       stroke: var(--color-main);
-      fill: #fff;
+      fill: var(--color-white);
     }
   }
 
@@ -1296,14 +1296,14 @@ button {
 .t-checkbox {
   .t-checkbox__input {
     &:hover {
-      border-color: #0398FF;
+      border-color: var(--state-info);
     }
   }
 }
 
 .t-checkbox.t-is-checked .t-checkbox__input {
-  border-color: #0398FF;
-  background-color: #0398FF;
+  border-color: var(--state-info);
+  background-color: var(--state-info);
 }
 
 // 选中多选框颜色
@@ -1886,16 +1886,16 @@ button {
 
 // radio框选中的颜色
 .t-radio.t-is-checked .t-radio__input {
-  border-color: #0398FF;
+  border-color: var(--state-info);
 
   &:after {
-    background-color: #0398FF;
+    background-color: var(--state-info);
   }
 }
 
 // radio框hover的颜色
 .t-radio:hover .t-radio__input {
-  border-color: #0398FF;
+  border-color: var(--state-info);
 }
 
 // 表单内的带单位的输入框的文字位置样式
@@ -2077,7 +2077,7 @@ button {
     display: none;
   }
   span{
-    color: #fff;
+    color: var(--color-white);
   }
   &:hover{
     background-color: var(--color-error1);
@@ -2085,7 +2085,7 @@ button {
   &:active{
    background-color: var(--color-error2);
    span{
-    color: #fff;
+    color: var(--color-white);
    }
   }
 }

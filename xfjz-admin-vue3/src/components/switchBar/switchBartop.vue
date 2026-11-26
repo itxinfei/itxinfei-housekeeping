@@ -48,7 +48,7 @@ watch(
 <style lang="less" scoped>
 .headBox {
   padding-bottom: 9.5px;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid var(--line);
   .sw-box {
     font-weight: 400;
     font-size: 16px;
