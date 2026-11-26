@@ -61,6 +61,11 @@ public class PassUser implements Serializable {
     private BigDecimal discountRate;
 
     /**
+     * 免上门费快照（07 方案：发放时从模板复制）
+     */
+    private Integer freeVisitFee;
+
+    /**
      * 到期时间
      */
     private LocalDateTime expireTime;

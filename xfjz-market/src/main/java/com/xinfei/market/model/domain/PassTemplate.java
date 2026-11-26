@@ -46,6 +46,11 @@ public class PassTemplate implements Serializable {
     private BigDecimal discountRate;
 
     /**
+     * 是否免上门费（07 方案：1 免，发放时复制到 pass_user）
+     */
+    private Integer freeVisitFee;
+
+    /**
      * 有效天数（自发放起）
      */
     private Integer validDays;

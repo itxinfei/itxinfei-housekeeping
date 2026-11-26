@@ -5,6 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.market.dto.request.PassApplyReqDTO;
+import com.xinfei.api.market.dto.response.PassApplyResDTO;
 import com.xinfei.api.market.dto.response.PassUserResDTO;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.market.config.MarketConfigReader;
@@ -91,7 +92,7 @@ public class PassServiceImpl extends ServiceImpl<PassUserMapper, PassUser> imple
 
     @Override
     @Transactional
-    public BigDecimal apply(PassApplyReqDTO reqDTO) {
+    public PassApplyResDTO apply(PassApplyReqDTO reqDTO) {
         if (ObjectUtil.isNull(reqDTO) || ObjectUtil.isNull(reqDTO.getPassId())
                 || ObjectUtil.isNull(reqDTO.getTotalAmount())) {
             throw new CommonException("次卡核销参数不完整");
@@ -123,21 +124,37 @@ public class PassServiceImpl extends ServiceImpl<PassUserMapper, PassUser> imple
             throw new CommonException("次卡次数不足，请刷新后重试");
         }
 
-        // 抵扣金额 = 订单总额 ×（1 − 折扣率），四舍五入到分
+        // 07 方案拆分（红线：折扣只作用于服务费原价；上门费不参与折扣、随后整免）
+        BigDecimal total = reqDTO.getTotalAmount();
+        BigDecimal visitFee = reqDTO.getVisitFee() == null ? BigDecimal.ZERO : reqDTO.getVisitFee();
+        // 防呆：上门费不得超过订单总额，也不为负
+        if (visitFee.compareTo(BigDecimal.ZERO) < 0) {
+            visitFee = BigDecimal.ZERO;
+        } else if (visitFee.compareTo(total) > 0) {
+            visitFee = total;
+        }
+        BigDecimal origin = total.subtract(visitFee);
         BigDecimal rate = ObjectUtil.defaultIfNull(passUser.getDiscountRate(), BigDecimal.ONE);
-        BigDecimal discountAmount = reqDTO.getTotalAmount().multiply(BigDecimal.ONE.subtract(rate))
+        BigDecimal serviceDiscount = origin.multiply(BigDecimal.ONE.subtract(rate))
                 .setScale(2, RoundingMode.HALF_UP);
+        // 免上门费：仅当权益开启时全免本单上门费（不按折扣折算）
+        BigDecimal freeVisit = Integer.valueOf(1).equals(passUser.getFreeVisitFee()) ? visitFee : BigDecimal.ZERO;
+        BigDecimal discountAmount = serviceDiscount.add(freeVisit);
 
         PassWriteOff writeOff = new PassWriteOff()
                 .setPassUserId(passUser.getId())
                 .setOrdersId(reqDTO.getOrdersId())
-                .setDiscountAmount(discountAmount)
+                .setDiscountAmount(serviceDiscount)
+                .setFreeVisitFeeAmount(freeVisit)
                 .setIsRollback(NOT_DELETED)
                 .setCreateTime(now)
                 .setUpdateTime(now);
         passWriteOffMapper.insert(writeOff);
-        log.info("次卡核销成功 passId={}, ordersId={}, discountAmount={}", passUser.getId(), reqDTO.getOrdersId(), discountAmount);
-        return discountAmount;
+        log.info("次卡核销成功 passId={}, ordersId={}, 折扣={}, 免上门={}",
+                passUser.getId(), reqDTO.getOrdersId(), serviceDiscount, freeVisit);
+        return new PassApplyResDTO()
+                .setDiscountAmount(discountAmount)
+                .setFreeVisitFeeAmount(freeVisit);
     }
 
     @Override
@@ -192,6 +209,8 @@ public class PassServiceImpl extends ServiceImpl<PassUserMapper, PassUser> imple
                 .setTotalCount(template.getTotalCount())
                 .setRemainCount(template.getTotalCount())
                 .setDiscountRate(template.getDiscountRate())
+                // 07 方案：免上门费权益从模板复制快照
+                .setFreeVisitFee(template.getFreeVisitFee() == null ? 0 : template.getFreeVisitFee())
                 .setExpireTime(now.plusDays(validDays))
                 .setStatus(STATUS_AVAILABLE)
                 .setIsDeleted(NOT_DELETED)

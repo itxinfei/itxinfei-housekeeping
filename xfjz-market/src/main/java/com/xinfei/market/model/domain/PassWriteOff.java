@@ -41,9 +41,14 @@ public class PassWriteOff implements Serializable {
     private Long ordersId;
 
     /**
-     * 抵扣金额
+     * 抵扣金额（次卡折扣部分）
      */
     private BigDecimal discountAmount;
+
+    /**
+     * 本次免掉的上门费（07 方案：供对账/回退核对）
+     */
+    private BigDecimal freeVisitFeeAmount;
 
     /**
      * 是否已回退，0：未回退，1：已回退

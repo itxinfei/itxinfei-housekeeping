@@ -2,6 +2,7 @@ package com.xinfei.market.controller.inner;
 
 import com.xinfei.api.market.PassApi;
 import com.xinfei.api.market.dto.request.PassApplyReqDTO;
+import com.xinfei.api.market.dto.response.PassApplyResDTO;
 import com.xinfei.api.market.dto.response.PassUserResDTO;
 import com.xinfei.market.service.IPassService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -13,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -23,7 +23,7 @@ import java.util.List;
  * @since 2026-11-24
  */
 @RestController
-@RequestMapping("/market/pass")
+@RequestMapping("/inner/pass")
 @Tag(name = "内部接口 - 次卡相关接口")
 public class InnerPassController implements PassApi {
 
@@ -40,7 +40,7 @@ public class InnerPassController implements PassApi {
     @Override
     @PostMapping("/apply")
     @Operation(summary = "下单核销次卡")
-    public BigDecimal apply(@RequestBody PassApplyReqDTO reqDTO) {
+    public PassApplyResDTO apply(@RequestBody PassApplyReqDTO reqDTO) {
         return passService.apply(reqDTO);
     }
 
