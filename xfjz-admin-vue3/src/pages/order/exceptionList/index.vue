@@ -87,79 +87,12 @@
       />
     </t-dialog>
     <!-- end -->
-    <!-- 人工指派 -->
-    <t-dialog
-      :visible="assignVisible"
-      header="人工指派服务者/机构"
-      width="860px"
-      :footer="false"
-      @close="assignVisible = false"
-    >
-      <div class="assign-body">
-        <t-form :data="assignForm" :label-width="96" class="assign-search">
-          <t-form-item label="服务方类型：">
-            <t-radio-group v-model="assignForm.serveProviderType">
-              <t-radio :value="2">服务人员（个体）</t-radio>
-              <t-radio :value="3">机构</t-radio>
-            </t-radio-group>
-          </t-form-item>
-          <t-form-item label="名称：">
-            <t-input
-              v-model="assignForm.name"
-              placeholder="服务人员姓名 / 企业名称"
-              clearable
-            />
-          </t-form-item>
-          <t-form-item label="手机号：">
-            <t-input
-              v-model="assignForm.phone"
-              placeholder="按手机号检索"
-              clearable
-            />
-          </t-form-item>
-          <t-form-item label=" " :label-width="96">
-            <t-button theme="primary" variant="outline" @click="queryProviders">
-              查询服务方
-            </t-button>
-          </t-form-item>
-        </t-form>
-        <base-table-list
-          :columns="providerColumns"
-          :list-data="providerList"
-          :loading="providerLoading"
-          row-key="id"
-          :with-sort="false"
-          min-height="auto"
-          empty-text="请输入条件后查询服务方"
-        >
-          <template #canPickUp="{ row }">
-            <span>{{ row.canPickUp === 1 ? '接单中' : '休息中' }}</span>
-          </template>
-          <template #op="{ row }">
-            <t-link theme="primary" @click="chooseProvider(row)">选择</t-link>
-          </template>
-        </base-table-list>
-        <div class="assign-selected text-muted">
-          已选：<span class="strong">{{
-            selectedProvider
-              ? `${selectedProvider.name}（${selectedProvider.phone}）`
-              : '未选择'
-          }}</span>
-        </div>
-        <t-textarea
-          v-model="assignForm.remark"
-          :maxlength="200"
-          placeholder="指派备注（选填）"
-          clearable
-        />
-        <div class="assign-footer">
-          <t-button variant="outline" @click="assignVisible = false"
-            >取消</t-button
-          >
-          <t-button theme="primary" @click="confirmAssign">确定指派</t-button>
-        </div>
-      </div>
-    </t-dialog>
+    <!-- 人工指派（异常订单池与派单管理共用同一弹窗组件） -->
+    <assign-provider-dialog
+      v-model:visible="assignVisible"
+      :orders-id="assignOrdersId"
+      @success="fetchData"
+    />
     <!-- end -->
   </div>
 </template>
@@ -170,16 +103,12 @@ import { MessagePlugin } from 'tdesign-vue-next'
 import {
   getExceptionOrderList,
   redispatchExceptionOrder,
-  assignExceptionOrder,
   refundOrder
 } from '@/api/order'
-import {
-  regionOpenList,
-  servicePersonList,
-  serviceInstitutionList
-} from '@/api/service'
+import { regionOpenList } from '@/api/service'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
 import BaseTableList from '@/components/baseTableList/index.vue'
+import AssignProviderDialog from '@/components/assignProviderDialog/index.vue'
 
 const listData = ref<any[]>([])
 const loading = ref(false)
@@ -388,94 +317,13 @@ async function confirmCancel() {
   }
 }
 
-// 人工指派
+// 人工指派：弹窗 UI 与查询、提交都在公共组件里，这里只负责传当前订单
 const assignVisible = ref(false)
-const providerLoading = ref(false)
-const providerList = ref<any[]>([])
-const selectedProvider = ref<any>(null)
-const assignForm = ref<{
-  serveProviderType: number
-  name: string
-  phone: string
-  remark: string
-}>({
-  serveProviderType: 2,
-  name: '',
-  phone: '',
-  remark: ''
-})
-
-const providerColumns = [
-  { colKey: 'id', title: '编号', width: 100 },
-  { colKey: 'name', title: '名称', minWidth: 180, ellipsis: true },
-  { colKey: 'phone', title: '手机号', width: 130 },
-  { colKey: 'cityName', title: '城市', width: 110 },
-  { colKey: 'canPickUp', title: '接单状态', width: 100, cell: 'canPickUp' },
-  { colKey: 'op', title: '操作', width: 80, cell: 'op' }
-]
+const assignOrdersId = ref<number | null>(null)
 
 function openAssign(row: any) {
-  currentOrder.value = row
-  assignForm.value = { serveProviderType: 2, name: '', phone: '', remark: '' }
-  selectedProvider.value = null
-  providerList.value = []
+  assignOrdersId.value = row.id
   assignVisible.value = true
-}
-
-async function queryProviders() {
-  providerLoading.value = true
-  try {
-    const api =
-      assignForm.value.serveProviderType === 2
-        ? servicePersonList
-        : serviceInstitutionList
-    const res = await api({
-      name: assignForm.value.name,
-      phone: assignForm.value.phone,
-      pageNo: 1,
-      pageSize: 20
-    })
-    if (isSuccess(res)) {
-      providerList.value = res.data?.list || []
-      if (!providerList.value.length) {
-        MessagePlugin.info('未查询到符合条件的服务方')
-      }
-    } else {
-      MessagePlugin.error(res?.msg || '查询失败')
-    }
-  } catch (e) {
-    console.error(e)
-  } finally {
-    providerLoading.value = false
-  }
-}
-
-function chooseProvider(row: any) {
-  selectedProvider.value = row
-}
-
-async function confirmAssign() {
-  if (!selectedProvider.value) {
-    MessagePlugin.warning('请先选择服务方')
-    return
-  }
-  try {
-    const res = await assignExceptionOrder({
-      ordersId: currentOrder.value.id,
-      serveProviderId: selectedProvider.value.id,
-      serveProviderType: assignForm.value.serveProviderType,
-      remark: assignForm.value.remark
-    })
-    if (isSuccess(res)) {
-      MessagePlugin.success('指派成功')
-      assignVisible.value = false
-      fetchData()
-    } else {
-      MessagePlugin.error(res?.msg || '指派失败')
-    }
-  } catch (e) {
-    console.error(e)
-  }
 }
 
 onMounted(() => {
@@ -511,20 +359,5 @@ onMounted(() => {
 }
 .link-gap {
   margin-left: var(--space-3);
-}
-.assign-body {
-  padding: 0 var(--space-2);
-}
-.assign-search {
-  margin-bottom: var(--space-3);
-}
-.assign-selected {
-  margin-top: var(--space-3);
-}
-.assign-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
 }
 </style>
