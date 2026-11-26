@@ -1,6 +1,7 @@
 <!-- 历史订单表格（复用 baseTableList；查看详情跳转保留在此） -->
 <template>
   <base-table-list
+    min-height="720px"
     :columns="COLUMNS"
     :list-data="listData"
     :pagination="pagination"

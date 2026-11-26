@@ -1,8 +1,9 @@
 <!-- 列表表格：统一表格属性、分页、空态、排序图标；业务列渲染用同名插槽透传（见 DESIGN.md 第 9 节） -->
 <template>
   <div
-    class="baseList bg-wt min-h"
-    :class="[`row-h-${props.rowHeight}`, { 'min-h-auto': props.minHeight === 'auto' }]"
+    class="baseList bg-wt"
+    :class="[`row-h-${props.rowHeight}`]"
+    :style="{ minHeight: props.minHeight === 'auto' ? undefined : props.minHeight }"
   >
     <div class="tableBoxs">
       <slot name="before"></slot>
@@ -222,16 +223,12 @@ defineExpose({ dataLoading })
 
 <style lang="less" scoped>
 .baseList {
-  min-height: 300px;
+  // 高度由 minHeight prop 驱动（默认 300px、列表页传 720px、弹窗传 auto），
+  // 页面不再用 !important 覆盖这个值
 
   // 固定列在横滚边缘会溢出 2-3px，露出相邻列的状态色块；整块裁掉，避免卡片右边缘出现彩色碎条
   .tableBoxs {
     overflow: hidden;
-  }
-
-  // 弹窗内的表格：不撑最小高度，高度随内容
-  &.min-h-auto {
-    min-height: auto;
   }
 
   // 行高：默认 48，需要 64 的页面传 row-height=64（不再用 !important 覆盖）

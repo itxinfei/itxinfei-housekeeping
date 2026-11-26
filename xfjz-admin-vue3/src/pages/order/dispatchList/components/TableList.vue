@@ -1,6 +1,7 @@
 <!-- 派单列表表格（复用 baseTableList；选中行受控、行高 64） -->
 <template>
   <base-table-list
+    min-height="720px"
     :columns="tableColumns"
     :list-data="tableData"
     :pagination="paginationData"
