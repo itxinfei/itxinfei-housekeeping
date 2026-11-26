@@ -1,6 +1,7 @@
 package com.xinfei.market.service;
 
 import com.xinfei.api.market.dto.request.PassApplyReqDTO;
+import com.xinfei.api.market.dto.response.PassApplyResDTO;
 import com.xinfei.api.market.dto.response.PassUserResDTO;
 import com.xinfei.market.model.domain.PassTemplate;
 
@@ -29,9 +30,9 @@ public interface IPassService {
      * 下单核销：扣减一次并返回抵扣金额
      *
      * @param reqDTO 核销请求
-     * @return 抵扣金额（四舍五入到分）
+     * @return 核销结果（折扣额 + 免上门费额）
      */
-    BigDecimal apply(PassApplyReqDTO reqDTO);
+    PassApplyResDTO apply(PassApplyReqDTO reqDTO);
 
     /**
      * 按订单回退核销（取消订单时调用）

@@ -1,6 +1,7 @@
 package com.xinfei.api.market;
 
 import com.xinfei.api.market.dto.request.PassApplyReqDTO;
+import com.xinfei.api.market.dto.response.PassApplyResDTO;
 import com.xinfei.api.market.dto.response.PassUserResDTO;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +18,7 @@ import java.util.List;
  * @author itxinfei
  * @since 2026-11-24
  */
-@FeignClient(contextId = "xfjz-market-pass", value = "xfjz-market", path = "/market/pass")
+@FeignClient(contextId = "xfjz-market-pass", value = "xfjz-market", path = "/market/inner/pass")
 public interface PassApi {
 
     /**
@@ -30,13 +31,14 @@ public interface PassApi {
     List<PassUserResDTO> listByUser(@RequestParam("userId") Long userId);
 
     /**
-     * 下单核销：扣减一次并返回抵扣金额（全局事务内调用，失败回滚）
+     * 下单核销：扣减一次并返回拆分后的抵扣金额（全局事务内调用，失败回滚）。
+     * 07 方案：折扣只作用于服务费原价，上门费不参与折扣、随后整免。
      *
      * @param reqDTO 核销请求
-     * @return 抵扣金额
+     * @return 核销结果（折扣额 + 免上门费额）
      */
     @PostMapping("/apply")
-    BigDecimal apply(@RequestBody PassApplyReqDTO reqDTO);
+    PassApplyResDTO apply(@RequestBody PassApplyReqDTO reqDTO);
 
     /**
      * 按订单回退核销（取消订单时调用）
