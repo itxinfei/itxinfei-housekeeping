@@ -155,3 +155,12 @@
 - **订单类主键列左固定、操作列右固定**：订单编号等"横滚也要能定位行"的主键列写 `fixed: 'left'`，操作列写 `fixed: 'right'`，两侧都固定后中间列横滚不影响定位。tdesign 的 `t-table__cell--fixed-left/-right` 在 HMR 后不会重算，**改完列 fixed 必须整页 `location.reload` 再看**，否则会误判"固定不生效"
 - **未被引用的列定义直接删**：`refundList/constants.ts` 里那份 `PERSON_COLUMNS` 是从 `dispatchList` 复制过来的候选服务人员表，页面根本没 import，且 `colKey` 全是错配（企业名称取 `createTime`、已接单量取 `ordersStatus`）。改列先 `grep` 该常量是否被引用，死代码删掉，别跟着一起修
 - **mock 数据要先自洽再谈样式**：列表页改完 `colKey` 后若 mock 缺字段，页面会显示空列或错位（`refundList` 曾出现"服务人员"整列为空）。同时 `ordersStatus` 与 `payStatus` 要能对上：待支付订单不能是"已支付"，否则演示数据自相矛盾
+
+**样式存量清理规则（2026-11-26 清 `!important` 批次固化）**
+
+- **`!important` 先抬权重，别留强制标记**：判定顺序三档。① 选择器权重已高过组件库：本仓库样式在 `tdesign-vue-next/es/style/index.css` 之后引入，同权重即胜出，`.t-table th`、`.t-date-picker__cell--active .t-date-picker__cell-inner` 这类直接删标记即可。② 被**后置的同权重规则反压**（`&-content-layout` 先 16px 后被 52px 盖掉）：合并成单处取值，不要让两条同权重规则并存。③ 只有覆盖 **popper 运行时写死的行内样式**（菜单 popup 宽度）、或需压过深层组合选择器（各页 `tr:nth-last-child` 的 hover 定位）才允许保留，且必须在该规则上方写一行注释说明为什么留
+- **菜单项间距不要用裸 `li` 选择器**：tdesign 的 `.t-default-menu .t-menu__item`（0,2,0）会带 `--td-comp-margin-xs` 4px 的 margin，压过 `li.t-menu__item`（0,1,1）。要改间距用 `.menuBox li.t-menu__item` 这类 0,2+ 写法，视觉口径是纵向 14px、首项上 14px
+- **scoped 里给库动态插入的节点写样式＝死规则**：`#nprogress` 由库 append 到 body，没有 `[data-v]`，`App.vue` 的 scoped 规则永远命中不到。这类样式写进全局 `componentsReast/index.less`，用 `body` 前缀提权，别用强制标记
+- **模板零引用的类块直接删**：`grep 'class="xxx"'` 当天查不到命中即删（`.grey` 渐变块、`.bd-non` 工具类都是这样清掉的）。留着当"备用样式"只会让样式表和巡检结果一起变脏
+- **裸色只做精确等值替换**：`#fff`/`#ffffff` 是同一个色的两种写法但不能凭感觉归并，`#999` 与 `#999999` 更不要合并。替换只在 `<style>` 块内做，跳过 `token/theme/td-bridge` 路径。新写代码直接用 token，不写字面值
+- **得分只作趋势，不作验收标准**：`audit.py` 的裸色数是 distinct 种类数，逐处替换不会立刻加分；判断依据是全站是否还残留该 hex 值。验收看真机页面与 `stylelint`，不看单次分数波动
