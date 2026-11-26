@@ -88,7 +88,7 @@ watch(
   color: var(--color-black);
   padding: 3px 7px;
   z-index: 1002;
-  padding-bottom: 5px;
+  padding-bottom: var(--space-1);
   .t-icon {
     width: 16px;
     height: 16px;

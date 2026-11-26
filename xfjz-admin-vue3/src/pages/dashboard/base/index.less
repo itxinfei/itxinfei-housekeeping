@@ -8,7 +8,7 @@
   }
 
   .row-container:not(:last-child) {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-4);
   }
 
   :deep(a) {
@@ -40,13 +40,13 @@
   // ---- 指标分析双卡 ----
   .analysis {
     display: flex;
-    gap: 20px;
+    gap: var(--space-4);
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-4);
 
     .leftCard,
     .rightCard {
-      padding: 20px var(--space-5);
+      padding: var(--space-5) var(--space-5);
       height: 166px;
       background-color: var(--surface-card);
       border-radius: var(--radius-lg);
@@ -80,7 +80,7 @@
             z-index: 100;
             display: none;
             width: 334px;
-            padding: 15px;
+            padding: var(--space-4);
             font-size: var(--font-xs);
             line-height: 17px;
             color: var(--text-title);
@@ -214,8 +214,8 @@
 }
 
 .statistics {
-  padding: var(--space-4) 20px;
-  margin-bottom: 20px;
+  padding: var(--space-4) var(--space-4);
+  margin-bottom: var(--space-4);
   background-color: var(--surface-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -230,7 +230,7 @@
       display: inline-block;
       width: auto;
       height: 32px;
-      padding: 0 20px;
+      padding: 0 var(--space-4);
       line-height: 32px;
       white-space: nowrap;
       background: var(--brand);

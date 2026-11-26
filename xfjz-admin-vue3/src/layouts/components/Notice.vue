@@ -113,7 +113,7 @@ const goDetail = () => {
     }
 
     p {
-      margin-top: 30px;
+      margin-top: var(--space-6);
     }
   }
 

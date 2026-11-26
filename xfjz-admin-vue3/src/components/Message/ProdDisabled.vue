@@ -85,7 +85,7 @@ const handleClose = () => {
 }
 :deep(.t-dialog__footer) {
   text-align: center;
-  padding-bottom: 30px;
+  padding-bottom: var(--space-6);
 }
 :deep(.bt) {
   width: 60px;
@@ -113,6 +113,6 @@ const handleClose = () => {
   }
 }
 .adjust {
-  padding-left: 10px;
+  padding-left: var(--space-2);
 }
 </style>

@@ -86,6 +86,6 @@ watch(
   }
 }
 .value {
-  margin-left: 5px;
+  margin-left: var(--space-1);
 }
 </style>

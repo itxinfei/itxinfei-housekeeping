@@ -55,8 +55,8 @@ watch(
   align-items: center;
   min-width: 300px;
   border-radius: var(--radius-xs);
-  padding-left: 5px;
-  padding-right: 5px;
+  padding-left: var(--space-1);
+  padding-right: var(--space-1);
   .title {
     margin-right: 40px;
     position: relative;
@@ -84,6 +84,6 @@ watch(
   }
 }
 .value {
-  margin-left: 5px;
+  margin-left: var(--space-1);
 }
 </style>
