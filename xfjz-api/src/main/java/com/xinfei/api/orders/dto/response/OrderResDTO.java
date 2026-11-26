@@ -235,6 +235,66 @@ public class OrderResDTO {
 
     /**
 
+     * 优惠金额（折扣 + 免上门费合计）
+
+     */
+
+    @Schema(description = "优惠金额（折扣 + 免上门费合计）")
+
+    private BigDecimal discountAmount;
+
+
+
+    /**
+
+     * 次卡id（非次卡单为空）
+
+     */
+
+    @Schema(description = "次卡id（非次卡单为空）")
+
+    private Long passId;
+
+
+
+    /**
+
+     * 本单上门费快照
+
+     */
+
+    @Schema(description = "本单上门费快照")
+
+    private BigDecimal visitFee;
+
+
+
+    /**
+
+     * 次卡折扣中平台承担部分（结算 item_type=5 读）
+
+     */
+
+    @Schema(description = "次卡折扣中平台承担部分（结算 item_type=5 读）")
+
+    private BigDecimal passDiscountAmount;
+
+
+
+    /**
+
+     * 免掉的上门费（平台承担，结算 item_type=5 读）
+
+     */
+
+    @Schema(description = "免掉的上门费（平台承担，结算 item_type=5 读）")
+
+    private BigDecimal freeVisitFeeAmount;
+
+
+
+    /**
+
      * 服务详细地址
 
      */

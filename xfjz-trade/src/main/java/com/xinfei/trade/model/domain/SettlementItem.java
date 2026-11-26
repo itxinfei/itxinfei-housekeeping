@@ -76,6 +76,11 @@ public class SettlementItem implements Serializable {
     private BigDecimal net;
 
     /**
+     * 平台补贴金额（item_type=5 专用；该类型行 gross/commission/net 恒为 0）
+     */
+    private BigDecimal subsidyAmount;
+
+    /**
      * 备注
      */
     private String remark;

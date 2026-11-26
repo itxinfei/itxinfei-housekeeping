@@ -252,6 +252,7 @@ CREATE TABLE `settlement_item` (
   `commission_rate` decimal(6,4) NOT NULL DEFAULT 0.0000 COMMENT '佣金率（小数，4 位）',
   `commission` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '佣金',
   `net` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '本明细净额',
+  `subsidy_amount` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '平台补贴金额（item_type=5 专用；该类型行 gross/commission/net 恒为 0）',
   `remark` varchar(255) DEFAULT NULL COMMENT '备注',
   `refund_source_order_id` bigint DEFAULT NULL COMMENT '扣回来源订单id（退款扣回明细幂等用）',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
