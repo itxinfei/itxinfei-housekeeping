@@ -23,6 +23,7 @@ import com.xinfei.api.foundations.ServeApi;
 import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
 import com.xinfei.api.orders.OrdersSeizeApi;
 import com.xinfei.api.orders.dto.request.OrderSeizeReqDTO;
+import com.xinfei.api.orders.dto.response.OrderCouponShareResDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.api.orders.dto.response.OrderSimpleResDTO;
 import com.xinfei.api.trade.NativePayApi;
@@ -58,6 +59,7 @@ import com.xinfei.orders.base.model.domain.OrdersServe;
 import com.xinfei.orders.base.model.dto.OrderSnapshotDTO;
 import com.xinfei.orders.base.service.IOrdersDiversionCommonService;
 import com.xinfei.orders.base.utils.RedisUtils;
+import com.xinfei.statemachine.snapshot.BizSnapshotService;
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
 import com.xinfei.orders.manager.model.dto.request.OrderAssignReqDTO;
 import com.xinfei.orders.manager.model.dto.request.OrderPageQueryReqDTO;
@@ -115,6 +117,10 @@ import static com.xinfei.orders.base.constants.RedisConstants.Ttl.ORDERS_PAGE_TT
 @Slf4j
 @Service
 public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> implements IOrdersManagerService {
+
+    /** 订单状态机名称（与 OrderStateMachine.getName() 一致，快照表 state_machine_name） */
+    private static final String ORDER_STATE_MACHINE = "order";
+
     @Resource
     private IOrdersServeManagerService ordersServeManagerService;
 
@@ -161,12 +167,50 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     private OrdersSeizeApi ordersSeizeApi;
     @Resource
     private DashboardApi dashboardApi;
+    @Resource
+    private BizSnapshotService bizSnapshotService;
 
 
     @Override
     public List<Orders> batchQuery(List<Long> ids) {
         LambdaQueryWrapper<Orders> queryWrapper = Wrappers.<Orders>lambdaQuery().in(Orders::getId, ids).ge(Orders::getUserId, 0);
         return baseMapper.selectList(queryWrapper);
+    }
+
+    /**
+     * 批量读取支付段券分摊快照（20-Sprint4 §4.3）。
+     *
+     * <p>读状态机快照中支付事件（PAYED，目标状态 DISPATCHING）写入的 JSON，
+     * 反序列化取 couponPaid/couponIssuer/couponShareRate；未命中返回三字段 null（结算侧兑底并告警）。
+     * 分片说明：biz_snapshot 按 biz_id 路由表、db_shard_id 路由库，本查询仅带 bizId，
+     * ShardingSphere 会向三个分库广播（性能可接受，仅在结算 Job 调用）。</p>
+     */
+    @Override
+    public List<OrderCouponShareResDTO> queryCouponShare(List<Long> orderIds) {
+        List<OrderCouponShareResDTO> result = new java.util.ArrayList<>();
+        if (ObjectUtil.isEmpty(orderIds)) {
+            return result;
+        }
+        for (Long orderId : orderIds) {
+            OrderCouponShareResDTO dto = new OrderCouponShareResDTO();
+            dto.setOrderId(orderId);
+            try {
+                String json = bizSnapshotService.findLastSnapshotByBizIdAndState(
+                        ORDER_STATE_MACHINE, String.valueOf(orderId), OrderStatusEnum.DISPATCHING.getCode());
+                if (ObjectUtil.isNotEmpty(json)) {
+                    OrderSnapshotDTO snapshot = JSONUtil.toBean(json, OrderSnapshotDTO.class);
+                    if (snapshot != null) {
+                        dto.setCouponPaid(snapshot.getCouponPaid());
+                        dto.setCouponIssuer(snapshot.getCouponIssuer());
+                        dto.setCouponShareRate(snapshot.getCouponShareRate());
+                    }
+                }
+            } catch (Exception e) {
+                log.error("[券分摊] 读取订单快照失败 orderId={}", orderId, e);
+            }
+            result.add(dto);
+        }
+        return result;
     }
 
     @Override
