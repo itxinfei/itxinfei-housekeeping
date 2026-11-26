@@ -11,7 +11,7 @@
             <text>{{ item.label }}</text>
             <view class="cause">
               <radio
-                color="#F74347"
+                color="#F74346"
                 style="transform: scale(0.7)"
                 value="r1"
                 :checked="item.value === cancel"

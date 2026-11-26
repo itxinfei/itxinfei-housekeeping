@@ -79,7 +79,7 @@
             <view class="setpIntroduce">开启接单后，方可进行接单哦</view>
           </view>
           <switch
-            color="#F74347"
+            color="#F74346"
             style="transform: scale(0.7)"
             @change="handlePickUpStatus"
             :checked="canPickUp"

@@ -6,7 +6,7 @@
     <view class="switchBox">
       <text>开启接单</text>
       <switch
-        color="#F74347"
+        color="#F74346"
         style="transform: scale(0.7)"
         @change="handlePickUpStatus"
         :checked="canPickUp"

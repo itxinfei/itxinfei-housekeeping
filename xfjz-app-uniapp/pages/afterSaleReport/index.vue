@@ -10,7 +10,7 @@
         <view class="typeItem" v-for="item in TYPE_OPTIONS" :key="item.value">
           <text>{{ item.label }}</text>
           <radio
-            color="#F74347"
+            color="#F74346"
             style="transform: scale(0.7)"
             :checked="type === item.value"
             @click="handleType(item.value)"
