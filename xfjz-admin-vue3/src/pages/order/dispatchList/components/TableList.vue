@@ -2,16 +2,15 @@
 <template>
   <base-table-list
     min-height="720px"
-    :columns="tableColumns"
-    :list-data="tableData"
-    :pagination="paginationData"
-    :row-key="rowKey"
+    :columns="COLUMNS"
+    :list-data="listData"
+    :pagination="pagination"
+    row-key="id"
     :select-on-row-click="true"
     :selected-row-keys="selectedRowKeys"
     :multiple-sort="true"
     sort-by="updateTime"
     :row-height="64"
-    :max-height="tableHeight"
     @select-change="rehandleSelectChange"
     @handle-sort-change="(v) => emit('handleSortChange', v)"
     @on-page-change="(v) => emit('onPageChange', v)"
@@ -34,31 +33,16 @@
     </template>
     <template #op="{ row }">
       <a
-        :class="
-          row.saleStatus === 2
-            ? 'text-forbidden font-bt'
-            : 'font-bt'
-        "
+        :class="row.saleStatus === 2 ? 'text-forbidden font-bt' : 'font-bt'"
         @click="handleClickAssign(row)"
         >指派</a
       >
       <a
-        :class="
-          row.ordersStatus === 700
-            ? 'text-forbidden font-bt'
-            : 'font-bt'
-        "
+        :class="row.ordersStatus === 700 ? 'text-forbidden font-bt' : 'font-bt'"
         @click="handleClickRefund(row)"
         >退款</a
       >
       <a class="font-bt" @click="handleDetail(row)">查看</a>
-    </template>
-    <template #op2="{ row }">
-      <a
-        :class="row.saleStatus === 2 ? 'text-forbidden font-bt' : 'font-bt'"
-        @click="handleClickAssign(row)"
-        >查看</a
-      >
     </template>
   </base-table-list>
 </template>
@@ -70,13 +54,13 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { COLUMNS, PERSON_COLUMNS } from '../constants'
+import { COLUMNS } from '../constants'
 import { formatDateTimeToDateTimeString } from '@/utils/date'
 import BaseTableList from '@/components/baseTableList/index.vue'
 
-const props = defineProps({
+defineProps({
   listData: {
     type: [Object, Array],
     default: () => []
@@ -84,16 +68,7 @@ const props = defineProps({
   pagination: {
     type: Object,
     default: () => ({})
-  },
-  DialogFormData: {
-    type: [Object, Array],
-    default: () => []
-  },
-  AssignPagination: {
-    type: Object,
-    default: () => ({})
-  },
-  activeStatus: {}
+  }
 })
 
 const emit = defineEmits([
@@ -109,17 +84,6 @@ const emit = defineEmits([
 
 const router = useRouter()
 const selectedRowKeys = ref<any[]>([])
-
-// tab 0：派单列表；tab 1：指派弹窗内的列表（固定高度）
-const isAssignTab = computed(() => props.activeStatus === 1)
-const tableColumns = computed(() => (isAssignTab.value ? PERSON_COLUMNS : COLUMNS))
-const tableData = computed(() =>
-  isAssignTab.value ? props.DialogFormData : props.listData
-)
-const paginationData = computed(() =>
-  isAssignTab.value ? props.AssignPagination : props.pagination
-)
-const tableHeight = computed(() => (isAssignTab.value ? '335' : undefined))
 const rowKey = 'id'
 
 const handleClickRefund = (val: any) => {
@@ -142,22 +106,11 @@ const rehandleSelectChange = (value: any, ctx: any) => {
 
 <style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
-.headPortrait {
-  display: flex;
-  align-items: center;
-}
 :deep(.t-table__filter-icon) {
   display: none;
 }
 .updateTime {
   display: flex;
   align-items: center;
-  .linjin {
-    margin-left: 6px;
-    width: 17px;
-    height: 17px;
-    background-image: url('@/assets/icon_linjin@2x.png');
-    background-size: 100% 100%;
-  }
 }
 </style>
