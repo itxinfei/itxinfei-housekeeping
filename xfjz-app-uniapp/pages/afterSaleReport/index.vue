@@ -11,7 +11,7 @@
           <text>{{ item.label }}</text>
           <radio
             color="#F74346"
-            style="transform: scale(0.7)"
+            class="ctrl-scale"
             :checked="type === item.value"
             @click="handleType(item.value)"
           />

@@ -12,7 +12,7 @@
             <view class="cause">
               <radio
                 color="#F74346"
-                style="transform: scale(0.7)"
+                class="ctrl-scale"
                 value="r1"
                 :checked="item.value === cancel"
                 @click="handleCause(item.value)"

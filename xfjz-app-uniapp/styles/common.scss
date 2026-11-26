@@ -10,6 +10,12 @@ uni-app {
 	max-width: 1500rpx;
 	margin: 0 auto;
 }
+// 原生 radio / switch 默认尺寸偏大，统一缩到 0.7。
+// 用类而不用行内 style：小程序里 class 与 style 对同一个原生元素等价，
+// 但行内 style 会在代码评审和巡检里淹掉真正需要关注的动态样式。
+.ctrl-scale {
+  transform: scale(0.7);
+}
 //失败按钮
 .btn-fail{
   background-color: var(--neutral-color-white);
