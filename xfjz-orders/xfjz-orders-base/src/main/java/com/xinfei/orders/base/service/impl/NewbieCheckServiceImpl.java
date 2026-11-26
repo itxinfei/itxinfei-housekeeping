@@ -71,11 +71,11 @@ public class NewbieCheckServiceImpl implements INewbieCheckService {
             return;
         }
         // 在该服务者既有未完结服务单上累加延长单数；已完结单保留历史值，不改写
-        OrdersServe current = ordersServeMapper.selectOne(Wrappers.<OrdersServe>lambdaQuery()
+        // 不用 last("limit 1")：与分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；改用 selectList 取首张
+        OrdersServe current = ordersServeMapper.selectList(Wrappers.<OrdersServe>lambdaQuery()
                 .eq(OrdersServe::getServeProviderId, serveProviderId)
                 .ne(OrdersServe::getServeStatus, ServeStatusEnum.CANCLE.getStatus())
-                .orderByDesc(OrdersServe::getCreateTime)
-                .last("limit 1"));
+                .orderByDesc(OrdersServe::getCreateTime)).stream().findFirst().orElse(null);
         int base = current == null ? 0 : (current.getNewbieExtendCount() == null ? 0 : current.getNewbieExtendCount());
         int target = base + step;
 
@@ -91,11 +91,10 @@ public class NewbieCheckServiceImpl implements INewbieCheckService {
      * 取当前累计延长单数（取最近一条未完结服务单上的值）。
      */
     private int currentExtendCount(Long serveProviderId) {
-        OrdersServe latest = ordersServeMapper.selectOne(Wrappers.<OrdersServe>lambdaQuery()
+        OrdersServe latest = ordersServeMapper.selectList(Wrappers.<OrdersServe>lambdaQuery()
                 .eq(OrdersServe::getServeProviderId, serveProviderId)
                 .ne(OrdersServe::getServeStatus, ServeStatusEnum.CANCLE.getStatus())
-                .orderByDesc(OrdersServe::getCreateTime)
-                .last("limit 1"));
+                .orderByDesc(OrdersServe::getCreateTime)).stream().findFirst().orElse(null);
         return latest == null || latest.getNewbieExtendCount() == null ? 0 : latest.getNewbieExtendCount();
     }
 }

@@ -181,11 +181,11 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
             throw new BadRequestException("本单重做次数已用完，请联系客服处理");
         }
         // 并发重复申请：已有重做记录时直接返回原工单，不再建第二条工单
+        // 不用 last("limit 1")：与分页拦截器叠加成非法 SQL（见 05 清单 P1-3）
         PromiseRecord existRecord = lambdaQuery()
                 .eq(PromiseRecord::getOrdersId, ordersId)
                 .eq(PromiseRecord::getPromiseCode, PromiseCodeEnum.REDO.getCode())
-                .last("limit 1")
-                .one();
+                .list().stream().findFirst().orElse(null);
         if (existRecord != null) {
             AfterSaleTicket existTicket = afterSaleTicketService.queryById(existRecord.getTicketId());
             if (existTicket != null) {
@@ -262,7 +262,6 @@ public class PromiseServiceImpl extends ServiceImpl<PromiseRecordMapper, Promise
         List<PromiseRecord> list = lambdaQuery()
                 .eq(PromiseRecord::getOrdersId, ordersId)
                 .eq(PromiseRecord::getPromiseCode, code.getCode())
-                .last("limit 1")
                 .list();
         return !list.isEmpty();
     }

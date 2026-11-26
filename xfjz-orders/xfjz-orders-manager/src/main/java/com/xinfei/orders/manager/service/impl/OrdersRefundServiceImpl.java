@@ -29,8 +29,9 @@ public class OrdersRefundServiceImpl extends ServiceImpl<OrdersRefundMapper, Ord
     @Override
     public List<OrdersRefund> queryRefundOrderListByCount(Integer count) {
         LambdaQueryWrapper<OrdersRefund> queryWrapper = Wrappers.<OrdersRefund>lambdaQuery()
-                .orderByAsc(OrdersRefund::getCreateTime)
-                .last("limit " + count);
-        return baseMapper.selectList(queryWrapper);
+                .orderByAsc(OrdersRefund::getCreateTime);
+        // 不用 last("limit N")：与分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        return baseMapper.selectList(queryWrapper).stream()
+                .limit(count == null ? 0 : count).toList();
     }
 }

@@ -157,19 +157,20 @@ public class OrderInsuranceServiceImpl extends ServiceImpl<OrderInsuranceMapper,
 
     @Override
     public OrderInsurance get(Long ordersId) {
+        // 不用 last("limit 1")：全局分页拦截器会再追加 LIMIT，与手写 limit 叠加成非法 SQL（见 05 清单 P1-3）
         List<OrderInsurance> list = lambdaQuery()
                 .eq(OrderInsurance::getOrdersId, ordersId)
-                .last("limit 1")
                 .list();
         return list.isEmpty() ? null : list.get(0);
     }
 
     @Override
     public int retryPending(int limit) {
+        // 不用 last("limit N")：与分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
         List<OrderInsurance> list = lambdaQuery()
                 .in(OrderInsurance::getStatus, InsuranceStatusEnum.WAIT_ISSUE.getStatus(), InsuranceStatusEnum.FAILED.getStatus())
-                .last("limit " + limit)
-                .list();
+                .list()
+                .stream().limit(limit).toList();
         int count = 0;
         for (OrderInsurance insurance : list) {
             try {
