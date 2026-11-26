@@ -185,3 +185,10 @@
 - **允许保留的是"值由运行时决定"**：`noData` 的 `photoWidth/photoHeight/PhotoMt`（props 驱动）、`OutputOverview` 与 `MiddleChart` 的 `${resizeTime * 400}px` 自适应高度、`ExpBall` 拖拽的 `top/left`、`baseTableList` 的 `minHeight` prop。这些用类替代就得把值塞进 CSS 变量，等于把组件 API 拆散，保留内联
 - **`v-html` 拼出的元素改类无效**：没有 `[data-v]`，scoped 类样式落不到，只能写全局类（如评价页 emoji 图标的 `.emoji-icon { vertical-align: text-top }` 放全局基座）
 - **已知冲突留观**：`LayoutContentSide` 页签栏的内联 `position: sticky; top: 0; width: 100%` 与全局 `.yldj-layout-tabs-nav { position: fixed }` 打架，且 `isUseTabsRouter` 默认 `false`、整块不渲染。开启多标签页功能时再统一到一处（全局已有 `&-tabs-nav + content-layout { padding-top }` 的 fixed 补偿，倾向 fixed）
+
+**间距刻度（2026-11-26 归一后定，193 处落位）**
+
+- **只认六档**：`--space-1: 4px`、`--space-2: 8px`、`--space-3: 12px`、`--space-4: 16px`、`--space-5: 24px`、`--space-6: 32px`。新写样式只能从这六档取，不写裸 px
+- **历史值的折算口径**（已执行完，不要重复做）：`5px → 4px`、`10px → 8px`、`15px → 16px`、`30px → 32px`、`20px → 16px`；但同一条声明里若已有 24 或 32 档（如 `padding: 20px var(--space-6)`），则 `20px → 24px`，避免简写两侧差一整档
+- **半像素值不是脏值，是绘图补偿**：`3.5px`（12 处）、`7.5px`（25 处，`.line` 分隔线的框外扩展）、`9.5px`/`15.5px`/`23.5px`/`34.3px` 都在补边框或对齐 1px 线，改到整档会让分隔线错位，保留原值并加注释说明为什么不是 token
+- **剩下这批整数要按屏决策，不要批量扫**：`2px`/`3px`/`6px`/`9px`/`25px` 是逐个元素调出来的细距离，统一到网格会明显改观感（3px 的细缝变 4px、9px 的图标间隙变 8px）。改哪个就得截图对照哪个屏，不动就留着
