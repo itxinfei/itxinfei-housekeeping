@@ -49,7 +49,7 @@ watch(
   font-weight: 400;
   font-size: var(--font-lg);
   color: var(--color-bk3);
-  background-color: #f2f2f2;
+  background-color: var(--fill-hover);
   height: 38px;
   display: flex;
   align-items: center;

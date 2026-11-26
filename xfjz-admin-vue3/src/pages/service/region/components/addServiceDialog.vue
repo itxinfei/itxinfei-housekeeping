@@ -289,7 +289,7 @@ defineExpose({
   .tagBox {
     margin: 25px 0;
     height: 302px;
-    border-right: 2px solid #e4e7ed;
+    border-right: 2px solid var(--line);
     // 禁止滚动
 
     &::-webkit-scrollbar {
@@ -327,7 +327,7 @@ defineExpose({
 .middleBox {
   padding: 25px var(--space-6) 25px;
   width: 315px;
-  border-right: 1px solid #e4e7ed;
+  border-right: 1px solid var(--line);
   :deep(.noData) {
     margin: 0 auto;
   }
@@ -359,7 +359,7 @@ defineExpose({
     .serviceTag {
       width: 240px;
       height: 50px;
-      border: 1px solid #ebeef5;
+      border: 1px solid var(--line);
       border-top: none;
       display: flex;
       padding-left: 14px;
@@ -387,7 +387,7 @@ defineExpose({
         line-height: 14px;
       }
       &:first-child {
-        border-top: 1px solid #ebeef5;
+        border-top: 1px solid var(--line);
       }
     }
   }
@@ -475,7 +475,7 @@ defineExpose({
   padding: 22px var(--space-6) var(--space-5);
 }
 :deep(.t-dialog__body) {
-  border-bottom: 1px solid #e4e7ed;
+  border-bottom: 1px solid var(--line);
   padding: 0 37px 0 17.5px;
   display: flex;
 }

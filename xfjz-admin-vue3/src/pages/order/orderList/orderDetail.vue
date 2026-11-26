@@ -836,7 +836,7 @@ watch(
         }
         .company {
           padding: 0 3.5px;
-          background: #ffe8e8;
+          background: var(--brand-tint);
           border-radius: var(--radius-xs);
           font-weight: 400;
           font-size: var(--font-xs);

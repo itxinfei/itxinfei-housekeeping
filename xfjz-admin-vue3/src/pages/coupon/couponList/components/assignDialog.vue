@@ -268,7 +268,7 @@ defineExpose({
     .line {
       width: 1px;
       height: 40px;
-      background-color: #e0e0e0;
+      background-color: var(--line-strong);
       position: absolute;
       top: 13px;
     }
