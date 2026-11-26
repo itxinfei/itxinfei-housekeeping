@@ -111,7 +111,7 @@ watch(props, () => {
         font-weight: 500;
         color: var(--color-bk1);
         font-size: var(--font-base);
-        padding: var(--space-4) 15px 20px;
+        padding: var(--space-4) var(--space-4) var(--space-4);
         box-sizing: border-box;
         background-color: var(--color-white);
         margin-top: -6px;

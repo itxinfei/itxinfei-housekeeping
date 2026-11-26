@@ -172,7 +172,7 @@ const regionCOLUMN = computed(() => [
   border: none;
 }
 :deep(.t-table:not(.t-table--row-edit) .t-table__cell--editable .t-icon) {
-  margin-left: 10px;
+  margin-left: var(--space-2);
   color: var(--color-bk1);
 }
 </style>

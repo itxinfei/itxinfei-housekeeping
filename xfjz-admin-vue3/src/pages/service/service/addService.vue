@@ -512,7 +512,7 @@ const rules = ref({
     }
   }
   .footBox {
-    margin-top: 30px;
+    margin-top: var(--space-6);
     display: flex;
     justify-content: center;
   }

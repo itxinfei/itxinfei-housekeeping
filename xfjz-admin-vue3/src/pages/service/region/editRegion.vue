@@ -398,7 +398,7 @@ watch(
 
 <style lang="less" scoped>
 .contentBox {
-  padding: var(--space-5) 20px 20px;
+  padding: var(--space-5) var(--space-5) var(--space-5);
   min-height: 674px;
   .bodybox {
     .topBox {
