@@ -12,9 +12,19 @@ import com.xinfei.common.model.CurrentUserInfo;
 
 import com.xinfei.common.model.PageResult;
 
+import com.xinfei.common.expcetions.BadRequestException;
+
 import com.xinfei.mvc.utils.UserContext;
 
 import com.xinfei.orders.manager.model.dto.request.OrderPageQueryReqDTO;
+
+import com.xinfei.orders.manager.model.dto.request.PlaceOrderReqDTO;
+
+import com.xinfei.orders.manager.model.dto.request.OrdersPayReqDTO;
+
+import com.xinfei.orders.manager.model.dto.response.PlaceOrderResDTO;
+
+import com.xinfei.orders.manager.model.dto.response.OrdersPayResDTO;
 
 import com.xinfei.orders.manager.model.dto.request.OrderAssignReqDTO;
 
@@ -27,6 +37,8 @@ import com.xinfei.orders.manager.model.dto.response.ExceptionOrderResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationDashboardSummaryResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
 import com.xinfei.orders.manager.model.dto.response.OperationOverTimeCountResDTO;
+
+import com.xinfei.orders.manager.service.IOrdersCreateService;
 
 import com.xinfei.orders.manager.service.IOrdersManagerService;
 
@@ -63,6 +75,38 @@ public class OperationOrdersController {
     @Resource
 
     private IOrdersManagerService ordersManagerService;
+
+    @Resource
+
+    private IOrdersCreateService ordersCreateService;
+
+    @PostMapping("/place")
+
+    @Operation(summary = "运营代客下单（需指定客户 id）")
+
+    public PlaceOrderResDTO place(@RequestBody PlaceOrderReqDTO reqDTO) {
+
+        if (reqDTO.getConsumerUserId() == null) {
+
+            throw new BadRequestException("代客下单必须指定客户 id");
+
+        }
+
+        return ordersCreateService.placeOrder(reqDTO);
+
+    }
+
+    @PutMapping("/pay/{id}")
+
+    @Operation(summary = "运营代客支付（pay.realEnabled=false 时走沙箱直通）")
+
+    @Parameters({@Parameter(name = "id", description = "订单id", required = true)})
+
+    public OrdersPayResDTO pay(@PathVariable("id") Long id, @RequestBody OrdersPayReqDTO reqDTO) {
+
+        return ordersCreateService.pay(id, reqDTO);
+
+    }
 
 
 

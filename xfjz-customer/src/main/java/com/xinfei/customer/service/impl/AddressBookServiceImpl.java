@@ -266,4 +266,22 @@ public class AddressBookServiceImpl extends ServiceImpl<AddressBookMapper, Addre
         }
         return BeanUtils.copyToList(addressBooks, AddressBookResDTO.class);
     }
+
+    /**
+     * 按客户查全部地址（不按城市过滤）：运营代客下单选择服务地址用。
+     * 客户地址的 city 字段常为空，按城市过滤会漏掉全部记录。
+     */
+    @Override
+    public List<AddressBookResDTO> listByUserId(Long userId) {
+        if (userId == null) {
+            return new ArrayList<>();
+        }
+        List<AddressBook> addressBooks = lambdaQuery()
+                .eq(AddressBook::getUserId, userId)
+                .list();
+        if (CollUtils.isEmpty(addressBooks)) {
+            return new ArrayList<>();
+        }
+        return BeanUtils.copyToList(addressBooks, AddressBookResDTO.class);
+    }
 }

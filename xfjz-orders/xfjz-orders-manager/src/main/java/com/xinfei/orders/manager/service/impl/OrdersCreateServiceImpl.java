@@ -72,6 +72,7 @@ import com.xinfei.orders.manager.model.dto.response.OperationOrdersDetailResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersPayResDTO;
 import com.xinfei.orders.manager.model.dto.response.PlaceOrderResDTO;
 import com.xinfei.orders.manager.porperties.TradeProperties;
+import com.xinfei.orders.manager.service.IDiscountTierService;
 import com.xinfei.orders.manager.service.IOrdersCreateService;
 import com.xinfei.orders.manager.service.IOrdersManagerService;
 import com.xinfei.orders.manager.service.IOrdersRefundService;
@@ -87,6 +88,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.annotation.Resource;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -175,6 +177,34 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
     @Resource
     private IOrdersRefundService ordersRefundService;
 
+    @Resource
+    private IDiscountTierService discountTierService;
+
+    /**
+     * 折扣率归一：空值或越界（<0 / >1）回落无折扣 1.0000（S3-A2）
+     */
+    private BigDecimal normalizeRate(BigDecimal rate) {
+        if (rate == null || rate.compareTo(BigDecimal.ZERO) < 0 || rate.compareTo(BigDecimal.ONE) > 0) {
+            return BigDecimal.ONE;
+        }
+        return rate;
+    }
+
+    /**
+     * 阶梯折后小计 = 服务费原价 × 阶梯率 + 上门费（S3-A2，只作用于服务费）
+     */
+    private BigDecimal tierDiscounted(BigDecimal originServiceFee, BigDecimal visitFee, Long userId) {
+        BigDecimal rate = normalizeRate(discountTierService.resolveRate(userId));
+        return originServiceFee.multiply(rate).add(visitFee);
+    }
+
+    /**
+     * 订单服务费原价 = 单价 × 购买数量
+     */
+    private BigDecimal originServiceFeeOf(Orders orders) {
+        return orders.getPrice().multiply(new BigDecimal(orders.getPurNum()));
+    }
+
     /**
      * 生成订单id 格式：{yyMMdd}{13位id}
      *
@@ -199,8 +229,10 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         if (serveResDTO == null || serveResDTO.getSaleStatus() != 2) {
             throw new BadRequestException("服务不可用");
         }
-        // 2.计算订单总金额
-        BigDecimal totalAmount = serveResDTO.getPrice().multiply(new BigDecimal(purNum));
+        // 2.计算折后小计（S3-A2/A4：券门槛按阶梯折后判断，不按原价）
+        BigDecimal originServiceFee = serveResDTO.getPrice().multiply(new BigDecimal(purNum));
+        BigDecimal visitFee = serveResDTO.getVisitFee() == null ? BigDecimal.ZERO : serveResDTO.getVisitFee();
+        BigDecimal totalAmount = tierDiscounted(originServiceFee, visitFee, UserContext.currentUserId());
         // 3.获取可用优惠券,并返回优惠券列表；带上城市/服务项用于活动适用范围过滤（GAP-MK-006）
         return couponApi.getAvailable(totalAmount, serveResDTO.getCityCode(), serveResDTO.getServeItemId());
         //return null;
@@ -209,7 +241,10 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
     @Override
     public PlaceOrderResDTO placeOrder(PlaceOrderReqDTO placeOrderReqDTO) {
         // 0. 待支付订单上限 5 笔（CU-ORD-003）
-        Long userId = UserContext.currentUserId();
+        // 运营代客下单时由调用方显式指定客户 id；C 端接口会在进入本方法前清空该字段，避免越权替他人下单
+        Long userId = ObjectUtils.isNotNull(placeOrderReqDTO.getConsumerUserId())
+                ? placeOrderReqDTO.getConsumerUserId()
+                : UserContext.currentUserId();
         Long unpaid = baseMapper.selectCount(Wrappers.<Orders>lambdaQuery()
                 .eq(Orders::getUserId, userId)
                 .eq(Orders::getOrdersStatus, OrderStatusEnum.NO_PAY.getStatus()));
@@ -241,7 +276,7 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         // id 订单id
         orders.setId(generatorOrderId());
         // userId
-        orders.setUserId(UserContext.currentUserId());
+        orders.setUserId(userId);
         // 订单状态
         orders.setOrdersStatus(OrderStatusEnum.NO_PAY.getStatus());
         // 支付状态，暂不支持，初始化一个空状态
@@ -287,12 +322,16 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         // 补贴拆分先置 0，次卡核销后由 addWithPass 回填
         orders.setPassDiscountAmount(BigDecimal.ZERO);
         orders.setFreeVisitFeeAmount(BigDecimal.ZERO);
-        // 订单总金额 服务费（价格 * 购买数量）+ 上门费
-        orders.setTotalAmount(orders.getPrice().multiply(new BigDecimal(orders.getPurNum())).add(visitFee));
-        // 优惠金额 当前默认0
-        orders.setDiscountAmount(BigDecimal.ZERO);
-        // 实付金额 订单总金额 - 优惠金额
-        orders.setRealPayAmount(NumberUtils.sub(orders.getTotalAmount(), orders.getDiscountAmount()));
+        // S3-A2 阶梯折扣锁价：只作用于服务费原价，与权益包取优不叠加
+        BigDecimal originServiceFee = orders.getPrice().multiply(new BigDecimal(orders.getPurNum()));
+        BigDecimal tierRate = normalizeRate(discountTierService.resolveRate(userId));
+        BigDecimal serviceFeeAfter = originServiceFee.multiply(tierRate).setScale(2, RoundingMode.HALF_UP);
+        orders.setTierRate(tierRate);
+        orders.setPassRate(BigDecimal.ONE);
+        orders.setAppliedRate(tierRate);
+        orders.setServiceFeeAfter(serviceFeeAfter);
+        // 订单总金额 服务费（价格 * 购买数量）+ 上门费（原价口径，结算/对账基准）
+        orders.setTotalAmount(originServiceFee.add(visitFee));
         //排序字段
         long sortBy = DateUtils.toEpochMilli(orders.getServeStartTime()) + orders.getId() % 100000;
         orders.setSortBy(sortBy);
@@ -303,14 +342,18 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
             throw new BadRequestException("次卡与优惠券不可同时使用");
         }
 
-        // 使用优惠券下单
+        // 使用优惠券下单（S3-A4：券门槛按阶梯折后小计判断）
         if (ObjectUtils.isNotNull(placeOrderReqDTO.getCouponId())) {
             // 使用优惠券，走全局事务
             owner.addWithCoupon(orders, placeOrderReqDTO.getCouponId());
         } else if (ObjectUtils.isNotNull(placeOrderReqDTO.getPassId())) {
-            // 使用次卡，走全局事务
+            // 使用次卡，走全局事务（阶梯与权益包取优在 market 内完成并回传快照）
             owner.addWithPass(orders, placeOrderReqDTO.getPassId());
         } else {
+            // 无券无卡：阶梯折让直接落优惠
+            BigDecimal serviceDiscount = originServiceFee.subtract(serviceFeeAfter);
+            orders.setDiscountAmount(serviceDiscount);
+            orders.setRealPayAmount(orders.getTotalAmount().subtract(serviceDiscount));
             // 无优惠券下单，走本地事务
             owner.add(orders);
         }
@@ -811,6 +854,8 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         passApplyReqDTO.setTotalAmount(orders.getTotalAmount());
         // 07 方案：带上本单上门费，由 market 拆分折扣/免上门
         passApplyReqDTO.setVisitFee(orders.getVisitFee());
+        // S3-A2：带阶梯率，market 内取优并回传生效快照
+        passApplyReqDTO.setTierRate(orders.getTierRate());
         // 次卡核销（失败随全局事务回滚）
         PassApplyResDTO passApplyResDTO = passApi.apply(passApplyReqDTO);
         if (passApplyResDTO == null || passApplyResDTO.getDiscountAmount() == null) {
@@ -824,6 +869,16 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         orders.setFreeVisitFeeAmount(freeVisit);
         // 记录次卡快照（MK-CARD-001），供结算/对账按单分摊
         orders.setPassId(passId);
+        // S3-A2：以 market 回传为准覆盖快照（阶梯/权益包取优结果）
+        if (passApplyResDTO.getPassRate() != null) {
+            orders.setPassRate(passApplyResDTO.getPassRate());
+        }
+        if (passApplyResDTO.getAppliedRate() != null) {
+            orders.setAppliedRate(passApplyResDTO.getAppliedRate());
+        }
+        if (passApplyResDTO.getServiceFeeAfter() != null) {
+            orders.setServiceFeeAfter(passApplyResDTO.getServiceFeeAfter());
+        }
         orders.setRealPayAmount(NumberUtils.sub(orders.getTotalAmount(), orders.getDiscountAmount()));
         add(orders);
     }
@@ -834,7 +889,8 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         CouponUseReqDTO couponUseReqDTO = new CouponUseReqDTO();
         couponUseReqDTO.setOrdersId(orders.getId());
         couponUseReqDTO.setId(couponId);
-        couponUseReqDTO.setTotalAmount(orders.getTotalAmount());
+        // S3-A4：券门槛与券基数按阶梯折后小计（服务费折后 + 上门费），不按原价
+        couponUseReqDTO.setTotalAmount(orders.getServiceFeeAfter().add(orders.getVisitFee()));
         // 带上城市/服务项，供活动适用范围兜底校验（GAP-MK-006）
         couponUseReqDTO.setCityCode(orders.getCityCode());
         couponUseReqDTO.setServeItemId(orders.getServeItemId());
@@ -843,8 +899,9 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         if (couponUseResDTO == null || couponUseResDTO.getDiscountAmount() == null) {
             throw new CommonException("优惠券核销失败，请重试");
         }
-        // 设置优惠金额
-        orders.setDiscountAmount(couponUseResDTO.getDiscountAmount());
+        // 优惠金额 = 阶梯折让 + 券抵扣（两者不重叠：阶梯只动服务费）
+        BigDecimal tierDiscount = originServiceFeeOf(orders).subtract(orders.getServiceFeeAfter());
+        orders.setDiscountAmount(tierDiscount.add(couponUseResDTO.getDiscountAmount()));
         // 记录使用券快照（GAP-SET-001），供结算/对账按单分摊
         orders.setCouponId(couponId);
         // 计算实付金额

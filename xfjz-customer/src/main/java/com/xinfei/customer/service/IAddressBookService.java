@@ -80,4 +80,9 @@ public interface IAddressBookService extends IService<AddressBook> {
      * @return 地址编码
      */
     List<AddressBookResDTO> getByUserIdAndCity(Long userId, String cityCode);
+
+    /**
+     * 按客户查全部地址（运营代客下单用）
+     */
+    List<AddressBookResDTO> listByUserId(Long userId);
 }
