@@ -10,6 +10,7 @@ import co.elastic.clients.transport.ElasticsearchTransport;
 import co.elastic.clients.transport.rest_client.RestClientTransport;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
@@ -32,6 +33,10 @@ public class EsConfiguration {
     static {
         MAPPER.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
         MAPPER.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+        // 索引里存在文档类未声明的字段时（历史 canal 数据、mapping 调整留下的多余字段），
+        // 默认的 FAIL_ON_UNKNOWN_PROPERTIES 会让整次 search 抛 "Failed to decode response"，
+        // 一条脏文档就能让整个列表接口 500，故关闭该严格校验。
+        MAPPER.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
         JavaTimeModule javaTimeModule = new JavaTimeModule();
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(DatePattern.NORM_DATETIME_PATTERN);
