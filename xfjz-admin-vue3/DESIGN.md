@@ -178,3 +178,10 @@
 - **同一穿透类跨多文件≠可以收敛**：实测 `.t-dialog__body` 的 7 处规则内容各不相同（`padding: 0` + 内嵌表格、固定 318×634 预览弹窗、`border-bottom` 分隔…），搬进全局基座会互相覆盖。全局基座只放"所有弹窗都要的"（如 `--dialog-body-max` 高度上限），页面局部布局留在页面
 - **只清两类**：① 目标是本组件自己的元素却套了 `:deep`（判断方法：该类在本文件模板里 `grep` 得到，如 `.searchBtn`）；② 目标类已无模板引用（死规则）。这两类删掉才安全
 - **页面级 less 里的 `:deep` 有效前提**：文件必须通过 `<style lang="less" scoped src="../../index.less">` 引入；若被全局 `@import` 引入，`:deep(...)` 会原样输出成无效选择器、整条规则被浏览器丢弃
+
+**内联样式的处理边界（2026-11-26 清理后定，全站 24 → 8）**
+
+- **静态值一律不写在模板里**：`:style="{ minWidth: '134px' }"`、`style="width: 180px"`、`style="max-width: 100%"`、`style="position: sticky; top: 0"` 这类固定值，改成类或走 token。字段最小宽度用现成的 `.field-min-w`（`min-width: var(--field-min-width)`），金额类数字输入框用 `var(--input-num-width)`，不要每个弹窗再各写一份
+- **允许保留的是"值由运行时决定"**：`noData` 的 `photoWidth/photoHeight/PhotoMt`（props 驱动）、`OutputOverview` 与 `MiddleChart` 的 `${resizeTime * 400}px` 自适应高度、`ExpBall` 拖拽的 `top/left`、`baseTableList` 的 `minHeight` prop。这些用类替代就得把值塞进 CSS 变量，等于把组件 API 拆散，保留内联
+- **`v-html` 拼出的元素改类无效**：没有 `[data-v]`，scoped 类样式落不到，只能写全局类（如评价页 emoji 图标的 `.emoji-icon { vertical-align: text-top }` 放全局基座）
+- **已知冲突留观**：`LayoutContentSide` 页签栏的内联 `position: sticky; top: 0; width: 100%` 与全局 `.yldj-layout-tabs-nav { position: fixed }` 打架，且 `isUseTabsRouter` 默认 `false`、整块不渲染。开启多标签页功能时再统一到一处（全局已有 `&-tabs-nav + content-layout { padding-top }` 的 fixed 补偿，倾向 fixed）

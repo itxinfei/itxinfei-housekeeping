@@ -14,10 +14,9 @@
       <t-form-item label="地区选择：" name="cityCode">
         <t-cascader
           v-model="fd.cityCode"
-          class="form-item-content wt-400"
+          class="form-item-content wt-400 field-min-w"
           placeholder="请选择"
           :disabled="edit"
-          :style="{ minWidth: '134px' }"
           clearable
           :options="options"
           @change="(value, context) => onChangeCity(value, context, fd)"

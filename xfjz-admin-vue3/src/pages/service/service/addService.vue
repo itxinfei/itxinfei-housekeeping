@@ -14,9 +14,8 @@
             <t-form-item label="服务名称" name="name">
               <t-input
                 v-model="formData.name"
-                class="form-item-content"
+                class="form-item-content field-min-w"
                 placeholder="请输入"
-                :style="{ minWidth: '134px' }"
                 clearable
                 @change="(e) => changeName(e)"
               />
@@ -24,9 +23,8 @@
             <t-form-item label="参考服务单价" name="referencePrice">
               <t-input
                 v-model="formData.referencePrice"
-                class="form-item-content"
+                class="form-item-content field-min-w"
                 placeholder="请输入"
-                :style="{ minWidth: '134px' }"
                 clearable
                 @change="(e) => changePrice(e)"
               />
