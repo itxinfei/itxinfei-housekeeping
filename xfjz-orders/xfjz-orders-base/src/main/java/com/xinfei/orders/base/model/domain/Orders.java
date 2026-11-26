@@ -139,6 +139,26 @@ public class Orders implements Serializable {
     private BigDecimal freeVisitFeeAmount;
 
     /**
+     * 阶梯折扣率快照（S3-A2：下单锁价；1.0000 表示无阶梯折扣）
+     */
+    private BigDecimal tierRate;
+
+    /**
+     * 权益包折扣率快照（S3-A2：1.0000 表示未使用次卡）
+     */
+    private BigDecimal passRate;
+
+    /**
+     * 实际生效折扣率 = min(阶梯, 权益包)（S3-A2：1.0000 表示无折扣）
+     */
+    private BigDecimal appliedRate;
+
+    /**
+     * 折后服务费 = 服务费原价 × 实际生效折扣率（S3-A4：对账可复算）
+     */
+    private BigDecimal serviceFeeAfter;
+
+    /**
      * 城市编码
      */
     private String cityCode;

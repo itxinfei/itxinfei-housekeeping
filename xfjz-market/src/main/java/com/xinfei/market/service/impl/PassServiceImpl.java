@@ -145,7 +145,10 @@ public class PassServiceImpl extends ServiceImpl<PassUserMapper, PassUser> imple
             visitFee = total;
         }
         BigDecimal origin = total.subtract(visitFee);
-        BigDecimal rate = ObjectUtil.defaultIfNull(passUser.getDiscountRate(), BigDecimal.ONE);
+        BigDecimal passRate = ObjectUtil.defaultIfNull(passUser.getDiscountRate(), BigDecimal.ONE);
+        // S3-A2：阶梯与权益包取优、不叠加（越小的折扣率越优惠）
+        BigDecimal tierRate = normalizeRate(reqDTO.getTierRate());
+        BigDecimal rate = passRate.min(tierRate);
         BigDecimal serviceDiscount = origin.multiply(BigDecimal.ONE.subtract(rate))
                 .setScale(2, RoundingMode.HALF_UP);
         // 免上门费：仅当权益开启时全免本单上门费（不按折扣折算）
@@ -161,11 +164,26 @@ public class PassServiceImpl extends ServiceImpl<PassUserMapper, PassUser> imple
                 .setCreateTime(now)
                 .setUpdateTime(now);
         passWriteOffMapper.insert(writeOff);
-        log.info("次卡核销成功 passId={}, ordersId={}, 折扣={}, 免上门={}",
-                passUser.getId(), reqDTO.getOrdersId(), serviceDiscount, freeVisit);
+        log.info("次卡核销成功 passId={}, ordersId={}, 阶梯={}, 权益包={}, 生效={}, 折扣={}, 免上门={}",
+                passUser.getId(), reqDTO.getOrdersId(), tierRate, passRate, rate, serviceDiscount, freeVisit);
         return new PassApplyResDTO()
                 .setDiscountAmount(discountAmount)
-                .setFreeVisitFeeAmount(freeVisit);
+                .setFreeVisitFeeAmount(freeVisit)
+                // S3-A2：回传生效快照，orders 侧照此落库（对账口径唯一来源）
+                .setTierRate(tierRate)
+                .setPassRate(passRate)
+                .setAppliedRate(rate)
+                .setServiceFeeAfter(origin.subtract(serviceDiscount));
+    }
+
+    /**
+     * 折扣率归一：空值或越界（<0 / >1）回落无折扣 1.0000
+     */
+    private BigDecimal normalizeRate(BigDecimal rate) {
+        if (rate == null || rate.compareTo(BigDecimal.ZERO) < 0 || rate.compareTo(BigDecimal.ONE) > 0) {
+            return BigDecimal.ONE;
+        }
+        return rate;
     }
 
     @Override

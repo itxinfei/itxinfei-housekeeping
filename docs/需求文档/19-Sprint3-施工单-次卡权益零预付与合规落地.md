@@ -134,6 +134,24 @@ N >= t1 门槛 -> 0.95
 | 有权益包 0.85 + 阶梯 0.90 | 取 0.85，不叠加 |
 | 订单退款后 | 该单不计入 N（按月重算时排除） |
 
+### 3.4 实际落地（2026-11-26，代码以此为准）
+
+服务 `xfjz-orders-manager`（11504，context-path `/orders-manager`）。
+
+| 项 | 落地 |
+|---|---|
+| 档位计算 | `DiscountTierServiceImpl`（orders-manager，数据本地）；纯档位模型抽到 `service/support/DiscountTiers`，单测覆盖边界/升档/开关/退款过滤 |
+| C 端接口 | `GET /consumer/discount/my`（`ConsumerDiscountController`），登录取 `UserContext.currentUserId()`；未带身份头返回 400 |
+| 内部接口 | `GET /orders-manager/inner/orders/discount/my?userId=`（供外部只读查询；下单链路不依赖它，走本地 service） |
+| 下单锁价 | `OrdersCreateServiceImpl.placeOrder` 内按 `resolveRate(userId)` 算 `tier_rate/service_fee_after/applied_rate`，随单落库；**不写 biz_snapshot**（金额字段已独立成列） |
+| 与权益包取优 | market `PassServiceImpl.apply` 内 `rate = min(tierRate, passRate)`，回传 `passRate/appliedRate/serviceFeeAfter`，orders 照此覆盖快照 |
+| 无卡分支 | 阶梯折让直接落 `discount_amount = 服务费原价 - service_fee_after`，`real_pay = total_amount - discount` |
+| 券门槛口径 | 券可用列表与核销基数均按「服务费折后 + 上门费」的折后小计判断（S3-A4 口径），不按原价 |
+| 落库列 | `orders` 三库九分表 + `history_orders` 各加 `tier_rate/pass_rate/applied_rate/service_fee_after`（脚本 `sql/xfjz_order_tier_discount.sql`） |
+| 参数中心 | `sys_config` 8 个 key：`marketing.pass.tier.enabled/windowMonths/threshold.t1~t3/rate.t1~t3`；开关关闭时 `my` 返回 `enabled=false, rate=1.0000` 且不查库 |
+
+> 待产品拍板：**C 端小程序目前没有用户下单页**（`xfjz-app-uniapp` 只有师傅端页面），折扣查询接口已就绪但无前端展示入口。是否补 C 端下单页属新范围。
+
 ## 四、S3-A3 权益包认领 / 续包
 
 ### 4.1 接口
@@ -302,7 +320,7 @@ service_fee_after / visit_fee_after / coupon_amount / pay_amount
 | 表 | `service_pass` / `pass_usage` | `pass_template`（模板）/ `pass_user`（持有）/ `pass_write_off`（核销流水） |
 | 额度字段 | `total_times` / `used_times` / `times_delta` | `total_count` / `remain_count`（已用 = 总 - 剩）；流水只有 `is_rollback` 标记 |
 | 状态枚举 | 1生效 2用完 3过期 4终止 | 0可用 1已用完 2已过期 3已作废 |
-| 折扣来源 | 认领时冻结 + 阶梯折扣取优 | 发放时从模板快照 `discount_rate`；阶梯折扣（S3-A2）未接入，待产品拍板 |
+| 折扣来源 | 认领时冻结 + 阶梯折扣取优 | 发放时从模板快照 `discount_rate`；阶梯折扣（S3-A2）已接入下单链路（2026-11-26），market 内核销时 `min(阶梯, 包)` 取优并回传快照 |
 | 台账路径 | `/operation/pass/{id}` | `/operation/pass/{id}/records` |
 | C 端接口 | `/consumer/pass/` 下 list/claim/renew/terminate | 只有 `GET /consumer/pass/list`；认领改为运营手动发放，renew/terminate 未做（支付暂缓） |
 | 运营端页面（S3-F2） | 权益包配置与台账 2 个页面 | `src/pages/coupon/passList/index.vue` 单页两视图（模板与发放 / 持有台账），台账面板在 `components/LedgerPanel.vue` |

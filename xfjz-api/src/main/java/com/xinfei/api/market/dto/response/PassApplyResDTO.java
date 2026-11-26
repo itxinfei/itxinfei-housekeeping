@@ -24,4 +24,16 @@ public class PassApplyResDTO {
 
     @Schema(description = "本次免掉的上门费（平台承担；0 表示未免）")
     private BigDecimal freeVisitFeeAmount;
+
+    @Schema(description = "阶梯折扣率快照（S3-A2；1.0000=无）")
+    private BigDecimal tierRate;
+
+    @Schema(description = "权益包折扣率快照（S3-A2）")
+    private BigDecimal passRate;
+
+    @Schema(description = "实际生效折扣率 = min(阶梯, 权益包)（S3-A2）")
+    private BigDecimal appliedRate;
+
+    @Schema(description = "折后服务费（对账复算用）")
+    private BigDecimal serviceFeeAfter;
 }

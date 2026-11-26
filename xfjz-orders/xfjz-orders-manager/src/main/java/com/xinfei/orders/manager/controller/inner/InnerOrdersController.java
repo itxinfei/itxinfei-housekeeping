@@ -5,11 +5,13 @@ package com.xinfei.orders.manager.controller.inner;
 import cn.hutool.core.bean.BeanUtil;
 
 import com.xinfei.api.orders.OrdersApi;
+import com.xinfei.api.orders.dto.response.DiscountMyResDTO;
 import com.xinfei.api.orders.dto.response.OrderCouponShareResDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 
 import com.xinfei.orders.base.model.domain.Orders;
 
+import com.xinfei.orders.manager.service.IDiscountTierService;
 import com.xinfei.orders.manager.service.IOrdersManagerService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -49,6 +51,10 @@ public class InnerOrdersController implements OrdersApi {
     @Resource
 
     private IOrdersManagerService ordersManagerService;
+
+    @Resource
+
+    private IDiscountTierService discountTierService;
 
 
 
@@ -115,6 +121,14 @@ public class InnerOrdersController implements OrdersApi {
 
         return ordersManagerService.countInProgressByUserId(userId);
 
+    }
+
+    @Override
+    @GetMapping("/discount/my")
+    @Operation(summary = "查询我的阶梯折扣（S3-A2）")
+    @Parameters({@Parameter(name = "userId", description = "用户id", required = true)})
+    public DiscountMyResDTO getMyDiscount(@RequestParam("userId") Long userId) {
+        return discountTierService.myDiscount(userId);
     }
 
     @Override
