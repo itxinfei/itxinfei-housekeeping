@@ -146,7 +146,7 @@
 - **文字列统一省略号**：`tableColumns` 会给"没有 `cell`、也没显式 `ellipsis`"的纯文本列自动补 `ellipsis: true`。地址、备注这类长文本不再折行把行高从 48 撑到 70+；要自定义渲染或想要多行的列，自己写 `cell` 或显式 `ellipsis: false`
 - **固定右列不参与流式布局**：`.t-table--column-fixed .t-table__cell--fixed-right` 内含 `white-space: nowrap` + 右对齐，操作列按按钮数给宽度（单按钮 100、双按钮 140、三按钮以上 180），不要靠 `minWidth` 兜底
 - **页面不许写 `min-width` 兜底**：`personnel/information` 曾有 `min-width: 1024px`，容器只有 658px 时搜索区右侧字段被裁到视口外、且外层 overflow 把它藏了起来（肉眼像"少了一个字段"）。容器一律 100% 自适应，靠栅格断点解决窄屏
-- **搜索区按钮与字段同排时留间距**：`baseSearchForm` 的 `.searchBtn` 写了 `padding-left: var(--space-4)`，但 `t-col` 的 `padding` 是 tdesign 用**行内样式**写进去的（实测 `style="padding-left: 0px; padding-right: 0px"`），样式表里的 padding 永远改不动它——实测生效间距来自列间距 8px 与按钮 `gap: var(--space-2)`，按钮与上方字段左边缘本就对齐。要再调间距就改列 `margin` 或按钮自身 `margin-left`，不要继续在 `padding` 上加声明（无效）
+- **搜索区按钮列要用「行 + 列 + 按钮类」抬权重**：`baseSearchForm` 的按钮列如果只写 `.searchBtn`（0,2,1），压不过列级规则给 `t-col` 的 `display: block`，`gap` 与 `justify-content` 全部空转（实测两按钮紧贴，x 112/192）。写成 `:deep(.t-row > .t-col.searchBtn)`（0,4,0）后 `display: flex` 与 `--space-2` 间距才生效（实测 8px，x 112/200）。另外 `t-col` 的 `padding` 是 tdesign 以**行内样式**写入的，样式表改不动，别在 padding 上加声明（无效）
 - **空态仍会出现底部横滚条**：这是 `t-design` 在列宽总和大于容器时的固定行为，不是缺陷；真实 1440 桌面下表格底部可见，777 内嵌视口下会被页面高度盖住，不做额外处理
 - **操作列链接不再画竖线分隔**：原先各页 `<a class="font-bt btn-split-right">` / `class="font-bt line"` 靠 `border-right` 做分隔，边框宽窄和间距在各页各不相同。现在统一删掉这两个类，全部由 `baseTableList` 的 `a + a { margin-left: var(--space-3) }` 控制间距；`componentsReast/index.less` 里的 `.btn-split-*` 定义保留但不再引用
 - **带 `cell` 插槽的列必须给 `minWidth`**：`createTime` / `updateTime` 这类走插槽的时间列，只写 `width` 时表格分列会把它压到 190px 以下，"2026-11-01 09:00:00" 折成两行、行高从 48 涨到 64+。插槽列同样要写 `minWidth` 与 `width` 对齐
@@ -171,3 +171,10 @@
 - **重复写死的局部色先建 token 再替换**：滚动条滑块/轨道这类在四份弹窗里各写一遍的色（`#d8d8d8` / `#555555`），收进 `--scrollbar-thumb` / `--scrollbar-track`，以后改色只改一处
 - **SVG 的 presentation attribute 不吃 CSS 变量**：`stroke="#191919"` 写在 SVG 标签属性里，改成 CSS 或 currentColor 会牵动图形结构，保留为白名单，巡检时不要当缺陷处理
 - **品牌变体与渐变节点色不强行归并**：`#ff4c4c`/`#f54247`/`#f75e43` 这类近似品牌色、`#6361601a` 这类渐变节点色，语义各不相同，硬并会让不同场景共用一色，保留原值
+
+**`:deep()` 的处理边界（2026-11-26 分级后定）**
+
+- **不做整体清理**：187 处里绝大多数目标是 tdesign 内部元素（`.t-table td`、`.t-dialog__body`、`.t-textarea__limit`、`.t-form__item`），这些元素由子组件渲染、不在当前 scope，必须穿透才能改。硬删只会让样式静默失效
+- **同一穿透类跨多文件≠可以收敛**：实测 `.t-dialog__body` 的 7 处规则内容各不相同（`padding: 0` + 内嵌表格、固定 318×634 预览弹窗、`border-bottom` 分隔…），搬进全局基座会互相覆盖。全局基座只放"所有弹窗都要的"（如 `--dialog-body-max` 高度上限），页面局部布局留在页面
+- **只清两类**：① 目标是本组件自己的元素却套了 `:deep`（判断方法：该类在本文件模板里 `grep` 得到，如 `.searchBtn`）；② 目标类已无模板引用（死规则）。这两类删掉才安全
+- **页面级 less 里的 `:deep` 有效前提**：文件必须通过 `<style lang="less" scoped src="../../index.less">` 引入；若被全局 `@import` 引入，`:deep(...)` 会原样输出成无效选择器、整条规则被浏览器丢弃
