@@ -8,20 +8,20 @@ export const COLUMNS = [
     minWidth: '200px',
     colKey: 'code'
   },
-  { title: '服务名称', width: 150, minWidth: '150px', colKey: 'name' },
+  { title: '服务名称', width: 190, minWidth: '150px', colKey: 'name' },
   {
     title: '服务图标',
     colKey: 'serveTypeIcon',
     width: 125,
     minWidth: '125px',
-    cell: { col: 'status' }
+    cell: 'serveTypeIcon'
   },
   {
     title: '服务图片',
     colKey: 'img',
     width: 125,
     minWidth: '125px',
-    cell: { col: 'status' }
+    cell: 'img'
   },
   {
     title: '服务单价（元）',
@@ -35,7 +35,7 @@ export const COLUMNS = [
     colKey: 'description',
     width: 200,
     minWidth: '288px',
-    cell: { col: 'status' }
+    cell: 'description'
   },
   {
     title: '排序',
@@ -86,7 +86,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${row.activeStatus}`
         },
-        statusList[row.activeStatus].label
+        statusList[row.activeStatus]?.label
       )
     }
   },

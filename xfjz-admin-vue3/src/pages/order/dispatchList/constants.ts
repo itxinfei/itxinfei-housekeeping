@@ -82,7 +82,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${status}`
         },
-        statusList[1].label
+        statusList[1]?.label
       )
     }
   },
@@ -183,7 +183,7 @@ export const PERSON_COLUMNS = [
         {
           class: `status-dot status-dot-${status}`
         },
-        statusList[row.ordersStatus].label
+        statusList[row.ordersStatus]?.label
       )
     }
   },
@@ -220,7 +220,7 @@ export const PERSON_COLUMNS = [
         {
           class: `status-dot status-dot-${status}`
         },
-        statusList[0].label
+        statusList[0]?.label
       )
     }
   },

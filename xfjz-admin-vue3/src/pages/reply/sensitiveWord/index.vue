@@ -83,9 +83,9 @@ const form = ref<{ word: string; remark: string }>({ word: '', remark: '' })
 const columns = [
   { colKey: 'word', title: '敏感词', width: 220 },
   { colKey: 'remark', title: '备注', minWidth: 200, ellipsis: true },
-  { colKey: 'createTime', title: '创建时间', width: 170, cell: 'createTime' },
-  { colKey: 'updateTime', title: '更新时间', width: 170, cell: 'updateTime' },
-  { colKey: 'op', title: '操作', width: 90, cell: 'op' }
+  { colKey: 'createTime', title: '创建时间', width: 190, minWidth: '190px', cell: 'createTime' },
+  { colKey: 'updateTime', title: '更新时间', width: 190, minWidth: '190px', cell: 'updateTime' },
+  { colKey: 'op', title: '操作', width: 110, fixed: 'right', cell: 'op' }
 ]
 
 function formatTime(time: string | undefined) {

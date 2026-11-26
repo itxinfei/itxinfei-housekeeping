@@ -38,18 +38,18 @@
       <a
         :class="
           row.status === 3 || row.status === 4
-            ? 'text-forbidden font-bt btn-split-right'
-            : 'font-bt btn-split-right'
+            ? 'text-forbidden font-bt'
+            : 'font-bt'
         "
         @click="handleClickCancel(row)"
         >撤销</a
       >
       <a
-        :class="row.status !== 1 ? 'text-forbidden font-bt line' : 'font-bt line'"
+        :class="row.status !== 1 ? 'text-forbidden font-bt' : 'font-bt'"
         @click="handleDetail(row)"
         >编辑</a
       >
-      <a class="font-bt btn-split-left" @click="handleClickAssign(row)"
+      <a class="font-bt" @click="handleClickAssign(row)"
         >领取记录</a
       >
     </template>

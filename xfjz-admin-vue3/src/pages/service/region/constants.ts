@@ -33,7 +33,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${row.activeStatus}`
         },
-        statusList[row.activeStatus].label
+        statusList[row.activeStatus]?.label
       )
     }
   },
@@ -48,8 +48,8 @@ export const COLUMNS = [
   {
     align: 'left',
     fixed: 'right',
-    width: 340,
-    minWidth: '340px',
+    width: 370,
+    minWidth: '370px',
     colKey: 'op',
     title: '操作'
   }

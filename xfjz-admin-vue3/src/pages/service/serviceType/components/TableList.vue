@@ -41,13 +41,13 @@
     </template>
     <template #op="{ row }">
       <a
-        :class="row.activeStatus !== 0 ? 'text-forbidden btn-dl btn-split-right' : 'btn-dl btn-split-right'"
+        :class="row.activeStatus !== 0 ? 'text-forbidden btn-dl' : 'btn-dl'"
         @click="emit('handleClickDelete', row)"
         >删除</a
       >
-      <a :class="'font-bt btn-split-right line'" @click="handleViewServices(row)">查看服务项</a>
-      <a class="font-bt line" :class="row.activeStatus === 2 ? 'text-forbidden' : ''" @click="emit('handleEdit', row)">编辑</a>
-      <a class="font-bt btn-split-left" @click="emit('handleDisable', row)">{{ row.activeStatus === 2 ? '禁用' : '启用' }}</a>
+      <a :class="'font-bt'" @click="handleViewServices(row)">查看服务项</a>
+      <a class="font-bt" :class="row.activeStatus === 2 ? 'text-forbidden' : ''" @click="emit('handleEdit', row)">编辑</a>
+      <a class="font-bt" @click="emit('handleDisable', row)">{{ row.activeStatus === 2 ? '禁用' : '启用' }}</a>
     </template>
   </base-table-list>
 </template>

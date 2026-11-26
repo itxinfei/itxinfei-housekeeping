@@ -4,7 +4,7 @@ export const COLUMNS = [
   {
     title: '企业名称',
     align: 'left',
-    width: 150,
+    width: 220,
     minWidth: '150px',
     colKey: 'name'
   },
@@ -53,7 +53,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${status}`
         },
-        statusList[row.auditStatus].label
+        statusList[row.auditStatus]?.label
       )
     }
   },
@@ -80,7 +80,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${row.certificationStatus}`
         },
-        statusList[row.certificationStatus].label
+        statusList[row.certificationStatus]?.label
       )
     }
   },
@@ -188,7 +188,7 @@ export const APPLY_DATA = [
         {
           class: `status-dot status-dot-${row.verifyStatus}`
         },
-        statusList[row.verifyStatus].label
+        statusList[row.verifyStatus]?.label
       )
     }
   },

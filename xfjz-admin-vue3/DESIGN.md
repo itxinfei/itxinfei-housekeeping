@@ -148,3 +148,7 @@
 - **页面不许写 `min-width` 兜底**：`personnel/information` 曾有 `min-width: 1024px`，容器只有 658px 时搜索区右侧字段被裁到视口外、且外层 overflow 把它藏了起来（肉眼像"少了一个字段"）。容器一律 100% 自适应，靠栅格断点解决窄屏
 - **搜索区按钮与字段同排时留间距**：`baseSearchForm` 的 `.searchBtn` 固定 `padding-left: var(--space-4)`，按钮不再贴着上一个输入框
 - **空态仍会出现底部横滚条**：这是 `t-design` 在列宽总和大于容器时的固定行为，不是缺陷；真实 1440 桌面下表格底部可见，777 内嵌视口下会被页面高度盖住，不做额外处理
+- **操作列链接不再画竖线分隔**：原先各页 `<a class="font-bt btn-split-right">` / `class="font-bt line"` 靠 `border-right` 做分隔，边框宽窄和间距在各页各不相同。现在统一删掉这两个类，全部由 `baseTableList` 的 `a + a { margin-left: var(--space-3) }` 控制间距；`componentsReast/index.less` 里的 `.btn-split-*` 定义保留但不再引用
+- **带 `cell` 插槽的列必须给 `minWidth`**：`createTime` / `updateTime` 这类走插槽的时间列，只写 `width` 时表格分列会把它压到 190px 以下，"2026-11-01 09:00:00" 折成两行、行高从 48 涨到 64+。插槽列同样要写 `minWidth` 与 `width` 对齐
+- **`cell` 只接受字符串插槽名或渲染函数**：`service/service` 的图标、图片、描述三列曾写成 `cell: { col: 'status' }`，t-design 不认识这种对象形态，单元格直接空白。要自定义渲染就写 `cell: 'xxx'` 并在模板里给对应 `#xxx` 插槽
+- **同一表格内字段名要对齐**：`service/service` 的图标插槽取的是 `row.serveItemIcon`，接口返回的是 `serveTypeIcon`，页面看着"有列无图"。插槽取字段前先核对 `constants.ts` 的 `colKey` 和后端字段

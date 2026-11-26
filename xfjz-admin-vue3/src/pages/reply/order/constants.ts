@@ -54,8 +54,8 @@ export const COLUMNS = [
   {
     align: 'left',
     fixed: 'right',
-    width: 220,
-    minWidth: '220px',
+    width: 280,
+    minWidth: '280px',
     colKey: 'op',
     title: '操作'
   }

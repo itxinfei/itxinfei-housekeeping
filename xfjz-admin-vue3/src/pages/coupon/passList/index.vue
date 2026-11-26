@@ -175,7 +175,7 @@ const columns = [
   { colKey: 'discountRate', title: '折扣率', width: 100, cell: 'discountRate' },
   { colKey: 'validDays', title: '有效天数', width: 100 },
   { colKey: 'status', title: '状态', width: 90, cell: 'status' },
-  { colKey: 'createTime', title: '创建时间', width: 170, cell: 'createTime' },
+  { colKey: 'createTime', title: '创建时间', width: 190, cell: 'createTime' },
   { colKey: 'op', title: '操作', width: 130, cell: 'op' }
 ]
 

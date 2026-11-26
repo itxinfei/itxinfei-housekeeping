@@ -53,7 +53,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${status}`
         },
-        statusList[row.auditStatus].label
+        statusList[row.auditStatus]?.label
       )
     }
   },
@@ -80,7 +80,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${row.certificationStatus}`
         },
-        statusList[row.certificationStatus].label
+        statusList[row.certificationStatus]?.label
       )
     }
   },
@@ -112,7 +112,7 @@ export const COLUMNS = [
     align: 'left',
     width: 150,
     minWidth: '150px',
-    colKey: 'auditorName	',
+    colKey: 'auditorName',
     cell: (h, { row }) => h('span', row.auditorName ? row.auditorName : '-')
   },
   {
@@ -133,8 +133,8 @@ export const COLUMNS = [
   {
     align: 'left',
     fixed: 'right',
-    width: 120,
-    minWidth: '120px',
+    width: 140,
+    minWidth: '140px',
     colKey: 'op',
     title: '操作'
   }
@@ -193,7 +193,7 @@ export const APPLY_DATA = [
         {
           class: `status-dot status-dot-${row.verifyStatus}`
         },
-        statusList[row.verifyStatus].label
+        statusList[row.verifyStatus]?.label
       )
     }
   },
