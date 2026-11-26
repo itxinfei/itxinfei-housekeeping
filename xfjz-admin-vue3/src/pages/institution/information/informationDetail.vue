@@ -598,8 +598,8 @@ const serviceData = async () => {
         :deep(.tdesign-demo-image-viewer__ui-image) {
           width: 60px;
           height: 60px;
-          background: #ffffff;
-          border: 1px solid #e8e8e8;
+          background: var(--color-white);
+          border: 1px solid var(--line);
         }
       }
     }

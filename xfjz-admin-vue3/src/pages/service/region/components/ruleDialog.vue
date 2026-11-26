@@ -96,18 +96,18 @@ watch(
     }
     .status {
       height: 50px;
-      background-image: linear-gradient(269deg, #f75e43 22%, #f74346 72%);
+      background-image: linear-gradient(269deg, #f75e43 22%, var(--brand) 72%);
       .tag {
         font-weight: 500;
         font-size: 18px;
-        color: #ffffff;
+        color: var(--color-white);
         letter-spacing: 0.21px;
         margin-right: 10px;
       }
       .content {
         font-weight: 400;
         font-size: 14px;
-        color: #ffffff;
+        color: var(--color-white);
         letter-spacing: 0.16px;
       }
     }
@@ -151,8 +151,8 @@ watch(
       }
       .card {
         padding: 20px 0;
-        background: #ffffff;
-        border-bottom: 1px solid #e8e8e8;
+        background: var(--color-white);
+        border-bottom: 1px solid var(--line);
         display: flex;
         &:first-child {
           padding-top: 0;
@@ -166,7 +166,7 @@ watch(
           height: 20px;
           font-weight: 600;
           font-size: 14px;
-          color: #191919;
+          color: var(--text-title);
           letter-spacing: 0.16px;
           margin-right: 48px;
           flex-shrink: 0;
@@ -193,7 +193,7 @@ watch(
                 }
                 .time {
                   font-size: 14px;
-                  color: #999999;
+                  color: var(--text-caption);
                 }
               }
             }
@@ -203,7 +203,7 @@ watch(
               height: 20px;
               font-weight: 400;
               font-size: 14px;
-              color: #595959;
+              color: var(--text-body);
               letter-spacing: 0;
               text-align: justify;
               margin-right: 20px;
@@ -211,7 +211,7 @@ watch(
             .item {
               font-weight: 400;
               font-size: 14px;
-              color: #191919;
+              color: var(--text-title);
               letter-spacing: 0.16px;
             }
           }

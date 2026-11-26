@@ -436,7 +436,7 @@ watch(
         .left {
           width: 48%;
           height: 100%;
-          background-color: #fff;
+          background-color: var(--color-white);
           margin-right: 110px;
           .upbutton {
             margin-top: 24px;
@@ -446,7 +446,7 @@ watch(
       .right {
         width: 48%;
         height: 100%;
-        background-color: #fff;
+        background-color: var(--color-white);
         :deep(.t-button .t-button__text) {
           color: var(--color-bk2);
         }
@@ -511,7 +511,7 @@ watch(
       top: 30px;
       left: 0;
       font-size: 12px;
-      background-color: #fff;
+      background-color: var(--color-white);
       line-height: 17px;
       box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
       border-radius: 4px;
@@ -528,7 +528,7 @@ watch(
         width: 10px;
         height: 10px;
         transform: rotate(45deg);
-        background-color: #fff;
+        background-color: var(--color-white);
         // box-shadow: 0 0 8px 1px rgba(0, 0, 0, 0.05);
       }
     }
@@ -567,7 +567,7 @@ watch(
   height: 22px;
   font-weight: 400;
   font-size: 14px;
-  color: #595959;
+  color: var(--text-body);
   line-height: 22px;
 }
 </style>

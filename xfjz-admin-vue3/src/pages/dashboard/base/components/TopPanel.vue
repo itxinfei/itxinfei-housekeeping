@@ -182,10 +182,10 @@ const handleToPath = (url) => {
         background-color: var(--brand-tint);
         color: var(--brand);
 
-        .icon .design-iconfont g[stroke='#191919'] {
+        .icon .design-iconfont g[stroke='var(--text-title)'] {
           stroke: currentColor;
         }
-        .icon .design-iconfont g[fill='#191919'] {
+        .icon .design-iconfont g[fill='var(--text-title)'] {
           fill: currentColor;
         }
       }

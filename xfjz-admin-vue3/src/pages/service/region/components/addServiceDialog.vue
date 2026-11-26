@@ -376,7 +376,7 @@ defineExpose({
       //   height: 14px;
       //   border: 1px solid #d5d8de;
       //   border-radius: 2px;
-      //   background-color: #ffffff;
+      //   background-color: var(--color-white);
       // }
       :deep(.t-checkbox__label) {
         margin-left: 9px;
@@ -440,7 +440,7 @@ defineExpose({
       padding-right: 13px;
       width: 133px;
       height: 40px;
-      background: #ffffff;
+      background: var(--color-white);
       box-shadow: 0 1px 4px 3px #00000008;
       border-radius: 6px;
       display: flex;
