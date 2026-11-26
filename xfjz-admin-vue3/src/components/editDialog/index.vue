@@ -156,13 +156,13 @@ defineExpose({
 .tips {
   display: flex;
   width: 400px;
-  font-size: 12px;
+  font-size: var(--font-xs);
   span {
     margin-right: 10px;
     background-color: var(--color-bk7);
     color: var(--color-bk3);
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
     border-radius: var(--radius-md);
     cursor: pointer;
   }

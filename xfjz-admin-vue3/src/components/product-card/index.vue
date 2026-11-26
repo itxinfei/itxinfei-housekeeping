@@ -109,15 +109,15 @@ const handleClickDelete = (product: CardProductType) => {
     min-height: 140px;
 
     &--name {
-      margin-bottom: 8px;
-      font-size: 16px;
+      margin-bottom: var(--space-2);
+      font-size: var(--font-lg);
       font-weight: 400;
       color: var(--td-text-color-primary);
     }
 
     &--desc {
       color: var(--td-text-color-secondary);
-      font-size: 12px;
+      font-size: var(--font-xs);
       line-height: 20px;
       overflow: hidden;
       text-overflow: ellipsis;

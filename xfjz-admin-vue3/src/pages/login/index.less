@@ -11,7 +11,7 @@
   flex-direction: column;
   width: min(560px, 100%);
   margin-left: auto;
-  padding: 48px 56px 32px;
+  padding: 48px 56px var(--space-6);
   background: var(--surface-card);
   box-shadow: var(--shadow-float);
 }
@@ -28,7 +28,7 @@
 
 .form-area {
   margin: auto 0;
-  padding: 32px 0;
+  padding: var(--space-6) 0;
 
   .title {
     font-size: 28px;
@@ -38,15 +38,15 @@
   }
 
   .subtitle {
-    margin-top: 8px;
-    font-size: 14px;
+    margin-top: var(--space-2);
+    font-size: var(--font-base);
     color: var(--text-body);
   }
 }
 
 .legal {
-  margin-top: 24px;
-  font-size: 12px;
+  margin-top: var(--space-5);
+  font-size: var(--font-xs);
   line-height: 18px;
   color: var(--text-body);
 }
@@ -54,7 +54,7 @@
 .copyright {
   margin-top: auto;
   padding-top: 40px;
-  font-size: 12px;
+  font-size: var(--font-xs);
   color: var(--text-body);
 }
 // 右侧品牌形象：居中主张文案，纯色遮罩保证对比度
@@ -95,7 +95,7 @@
     }
 
     p {
-      margin-top: 16px;
+      margin-top: var(--space-4);
       font-size: 15px;
       line-height: 24px;
       color: rgba(255, 255, 255, 0.78);
@@ -111,7 +111,7 @@
   // 输入框统一 40 高
   :deep(.t-input) {
     height: var(--control-lg);
-    font-size: 14px;
+    font-size: var(--font-base);
   }
 
   :deep(.t-input__inner) {
@@ -125,7 +125,7 @@
   }
 
   .btn-container {
-    margin-top: 32px;
+    margin-top: var(--space-6);
   }
 }
 

@@ -58,14 +58,14 @@
   background-color: var(--color-bk10);
   color: var(--color-bk4);
   text-align: center;
-  padding-bottom: 16px;
-  font-size: 12px;
+  padding-bottom: var(--space-4);
+  font-size: var(--font-xs);
 }
 
 .@{starter-prefix}-link {
   color: var(--td-brand-color);
   text-decoration: none;
-  margin-right: 24px;
+  margin-right: var(--space-5);
   cursor: pointer;
   transition: color 0.2s cubic-bezier(0.38, 0, 0.24, 1);
 }
@@ -92,8 +92,8 @@
 
   &-content-layout {
     background-color: var(--color-bk10);
-    padding: 24px;
-    padding-bottom: 16px;
+    padding: var(--space-5);
+    padding-bottom: var(--space-4);
   }
 
   &-layout {
@@ -119,7 +119,7 @@
     }
 
     &::-webkit-scrollbar-thumb {
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       border: 2px solid transparent;
       background-clip: content-box;
       background-color: var(--color-border);
@@ -189,7 +189,7 @@
     }
 
     &-logo-tdesign-logo {
-      padding: 0 24px;
+      padding: 0 var(--space-5);
       height: 32px;
       width: 100%;
       color: var(--td-text-color-primary);
@@ -243,7 +243,7 @@
     }
 
     &-logo-tdesign-logo {
-      padding: 0 24px;
+      padding: 0 var(--space-5);
       height: 32px;
       width: 100%;
       color: var(--td-text-color-primary);
@@ -349,7 +349,7 @@
 
 .route-tabs-dropdown {
   .t-icon {
-    margin-right: 8px;
+    margin-right: var(--space-2);
   }
 }
 
@@ -357,7 +357,7 @@
   cursor: pointer;
   display: inline-flex;
   height: 65px;
-  margin-left: 24px;
+  margin-left: var(--space-5);
 }
 
 .version-container {
@@ -370,7 +370,7 @@
 }
 
 .container-base-margin-top {
-  margin-top: 16px;
+  margin-top: var(--space-4);
 }
 
 //表格最大宽度
@@ -495,7 +495,7 @@
     height: 6px;
     border-radius: 50%;
     display: inline-block;
-    margin-right: 8px;
+    margin-right: var(--space-2);
     // 居中
     vertical-align: middle;
   }
@@ -619,7 +619,7 @@ button {
 }
 
 .paginationBox {
-  padding: 16px 0 20px;
+  padding: var(--space-4) 0 20px;
 }
 
 // 分页器选中状态
@@ -726,7 +726,7 @@ button {
 
     button {
       display: inline-block;
-      margin-left: 16px;
+      margin-left: var(--space-4);
     }
   }
 }
@@ -752,7 +752,7 @@ button {
   min-height: 48px;
   background: var(--color-bk10);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  padding: 12px 24px;
+  padding: var(--space-3) var(--space-5);
 
   // 通知提示框标题
   .t-dialog__header-content {
@@ -786,20 +786,20 @@ button {
 
 //弹层底部按钮
 .t-dialog__footer {
-  padding: 0 24px 24px;
+  padding: 0 var(--space-5) var(--space-5);
 }
 
 .dialog-footer {
-  padding: 8px 0 32px;
+  padding: var(--space-2) 0 var(--space-6);
   text-align: right;
 
   &.scrollFooter {
-    padding-top: 32px;
+    padding-top: var(--space-6);
   }
 
   button {
     display: inline-block;
-    margin-left: 16px;
+    margin-left: var(--space-4);
   }
 }
 
@@ -808,7 +808,7 @@ button {
   .t-dialog__header {
     height: auto;
     background: none;
-    padding: 28px 32px 0;
+    padding: 28px var(--space-6) 0;
   }
 
   .t-dialog__close {
@@ -816,33 +816,33 @@ button {
   }
 
   .t-dialog__body {
-    padding-top: 16px;
+    padding-top: var(--space-4);
     padding-bottom: 0;
   }
 
   .dialog-footer {
-    padding: 24px 0 32px;
+    padding: var(--space-5) 0 var(--space-6);
   }
 }
 
 .t-dialog__body {
-  padding: 24px;
+  padding: var(--space-5);
   color: var(--color-bk3);
 }
 
 .t-form-item__description {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-6);
 }
 
 .t-form__item.t-form__item-with-extra {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-6);
 }
 
 // 通知提示框内容
 .t-dialog__body__icon {
-  padding: 8px 24px 24px 56px;
+  padding: var(--space-2) var(--space-5) var(--space-5) 56px;
   font-weight: 400;
-  font-size: 14px;
+  font-size: var(--font-base);
   color: var(--color-bk3);
 }
 
@@ -889,7 +889,7 @@ button {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   color: var(--color-bk1);
-  padding: 5px 16px;
+  padding: 5px var(--space-4);
   margin-top: 10px;
   // 文字上下居中
   line-height: 32px;
@@ -937,7 +937,7 @@ button {
     display: block;
     vertical-align: middle;
     line-height: 12px;
-    margin-right: 8px;
+    margin-right: var(--space-2);
 
     svg {
       width: 16px;
@@ -1220,7 +1220,7 @@ button {
 }
 
 .t-menu__popup.t-is-vertical.t-is-opened {
-  margin-left: 8px;
+  margin-left: var(--space-2);
 }
 
 .t-menu__item:hover:not(.t-is-active):not(.t-is-opened):not(.t-is-disabled) {
@@ -1231,7 +1231,7 @@ button {
 }
 
 .t-default-menu .t-menu__item:first-child {
-  margin-top: 4px;
+  margin-top: var(--space-1);
 }
 
 .t-default-menu .t-menu__item {
@@ -1276,9 +1276,9 @@ button {
 .t-tooltip--default .t-popup__content {
   width: 334px;
         max-height: 163px;
-  font-size: 12px;
+  font-size: var(--font-xs);
   color: var(--color-bk1);
-  padding: 14px 16px;
+  padding: 14px var(--space-4);
   line-height: 17px;
   background: var(--color-white);
   box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
@@ -1294,7 +1294,7 @@ button {
 
 //tab切换样式
 .t-tabs {
-  padding-bottom: 24px;
+  padding-bottom: var(--space-5);
 
   .t-tabs__nav-container {
     &.t-is-top {
@@ -1420,11 +1420,11 @@ button {
 }
 
 .tdesign-demo-image-viewer__ui-image--footer {
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   height: 56px;
   width: 100%;
   line-height: 56px;
-  font-size: 16px;
+  font-size: var(--font-lg);
   position: absolute;
   bottom: 0;
   color: var(--td-text-color-anti);
@@ -1440,7 +1440,7 @@ button {
 }
 
 .tdesign-demo-popup__reference {
-  margin-left: 16px;
+  margin-left: var(--space-4);
 }
 
 .tdesign-demo-image-viewer__ui-image--icons .tdesign-demo-icon {
@@ -1449,7 +1449,7 @@ button {
 
 .tdesign-demo-image-viewer__error {
   background-color: var(--td-bg-color-component-disabled);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   color: var(--td-text-color-disabled);
   cursor: inherit;
 }
@@ -1464,12 +1464,12 @@ button {
   justify-content: center;
   align-items: center;
   align-content: center;
-  font-size: 14px;
+  font-size: var(--font-base);
 }
 
 // 新增按钮布局
 .newBox {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
   display: flex;
 
   .newBoxbutton {
@@ -1576,7 +1576,7 @@ button {
 
 // 统计信息
 .dataBox {
-  padding: 32px 0;
+  padding: var(--space-6) 0;
 
   ul {
     display: flex;
@@ -1593,8 +1593,8 @@ button {
         width: 34px;
         height: 34px;
         display: inline-block;
-        margin-right: 16px;
-        margin: 6px 16px 0 0;
+        margin-right: var(--space-4);
+        margin: 6px var(--space-4) 0 0;
       }
 
       .text {
@@ -1977,7 +1977,7 @@ button {
 }
 // 两个radio框的间距
 .t-radio-group .t-radio{
-  margin-right: 16px;
+  margin-right: var(--space-4);
 }
 .yldj-side-nav-logo-wrapper{
   height: 130px;
@@ -2041,7 +2041,7 @@ button {
 
   .t-icon {
     margin-top: 3px;
-    font-size: 16px;
+    font-size: var(--font-lg);
     color: var(--state-info);
     flex: none;
   }
@@ -2090,7 +2090,7 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   border: 2px solid transparent;
   background-clip: content-box;
   background-color: var(--line-strong);
