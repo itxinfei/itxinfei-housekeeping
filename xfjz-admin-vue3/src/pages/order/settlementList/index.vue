@@ -1,6 +1,6 @@
 <!-- 运营结算管理 -->
 <template>
-  <div class="base-up-wapper bgTable min-h">
+  <div class="base-up-wapper bgTable">
     <searchFormBox
       :init-search="initSearch"
       @handleSearch="handleSearch"
@@ -116,8 +116,3 @@ const handleClickDetail = (row) => {
 }
 </script>
 
-<style lang="less" scoped>
-.min-h {
-  min-height: 720px !important;
-}
-</style>
