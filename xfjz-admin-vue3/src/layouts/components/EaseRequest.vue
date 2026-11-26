@@ -441,9 +441,9 @@ const closeModal = () => {
 }
 .t-form {
   width: 100%;
-  display: block !important;
+  display: block;
   :deep(.t-form__controls) {
-    margin-left: 0px !important;
+    margin-left: 0;
   }
   .table {
     border-color: #ccc;
@@ -469,9 +469,6 @@ const closeModal = () => {
         .t-form-item__type,
         .t-form-item__url {
           display: inline-block;
-        }
-        .t-form-item__url {
-          right: 0px !important;
         }
         .t-form-item__type {
           width: 90px;

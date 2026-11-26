@@ -62,13 +62,13 @@ const changeSearchFocus = (value: boolean) => {
       background: var(--td-bg-color-secondarycontainer);
     }
     .t-icon {
-      color: var(--td-brand-color) !important;
+      color: var(--td-brand-color);
     }
   }
 
   .t-icon {
-    font-size: 20px !important;
-    color: var(--td-text-color-primary) !important;
+    font-size: 20px;
+    color: var(--td-text-color-primary);
   }
   .header-search {
     :deep(.t-input) {

@@ -1,14 +1,14 @@
 @import '../font-family.less';
 @import 'reset.less';
 
-li.t-menu__item {
-  margin-bottom: 14px !important;
-
-
+// 菜单项纵向间距：14px 是设计口径，tdesign 自带 --td-comp-margin-xs(4px)，
+// 用 .menuBox 前缀把选择器权重抬到 0,2,1 压过组件默认值，不用强制标记
+.menuBox li.t-menu__item {
+  margin-bottom: 14px;
 }
 
 .menuBox li.t-menu__item:first-child {
-  margin-top: 14px !important
+  margin-top: 14px;
 }
 
 
@@ -16,11 +16,11 @@ li.t-menu__item {
 .t-layout__sider {
   //左侧导航栏统一改为208px
   width: 208px;
-  background-color: var(--color-bk10) !important;
+  background-color: var(--color-bk10);
 
   .yldj-sidebar-layout {
     .yldj-side-nav {
-      width: 208px !important;
+      width: 208px;
     }
   }
 
@@ -34,7 +34,7 @@ li.t-menu__item {
 
   .yldj-sidebar-compact {
     .yldj-side-nav {
-      width: 64px !important;
+      width: 64px;
     }
   }
 
@@ -44,13 +44,9 @@ li.t-menu__item {
 
     .t-menu__item.t-is-active,
     .t-menu__item:hover {
-      background-color: var(--color-bk12) !important;
+      background-color: var(--color-bk12);
     }
   }
-}
-
-.yldj-content-layout {
-  padding-bottom: 16px !important;
 }
 
 .yldj-content-layout>div:last-child {
@@ -97,7 +93,7 @@ li.t-menu__item {
   &-content-layout {
     background-color: var(--color-bk10);
     padding: 24px;
-    padding-bottom: 52px;
+    padding-bottom: 16px;
   }
 
   &-layout {
@@ -208,7 +204,7 @@ li.t-menu__item {
 
   // 暗黑模式
   .modeStyle &-side-nav {
-    background-color: var(--color-black) !important;
+    background-color: var(--color-black);
     color: var(--color-white);
 
 
@@ -333,7 +329,7 @@ li.t-menu__item {
   }
 
   .modeStyle &-header-menu-fixed {
-    background-color: var(--color-black) !important;
+    background-color: var(--color-black);
   }
 
   // 暗黑模式 - end
@@ -398,7 +394,7 @@ li.t-menu__item {
 .t-table th {
   color: var(--color-bk1);
   font-weight: 500;
-  background-color: var(--color-tableHeader-bg) !important;
+  background-color: var(--color-tableHeader-bg);
   padding-left: var(--space-main);
   padding-right: var(--space-main);
   border-bottom: 1px solid var(--color-border);
@@ -545,41 +541,6 @@ li.t-menu__item {
   border-left: 1px solid var(--line);
 }
 
-// 排序箭头
-
-// 上箭头
-// .t-table__double-icons .t-table-sort-asc {
-//   background-image: url(@/assets/test-img/Shape.svg);
-//   width: 11px;
-//   height: 11px;
-//   background-repeat: no-repeat;
-//   background-position: center;
-//   background-size: 100% 100%;
-//   // 背景旋转180度
-//   transform: rotate(0deg);
-
-//   .t-icon {
-//     display: none;
-//   }
-
-//   &:hover {
-//     background-image: url(@/assets/test-img/Shapehover.svg);
-//   }
-
-//   // 点击后改变颜色
-//   &:active {
-//     background-image: url(@/assets/test-img/Shapehover.svg);
-//   }
-
-//   &:focus {
-//     background-image: url(@/assets/test-img/Shapehover.svg);
-//   }
-// }
-
-// 选中状态颜色
-// .t-table__sort-icon--active {
-//   background-image: url(@/assets/test-img/Shapehover.svg) !important;
-// }
 
 // 下箭头
 // .t-table__double-icons .t-table-sort-desc {
@@ -602,7 +563,7 @@ li.t-menu__item {
 
 //   // 点击后改变颜色
 //   &:active {
-//     background-image: url(@/assets/test-img/Shapehover.svg) !important;
+//     background-image: url(@/assets/test-img/Shapehover.svg);
 //   }
 
 //   &:focus {
@@ -699,13 +660,13 @@ button {
 
 // 日期选择器选中状态
 .t-date-picker__cell--active .t-date-picker__cell-inner {
-  color: rgba(255, 255, 255, 0.9) !important;
-  background-color: var(--color-main) !important;
+  color: rgba(255, 255, 255, 0.9);
+  background-color: var(--color-main);
   border-radius: var(--radius-md);
 }
 
 .t-date-picker__cell:hover .t-date-picker__cell-inner {
-  box-shadow: inset 0 0 0 1px var(--color-main) !important;
+  box-shadow: inset 0 0 0 1px var(--color-main);
 }
 // hover时区间颜色
 .t-date-picker__cell--hover-highlight::after{
@@ -1098,7 +1059,6 @@ button {
   margin-bottom: 0;
 
   &:hover {
-    // background-color: transparent !important;
     color: var(--color-main);
   }
 }
@@ -1108,7 +1068,7 @@ button {
   color: rgba(0, 0, 0, 0.55);
 
   div {
-    display: none !important;
+    display: none;
   }
 }
 
@@ -1116,7 +1076,7 @@ button {
 .t-default-menu .t-menu__item.t-submenu__item.t-is-active:not(.t-is-opened) {
   background: var(--color-bk12);
   color: var(--color-main);
-  border-right: 4px solid var(--color-main) !important;
+  border-right: 4px solid var(--color-main);
 }
 .yldj-sidebar-compact .t-default-menu .t-menu__item.t-is-active:not(.t-is-opened){
   border-right: none;
@@ -1128,7 +1088,7 @@ button {
   height: 43px;
   .t-menu__content {
     font-weight: 500;
-    color: var(--color-main) !important;
+    color: var(--color-main);
   }
 
   .t-icon {
@@ -1154,7 +1114,7 @@ button {
 
   .t-menu__content {
     font-weight: 500;
-    color: var(--color-main) !important;
+    color: var(--color-main);
   }
 
   .t-icon {
@@ -1260,7 +1220,7 @@ button {
 }
 
 .t-menu__popup.t-is-vertical.t-is-opened {
-  margin-left: 8px !important;
+  margin-left: 8px;
 }
 
 .t-menu__item:hover:not(.t-is-active):not(.t-is-opened):not(.t-is-disabled) {
@@ -1514,7 +1474,7 @@ button {
 
   .newBoxbutton {
     margin-left: auto;
-    width: 88px !important;
+    width: 88px;
   }
 }
 
@@ -1703,7 +1663,7 @@ button {
 
   span {
     span {
-      color: var(--color-main) !important;
+      color: var(--color-main);
     }
   }
 }
@@ -1721,7 +1681,7 @@ button {
 
 .t-card,
 .secondary-notification {
-  border-radius: var(--radius-lg) !important;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
 
@@ -1759,7 +1719,7 @@ button {
     user-select: none;
 
     div {
-      display: none !important;
+      display: none;
     }
 
     &:hover {
@@ -1776,7 +1736,7 @@ button {
     border-color: var(--color-main);
 
     div {
-      display: none !important;
+      display: none;
     }
 
     &:hover {
@@ -1812,11 +1772,12 @@ button {
 }
 
 //重置左侧菜单收起后hover菜单右侧出现的子菜单popup样式
+// 白名单例外：宽度由 popper 运行时计算并写成行内样式，只能强制覆盖
 .t-menu__popup {
   width: auto !important;
 
   .t-menu__item {
-    padding: 0 20px !important;
+    padding: 0 20px;
   }
 }
 
@@ -1827,58 +1788,32 @@ button {
   .formBox {
     .t-row {
       &>div.t-col {
-        max-width: calc(25% - 40.5px) !important;
+        max-width: calc(25% - 40.5px);
 
         &:last-child {
-          max-width: 159px !important;
+          max-width: 159px;
         }
       }
     }
   }
 }
 
-/* 当页面宽度是最小1741.最大2051的时候例表的搜索表单改变列表宽度，暂时一行最多5个 + 按钮 */
-// @media screen and (min-width:1741px) and (max-width:2051px) {
-//   .formBox {
-//     .t-row {
-//       &>div.t-col {
-//         max-width: calc(25% - 38px) !important;
-//         &:last-child {
-//           max-width: 152px !important;
-//         }
-//       }
-//     }
-//   }
-// }
 
 /* 当页面宽度是最小2052.最大2362的时候例表的搜索表单改变列表宽度，暂时一行最多6个 */
 @media screen and (min-width:2052px) and (max-width:2673px) {
   .formBox {
     .t-row {
       &>div.t-col {
-        max-width: calc(20% - 30.4px) !important;
+        max-width: calc(20% - 30.4px);
 
         &:last-child {
-          max-width: 159px !important;
+          max-width: 159px;
         }
       }
     }
   }
 }
 
-/* 当页面宽度是最小2363.最大2673的时候例表的搜索表单改变列表宽度，暂时一行最多7个 */
-// @media screen and (min-width:2363px) and (max-width:2673px) {
-//   .formBox {
-//     .t-row {
-//       &>div.t-col {
-//         max-width: calc(14.29% - 21.81px) !important;
-//         &:last-child {
-//           max-width: 152px !important;
-//         }
-//       }
-//     }
-//   }
-// }
 // 修改hover状态下的颜色
 .t-tree__icon:not(:empty):hover {
   background-color: transparent;
@@ -2206,4 +2141,9 @@ button {
   font-size: var(--font-size-16, 16px);
   font-weight: 600;
   color: var(--text-title);
+}
+// 顶部加载进度条（nprogress 自带 #nprogress .bar 是蓝色，这里按品牌色）
+// 用 body 前缀提升权重，不用
+body #nprogress .bar {
+  background: var(--brand);
 }

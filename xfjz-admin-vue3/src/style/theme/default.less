@@ -418,10 +418,6 @@ a {
   cursor: pointer;
 }
 
-.bd-non {
-  border: none !important;
-}
-
 .br-8 {
   border-radius: 8px;
 }
@@ -479,6 +475,8 @@ a {
   pointer-events: none;
 }
 // hover框列表数量较少时
+// 白名单例外：这条必须强制覆盖各页面 tr:nth-last-child 的 hover 定位，
+// 它决定「行数很少时提示框统一向下弹」，改为普通选择器会被页面样式反压，未找到等价写法
 .shortDescription{
   .hover {
     bottom: auto !important;

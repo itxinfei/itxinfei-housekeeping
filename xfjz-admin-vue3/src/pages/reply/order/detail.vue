@@ -995,8 +995,8 @@ const transferText = (text) => {
 }
 
 .submit {
-  margin-bottom: 0 !important;
-  margin-top: 5px !important;
+  margin-bottom: 0;
+  margin-top: 5px;
 }
 
 .bt-back {

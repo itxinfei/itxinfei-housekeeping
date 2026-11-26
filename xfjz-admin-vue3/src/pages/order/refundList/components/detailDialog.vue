@@ -241,11 +241,4 @@ watch(
   position: relative;
   right: -155px;
 }
-.grey {
-  background-image: linear-gradient(
-    269deg,
-    #d6d6d6 22%,
-    #ebebeb 72%
-  ) !important;
-}
 </style>

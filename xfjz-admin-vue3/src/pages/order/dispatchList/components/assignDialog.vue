@@ -237,7 +237,7 @@ defineExpose({
     .t-table {
       border-radius: 7px;
       th {
-        background-color: var(--color-white) !important;
+        background-color: var(--color-white);
         border-bottom: none;
         &::after {
           position: absolute;
@@ -289,10 +289,10 @@ defineExpose({
 }
 .w-a {
   width: auto;
-  max-width: none !important;
+  max-width: none;
   float: left;
   .t-form__item {
-    position: initial !important;
+    position: initial;
   }
 }
 .wt-140 {
@@ -305,11 +305,11 @@ defineExpose({
   display: block;
 }
 .t-form:not(.t-form-inline) .t-form__item:last-of-type {
-  padding: 0 !important;
+  padding: 0;
 }
 @media screen and (min-width: 1705px) and (max-width: 2051px) {
   .formBox .t-row > div.t-col {
-    max-width: none !important;
+    max-width: none;
   }
 }
 </style>
