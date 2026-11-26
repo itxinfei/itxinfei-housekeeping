@@ -140,7 +140,7 @@ defineExpose({ formData, resetData })
 .formBox {
   :deep(.t-row > .t-col) {
     max-width: 33.333%;
-    padding: 0 8px;
+    padding: 0 var(--space-2);
     box-sizing: border-box;
   }
 
@@ -151,7 +151,10 @@ defineExpose({ formData, resetData })
   :deep(.searchBtn) {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: var(--space-2);
+    // 与相邻字段列保持同一列间距，避免按钮贴着上一个输入框
+    padding-left: var(--space-4);
 
     button {
       display: inline-flex;
@@ -161,7 +164,7 @@ defineExpose({ formData, resetData })
       min-width: 80px;
       height: var(--control-sm);
       margin: 0;
-      padding: 0 16px;
+      padding: 0 var(--space-4);
       border-radius: var(--radius-md);
     }
   }

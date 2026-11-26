@@ -139,3 +139,12 @@
 - 全站已无原生直写 `t-table` 的业务表格，**不再保留例外**；弹窗内表格用 `min-height="auto"` 解决高度问题
 - 无路由（菜单不可达）：只剩 `/order/dispatchList` 在 `src/router/modules/components.ts` 里是注释状态，原因是页内含真实退款提交（`refundOrder`），待支付渠道联调后再放，且上线前应把标题"调度订单"改为"派单管理"；`/order/refundList` 已启用（纯只读视图），`/institution/authentication` 已启用
 - 需要用户拍板的 UI 取舍，按 `AGENTS.md`「七、决策请求」格式提：做法 / 优点 / 缺点代价 + 唯一推荐 +「保持现状」项，不给开放式提问
+
+**视觉缺陷修复规则（2026-11-26 巡检固化，别再犯）**
+
+- **表格必须能横向滚动**：组件内由 `scrollProp` 按各列 `width`/`minWidth` 求和算出 `scroll.x`，模板同时保留 `table-layout="fixed"`。页面不要再传 `table-content-width`，也不要自定义 `scroll.x`（除非确需固定），否则列宽定义失效、13 列会被压进 600px 并让操作列文字竖排
+- **文字列统一省略号**：`tableColumns` 会给"没有 `cell`、也没显式 `ellipsis`"的纯文本列自动补 `ellipsis: true`。地址、备注这类长文本不再折行把行高从 48 撑到 70+；要自定义渲染或想要多行的列，自己写 `cell` 或显式 `ellipsis: false`
+- **固定右列不参与流式布局**：`.t-table--column-fixed .t-table__cell--fixed-right` 内含 `white-space: nowrap` + 右对齐，操作列按按钮数给宽度（单按钮 100、双按钮 140、三按钮以上 180），不要靠 `minWidth` 兜底
+- **页面不许写 `min-width` 兜底**：`personnel/information` 曾有 `min-width: 1024px`，容器只有 658px 时搜索区右侧字段被裁到视口外、且外层 overflow 把它藏了起来（肉眼像"少了一个字段"）。容器一律 100% 自适应，靠栅格断点解决窄屏
+- **搜索区按钮与字段同排时留间距**：`baseSearchForm` 的 `.searchBtn` 固定 `padding-left: var(--space-4)`，按钮不再贴着上一个输入框
+- **空态仍会出现底部横滚条**：这是 `t-design` 在列宽总和大于容器时的固定行为，不是缺陷；真实 1440 桌面下表格底部可见，777 内嵌视口下会被页面高度盖住，不做额外处理

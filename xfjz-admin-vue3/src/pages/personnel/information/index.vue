@@ -193,8 +193,3 @@ watchEffect(() => {
   fetchData(resetData.value)
 })
 </script>
-<style lang="less" scoped>
-.bgTable {
-  min-width: 1024px;
-}
-</style>

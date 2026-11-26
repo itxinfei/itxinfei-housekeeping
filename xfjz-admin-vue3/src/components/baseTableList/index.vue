@@ -26,8 +26,7 @@
           :show-sort-column-bg-color="true"
           table-layout="fixed"
           :max-height="props.maxHeight"
-          :scroll="props.scroll"
-          table-content-width="100%"
+          :scroll="scrollProp"
           @page-change="onPageChange"
           @sort-change="sortChange"
           @select-change="onSelectChange"
@@ -130,8 +129,15 @@ const tableData = computed(() => {
 const sort = ref<any[] | undefined>(
   props.withSort ? [{ sortBy: props.sortBy, descending: props.sortDesc }] : undefined
 )
-// 列定义同样收敛为数组，避免父级传空值导致 t-table 内部展开报错
-const tableColumns = computed(() => (Array.isArray(props.columns) ? props.columns : []))
+// 列定义同样收敛为数组，避免父级传空值导致 t-table 内部展开报错；
+// 纯文本列统一 ellipsis：地址/备注等长文本不再把行撑成两行
+const tableColumns = computed(() => {
+  const cols = Array.isArray(props.columns) ? props.columns : []
+  return cols.map((col: any) => {
+    if (!col || col.cell !== undefined || col.ellipsis !== undefined) return col
+    return { ...col, ellipsis: true }
+  })
+})
 
 const globalLocale = ref({
   table: {
@@ -147,6 +153,20 @@ const paginationProp = computed(() => {
     defaultCurrent: Math.max(p.defaultCurrent || 1, 1),
     defaultPageSize: p.defaultPageSize || 10
   }
+})
+
+// 横向滚动宽度：列宽总和超容器时表头/内容必须整体横滚，
+// 否则 table-layout: fixed 会把十几列压进可视宽度，列内文字竖排、固定列盖住内容
+const scrollProp = computed(() => {
+  const base: Record<string, any> = props.scroll ? { ...props.scroll } : {}
+  if (base.x !== undefined) return base
+  const sum = tableColumns.value.reduce((acc: number, col: any) => {
+    const w = Number(col?.width) || 0
+    const mw = Number(String(col?.minWidth ?? '').replace('px', '')) || 0
+    return acc + Math.max(w, mw)
+  }, 0)
+  if (sum > 0) base.x = sum
+  return Object.keys(base).length ? base : undefined
 })
 
 watch(
@@ -228,6 +248,8 @@ defineExpose({ dataLoading })
 
   .t-table__cell--fixed-right {
     text-align: right;
+    // 操作列内容不折行：列宽偏窄时"查看"两个字曾被拆成上下两行
+    white-space: nowrap;
   }
 }
 </style>
