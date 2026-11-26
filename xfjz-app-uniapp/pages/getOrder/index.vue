@@ -7,7 +7,7 @@
       <text>开启接单</text>
       <switch
         color="#F74346"
-        style="transform: scale(0.7)"
+        class="ctrl-scale"
         @change="handlePickUpStatus"
         :checked="canPickUp"
       ></switch>
