@@ -14,7 +14,6 @@
     <tableList
       :list-data="listData"
       :pagination="pagination"
-      :is-active="0"
       @handleClickAssign="handleClickAssign"
       @handleClickCancel="handleClickCancel"
       @fetchData="fetchData"
@@ -36,14 +35,10 @@
     <!-- end -->
   </div>
   <!-- 指派弹窗 -->
-  <assignDialog
-    :visible="assignDialogVisible"
-    :title="title"
-    :pagination="pagination"
-    :data="DialogFormData"
-    @onPageChange="onAssignPageChange"
-    @handleClose="handleClose"
-    @fetchData="fetchData"
+  <assignProviderDialog
+    v-model:visible="assignDialogVisible"
+    :orders-id="assignOrderId"
+    @success="fetchData(requestData)"
   />
 </template>
 
@@ -57,10 +52,11 @@ import { serviceTypeSimpleList, regionOpenList } from '@/api/service'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import searchFormBox from './components/SearchForm.vue' // 搜索框表单
-import assignDialog from './components/assignDialog.vue'
+import assignProviderDialog from '@/components/assignProviderDialog/index.vue'
 
 const visible = ref(false) // 新增，编辑弹窗
 const assignDialogVisible = ref(false) // 指派弹窗
+const assignOrderId = ref(null) // 当前要指派的订单 id
 const listData = ref([]) // 列表数据
 const label = ref('') // 弹窗label
 const dataLoading = ref(false) // 列表数据加载loading
@@ -132,25 +128,6 @@ const fetchData = async (val) => {
     .then((res) => {
       if (res.code === 200) {
         listData.value = res.data.list
-        pagination.value.total = Number(res.data.total)
-      } else {
-        MessagePlugin.error(res.msg || res.data?.msg || '查询失败')
-      }
-    })
-    .catch((err) => {
-      console.error(err)
-      MessagePlugin.error('查询失败')
-    })
-    .finally(() => {
-      dataLoading.value = false
-    })
-}
-const fetchData2 = async (val) => {
-  dataLoading.value = true
-  await getOrderList(val)
-    .then((res) => {
-      if (res.code === 200) {
-        DialogFormData.value = res.data.list
         pagination.value.total = Number(res.data.total)
       } else {
         MessagePlugin.error(res.msg || res.data?.msg || '查询失败')
@@ -251,16 +228,9 @@ const onPageChange = (val) => {
   requestData.value.pageSize = val.defaultPageSize
   fetchData(requestData.value)
 }
-// 调度里面的翻页
-const onAssignPageChange = (val) => {
-  requestData.value.pageNo = val.defaultCurrent
-  requestData.value.pageSize = val.defaultPageSize
-  fetchData2(requestData.value)
-}
 // 点击指派
 const handleClickAssign = (row) => {
+  assignOrderId.value = row.id
   assignDialogVisible.value = true
-  title.value = '订单指派'
-  fetchData2(requestData.value)
 }
 </script>
