@@ -64,6 +64,12 @@ public class FeignInterceptor implements RequestInterceptor {
             requestTemplate.header(HeaderConstants.INNER_SIGN,
                     InnerSignUtils.sign(innerSignSecret, requestTemplate.method(), requestTemplate.url(), Long.parseLong(timestamp)));
         }
+        // 5.Seata 全局事务 XID 透传：处于全局事务中才带，供下游服务注册分支、参与回滚；
+        //   未接入 Seata 或不在事务中时不加该请求头（详见 SeataXidUtils）
+        String xid = SeataXidUtils.currentXid();
+        if (xid != null && !xid.isEmpty()) {
+            requestTemplate.header(SeataXidUtils.HEADER_XID, xid);
+        }
 
     }
 }
