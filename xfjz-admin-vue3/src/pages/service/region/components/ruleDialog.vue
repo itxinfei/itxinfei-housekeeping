@@ -102,7 +102,7 @@ watch(
         font-size: 18px;
         color: var(--color-white);
         letter-spacing: 0.21px;
-        margin-right: 10px;
+        margin-right: var(--space-2);
       }
       .content {
         font-weight: 400;
@@ -124,11 +124,11 @@ watch(
       }
     }
     .body {
-      padding: 0 20px;
-      padding-right: 5px;
+      padding: 0 var(--space-4);
+      padding-right: var(--space-1);
       margin-right: 6px;
-      margin-top: 20px;
-      margin-bottom: 20px;
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-4);
       max-height: 454px;
       overflow-y: scroll;
       scroll-behavior: smooth;
@@ -150,7 +150,7 @@ watch(
         }
       }
       .card {
-        padding: 20px 0;
+        padding: var(--space-4) 0;
         background: var(--color-white);
         border-bottom: 1px solid var(--line);
         display: flex;
@@ -206,7 +206,7 @@ watch(
               color: var(--text-body);
               letter-spacing: 0;
               text-align: justify;
-              margin-right: 20px;
+              margin-right: var(--space-4);
             }
             .item {
               font-weight: 400;
@@ -222,7 +222,7 @@ watch(
       max-height: 540px;
     }
     .footBox {
-      padding: 20px var(--space-6);
+      padding: var(--space-5) var(--space-6);
       display: flex;
       justify-content: flex-end;
       .bt {
@@ -250,10 +250,10 @@ watch(
   max-height: 78.7px;
 }
 .mb-10 {
-  margin-bottom: 10px;
+  margin-bottom: var(--space-2);
 }
 .mb-5 {
-  margin-bottom: 5px;
+  margin-bottom: var(--space-1);
 }
 :deep(.t-form:not(.t-form-inline) .t-form__item:last-of-type) {
   position: relative;

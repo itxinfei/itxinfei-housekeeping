@@ -715,7 +715,7 @@ watch(
       font-weight: 600;
       font-size: 18px;
       color: var(--text-title);
-      padding-bottom: 10px;
+      padding-bottom: var(--space-2);
     }
     .bodyBox {
       .serviceSplit {
@@ -731,7 +731,7 @@ watch(
           display: inline-block;
           color: var(--color-bk1);
           font-size: var(--font-base);
-          margin-right: 10px;
+          margin-right: var(--space-2);
           width: auto;
           box-sizing: border-box;
         }
@@ -751,7 +751,7 @@ watch(
       }
       .tagBox {
         display: flex;
-        margin-top: 30px;
+        margin-top: var(--space-6);
         font-size: var(--font-base);
         width: 100%;
         .leftBox,
