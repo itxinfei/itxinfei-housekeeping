@@ -47,7 +47,7 @@ watch(
 // tab栏
 .sw-box {
   font-weight: 400;
-  font-size: 16px;
+  font-size: var(--font-lg);
   color: var(--color-bk3);
   background-color: #f2f2f2;
   height: 38px;
@@ -64,7 +64,7 @@ watch(
     width: 98px;
     margin-right: 0;
     color: #999;
-    font-size: 14px;
+    font-size: var(--font-base);
     // 左右居中
     display: flex;
     align-items: center;

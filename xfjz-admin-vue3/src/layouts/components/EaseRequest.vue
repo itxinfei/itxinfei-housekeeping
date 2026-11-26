@@ -410,10 +410,10 @@ const closeModal = () => {
   .t-dialog::-webkit-scrollbar {
     width: 8px;
     background: var(--color-bk10);
-    border-radius: 0 12px 12px 12px;
+    border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
   }
   .t-dialog::-webkit-scrollbar-thumb {
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     border: 2px solid transparent;
     background-clip: content-box;
     background-color: #d9d9d9;
@@ -431,7 +431,7 @@ const closeModal = () => {
   z-index: 99999;
   color: var(--color-white);
   font-weight: bold;
-  font-size: 20px;
+  font-size: var(--font-xl);
   line-height: 100px;
   text-align: center;
   cursor: pointer;

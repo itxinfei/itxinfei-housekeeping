@@ -105,7 +105,7 @@ const goDetail = () => {
     height: calc(100% - 104px);
     text-align: center;
     padding-top: 135px;
-    font-size: 14px;
+    font-size: var(--font-base);
     color: var(--td-text-color-secondary);
 
     img {
@@ -120,7 +120,7 @@ const goDetail = () => {
   &-top {
     position: relative;
     height: 56px;
-    font-size: 16px;
+    font-size: var(--font-lg);
     color: var(--td-text-color-primary);
     text-align: center;
     line-height: 56px;
@@ -141,7 +141,7 @@ const goDetail = () => {
 
     &-link {
       text-decoration: none;
-      font-size: 14px;
+      font-size: var(--font-base);
       color: var(--td-brand-color);
       line-height: 48px;
       cursor: pointer;
@@ -155,9 +155,9 @@ const goDetail = () => {
   .t-list-item {
     overflow: hidden;
     width: 100%;
-    padding: 16px 24px;
+    padding: var(--space-4) var(--space-5);
     border-radius: var(--td-radius-default);
-    font-size: 14px;
+    font-size: var(--font-base);
     color: var(--td-text-color-primary);
     line-height: 22px;
     cursor: pointer;
@@ -184,7 +184,7 @@ const goDetail = () => {
     }
 
     .msg-content {
-      margin-bottom: 16px;
+      margin-bottom: var(--space-4);
     }
 
     .msg-type {
@@ -212,12 +212,12 @@ const goDetail = () => {
 }
 
 .t-button {
-  margin: 0 8px;
+  margin: 0 var(--space-2);
 
   .t-icon {
-    font-size: 20px;
+    font-size: var(--font-xl);
     &.general {
-      margin-right: 16px;
+      margin-right: var(--space-4);
     }
   }
 }

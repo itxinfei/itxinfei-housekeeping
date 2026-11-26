@@ -236,7 +236,7 @@ const onCurrencyChange = (
 <style lang="less" scoped>
 .leftCard,
 .rightCard {
-  padding: 20px 24px;
+  padding: 20px var(--space-5);
   background-color: var(--surface-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -250,7 +250,7 @@ const onCurrencyChange = (
     position: relative;
     height: 38px;
     margin-bottom: 25px;
-    font-size: 14px;
+    font-size: var(--font-base);
     font-weight: 400;
     color: var(--text-title);
 
@@ -277,7 +277,7 @@ const onCurrencyChange = (
   .leftCard .title {
     height: auto;
     flex-wrap: wrap;
-    row-gap: 8px;
+    row-gap: var(--space-2);
   }
 }
 </style>

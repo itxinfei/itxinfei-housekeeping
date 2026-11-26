@@ -157,13 +157,13 @@ const onCurrencyChange = (count: string[] | number[], countDate: string[]) => {
   padding-top: 0;
 
   :deep(.t-card__header) {
-    padding-bottom: 16px;
+    padding-bottom: var(--space-4);
     padding-left: 0;
   }
 
   :deep(.t-card__title) {
     margin-right: 0;
-    font-size: 16px;
+    font-size: var(--font-lg);
     font-weight: 600;
     color: var(--text-title);
   }
@@ -177,7 +177,7 @@ const onCurrencyChange = (count: string[] | number[], countDate: string[]) => {
   }
   .card {
     margin-right: 20px;
-    font-size: 14px;
+    font-size: var(--font-base);
     padding: 5px 10px;
     background-color: var(--color-bk7);
     border-radius: 5px;
@@ -194,7 +194,7 @@ const onCurrencyChange = (count: string[] | number[], countDate: string[]) => {
   padding: 0;
 }
 :deep(.t-card__subtitle) {
-  font-size: 14px;
+  font-size: var(--font-base);
   color: var(--text-caption);
 }
 </style>
