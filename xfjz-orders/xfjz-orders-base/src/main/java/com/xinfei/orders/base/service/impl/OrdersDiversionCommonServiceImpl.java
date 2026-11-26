@@ -88,7 +88,6 @@ public class OrdersDiversionCommonServiceImpl implements IOrdersDiversionCommonS
                 .serveAddress(orders.getServeAddress())
                 .lon(orders.getLon())
                 .lat(orders.getLat())
-                .paySuccessTime(DateUtils.now())
                 .paySuccessTime(orders.getPayTime())
                 .sortBy(sortBy)
                 .isTimeOut(BooleanUtils.toInt(between.toMinutes() < diversionInterval))
