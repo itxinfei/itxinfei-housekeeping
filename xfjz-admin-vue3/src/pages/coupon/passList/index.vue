@@ -1,7 +1,15 @@
-<!-- 次卡模板与发放（MK-CARD-001） -->
+<!-- 次卡：模板与发放 / 持有台账（MK-CARD-001、S3-A5） -->
 <template>
   <div class="base-up-wapper bgTable">
+    <!-- 视图切换 -->
+    <t-radio-group v-model="activeView" variant="default-filled" class="view-switch">
+      <t-radio-button value="template">模板与发放</t-radio-button>
+      <t-radio-button value="ledger">持有台账</t-radio-button>
+    </t-radio-group>
+    <!-- end -->
+    <LedgerPanel v-if="activeView === 'ledger'" />
     <base-table-list
+      v-else
       :columns="columns"
       :list-data="listData"
       :loading="loading"
@@ -143,7 +151,9 @@ import {
 } from '@/api/pass'
 import { getCustomList } from '@/api/custom'
 import BaseTableList from '@/components/baseTableList/index.vue'
+import LedgerPanel from './components/LedgerPanel.vue'
 
+const activeView = ref<'template' | 'ledger'>('template')
 const listData = ref<any[]>([])
 const loading = ref(false)
 const addVisible = ref(false)
@@ -323,6 +333,9 @@ fetchData()
 </script>
 
 <style scoped>
+.view-switch {
+  margin-bottom: var(--space-4);
+}
 .pass-toolbar {
   display: flex;
   align-items: center;

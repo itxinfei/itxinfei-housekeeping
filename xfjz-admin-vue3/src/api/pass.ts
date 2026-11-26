@@ -39,3 +39,24 @@ export function grantPass(data: {
     params: data
   })
 }
+
+// 次卡持有台账分页（S3-A5）：userId / templateId / status 均可选
+export function getPassLedger(data: {
+  pageNo: number
+  pageSize: number
+  userId?: number | string
+  templateId?: number | string
+  status?: number
+}) {
+  return request.get({
+    url: '/market/operation/pass/ledger',
+    params: data
+  })
+}
+
+// 某张次卡的核销/回退流水（S3-A5）
+export function getPassRecords(passUserId: number | string) {
+  return request.get({
+    url: `/market/operation/pass/${passUserId}/records`
+  })
+}
