@@ -169,7 +169,7 @@ fetchData()
   margin-bottom: var(--space-4);
 }
 .text-muted {
-  color: var(--td-text-color-placeholder, #bbb);
+  color: var(--td-text-color-placeholder, var(--text-placeholder));
 }
 .word-text {
   font-weight: 600;

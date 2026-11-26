@@ -251,6 +251,6 @@ fetchData()
   margin-left: var(--space-3);
 }
 .text-muted {
-  color: var(--td-text-color-placeholder, #bbb);
+  color: var(--td-text-color-placeholder, var(--text-placeholder));
 }
 </style>

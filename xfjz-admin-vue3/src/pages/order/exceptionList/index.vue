@@ -492,11 +492,11 @@ onMounted(() => {
   margin-bottom: var(--space-4);
 }
 .text-muted {
-  color: var(--td-text-color-placeholder, #bbb);
+  color: var(--td-text-color-placeholder, var(--text-placeholder));
 }
 .strong {
   font-weight: 600;
-  color: var(--td-text-color-primary, #333);
+  color: var(--td-text-color-primary, #333333);
 }
 .search-box {
   margin-bottom: var(--space-4);

@@ -142,10 +142,10 @@ watch(
       }
       &::-webkit-scrollbar-thumb {
         width: 4px;
-        background-color: #d8d8d8; /* 设置滚动条滑块颜色 */
+        background-color: var(--scrollbar-thumb); /* 设置滚动条滑块颜色 */
         border-radius: 2px; /* 设置滚动条滑块的圆角 */
         &:hover {
-          background-color: #555; /* 设置滑块的背景色 */
+          background-color: var(--scrollbar-track); /* 设置滑块的背景色 */
         }
       }
       .card {

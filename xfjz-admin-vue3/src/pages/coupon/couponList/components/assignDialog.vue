@@ -287,10 +287,10 @@ defineExpose({
       width: 4px;
       height: 4px;
       border-radius: 2px;
-      // background-color: #D8D8D8;
+      // background-color: var(--scrollbar-thumb);
     }
     &::-webkit-scrollbar-thumb {
-      background-color: #d8d8d8;
+      background-color: var(--scrollbar-thumb);
     }
   }
 }
