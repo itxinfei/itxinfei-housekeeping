@@ -118,3 +118,9 @@ build-adapt.err
 # 本地页面巡检临时脚本
 inspect-pages.ps1
 
+### IDE / AI 工具私有目录与备份（不入库）###
+.cursor/
+.trae/
+.serena/
+*.bak-*
+
