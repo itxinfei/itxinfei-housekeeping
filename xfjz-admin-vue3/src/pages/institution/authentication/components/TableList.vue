@@ -59,13 +59,13 @@
     </template>
     <template #op="{ row }">
       <a
-        class="font-bt btn-split-right"
+        class="font-bt"
         :class="row.certificationStatus !== 1 ? 'text-forbidden' : ''"
         @click="emit('handleReject', row)"
         >通过</a
       >
       <a
-        class="font-bt line"
+        class="font-bt"
         :class="row.certificationStatus !== 1 ? 'text-forbidden' : ''"
         @click="emit('handleClickFreeze', row)"
         >驳回</a

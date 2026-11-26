@@ -42,7 +42,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${row.canPickUp + 1}`
         },
-        statusList[row.canPickUp].label
+        statusList[row.canPickUp]?.label
       )
     }
   },
@@ -80,7 +80,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${status}`
         },
-        statusList[row.status].label
+        statusList[row.status]?.label
       )
     }
   },

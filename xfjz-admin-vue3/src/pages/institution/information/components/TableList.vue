@@ -80,9 +80,9 @@
       <div v-else>-</div>
     </template>
     <template #op="{ row }">
-      <a class="font-bt btn-split-right" @click="handleClickFreeze(row, row.status)">{{ row.status === 0 ? '冻结' : '解冻' }}</a>
+      <a class="font-bt" @click="handleClickFreeze(row, row.status)">{{ row.status === 0 ? '冻结' : '解冻' }}</a>
       <a
-        :class="row.saleStatus === 2 ? 'text-forbidden font-bt line' : 'font-bt line'"
+        :class="row.saleStatus === 2 ? 'text-forbidden font-bt' : 'font-bt'"
         @click="handleClickEdit(row)"
         >查看</a
       >
@@ -92,7 +92,7 @@
       <div>{{ row.institutionStaffPhone }}</div>
     </template>
     <template #op2="{ row }">
-      <a class="font-bt line" @click="handleClickOrderDetail(row)">查看订单</a>
+      <a class="font-bt" @click="handleClickOrderDetail(row)">查看订单</a>
     </template>
   </base-table-list>
 </template>

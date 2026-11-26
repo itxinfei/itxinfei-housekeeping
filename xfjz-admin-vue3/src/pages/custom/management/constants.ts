@@ -47,7 +47,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${status}`
         },
-        statusList[row.status].label
+        statusList[row.status]?.label
       )
     }
   },

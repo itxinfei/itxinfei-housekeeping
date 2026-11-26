@@ -23,7 +23,7 @@ export const COLUMNS = [
           label: '折扣'
         }
       }
-      return h('span', statusList[row.type].label)
+      return h('span', statusList[row.type]?.label)
     }
   },
   {
@@ -121,7 +121,7 @@ export const COLUMNS = [
             { 1: 0, 3: 1, 4: 1 }[row.status] ?? 2
           }`
         },
-        statusList[row.status].label
+        statusList[row.status]?.label
       )
     }
   },
@@ -139,8 +139,8 @@ export const COLUMNS = [
   {
     align: 'left',
     fixed: 'right',
-    width: 190,
-    minWidth: '190px',
+    width: 220,
+    minWidth: '220px',
     colKey: 'op',
     title: '操作'
   }
@@ -203,7 +203,7 @@ export const PERSON_COLUMNS = [
             { 1: 0, 3: 1, 4: 1 }[row.status] ?? 2
           }`
         },
-        statusList[row.status].label
+        statusList[row.status]?.label
       )
     }
   },

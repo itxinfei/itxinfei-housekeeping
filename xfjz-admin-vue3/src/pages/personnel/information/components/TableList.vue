@@ -50,11 +50,11 @@
       <div v-else>-</div>
     </template>
     <template #op="{ row }">
-      <a class="font-bt btn-split-right" @click="emit('handleClickFreeze', row, row.status)">{{ row.status === 0 ? '冻结' : '解冻' }}</a>
-      <a class="font-bt line" @click="handleClickEdit(row)">查看</a>
+      <a class="font-bt" @click="emit('handleClickFreeze', row, row.status)">{{ row.status === 0 ? '冻结' : '解冻' }}</a>
+      <a class="font-bt" @click="handleClickEdit(row)">查看</a>
     </template>
     <template #op2="{ row }">
-      <a class="font-bt line" @click="handleClickOrderDetail(row)">查看订单</a>
+      <a class="font-bt" @click="handleClickOrderDetail(row)">查看订单</a>
     </template>
   </base-table-list>
 </template>

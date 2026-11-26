@@ -21,15 +21,15 @@
     </template>
     <template #op="{ row }">
       <a
-        :class="row.activeStatus !== 0 ? 'text-forbidden btn-dl btn-split-right' : 'btn-dl btn-split-right'"
+        :class="row.activeStatus !== 0 ? 'text-forbidden btn-dl' : 'btn-dl'"
         @click="emit('handleClickDelete', row, 3)"
         >删除</a
       >
-      <a class="font-bt line" @click="emit('handleClickEdit', row)">编辑</a>
-      <a class="font-bt line btn-split-left" @click="handleClickBusiness(row)">调度配置</a>
-      <a class="font-bt line btn-split-left" @click="handleClickDetail(row)">设置服务</a>
-      <a class="font-bt line btn-split-left" @click="emit('handleClickDelete', row, row.activeStatus)">{{ row.activeStatus === 2 ? '禁用' : '启用' }}</a>
-      <a class="font-bt btn-split-left" @click="emit('handleRefreshCache', row.id)">缓存刷新</a>
+      <a class="font-bt" @click="emit('handleClickEdit', row)">编辑</a>
+      <a class="font-bt" @click="handleClickBusiness(row)">调度配置</a>
+      <a class="font-bt" @click="handleClickDetail(row)">设置服务</a>
+      <a class="font-bt" @click="emit('handleClickDelete', row, row.activeStatus)">{{ row.activeStatus === 2 ? '禁用' : '启用' }}</a>
+      <a class="font-bt" @click="emit('handleRefreshCache', row.id)">缓存刷新</a>
     </template>
   </base-table-list>
 </template>

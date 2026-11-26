@@ -71,7 +71,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${status}`
         },
-        statusList[row.ordersStatus].label
+        statusList[row.ordersStatus]?.label
       )
     }
   },
@@ -135,7 +135,7 @@ export const COLUMNS = [
         {
           class: `status-dot status-dot-${status}`
         },
-        statusList[row.payStatus].label
+        statusList[row.payStatus]?.label
       )
     }
   },
@@ -171,7 +171,7 @@ export const COLUMNS = [
           {
             class: `status-dot status-dot-${status}`
           },
-          statusList[row.refundStatus].label
+          statusList[row.refundStatus]?.label
         )
       }
       return h('span', '-')

@@ -133,14 +133,14 @@ const searchFields = [
 ]
 
 const columns = [
-  { colKey: 'configKey', title: '配置键', width: 220 },
+  { colKey: 'configKey', title: '配置键', width: 280 },
   { colKey: 'nameCn', title: '中文名', width: 140 },
-  { colKey: 'value', title: '当前值', width: 120, cell: 'value' },
-  { colKey: 'valueType', title: '类型', width: 80 },
+  { colKey: 'value', title: '当前值', width: 100, cell: 'value' },
+  { colKey: 'valueType', title: '类型', width: 110 },
   { colKey: 'unit', title: '单位', width: 70 },
   { colKey: 'description', title: '说明', minWidth: 220, ellipsis: true },
   { colKey: 'status', title: '状态', width: 80, cell: 'status' },
-  { colKey: 'op', title: '操作', width: 160, cell: 'op' }
+  { colKey: 'op', title: '操作', width: 160, fixed: 'right', cell: 'op' }
 ]
 
 const logColumns = [

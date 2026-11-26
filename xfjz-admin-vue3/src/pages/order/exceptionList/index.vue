@@ -209,10 +209,10 @@ const searchFields = computed(() => [
 ])
 
 const columns = [
-  { colKey: 'id', title: '订单号', width: 110 },
+  { colKey: 'id', title: '订单号', width: 190 },
   { colKey: 'serveItemName', title: '服务项', width: 150, ellipsis: true },
   { colKey: 'contactsName', title: '联系人', width: 90 },
-  { colKey: 'contactsPhone', title: '联系电话', width: 120 },
+  { colKey: 'contactsPhone', title: '联系电话', width: 130 },
   {
     colKey: 'realPayAmount',
     title: '实付(元)',
@@ -239,7 +239,7 @@ const columns = [
     width: 170,
     cell: 'transferManualTime'
   },
-  { colKey: 'op', title: '操作', width: 200, fixed: 'right', cell: 'op' }
+  { colKey: 'op', title: '操作', width: 290, fixed: 'right', cell: 'op' }
 ]
 
 const STATUS_MAP: Record<number, string> = {

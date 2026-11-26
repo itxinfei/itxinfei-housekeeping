@@ -35,8 +35,8 @@
       <a
         :class="
           row.saleStatus === 2
-            ? 'text-forbidden font-bt btn-split-right'
-            : 'font-bt btn-split-right'
+            ? 'text-forbidden font-bt'
+            : 'font-bt'
         "
         @click="handleClickAssign(row)"
         >指派</a
@@ -44,13 +44,13 @@
       <a
         :class="
           row.ordersStatus === 700
-            ? 'text-forbidden font-bt line'
-            : 'font-bt line'
+            ? 'text-forbidden font-bt'
+            : 'font-bt'
         "
         @click="handleClickRefund(row)"
         >退款</a
       >
-      <a class="font-bt btn-split-left" @click="handleDetail(row)">查看</a>
+      <a class="font-bt" @click="handleDetail(row)">查看</a>
     </template>
     <template #op2="{ row }">
       <a

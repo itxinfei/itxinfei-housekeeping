@@ -73,12 +73,12 @@
     <template #op="{ row }">
       <template v-if="row.auditStatus === 0">
         <a class="font-bt" @click="handleAudit(row, 1)">通过</a>
-        <a class="btn-dl line btn-split-right text-forbidden" @click="handleAudit(row, 2)"
+        <a class="btn-dl text-forbidden" @click="handleAudit(row, 2)"
           >驳回</a
         >
       </template>
       <a class="font-bt" @click="handleSetupContract(row)">回复</a>
-      <a class="btn-dl line btn-split-right text-forbidden" @click="handleClickDelete(row)"
+      <a class="btn-dl text-forbidden" @click="handleClickDelete(row)"
         >删除</a
       >
       <a class="font-bt" @click="handleClickDetail(row)">详情</a>

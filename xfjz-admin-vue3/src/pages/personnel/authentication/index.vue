@@ -258,8 +258,3 @@ watch(
   }
 )
 </script>
-<style lang="less" scoped>
-.min-h {
-  min-width: 1107px;
-}
-</style>

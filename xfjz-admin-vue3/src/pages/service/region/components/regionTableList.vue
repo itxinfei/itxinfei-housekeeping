@@ -16,20 +16,20 @@
     </template>
     <!-- 操作列：热门 / 删除 / 上下架 -->
     <template #op="{ row }">
-      <a class="font-bt btn-split-right" @click="handleClickSetHot(row)">{{
+      <a class="font-bt" @click="handleClickSetHot(row)">{{
         row.isHot === 0 ? '设置热门' : '取消热门'
       }}</a>
       <a
         :class="
           props.isActive == '1' || row.saleStatus !== 0
-            ? 'text-forbidden btn-dl line'
-            : 'btn-dl line'
+            ? 'text-forbidden btn-dl'
+            : 'btn-dl'
         "
         @click="handleClickDelete(row)"
         >删除</a
       >
       <a
-        class="font-bt btn-split-left"
+        class="font-bt"
         @click="handleClickConfirm(row, row.saleStatus)"
         >{{ row.saleStatus !== 2 ? '上架' : '下架' }}</a
       >
@@ -148,7 +148,7 @@ const regionCOLUMN = computed(() => [
       return h(
         'span',
         { class: `status-dot status-dot-${row.saleStatus}` },
-        statusList[row.saleStatus].label
+        statusList[row.saleStatus]?.label
       )
     }
   },
