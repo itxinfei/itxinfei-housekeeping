@@ -3,7 +3,7 @@
     background-color:var(--neutral-color-white) ;
     margin:36rpx 30rpx 0 30rpx;
     height: 120rpx;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     line-height: 120rpx;
     display: flex;
     justify-content: space-between;

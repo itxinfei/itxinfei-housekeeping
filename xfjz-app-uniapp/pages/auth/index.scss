@@ -70,13 +70,13 @@
         ::v-deep .uni-file-picker__container{
           height: 200rpx;
           width: 200rpx;
-          margin: 0px;
+          margin: 0;
         }
         ::v-deep .file-picker__box-content{
           background-color: var(--color-gray-eb);
           height: 200rpx;
           width: 200rpx;
-          margin: 0px;
+          margin: 0;
         }
         ::v-deep .file-count{
           display: none;
