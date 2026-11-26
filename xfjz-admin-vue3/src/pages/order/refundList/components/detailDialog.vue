@@ -150,8 +150,8 @@ watch(
       }
       .card {
         padding: 20px 0;
-        background: #ffffff;
-        border-bottom: 1px solid #e8e8e8;
+        background: var(--color-white);
+        border-bottom: 1px solid var(--line);
         display: flex;
         &:first-child {
           padding-top: 0;
@@ -172,7 +172,7 @@ watch(
             width: 50%;
           }
           .left {
-            border-right: 1px solid #e8e8e8;
+            border-right: 1px solid var(--line);
           }
           .right {
             margin-left: 31.5px;
@@ -188,7 +188,7 @@ watch(
               height: 20px;
               font-weight: 400;
               font-size: 14px;
-              color: #595959;
+              color: var(--text-body);
               letter-spacing: 0;
               text-align: justify;
               margin-right: 20px;
@@ -196,7 +196,7 @@ watch(
             .item {
               font-weight: 400;
               font-size: 14px;
-              color: #191919;
+              color: var(--text-title);
               letter-spacing: 0.16px;
             }
           }

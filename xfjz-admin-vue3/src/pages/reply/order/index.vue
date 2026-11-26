@@ -435,12 +435,12 @@ watchEffect(() => {
 </script>
 <style lang="less" scoped>
 .headBox {
-  background-color: #fafafa;
+  background-color: var(--surface-page);
 }
 .division {
   height: 24.5px;
   width: 100%;
-  background-color: #fafafa;
+  background-color: var(--surface-page);
   display: inline-block;
   // 独占一行
   vertical-align: top;

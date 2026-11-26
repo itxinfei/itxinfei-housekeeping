@@ -237,7 +237,7 @@ defineExpose({
     .t-table {
       border-radius: 7px;
       th {
-        background-color: #fff !important;
+        background-color: var(--color-white) !important;
         border-bottom: none;
         &::after {
           position: absolute;
