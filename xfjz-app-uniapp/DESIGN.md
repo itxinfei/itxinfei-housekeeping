@@ -46,28 +46,33 @@
 | `!important` | 120 处（巡检口径 41） | 集中在 `common.scss` 的按钮与弹层样式，删之前必须真机验证 |
 | 无效字体 | 0 | 已清完 |
 
-## 五·补、必须真机验证才能动的三件事（别在本地盲改）
+## 五·补、两个待确认项与一条方法论
 
-这三件都属于「改了会影响全站视觉、但本地没有构建链可以验证」的类别。谁要动，先在 HBuilderX 里跑一遍再提交。
+**1. `::v-deep` 是有效的，别清（2026-11-26 已用真实产物推翻前一版结论）**
 
-**1. 全局样式里的 `::v-deep` 大概率是一条都没生效的**
+前一版写的是「全局样式里的 `::v-deep` 大概率一条都没生效」，**这个结论是错的**。错因是拿 `@vue/compiler-sfc` 的 `compileStyle` 做了裸测试：非 scoped 时它确实会原样输出 `::v-deep .x`，但那不是 uni 的编译链。
 
-`App.vue` 的 `<style lang="scss">` 没有 `scoped`，`common.scss` 里的 21 处 `::v-deep` 就落在全局样式中。用 `@vue/compiler-sfc` 的 `compileStyle` 实测过：
+真实证据在仓库自带的历史构建产物里：
 
-- 带 `scoped` + `id`：`::v-deep .uni-switch-input:before` → `[data-v-xxx] .uni-switch-input:before`（合法）
-- 不带 `scoped`：**原样输出 `::v-deep .uni-switch-input:before`**（`::v-deep` 不是合法伪元素，浏览器与 wxss 都会丢弃整条规则）
+```
+unpackage/dist/dev/mp-weixin/app.wxss:2413
+  .uni-switch-input:before { background-color: var(--color-gray-9) !important; }
+  .uni-switch-input:after  { width: 46rpx !important; height: 46rpx !important; top: 6rpx !important; left: 10rpx !important; }
+```
 
-同样落在无 `scoped` 样式里的还有：`pages/login/user.vue`（引入 `login/index.scss`，10 处）、`pages/setting/index.vue`（2 处）、`pages/{index,evaluate,history,pickup}/components/*.vue` 里引入 `../index.scss` 的那几块。
+`::v-deep` 前缀被剥离干净，选择器是合法的，规则**正在生效**。对 `unpackage` 下所有 `*.wxss`/`*.css` grep `::v-deep`，命中 0。
 
-**这正是它危险的地方**：这些规则覆盖的是 switch 尺寸、导航栏高度、弹层文字、textarea 占位色。如果它们一直没生效，删掉 `::v-deep` 前缀会让它们**突然全部生效**，页面会明显变化；如果 uni 的编译链另有处理（HBuilderX 的 vue2 编译模式对 `::v-deep` 处理不同），删了可能反而破坏。两种可能都指向同一个动作：**先真机确认当前是否生效**（改一个 switch 尺寸，看真机有没有变），再决定是删前缀还是整段删除。
+所以：**存量 86 处 `::v-deep` 不用动**。新代码仍建议写 `:deep()`（这是 Vue 3 的正式写法，`::v-deep` 作组合符已被标记 deprecated），但不要把存量当 bug 去改。
+
+方法论记在这里：判断「某段样式到底生不生效」，**看仓库里的真实产物**（`unpackage/dist/dev/mp-weixin`、`app-plus`），不要用通用编译器的裸测试代替——编译器插件各有自己的 style 处理，裸测试的结论套过来会得出相反答案。
 
 **2. `components/gscosmosDateSelect/index.vue` 的 `<style lang="scss" scope>` 少了个 d**
 
-`scope` 不是 Vue 认的关键字，写了等于没写 `scoped`。后果是该组件全部样式变成**全局泄漏**，里面 `.popup-content`、`.date-select`、`.left`、`.sure` 这些通用类名会污染其他页面。改成 `scoped` 是正确的，但泄漏消失后其他页面可能有变化（现在某些页面可能正依赖着这份泄漏），需要逐个页面看一遍。
+`scope` 不是 Vue 认的关键字，写了等于没写 `scoped`。后果是该组件全部样式变成**全局泄漏**，里面 `.popup-content`、`.date-select`、`.left`、`.sure` 这些通用类名会污染其他页面。该组件被 `pages/history/index.vue` 用了 2 次，属于真实在用的代码路径。改成 `scoped` 是对的，但泄漏消失后其他页面可能有变化，需要逐页看一遍——产物里没有这个组件的 wxss（`unpackage` 是较早的构建，不含该页），所以这一条没法用产物先行验证。
 
-**3. `!important` 的 120 处**
+**3. `!important` 的 120 处：不动**
 
-`common.scss` 里 `.btn-default`、`.disabled`、`.concelBtn`、`.redBtn` 这些自定义按钮类带的一堆 `!important`，多数是为了压 uni-button 默认样式。理论上去掉也能压（`.btn-default` 0,1,0 高于元素选择器），但按钮是每个页面都用的东西，改错一个全站按钮都会歪。逐条删必须一条一条在真机上点过去。
+`common.scss` 里 `.btn-default`、`.disabled`、`.concelBtn`、`.redBtn` 这些自定义按钮类带的一堆 `!important`，多数是为了压 uni-button 默认样式。理论上去掉也能压（`.btn-default` 0,1,0 高于元素选择器），但按钮每个页面都用，改错一个全站按钮都歪。上一轮的结论「必须逐条真机点验」仍然成立，在拿到真机确认之前维持现状。
 
 
 ## 六、守卫怎么跑
