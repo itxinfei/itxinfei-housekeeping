@@ -1,6 +1,7 @@
 <!-- 优惠券列表与领取记录表格（复用 baseTableList；tab 切换列集与数据源） -->
 <template>
   <base-table-list
+    min-height="720px"
     :columns="tableColumns"
     :list-data="tableData"
     :pagination="paginationData"

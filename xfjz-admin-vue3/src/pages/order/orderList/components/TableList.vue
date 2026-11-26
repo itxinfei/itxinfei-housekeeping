@@ -1,6 +1,7 @@
 <!-- 订单列表表格（复用 baseTableList；业务列渲染保留在此） -->
 <template>
   <base-table-list
+    min-height="720px"
     :columns="COLUMNS"
     :list-data="listData"
     :pagination="pagination"

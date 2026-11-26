@@ -1,6 +1,7 @@
 <!-- 结算单表格（复用 baseTableList） -->
 <template>
   <base-table-list
+    min-height="720px"
     :columns="COLUMNS"
     :list-data="props.listData"
     :pagination="props.pagination"
