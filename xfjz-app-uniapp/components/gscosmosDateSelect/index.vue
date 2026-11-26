@@ -1,5 +1,5 @@
 <template>
-  <view class="mask" v-if="showCalendar" @click.stop="showCalendar = false">
+  <view class="gsc-mask" v-if="showCalendar" @click.stop="showCalendar = false">
     <view class="calendar" @tap.stop>
       <view class="content" @tap.stop>
         <view class="title">
@@ -223,7 +223,7 @@ const confirmFun = () => {
 </script>
 
 <style lang="scss" scope>
-.mask {
+.gsc-mask {
   position: fixed;
   left: 0;
   right: 0;
@@ -233,9 +233,6 @@ const confirmFun = () => {
   box-sizing: border-box;
   background: rgba(0, 0, 0, 0.3);
   z-index: 9999;
-}
-.u-mask-zoom {
-  transform: scale(1, 1);
 }
 .calendar {
   display: flex;
@@ -328,84 +325,10 @@ const confirmFun = () => {
         }
       }
     }
-    .bottom {
-      height: 110rpx;
-      width: calc(100% - 31rpx);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 31rpx;
-      background-color: var(--neutral-color-white);
-      .switch {
-        background-color: #e6e6e6;
-        width: 180rpx;
-        height: 70rpx;
-        display: flex;
-        flex-direction: row;
-        border-radius: 35rpx;
-        justify-content: space-around;
-        align-items: center;
-        position: relative;
-        .left {
-          position: absolute;
-          z-index: 1;
-          left: 25%;
-          font-size: 28rpx;
-          transform: translateX(-50%);
-        }
-        .right {
-          color: #333333;
-          font-size: 28rpx;
-          position: absolute;
-          right: 0;
-          transform: translateX(-25%);
-          color: #333333;
-          z-index: 1;
-        }
-        .bg {
-          background-color: var(--brand);
-          color: #333333;
-          height: 70rpx;
-          border-radius: 40rpx;
-          width: 90rpx;
-          position: absolute;
-          // right: 0;
-          top: 0;
-          z-index: 0;
-        }
-        .active {
-          color: var(--neutral-color-white);
-        }
-        .lunar {
-          left: 90rpx;
-          animation: switchsolar 500ms;
-        }
-        @keyframes switchsolar {
-          0% {
-            left: 0;
-          }
-          100% {
-            left: 90rpx;
-          }
-        }
-        .solar {
-          left: 0;
-          animation: switchlunar 500ms;
-        }
-        @keyframes switchlunar {
-          0% {
-            left: 90rpx;
-          }
-          100% {
-            left: 0;
-          }
-        }
-      }
-    }
   }
 }
-.active {
-  color: var(--brand) !important;
+.calendar .item.active {
+  color: var(--brand);
 }
 .pageFoot {
   background: var(--neutral-color-white);
