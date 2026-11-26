@@ -65,8 +65,9 @@ import java.util.stream.Collectors;
  *     <li>红线：结算单汇总金额必须可由明细按 item_type 求和复算，误差 0，对不上拒绝出单并告警。</li>
  * </ul>
  * 本期"做账不做钱"：不做自动代付/提现，仅生成待确认结算单；
- * 已接入：订单收入 item_type=1、机构券分摊 item_type=6 + platform_subsidy/coupon_share 汇总（S4-A3 + 06 方案）；
- * 未接入：罚金 item_type=3、人工调整之外的负项结转自动调度、权益折扣/免上门费补贴明细（item_type=5）。</p>
+ * 已接入：订单收入 item_type=1、机构券分摊 item_type=6 + platform_subsidy/coupon_share 汇总（S4-A3 + 06 方案）、
+ * 平台补贴 item_type=5（次卡权益折扣 / 免上门费，金额记 subsidy_amount，不进 gross/net；历史单按 discountAmount 兜底，07 方案 §五）；
+ * 未接入：罚金 item_type=3、人工调整之外的负项结转自动调度。</p>
  *
  * @author itxinfei
  */
@@ -365,6 +366,35 @@ public class SettlementServiceImpl implements SettlementService {
                     .build();
             items.add(item);
 
+            // 平台补贴（07 方案 §五）：item_type=5，金额记 subsidy_amount，gross/commission/net 恒为 0，
+            // 不参与结算单 gross/net 求和（红线：补贴不影响服务者收入）。
+            if (order != null) {
+                BigDecimal passDiscount = order.getPassDiscountAmount() == null
+                        ? BigDecimal.ZERO : order.getPassDiscountAmount();
+                BigDecimal freeVisit = order.getFreeVisitFeeAmount() == null
+                        ? BigDecimal.ZERO : order.getFreeVisitFeeAmount();
+
+                // 历史单兜底：新列上线前的老单只有合计 discountAmount，按它记一条折扣补贴，不丢数
+                if (passDiscount.compareTo(BigDecimal.ZERO) <= 0 && freeVisit.compareTo(BigDecimal.ZERO) <= 0
+                        && order.getPassId() != null && order.getDiscountAmount() != null
+                        && order.getDiscountAmount().compareTo(BigDecimal.ZERO) > 0) {
+                    BigDecimal legacy = order.getDiscountAmount().setScale(MONEY_SCALE, RoundingMode.DOWN);
+                    items.add(subsidyItem(orderId, serve.getId(), legacy, "次卡权益折扣（历史单兜底：取 discountAmount）"));
+                    platformSubsidySum = platformSubsidySum.add(legacy);
+                }
+
+                if (passDiscount.compareTo(BigDecimal.ZERO) > 0) {
+                    BigDecimal discount = passDiscount.setScale(MONEY_SCALE, RoundingMode.DOWN);
+                    items.add(subsidyItem(orderId, serve.getId(), discount, "次卡权益折扣"));
+                    platformSubsidySum = platformSubsidySum.add(discount);
+                }
+                if (freeVisit.compareTo(BigDecimal.ZERO) > 0) {
+                    BigDecimal free = freeVisit.setScale(MONEY_SCALE, RoundingMode.DOWN);
+                    items.add(subsidyItem(orderId, serve.getId(), free, "免上门费补贴"));
+                    platformSubsidySum = platformSubsidySum.add(free);
+                }
+            }
+
             // 券分摊：无券/未核销（paid 为空或<=0）直接跳过
             OrderCouponShareResDTO snapshot = shareSnapshotMap.get(orderId);
             BigDecimal paid = snapshot == null ? null : snapshot.getCouponPaid();
@@ -412,6 +442,25 @@ public class SettlementServiceImpl implements SettlementService {
         result.setCouponShare(couponShareSum);
         result.setPlatformSubsidy(platformSubsidySum);
         return result;
+    }
+
+    /**
+     * 构造一条平台补贴明细（item_type=5）：金额放 subsidy_amount，gross/commission/net 恒为 0。
+     */
+    private SettlementItem subsidyItem(Long orderId, Long serveId, BigDecimal amount, String remark) {
+        return SettlementItem.builder()
+                .settlementId(null)
+                .orderId(orderId)
+                .serveId(serveId)
+                .itemType(SettlementItemTypeEnum.PLATFORM_SUBSIDY.getCode())
+                .gross(BigDecimal.ZERO)
+                .commissionRate(BigDecimal.ZERO)
+                .commission(BigDecimal.ZERO)
+                .net(BigDecimal.ZERO)
+                .subsidyAmount(amount)
+                .remark(remark)
+                .createTime(LocalDateTime.now())
+                .build();
     }
 
     /**
