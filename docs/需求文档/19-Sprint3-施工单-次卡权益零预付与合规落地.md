@@ -215,12 +215,29 @@ service_fee_after / visit_fee_after / coupon_amount / pay_amount
 
 ## 六、S3-A5 运营台账
 
+### 6.1 施工单设计（保留）
+
 `GET /operation/pass/ledger`（按城市/包/状态筛选）、`GET /operation/pass/{id}`（某用户包的额度流水）
 
 异常监控：
 - `used_times` 与 `pass_usage` 复算不一致 → 告警（**账实不一致优先级最高**）；
 - 同一 `order_id` 存在多条 `use_type=1` 的核销 → 重复核销告警；
 - 用户同时生效包数 > 上限 → 数据异常告警。
+
+### 6.2 实际落地（2026-11-26，代码以此为准）
+
+服务 `xfjz-market`（11510，context-path `/market`），表 `pass_user` / `pass_write_off`：
+
+| 接口 | 说明 |
+|---|---|
+| GET `/market/operation/pass/ledger` | 台账分页；筛选 `userId` / `templateId` / `status`（0可用 1已用完 2已过期 3已作废），三参可空 |
+| GET `/market/operation/pass/{id}/records` | 某张卡的核销/回退流水，按 id 倒序 |
+
+返回字段：`userId / templateName / totalCount / usedCount / remainCount / discountRate / freeVisitFee / expireTime / status / abnormal / createTime`。
+
+- **异常判定已实现**：`abnormal = (pass_write_off 中 is_rollback=0 的条数) != (totalCount - remainCount)`，页面「校验」列显示「额度不一致」。
+- **重复核销**：由唯一键 `uk_pass_orders(pass_user_id, orders_id)` 兜住——同一单对同一张卡只能有一行，重复插入即失败；回退是 `update is_rollback=1`，不新增行。当前没有独立的「重复核销告警」埋点。
+- **未实现**：按城市筛选（库表无城市维度）、「生效包数超上限」告警。两者都需先有上限口径（见 21）。
 
 ## 七、S3-C1 合规落地清单（不写代码，但必须做）
 
@@ -274,3 +291,20 @@ service_fee_after / visit_fee_after / coupon_amount / pay_amount
 | 计价两步算法 | 保留"原价一步算"的旧分支，用 `order.pricing.twoStep=true/false` 切换（**两个分支都要有单测**） |
 
 > 计价改造是本轮唯一影响主链路的改动，必须有"新旧算法结果比对"的灰度手段：同一批订单双算，差异 > 0 即告警。
+
+## 十一、实现偏差登记（2026-11-26 对齐）
+
+本文是施工单（设计稿）。落地时做了取舍，**代码与本文不一致处以下表为准**：
+
+| 项 | 施工单 | 实际落地 |
+|---|---|---|
+| 归属服务 | `xinfei-customer`（用户资产域，按 user_id 分片） | `xfjz-market`（11510，库 `xfjz_market`） |
+| 表 | `service_pass` / `pass_usage` | `pass_template`（模板）/ `pass_user`（持有）/ `pass_write_off`（核销流水） |
+| 额度字段 | `total_times` / `used_times` / `times_delta` | `total_count` / `remain_count`（已用 = 总 - 剩）；流水只有 `is_rollback` 标记 |
+| 状态枚举 | 1生效 2用完 3过期 4终止 | 0可用 1已用完 2已过期 3已作废 |
+| 折扣来源 | 认领时冻结 + 阶梯折扣取优 | 发放时从模板快照 `discount_rate`；阶梯折扣（S3-A2）未接入，待产品拍板 |
+| 台账路径 | `/operation/pass/{id}` | `/operation/pass/{id}/records` |
+| C 端接口 | `/consumer/pass/` 下 list/claim/renew/terminate | 只有 `GET /consumer/pass/list`；认领改为运营手动发放，renew/terminate 未做（支付暂缓） |
+| 运营端页面（S3-F2） | 权益包配置与台账 2 个页面 | `src/pages/coupon/passList/index.vue` 单页两视图（模板与发放 / 持有台账），台账面板在 `components/LedgerPanel.vue` |
+
+> 另：表名、账号、Nacos 空间已在 2026-11-25 统一为 `xfjz` 口径（见 AGENTS.md 第一节），本文若出现旧名以 AGENTS.md 为准。
