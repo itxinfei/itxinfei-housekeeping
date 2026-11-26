@@ -1,6 +1,7 @@
 package com.xinfei.orders.manager.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.foundations.SysConfigApi;
 import com.xinfei.common.expcetions.BadRequestException;
@@ -143,20 +144,17 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
 
     @Override
     public PageResult<AfterSaleTicketSimpleResDTO> pageForConsumer(Long userId, AfterSalePageQueryReqDTO reqDTO) {
-        long total = lambdaQuery()
-                .eq(AfterSaleTicket::getUserId, userId)
-                .eq(reqDTO.getStatus() != null, AfterSaleTicket::getStatus, reqDTO.getStatus())
-                .eq(reqDTO.getType() != null, AfterSaleTicket::getType, reqDTO.getType())
-                .count();
-        List<AfterSaleTicket> records = lambdaQuery()
-                .eq(AfterSaleTicket::getUserId, userId)
-                .eq(reqDTO.getStatus() != null, AfterSaleTicket::getStatus, reqDTO.getStatus())
-                .eq(reqDTO.getType() != null, AfterSaleTicket::getType, reqDTO.getType())
-                .orderByDesc(AfterSaleTicket::getCreateTime)
-                .last(limitSql(reqDTO))
-                .list();
+        // 不用 last("limit offset,size")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；改用标准分页参数
+        Page<AfterSaleTicket> pageResult = page(new Page<>(reqDTO.validPageNo(), reqDTO.validPageSize()),
+                lambdaQuery()
+                        .eq(AfterSaleTicket::getUserId, userId)
+                        .eq(reqDTO.getStatus() != null, AfterSaleTicket::getStatus, reqDTO.getStatus())
+                        .eq(reqDTO.getType() != null, AfterSaleTicket::getType, reqDTO.getType())
+                        .orderByDesc(AfterSaleTicket::getCreateTime)
+                        .getWrapper());
+        List<AfterSaleTicket> records = pageResult.getRecords();
         List<AfterSaleTicketSimpleResDTO> list = records.stream().map(this::toSimple).toList();
-        return buildPage(list, total, reqDTO);
+        return buildPage(list, pageResult.getTotal(), reqDTO);
     }
 
     @Override
@@ -314,27 +312,21 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
         int firstResponseHours = cfgInt("afterSale.slaFirstResponseHours", reqDTO.getCityCode(), 24);
         LocalDateTime slaDeadline = LocalDateTime.now().minusHours(firstResponseHours);
         boolean overdue = Boolean.TRUE.equals(reqDTO.getOverdueOnly());
-        long total = lambdaQuery()
-                .eq(reqDTO.getStatus() != null, AfterSaleTicket::getStatus, reqDTO.getStatus())
-                .eq(reqDTO.getType() != null, AfterSaleTicket::getType, reqDTO.getType())
-                .eq(StringUtils.hasText(reqDTO.getCityCode()), AfterSaleTicket::getCityCode, reqDTO.getCityCode())
-                .eq(overdue, AfterSaleTicket::getStatus, AfterSaleStatusEnum.WAIT_ACCEPT.getStatus())
-                .isNull(overdue, AfterSaleTicket::getFirstResponseAt)
-                .lt(overdue, AfterSaleTicket::getCreateTime, slaDeadline)
-                .count();
-        List<AfterSaleTicket> records = lambdaQuery()
-                .eq(reqDTO.getStatus() != null, AfterSaleTicket::getStatus, reqDTO.getStatus())
-                .eq(reqDTO.getType() != null, AfterSaleTicket::getType, reqDTO.getType())
-                .eq(StringUtils.hasText(reqDTO.getCityCode()), AfterSaleTicket::getCityCode, reqDTO.getCityCode())
-                .eq(overdue, AfterSaleTicket::getStatus, AfterSaleStatusEnum.WAIT_ACCEPT.getStatus())
-                .isNull(overdue, AfterSaleTicket::getFirstResponseAt)
-                .lt(overdue, AfterSaleTicket::getCreateTime, slaDeadline)
-                .orderByDesc(AfterSaleTicket::getPriority)
-                .orderByAsc(AfterSaleTicket::getCreateTime)
-                .last(limitSql(reqDTO))
-                .list();
+        // 不用 last("limit offset,size")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；改用标准分页参数
+        Page<AfterSaleTicket> pageResult = page(new Page<>(reqDTO.validPageNo(), reqDTO.validPageSize()),
+                lambdaQuery()
+                        .eq(reqDTO.getStatus() != null, AfterSaleTicket::getStatus, reqDTO.getStatus())
+                        .eq(reqDTO.getType() != null, AfterSaleTicket::getType, reqDTO.getType())
+                        .eq(StringUtils.hasText(reqDTO.getCityCode()), AfterSaleTicket::getCityCode, reqDTO.getCityCode())
+                        .eq(overdue, AfterSaleTicket::getStatus, AfterSaleStatusEnum.WAIT_ACCEPT.getStatus())
+                        .isNull(overdue, AfterSaleTicket::getFirstResponseAt)
+                        .lt(overdue, AfterSaleTicket::getCreateTime, slaDeadline)
+                        .orderByDesc(AfterSaleTicket::getPriority)
+                        .orderByAsc(AfterSaleTicket::getCreateTime)
+                        .getWrapper());
+        List<AfterSaleTicket> records = pageResult.getRecords();
         List<AfterSaleTicketSimpleResDTO> list = records.stream().map(this::toSimple).toList();
-        return buildPage(list, total, reqDTO);
+        return buildPage(list, pageResult.getTotal(), reqDTO);
     }
 
     @Override
@@ -517,11 +509,6 @@ public class AfterSaleTicketServiceImpl extends ServiceImpl<AfterSaleTicketMappe
         Long seq = redisTemplate.opsForValue().increment(TICKET_NO_KEY + day, 1);
         long value = seq == null ? 1L : seq % 1000000L;
         return "AS" + day + String.format("%06d", value);
-    }
-
-    private String limitSql(AfterSalePageQueryReqDTO reqDTO) {
-        long offset = (reqDTO.validPageNo() - 1) * reqDTO.validPageSize();
-        return "limit " + offset + "," + reqDTO.validPageSize();
     }
 
     private <T> PageResult<T> buildPage(List<T> records, long total, AfterSalePageQueryReqDTO reqDTO) {

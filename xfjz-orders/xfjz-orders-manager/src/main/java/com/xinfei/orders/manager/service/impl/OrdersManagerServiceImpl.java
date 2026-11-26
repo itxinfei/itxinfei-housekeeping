@@ -410,9 +410,10 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
         // 自动好评窗口读参数中心 order.evaluation.autoGoodDays（日，兜底 15）；完成后超过该天数未评价的订单纳入自动好评
         int autoGoodDays = configReader.getInt("order.evaluation.autoGoodDays", null, 15);
         LambdaQueryWrapper<Orders> queryWrapper = Wrappers.<Orders>lambdaQuery().eq(Orders::getOrdersStatus, OrderStatusEnum.FINISHED.getStatus())
-                .lt(Orders::getUpdateTime, LocalDateTime.now().minusDays(autoGoodDays)).gt(Orders::getId, 0).gt(Orders::getUserId, 0).orderByAsc(Orders::getUpdateTime).last("LIMIT " + count);
-
-        List<Orders> ordersList = baseMapper.selectList(queryWrapper);
+                .lt(Orders::getUpdateTime, LocalDateTime.now().minusDays(autoGoodDays)).gt(Orders::getId, 0).gt(Orders::getUserId, 0).orderByAsc(Orders::getUpdateTime);
+        // 不用 last("LIMIT N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        int maxRows = count == null ? 0 : Math.max(1, count);
+        List<Orders> ordersList = baseMapper.selectList(queryWrapper).stream().limit(maxRows).toList();
         if (ObjectUtil.isEmpty(ordersList)) {
             return Collections.emptyList();
         }
@@ -793,8 +794,10 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
      */
     @Override
     public List<Orders> queryDispatchOverTimeOrdersList(Integer count) {
-        LambdaQueryWrapper<Orders> queryWrapper = Wrappers.<Orders>lambdaQuery().eq(Orders::getOrdersStatus, OrderStatusEnum.DISPATCHING.getStatus()).lt(Orders::getServeStartTime, LocalDateTime.now()).gt(Orders::getId, 0).gt(Orders::getUserId, 0).orderByAsc(Orders::getUpdateTime).last("LIMIT " + count);
-        return baseMapper.selectList(queryWrapper);
+        LambdaQueryWrapper<Orders> queryWrapper = Wrappers.<Orders>lambdaQuery().eq(Orders::getOrdersStatus, OrderStatusEnum.DISPATCHING.getStatus()).lt(Orders::getServeStartTime, LocalDateTime.now()).gt(Orders::getId, 0).gt(Orders::getUserId, 0).orderByAsc(Orders::getUpdateTime);
+        // 不用 last("LIMIT N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        int maxRows = count == null ? 0 : Math.max(1, count);
+        return baseMapper.selectList(queryWrapper).stream().limit(maxRows).toList();
     }
 
     /**

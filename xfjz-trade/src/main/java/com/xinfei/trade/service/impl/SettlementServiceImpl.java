@@ -929,9 +929,10 @@ public class SettlementServiceImpl implements SettlementService {
         LambdaQueryWrapper<SettlementItem> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(SettlementItem::getOrderId, orderId)
                 .eq(SettlementItem::getItemType, SettlementItemTypeEnum.ORDER_INCOME.getCode())
-                .orderByDesc(SettlementItem::getCreateTime)
-                .last(" limit 1");
-        return settlementItemMapper.selectOne(wrapper);
+                .orderByDesc(SettlementItem::getCreateTime);
+        // 不用 last(" limit 1")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；同订单收入明细理论上唯一，多条时取首张
+        List<SettlementItem> items = settlementItemMapper.selectList(wrapper);
+        return items.isEmpty() ? null : items.get(0);
     }
 
     /**
@@ -958,8 +959,9 @@ public class SettlementServiceImpl implements SettlementService {
         wrapper.eq(Settlement::getSubjectId, subjectId)
                 .eq(Settlement::getSubjectType, subjectType)
                 .eq(Settlement::getPeriodStart, periodStart)
-                .eq(Settlement::getPeriodEnd, periodEnd)
-                .last(" limit 1");
-        return settlementMapper.selectOne(wrapper);
+                .eq(Settlement::getPeriodEnd, periodEnd);
+        // 不用 last(" limit 1")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）
+        List<Settlement> list = settlementMapper.selectList(wrapper);
+        return list.isEmpty() ? null : list.get(0);
     }
 }

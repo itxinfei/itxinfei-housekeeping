@@ -687,10 +687,10 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
 
     @Override
     public OrdersServe queryById(Long id) {
+        // 不用 last(" limit 1")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）
         List<OrdersServe> list = lambdaQuery()
                 .eq(OrdersServe::getId, id)
                 .ge(OrdersServe::getServeProviderId, 0)
-                .last(" limit 1")
                 .list();
         return CollUtils.getFirst(list);
     }
@@ -700,10 +700,10 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
         if (ordersId == null) {
             return null;
         }
+        // 不用 last(" limit 1")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）
         List<OrdersServe> list = lambdaQuery()
                 .eq(OrdersServe::getOrdersId, ordersId)
                 .ge(OrdersServe::getServeProviderId, 0)
-                .last(" limit 1")
                 .list();
         return CollUtils.getFirst(list);
     }
@@ -826,9 +826,10 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
                 .gt(OrdersServe::getServeProviderId, 0)
                 // 0 元单（不满意重做单）无金额可结，不进结算扫描，避免每期空转
                 .gt(OrdersServe::getOrdersAmount, java.math.BigDecimal.ZERO)
-                .orderByAsc(OrdersServe::getRealServeEndTime)
-                .last(" limit " + Math.max(1, limit));
-        List<OrdersServe> serves = baseMapper.selectList(queryWrapper);
+                .orderByAsc(OrdersServe::getRealServeEndTime);
+        // 不用 last(" limit N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
+        int maxRows = Math.max(1, limit == null ? 0 : limit);
+        List<OrdersServe> serves = baseMapper.selectList(queryWrapper).stream().limit(maxRows).toList();
         if (CollUtils.isEmpty(serves)) {
             return Collections.emptyList();
         }
