@@ -113,7 +113,7 @@ const handleCancel = () => {
     content:
       '提交后进入 30 天冷静期，期间可撤销并正常使用；到期后账号将被注销且无法恢复。请先确认无进行中订单、无未使用优惠券。',
     confirmText: '确认注销',
-    confirmColor: '#D93026',
+    confirmColor: '#E34D59',
     success: (modal) => {
       if (!modal.confirm) return;
       cancelAccount()

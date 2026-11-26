@@ -16,7 +16,7 @@
               :margin="5"
               :size="15"
               color="#D2DBE7"
-              active-color="#F74347"
+              active-color="#F74346"
             />
             <text>{{ item.totalScore }}分</text>
           </view>

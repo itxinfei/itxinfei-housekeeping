@@ -179,7 +179,7 @@
 
   .cancelBannerText {
     font-size: 26rpx;
-    color: var(--state-danger, #d93026);
+    color: var(--state-danger);
     line-height: 40rpx;
   }
 }
@@ -200,9 +200,9 @@
     padding: 0;
     font-size: 32rpx;
     border-radius: var(--radius-md, 16rpx);
-    border: 2rpx solid var(--state-danger, #d93026) !important;
+    border: 2rpx solid var(--state-danger) !important;
     background: transparent !important;
-    color: var(--state-danger, #d93026) !important;
+    color: var(--state-danger) !important;
 
     &::after {
       border: none !important;

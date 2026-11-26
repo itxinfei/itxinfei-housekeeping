@@ -2,7 +2,7 @@
 <template>
   <view class="home">
     <!-- 手机状态栏 -->
-    <uni-nav-bar statusBar="true" backgroundColor="#F74347"></uni-nav-bar>
+    <uni-nav-bar statusBar="true" backgroundColor="#F74346"></uni-nav-bar>
     <scroll-view
       :scroll-y="icCanScroll"
       class="scrollList"
