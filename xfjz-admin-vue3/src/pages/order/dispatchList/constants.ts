@@ -4,6 +4,7 @@ export const COLUMNS = [
   {
     title: '订单编号',
     align: 'left',
+    fixed: 'left',
     width: 200,
     minWidth: '200px',
     colKey: 'id'
@@ -31,59 +32,29 @@ export const COLUMNS = [
   {
     title: '预约时间',
     minWidth: '180px',
-    colKey: 'updateTime',
-    sortType: 'all'
+    colKey: 'serveStartTime',
+    sortType: 'all',
+    cell: (h, { row }) =>
+      h(
+        'span',
+        row.serveStartTime
+          ? formatDateTimeToDateTimeString(new Date(row.serveStartTime))
+          : '-'
+      )
   },
   {
     title: '指派超时',
-    colKey: 'ordersStatus',
+    colKey: 'isTransferManual',
     width: 120,
     minWidth: '120px',
-    // 添加筛选
-    filter: {
-      type: 'single',
-      list: [
-        {
-          label: '是',
-          value: 0
-        },
-        {
-          label: '否',
-          value: 1
-        }
-      ],
-      showConfirmAndReset: true
-    },
+    // 0 未超时 1 已超时转人工（字段对应后端 OrdersDispatch.isTransferManual）
     cell: (h, { row }) => {
-      const statusList = {
-        0: {
-          label: '是'
-        },
-        1: {
-          label: '否'
-        }
+      const list = {
+        0: { label: '未超时', cls: 0 },
+        1: { label: '已转人工', cls: 1 }
       }
-      let status = 0
-      if (
-        row.ordersStatus === 100 ||
-        row.ordersStatus === 200 ||
-        row.ordersStatus === 300 ||
-        row.ordersStatus === 400 ||
-        row.ordersStatus === 500
-      ) {
-        status = 0
-      } else if (row.ordersStatus === 700) {
-        status = 2
-      } else {
-        status = 1
-      }
-      return h(
-        'span',
-        {
-          class: `status-dot status-dot-${status}`
-        },
-        statusList[1]?.label
-      )
+      const item = list[row.isTransferManual] || { label: '-', cls: 3 }
+      return h('span', { class: `status-dot status-dot-${item.cls}` }, item.label)
     }
   },
   {
@@ -124,15 +95,14 @@ export const PERSON_COLUMNS = [
     title: '服务人员姓名（个体）',
     width: 160,
     minWidth: '160px',
-    colKey: 'serveItemName'
+    colKey: 'serveProviderStaffName',
+    cell: (h, { row }) => h('span', row.serveProviderStaffName || '-')
   },
   {
     title: '企业名称',
     minWidth: '188px',
-    colKey: 'createTime',
-    sortType: 'all',
-    cell: (h, { row }) =>
-      h('span', formatDateTimeToDateTimeString(new Date(row.createTime)))
+    colKey: 'serveProviderName',
+    cell: (h, { row }) => h('span', row.serveProviderName || '-')
   },
   {
     title: '电话号码',
@@ -189,51 +159,32 @@ export const PERSON_COLUMNS = [
   },
   {
     title: '接单状态',
-    colKey: 'ordersStatus',
-    width: 76,
-    minWidth: '76px',
+    colKey: 'canPickUp',
+    width: 90,
+    minWidth: '90px',
     cell: (h, { row }) => {
+      // -1 未设置 0 休息中 1 接单中
       const statusList = {
-        0: {
-          label: '接单中'
-        },
-        1: {
-          label: '休息中'
-        }
+        '-1': { label: '未设置', cls: 3 },
+        0: { label: '休息中', cls: 1 },
+        1: { label: '接单中', cls: 2 }
       }
-      let status = 0
-      if (
-        row.ordersStatus === 100 ||
-        row.ordersStatus === 200 ||
-        row.ordersStatus === 300 ||
-        row.ordersStatus === 400 ||
-        row.ordersStatus === 500
-      ) {
-        status = 0
-      } else if (row.ordersStatus === 700) {
-        status = 2
-      } else {
-        status = 1
-      }
-      return h(
-        'span',
-        {
-          class: `status-dot status-dot-${status}`
-        },
-        statusList[0]?.label
-      )
+      const item = statusList[row.canPickUp] || { label: '-', cls: 3 }
+      return h('span', { class: `status-dot status-dot-${item.cls}` }, item.label)
     }
   },
   {
     title: '距离（公里）',
     minWidth: '104px',
     width: 104,
-    colKey: 'ordersStatus',
-    sortType: 'all'
+    colKey: 'distance',
+    cell: (h, { row }) => h('span', row.distance ?? '-')
   },
   {
-    width: 48,
-    minWidth: '48px',
+    align: 'left',
+    fixed: 'right',
+    width: 90,
+    minWidth: '90px',
     colKey: 'op2',
     title: '操作'
   }

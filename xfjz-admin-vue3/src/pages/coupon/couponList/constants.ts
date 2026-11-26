@@ -47,17 +47,17 @@ export const COLUMNS = [
   },
   {
     title: '使用范围',
-    colKey: 'serveAddress',
+    colKey: 'serveAddressName',
     width: 130,
     minWidth: '130px',
-    cell: (h, { row }) => h('span', '全场通用')
+    cell: (h, { row }) => h('span', row.serveAddressName || '-')
   },
   {
     title: '适用对象',
-    colKey: 'serveAddress',
+    colKey: 'targetTypeName',
     width: 130,
     minWidth: '130px',
-    cell: (h) => h('span', '全部用户')
+    cell: (h, { row }) => h('span', row.targetTypeName || '-')
   },
   {
     title: '发放时间',
@@ -88,10 +88,10 @@ export const COLUMNS = [
   },
   {
     title: '每人限领（张）',
-    colKey: 'serveAddress',
+    colKey: 'limitPerUser',
     width: 150,
     minWidth: '150px',
-    cell: (h) => h('span', 1)
+    cell: (h, { row }) => h('span', row.limitPerUser ?? '-')
   },
   {
     title: '发放状态',

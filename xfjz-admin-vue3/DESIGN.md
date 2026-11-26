@@ -152,3 +152,6 @@
 - **带 `cell` 插槽的列必须给 `minWidth`**：`createTime` / `updateTime` 这类走插槽的时间列，只写 `width` 时表格分列会把它压到 190px 以下，"2026-11-01 09:00:00" 折成两行、行高从 48 涨到 64+。插槽列同样要写 `minWidth` 与 `width` 对齐
 - **`cell` 只接受字符串插槽名或渲染函数**：`service/service` 的图标、图片、描述三列曾写成 `cell: { col: 'status' }`，t-design 不认识这种对象形态，单元格直接空白。要自定义渲染就写 `cell: 'xxx'` 并在模板里给对应 `#xxx` 插槽
 - **同一表格内字段名要对齐**：`service/service` 的图标插槽取的是 `row.serveItemIcon`，接口返回的是 `serveTypeIcon`，页面看着"有列无图"。插槽取字段前先核对 `constants.ts` 的 `colKey` 和后端字段
+- **订单类主键列左固定、操作列右固定**：订单编号等"横滚也要能定位行"的主键列写 `fixed: 'left'`，操作列写 `fixed: 'right'`，两侧都固定后中间列横滚不影响定位。tdesign 的 `t-table__cell--fixed-left/-right` 在 HMR 后不会重算，**改完列 fixed 必须整页 `location.reload` 再看**，否则会误判"固定不生效"
+- **未被引用的列定义直接删**：`refundList/constants.ts` 里那份 `PERSON_COLUMNS` 是从 `dispatchList` 复制过来的候选服务人员表，页面根本没 import，且 `colKey` 全是错配（企业名称取 `createTime`、已接单量取 `ordersStatus`）。改列先 `grep` 该常量是否被引用，死代码删掉，别跟着一起修
+- **mock 数据要先自洽再谈样式**：列表页改完 `colKey` 后若 mock 缺字段，页面会显示空列或错位（`refundList` 曾出现"服务人员"整列为空）。同时 `ordersStatus` 与 `payStatus` 要能对上：待支付订单不能是"已支付"，否则演示数据自相矛盾

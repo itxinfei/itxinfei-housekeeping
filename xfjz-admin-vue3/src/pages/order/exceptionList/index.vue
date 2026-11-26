@@ -123,12 +123,14 @@
             </t-button>
           </t-form-item>
         </t-form>
-        <t-table
-          :data="providerList"
+        <base-table-list
           :columns="providerColumns"
-          row-key="id"
+          :list-data="providerList"
           :loading="providerLoading"
-          hover
+          row-key="id"
+          :with-sort="false"
+          min-height="auto"
+          empty-text="请输入条件后查询服务方"
         >
           <template #canPickUp="{ row }">
             <span>{{ row.canPickUp === 1 ? '接单中' : '休息中' }}</span>
@@ -136,10 +138,7 @@
           <template #op="{ row }">
             <t-link theme="primary" @click="chooseProvider(row)">选择</t-link>
           </template>
-          <template #empty>
-            <span class="text-muted">请输入条件后查询服务方</span>
-          </template>
-        </t-table>
+        </base-table-list>
         <div class="assign-selected text-muted">
           已选：<span class="strong">{{
             selectedProvider
