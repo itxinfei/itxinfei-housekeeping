@@ -51,13 +51,13 @@ watch(
   border-bottom: 1px solid var(--line);
   .sw-box {
     font-weight: 400;
-    font-size: 16px;
+    font-size: var(--font-lg);
     color: var(--color-bk3);
     .title {
       color: var(--color-bk2);
-      font-size: 14px;
-      padding-left: 16px;
-      padding-right: 16px;
+      font-size: var(--font-base);
+      padding-left: var(--space-4);
+      padding-right: var(--space-4);
       display: inline-block;
       //  文字左右居中
       text-align: center;
@@ -78,7 +78,7 @@ watch(
         content: '';
         width: 100%;
         height: 2px;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         bottom: -10px;
         background: var(--color-main);
       }

@@ -63,7 +63,7 @@ const handleRefresh = () => {
 </script>
 <style scoped lang="less">
 .tdesign-breadcrumb {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
   font-size: var(--font-sm);
 }
 .breadcrumbItem {
@@ -88,20 +88,20 @@ const handleRefresh = () => {
   .fresh {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--space-1);
     cursor: pointer;
     height: 20px;
     font-size: var(--font-sm);
     color: var(--text-body);
     border-radius: var(--radius-sm);
-    padding: 0 4px;
+    padding: 0 var(--space-1);
 
     &:hover {
       color: var(--brand);
     }
 
     .t-icon {
-      font-size: 16px;
+      font-size: var(--font-lg);
     }
   }
 }

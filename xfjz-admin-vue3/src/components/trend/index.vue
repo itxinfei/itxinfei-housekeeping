@@ -73,7 +73,7 @@ const iconCls = computed(() => ['trend-icon-container'])
 
       .trend-icon-container {
         background: var(--td-error-color-2);
-        margin-right: 8px;
+        margin-right: var(--space-2);
       }
     }
 
@@ -85,7 +85,7 @@ const iconCls = computed(() => ['trend-icon-container'])
 
       .trend-icon-container {
         background: var(--td-success-color-2);
-        margin-right: 8px;
+        margin-right: var(--space-2);
       }
     }
 
@@ -97,7 +97,7 @@ const iconCls = computed(() => ['trend-icon-container'])
 
       .trend-icon-container {
         background: var(--td-brand-color-5);
-        margin-right: 8px;
+        margin-right: var(--space-2);
       }
     }
 

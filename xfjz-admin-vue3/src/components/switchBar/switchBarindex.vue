@@ -37,7 +37,7 @@ const changeId = (id) => {
 // tab栏
 .sw-box {
   font-weight: 400;
-  font-size: 16px;
+  font-size: var(--font-lg);
   color: var(--color-bk3);
   .title {
     margin-right: 40px;
@@ -53,7 +53,7 @@ const changeId = (id) => {
       content: '';
       width: 100%;
       height: 2px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       bottom: -10px;
       background: var(--color-main);
     }

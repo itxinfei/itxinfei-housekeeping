@@ -163,7 +163,7 @@ const goHome = () => {
 }
 :deep(.t-default-menu__inner .t-menu__logo:not(:empty)) {
   border-bottom: 0;
-  margin-top: 32px;
+  margin-top: var(--space-6);
   height: auto;
 }
 :deep(.yldj-side-nav-logo-wrapper) {
@@ -180,6 +180,6 @@ const goHome = () => {
   object-fit: contain;
 }
 .t-default-menu__inner .t-menu--scroll {
-  padding-top: 24px;
+  padding-top: var(--space-5);
 }
 </style>

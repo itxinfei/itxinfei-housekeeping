@@ -56,7 +56,7 @@ const changeSearchFocus = (value: boolean) => {
 <style lang="less" scoped>
 .header-menu-search {
   display: flex;
-  margin-left: 16px;
+  margin-left: var(--space-4);
   .hover-active {
     .t-input__inner {
       background: var(--td-bg-color-secondarycontainer);
@@ -67,7 +67,7 @@ const changeSearchFocus = (value: boolean) => {
   }
 
   .t-icon {
-    font-size: 20px;
+    font-size: var(--font-xl);
     color: var(--td-text-color-primary);
   }
   .header-search {
@@ -93,13 +93,13 @@ const changeSearchFocus = (value: boolean) => {
 }
 
 .t-button {
-  margin: 0 8px;
+  margin: 0 var(--space-2);
   transition: opacity @anim-duration-base @anim-time-fn-easing;
 
   .t-icon {
-    font-size: 20px;
+    font-size: var(--font-xl);
     &.general {
-      margin-right: 16px;
+      margin-right: var(--space-4);
     }
   }
 }

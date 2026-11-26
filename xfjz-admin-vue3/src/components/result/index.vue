@@ -74,7 +74,7 @@ const dynamicComponent = computed(() => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: var(--space-5);
   }
 
   &-bg-img {
@@ -84,14 +84,14 @@ const dynamicComponent = computed(() => {
 
   &-title {
     font-style: normal;
-    margin-top: 8px;
+    margin-top: var(--space-2);
     color: var(--td-text-color-primary);
     font: var(--td-font-title-large);
     font-weight: 500;
   }
 
   &-tip {
-    margin: 8px 0 32px;
+    margin: var(--space-2) 0 var(--space-6);
     font: var(--td-font-body-medium);
     color: var(--td-text-color-secondary);
   }

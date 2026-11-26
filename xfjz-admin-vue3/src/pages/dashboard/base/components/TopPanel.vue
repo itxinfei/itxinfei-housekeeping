@@ -145,15 +145,15 @@ const handleToPath = (url) => {
 
 <style lang="less" scoped>
 .quickEntry {
-  padding: 20px 24px;
+  padding: 20px var(--space-5);
   margin-bottom: 20px;
   background-color: var(--surface-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 
   .title {
-    margin-bottom: 16px;
-    font-size: 16px;
+    margin-bottom: var(--space-4);
+    font-size: var(--font-lg);
     font-weight: 600;
     color: var(--text-title);
   }
@@ -161,19 +161,19 @@ const handleToPath = (url) => {
   .content {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 12px;
+    gap: var(--space-3);
 
     .card {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: var(--space-2);
       height: 44px;
-      padding: 0 12px;
+      padding: 0 var(--space-3);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       color: var(--text-body);
-      font-size: 14px;
+      font-size: var(--font-base);
       cursor: pointer;
       transition: all var(--duration-fast) var(--ease-out);
 

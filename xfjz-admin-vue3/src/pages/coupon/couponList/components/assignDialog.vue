@@ -216,11 +216,11 @@ defineExpose({
 }
 :deep(.t-table) {
   th {
-    padding-left: 24px;
+    padding-left: var(--space-5);
     padding-right: 0;
   }
   td {
-    padding-left: 24px;
+    padding-left: var(--space-5);
     padding-right: 0;
   }
 }
@@ -259,7 +259,7 @@ defineExpose({
       }
       .title {
         font-weight: 400;
-        font-size: 14px;
+        font-size: var(--font-base);
         height: 22px;
         line-height: 22px;
         color: var(--color-bk4);
@@ -280,7 +280,7 @@ defineExpose({
   }
 }
 .tableBox {
-  padding: 0 16px 0 21px;
+  padding: 0 var(--space-4) 0 21px;
   :deep(.t-table__content) {
     padding-right: 9px;
     &::-webkit-scrollbar {
