@@ -15,13 +15,13 @@
       display: flex;
       align-items: center;
 		  justify-content: space-between;
-      border-bottom: 1px solid #f4f4f4;
+      border-bottom: 1px solid var(--neutral-color-background);
       padding-bottom: 39rpx;
     }
 	
 		.header-title {
 			font-size: 32rpx;
-			color: #151515;
+			color: var(--color-black-15);
 			font-weight: bold;
 		}
 	
@@ -50,12 +50,12 @@
 	}
 	.hot-city{
 		margin-top: 31rpx;
-		border-bottom: 2rpx solid #F4F4F4;
+		border-bottom: 2rpx solid var(--neutral-color-background);
 		padding-bottom: 40rpx;
 		margin: 0 38rpx;
 		.title{
 			font-size: 24rpx;
-			color: #888;
+			color: var(--color-gray-8);
 		}
 		.city-box{
 			display: flex;
@@ -64,7 +64,7 @@
 			.city-item{
 				font-size: 24rpx;
 				height: 64rpx;
-				background: #F4F4F4;
+				background: var(--neutral-color-background);
 				border-radius: 34rpx;
 				min-width: 148rpx;
 				margin-top: 18rpx;
@@ -91,7 +91,7 @@
 			justify-content: center;
 			text-align: center;
 			display: flex;
-      color: #888;
+      color: var(--color-gray-8);
       font-size: 28rpx;
 
 		}
@@ -148,6 +148,6 @@
   opacity: 0;
 }
 :deep(.placeholderolor){
-  color: #888;
+  color: var(--color-gray-8);
   font-size: 26rpx;
 }

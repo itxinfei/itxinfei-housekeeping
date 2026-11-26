@@ -169,13 +169,13 @@
               margin-left: 10rpx;
             }
             .disabled{
-              background-color:#FFDBDC ;
+              background-color:var(--color-red-ffdbdc) ;
             }
             .submitBtn{
               margin-left: 10rpx;
               width: 132rpx;
               height: 80rpx;
-              background: #F74346;
+              background: var(--brand);
               border-radius: 44rpx;
               line-height: 80rpx;
               text-align: center;
