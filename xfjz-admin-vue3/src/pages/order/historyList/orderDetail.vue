@@ -769,7 +769,7 @@ watch(
         .content {
           color: var(--color-bk1);
           width: 54%;
-          :deep(.tdesign-demo-image-viewer__ui-image) {
+          .tdesign-demo-image-viewer__ui-image {
             width: 100px;
             height: 100px;
             margin-right: var(--space-4);
