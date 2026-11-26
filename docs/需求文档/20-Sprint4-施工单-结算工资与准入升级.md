@@ -349,7 +349,21 @@ if (订单已进入某结算单 && 该结算单 status in (3,4,5)) {
 - **登记表** `settlement_refund_hold`：退款成功先登记，记录 `order_id/serve_id/subject_id/subject_type/city_code/deduct_amount/source_settlement_id/status/refund_no`；`status` 0 待扣回 / 1 已入下期结算单；同订单幂等，重复回调不重复入账。
 - **入账口径**：仅当订单在历史结算单中存在 `item_type=1` 收入明细、原结算单状态 ∈(3,4,5) 才登记；扣回额取原明细 `net`（下限 0）。未出单的退款由出单环节直接从 gross 排除，不进登记表。
 - **聚合**：结算 Job 出单后调 `applyPendingRefundDeductions()`，按主体聚合待扣回项：同主体同周期已有结算单则追加 `item_type=2` 负项并回写 `refund_amount/net_amount`；否则新建仅含负项的待确认单。**不回头改 3/4/5 原单**；明细 `refund_source_order_id` 记录来源订单做幂等防重。
-- **本轮阻塞（缺数据，未编造计算）**：券分摊 `item_type=6`、平台补贴 `item_type=5`、`biz_snapshot` 三快照字段（`coupon_paid/coupon_issuer/coupon_share_rate`）暂不接入；前置依赖券域补发行方字段、支付成功写券快照、trade/market Feign 查询，完成后再补计算链路。
+- ~~**本轮阻塞（缺数据，未编造计算）**：券分摊 `item_type=6`、平台补贴 `item_type=5`、`biz_snapshot` 三快照字段（`coupon_paid/coupon_issuer/coupon_share_rate`）暂不接入~~ **【已解除 2026-11-26】**：前置依赖（coupon 发行方字段、支付成功写快照、orders inner 查询接口）已完成，结算计算链路已接入，详见 6.2。
+
+### 6.2 券分摊接入（2026-11-26）
+
+前置链路（06 方案）：market 发券落 `issuer_type/issuer_id`、核销写 `used_amount`；orders `paySuccess` 调 market `/by-order` 取权威值，按 global/city 基线比例写入状态机快照（`OrderSnapshotDTO.couponPaid/couponIssuer/couponShareRate`）。
+
+**trade 侧落地（本次）：**
+
+- orders-manager 新增 inner 接口 `GET /inner/orders/coupon-share/{id}` 与 `/coupon-share/batch?ids=`，从 `biz_snapshot`（state=DISPATCHING，即支付事件写入行）反序列化返回三字段；归档历史单/无快照返回 null，由调用方兜底。
+- `SettlementServiceImpl.buildItems`：订单收入明细之外，对**机构主体**（subjectType=3）且快照 `couponPaid>0` 的订单计算 `couponShare = round(paid×rate, DOWN)`；`capByCommission=true` 时取 `min(share, 本单commission)`；>0 则追加 `item_type=6` 负项（net=−share），并累计 `settlement.couponShare`；`platformSubsidy += paid − share`（个体主体 share=0，全额计入）。
+- 汇总口径调整：`netAmount` 改为**明细净额求和**（含 item_type=6 负项），与红线复算天然一致；`gross` 不含分摊（红线 2）。
+- 红线遵守：比例只来自快照，缺失按 0 并 error 告警（红线 5）；Feign 失败整批按无券处理并告警（漏算优于错算）；低于最低结算额的组不出单且不回写结算状态，下周期重扫天然完成负项结转（红线 4 的本期形态），`carry_forward` 列暂恒 0。
+- 验证：`SettlementServiceImplCouponShareTest` 4 例通过（AC-S4-013 分摊金额、AC-S4-014 cap 封顶、个体主体不分摊、无券跳过）；orders-manager inner 接口直连复验 200 且三字段读取正确。
+
+**遗留：** 分配阶段机构维度（`institution:{id}`）比例二次覆盖未实现（foundations `SysConfigApi.get` 不支持 objectId），当前快照记录的是支付时 global/city 基线比例；活动/机构维度覆盖随 foundations resolve 接口扩展后补（见 06 方案 §七）。
 
 ## 七、S4-B1 准入三表
 

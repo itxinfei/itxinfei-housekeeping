@@ -136,4 +136,30 @@ public class CommissionConfigReader {
             return CYCLE_FALLBACK;
         }
     }
+
+    /**
+     * 券分摊额是否不得超过本单佣金（20 §4.3 红线3，默认 true）。
+     * 注意：只影响计算规则开关，不读比例——比例一律取支付时快照（红线1）。
+     */
+    public boolean isCapByCommission() {
+        return readBoolean("commission.couponShare.capByCommission", true);
+    }
+
+    /**
+     * 机构应结为负时是否结转下期（20 §4.3 红线4，默认 true）。
+     * 本期结算实现：负净额单不出且不回写已结算，下周期重扫天然完成结转；该开关先就位备用。
+     */
+    public boolean isCarryForward() {
+        return readBoolean("commission.couponShare.carryForward", true);
+    }
+
+    private boolean readBoolean(String key, boolean fallback) {
+        try {
+            String value = sysConfigApi.get(key, null);
+            return value == null || value.trim().isEmpty() ? fallback : Boolean.parseBoolean(value.trim());
+        } catch (Exception e) {
+            log.warn("读取布尔配置失败，使用兜底：key={}, fallback={}", key, fallback, e);
+            return fallback;
+        }
+    }
 }

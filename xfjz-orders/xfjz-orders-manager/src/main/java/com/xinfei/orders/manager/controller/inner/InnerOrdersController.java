@@ -5,7 +5,7 @@ package com.xinfei.orders.manager.controller.inner;
 import cn.hutool.core.bean.BeanUtil;
 
 import com.xinfei.api.orders.OrdersApi;
-
+import com.xinfei.api.orders.dto.response.OrderCouponShareResDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 
 import com.xinfei.orders.base.model.domain.Orders;
@@ -105,7 +105,6 @@ public class InnerOrdersController implements OrdersApi {
     }
 
     @Override
-
     @GetMapping("/countInProgressByUserId")
 
     @Operation(summary = "统计用户进行中订单数量")
@@ -116,6 +115,23 @@ public class InnerOrdersController implements OrdersApi {
 
         return ordersManagerService.countInProgressByUserId(userId);
 
+    }
+
+    @Override
+    @GetMapping("/coupon-share/batch")
+    @Operation(summary = "批量查询订单券分摊快照（结算读取）")
+    @Parameters({@Parameter(name = "ids", description = "订单id列表", required = true)})
+    public List<OrderCouponShareResDTO> queryCouponShareByIds(@RequestParam("ids") List<Long> ids) {
+        return ordersManagerService.queryCouponShare(ids);
+    }
+
+    @Override
+    @GetMapping("/coupon-share/{id}")
+    @Operation(summary = "查询单个订单券分摊快照")
+    @Parameters({@Parameter(name = "id", description = "订单id", required = true)})
+    public OrderCouponShareResDTO queryCouponShareById(@PathVariable("id") Long id) {
+        return ordersManagerService.queryCouponShare(java.util.Collections.singletonList(id)).stream()
+                .findFirst().orElse(null);
     }
 
 }

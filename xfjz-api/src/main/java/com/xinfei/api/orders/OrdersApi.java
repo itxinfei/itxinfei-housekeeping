@@ -1,5 +1,6 @@
 package com.xinfei.api.orders;
 
+import com.xinfei.api.orders.dto.response.OrderCouponShareResDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.utils.MyQueryMapEncoder;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -53,4 +54,22 @@ public interface OrdersApi {
      */
     @GetMapping("/countInProgressByUserId")
     Integer countInProgressByUserId(@RequestParam("userId") Long userId);
+
+    /**
+     * 批量查询订单券分摊快照三字段（结算生成读取，Sprint4 S4-A3）
+     *
+     * @param ids 订单id列表
+     * @return 券分摊快照列表（无快照/归档历史单返回三字段为 null 的对象）
+     */
+    @GetMapping("/coupon-share/batch")
+    List<OrderCouponShareResDTO> queryCouponShareByIds(@RequestParam("ids") List<Long> ids);
+
+    /**
+     * 查询单个订单券分摊快照（联调/排障用）
+     *
+     * @param id 订单id
+     * @return 券分摊快照
+     */
+    @GetMapping("/coupon-share/{id}")
+    OrderCouponShareResDTO queryCouponShareById(@PathVariable("id") Long id);
 }

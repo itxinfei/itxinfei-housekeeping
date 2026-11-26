@@ -6,10 +6,12 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xinfei.api.orders.OrdersApi;
 import com.xinfei.api.orders.OrdersServeApi;
+import com.xinfei.api.orders.dto.response.OrderCouponShareResDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.api.orders.dto.response.PendingSettleServeResDTO;
 import com.xinfei.api.orders.dto.response.ServeProviderIdResDTO;
 import com.xinfei.common.expcetions.BadRequestException;
+import com.xinfei.common.constants.UserType;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.model.dto.PageQueryDTO;
 import com.xinfei.common.utils.AssertUtils;
@@ -62,7 +64,9 @@ import java.util.stream.Collectors;
  *     <li>幂等：唯一键 (subject_id, subject_type, period_start, period_end) + Redis 锁 {@code settle:{subjectId}:{period}}；</li>
  *     <li>红线：结算单汇总金额必须可由明细按 item_type 求和复算，误差 0，对不上拒绝出单并告警。</li>
  * </ul>
- * 本期"做账不做钱"：不做自动代付/提现，仅生成待确认结算单；券分摊/退款扣回/罚金/平台补贴在 A5 及后续接入。</p>
+ * 本期"做账不做钱"：不做自动代付/提现，仅生成待确认结算单；
+ * 已接入：订单收入 item_type=1、机构券分摊 item_type=6 + platform_subsidy/coupon_share 汇总（S4-A3 + 06 方案）；
+ * 未接入：罚金 item_type=3、人工调整之外的负项结转自动调度、权益折扣/免上门费补贴明细（item_type=5）。</p>
  *
  * @author itxinfei
  */
@@ -179,6 +183,9 @@ public class SettlementServiceImpl implements SettlementService {
             return 0;
         }
 
+        // 3.1批量读取支付时券分摊快照（20 §4.3 红线1：结算只读快照，绝不读当前配置）
+        Map<Long, OrderCouponShareResDTO> shareSnapshotMap = loadCouponShareSnapshots(eligible);
+
         // 4.按结算主体聚合（主体 id + 主体类型），周期取服务完结时间所属周期
         String cycle = configReader.getCycle();
         Map<String, List<PendingSettleServeResDTO>> grouped = eligible.stream()
@@ -225,8 +232,9 @@ public class SettlementServiceImpl implements SettlementService {
                     continue;
                 }
 
-                // 7.计算明细与汇总（本期仅订单收入项，负项/分摊留 A5）
-                List<SettlementItem> items = buildItems(group, orderMap, periodStart, periodEnd);
+                // 7.计算明细与汇总（订单收入 item_type=1 + 机构券分摊负项 item_type=6）
+                ItemBuildResult built = buildItems(group, orderMap, shareSnapshotMap, subjectType);
+                List<SettlementItem> items = built.getItems();
                 if (CollUtil.isEmpty(items)) {
                     continue;
                 }
@@ -234,7 +242,9 @@ public class SettlementServiceImpl implements SettlementService {
                         .reduce(BigDecimal.ZERO, BigDecimal::add);
                 BigDecimal commissionAmount = items.stream().map(SettlementItem::getCommission)
                         .reduce(BigDecimal.ZERO, BigDecimal::add);
-                BigDecimal netAmount = grossAmount.subtract(commissionAmount);
+                // net = 明细净额求和（含 item_type=6 负项），与红线复算口径一致；分摊不进 gross
+                BigDecimal netAmount = items.stream().map(SettlementItem::getNet)
+                        .reduce(BigDecimal.ZERO, BigDecimal::add);
 
                 // 低于最低累积额：本期不出单，累积到下期
                 if (netAmount.compareTo(minAmount) < 0) {
@@ -246,7 +256,8 @@ public class SettlementServiceImpl implements SettlementService {
                 verifyRecompute(grossAmount, commissionAmount, netAmount, items);
 
                 Settlement settlement = buildSettlement(subjectId, subjectType, first.getCityCode(),
-                        periodStart, periodEnd, items.size(), grossAmount, commissionAmount, netAmount);
+                        periodStart, periodEnd, items.size(), grossAmount, commissionAmount, netAmount,
+                        built.getCouponShare(), built.getPlatformSubsidy());
                 persister.persist(settlement, items);
                 settledServeIds.addAll(items.stream().map(SettlementItem::getServeId).collect(Collectors.toList()));
                 created++;
@@ -305,11 +316,25 @@ public class SettlementServiceImpl implements SettlementService {
     }
 
     /**
-     * 构建明细：gross 取订单原价小计（缺失回退服务单金额），commission = gross × rate，net = gross − commission。
+     * 构建明细（S4-A3）：订单收入 item_type=1 + 机构券分摊负项 item_type=6。
+     *
+     * <p>计算（20 §4.3，比例只取支付时快照）：</p>
+     * <ul>
+     *     <li>commission = gross × rate；net(1) = gross − commission；</li>
+     *     <li>couponShare = round(couponPaid × shareRate, DOWN)，仅机构主体（UserType.INSTITUTION）计；</li>
+     *     <li>capByCommission=true 时 couponShare = min(couponShare, 本单 commission)；超出归平台；</li>
+     *     <li>platformSubsidy += couponPaid − couponShare（个体主体 share=0，全额计入）；</li>
+     *     <li>couponShare 单列 item_type=6 负项，不进 gross、不影响服务者佣金基数。</li>
+     * </ul>
      */
-    private List<SettlementItem> buildItems(List<PendingSettleServeResDTO> group, Map<Long, OrderResDTO> orderMap,
-                                            LocalDate periodStart, LocalDate periodEnd) {
+    private ItemBuildResult buildItems(List<PendingSettleServeResDTO> group, Map<Long, OrderResDTO> orderMap,
+                                       Map<Long, OrderCouponShareResDTO> shareSnapshotMap, Integer subjectType) {
         List<SettlementItem> items = new ArrayList<>();
+        BigDecimal couponShareSum = BigDecimal.ZERO;
+        BigDecimal platformSubsidySum = BigDecimal.ZERO;
+        boolean capByCommission = configReader.isCapByCommission();
+        boolean institution = UserType.INSTITUTION == subjectType;
+
         for (PendingSettleServeResDTO serve : group) {
             Long orderId = resolveOrderId(serve);
             OrderResDTO order = orderMap.get(orderId);
@@ -339,8 +364,112 @@ public class SettlementServiceImpl implements SettlementService {
                     .createTime(LocalDateTime.now())
                     .build();
             items.add(item);
+
+            // 券分摊：无券/未核销（paid 为空或<=0）直接跳过
+            OrderCouponShareResDTO snapshot = shareSnapshotMap.get(orderId);
+            BigDecimal paid = snapshot == null ? null : snapshot.getCouponPaid();
+            if (paid == null || paid.compareTo(BigDecimal.ZERO) <= 0) {
+                continue;
+            }
+            paid = paid.setScale(MONEY_SCALE, RoundingMode.DOWN);
+
+            // 红线5：发行方/比例缺失按"平台券 + 0%"处理并告警；绝不读当前配置
+            BigDecimal shareRate = snapshot.getCouponShareRate();
+            if (shareRate == null) {
+                log.error("结算券分摊比例缺失，按 0 处理（不读当前配置） orderId={}", orderId);
+                shareRate = BigDecimal.ZERO;
+            }
+
+            BigDecimal share = BigDecimal.ZERO;
+            if (institution) {
+                share = paid.multiply(shareRate).setScale(MONEY_SCALE, RoundingMode.DOWN);
+                if (capByCommission && share.compareTo(commission) > 0) {
+                    log.info("券分摊超过本单佣金，按佣金封顶 orderId={}, share={}, commission={}", orderId, share, commission);
+                    share = commission;
+                }
+                if (share.compareTo(BigDecimal.ZERO) > 0) {
+                    items.add(SettlementItem.builder()
+                            .settlementId(null)
+                            .orderId(orderId)
+                            .serveId(serve.getId())
+                            .itemType(SettlementItemTypeEnum.COUPON_SHARE.getCode())
+                            .gross(BigDecimal.ZERO)
+                            .commissionRate(BigDecimal.ZERO)
+                            .commission(BigDecimal.ZERO)
+                            .net(share.negate().setScale(MONEY_SCALE, RoundingMode.DOWN))
+                            .remark("券分摊：发行方=" + (snapshot.getCouponIssuer() == null ? 1 : snapshot.getCouponIssuer())
+                                    + "，比例=" + shareRate + "，实抵=" + paid)
+                            .createTime(LocalDateTime.now())
+                            .build());
+                    couponShareSum = couponShareSum.add(share);
+                }
+            }
+            platformSubsidySum = platformSubsidySum.add(paid.subtract(share));
         }
-        return items;
+
+        ItemBuildResult result = new ItemBuildResult();
+        result.setItems(items);
+        result.setCouponShare(couponShareSum);
+        result.setPlatformSubsidy(platformSubsidySum);
+        return result;
+    }
+
+    /**
+     * 批量读取订单支付段券分摊快照（Feign orders-manager inner）。
+     * 失败时返回空 Map 并告警——漏算优于错算，且不会中断出单。
+     */
+    private Map<Long, OrderCouponShareResDTO> loadCouponShareSnapshots(List<PendingSettleServeResDTO> serves) {
+        Map<Long, OrderCouponShareResDTO> result = new HashMap<>();
+        List<Long> orderIds = serves.stream().map(this::resolveOrderId).distinct().collect(Collectors.toList());
+        for (int i = 0; i < orderIds.size(); i += ORDER_BATCH_SIZE) {
+            List<Long> batch = orderIds.subList(i, Math.min(i + ORDER_BATCH_SIZE, orderIds.size()));
+            try {
+                List<OrderCouponShareResDTO> snapshots = ordersApi.queryCouponShareByIds(batch);
+                if (CollUtil.isNotEmpty(snapshots)) {
+                    for (OrderCouponShareResDTO snapshot : snapshots) {
+                        if (snapshot != null && snapshot.getOrderId() != null) {
+                            result.put(snapshot.getOrderId(), snapshot);
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                log.error("批量读取券分摊快照失败，该批次按无券处理 batch={}", batch, e);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * 明细构建结果：明细列表 + 两个附加汇总额。
+     */
+    private static final class ItemBuildResult {
+        private List<SettlementItem> items;
+        private BigDecimal couponShare;
+        private BigDecimal platformSubsidy;
+
+        public List<SettlementItem> getItems() {
+            return items;
+        }
+
+        public void setItems(List<SettlementItem> items) {
+            this.items = items;
+        }
+
+        public BigDecimal getCouponShare() {
+            return couponShare;
+        }
+
+        public void setCouponShare(BigDecimal couponShare) {
+            this.couponShare = couponShare;
+        }
+
+        public BigDecimal getPlatformSubsidy() {
+            return platformSubsidy;
+        }
+
+        public void setPlatformSubsidy(BigDecimal platformSubsidy) {
+            this.platformSubsidy = platformSubsidy;
+        }
     }
 
     /**
@@ -379,7 +508,8 @@ public class SettlementServiceImpl implements SettlementService {
 
     private Settlement buildSettlement(Long subjectId, Integer subjectType, String cityCode,
                                        LocalDate periodStart, LocalDate periodEnd, int orderCount,
-                                       BigDecimal grossAmount, BigDecimal commissionAmount, BigDecimal netAmount) {
+                                       BigDecimal grossAmount, BigDecimal commissionAmount, BigDecimal netAmount,
+                                       BigDecimal couponShare, BigDecimal platformSubsidy) {
         String city = ObjectUtil.isNotEmpty(cityCode) ? cityCode : "GLOBAL";
         String idSuffix = String.valueOf(subjectId % 1_000_000L);
         String settlementNo = "JS" + subjectType + idSuffix + periodStart.format(PERIOD_FMT) + periodEnd.format(PERIOD_FMT);
@@ -398,8 +528,8 @@ public class SettlementServiceImpl implements SettlementService {
                 .penaltyAmount(BigDecimal.ZERO)
                 .adjustAmount(BigDecimal.ZERO)
                 .netAmount(netAmount)
-                .platformSubsidy(BigDecimal.ZERO)
-                .couponShare(BigDecimal.ZERO)
+                .platformSubsidy(platformSubsidy.setScale(MONEY_SCALE, RoundingMode.DOWN))
+                .couponShare(couponShare.setScale(MONEY_SCALE, RoundingMode.DOWN))
                 .carryForward(BigDecimal.ZERO)
                 .status(SettlementStatusEnum.WAIT_CONFIRM.getCode())
                 .createTime(now)
@@ -773,7 +903,8 @@ public class SettlementServiceImpl implements SettlementService {
                 BigDecimal commission = BigDecimal.ZERO;
                 BigDecimal net = items.stream().map(SettlementItem::getNet).reduce(BigDecimal.ZERO, BigDecimal::add);
                 settlement = buildSettlement(subjectId, subjectType, cityCode, periodStart, periodEnd,
-                        items.size(), gross, commission, net);
+                        items.size(), gross, commission, net,
+                        BigDecimal.ZERO, BigDecimal.ZERO);
                 settlement.setRefundAmount(items.stream().map(SettlementItem::getNet).map(BigDecimal::abs)
                         .reduce(BigDecimal.ZERO, BigDecimal::add));
                 persister.persist(settlement, items);

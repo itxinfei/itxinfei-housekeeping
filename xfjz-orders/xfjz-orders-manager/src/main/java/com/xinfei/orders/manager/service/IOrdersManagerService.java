@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.xinfei.api.market.dto.request.CouponUseBackReqDTO;
 import com.xinfei.api.market.dto.response.AvailableCouponsResDTO;
+import com.xinfei.api.orders.dto.response.OrderCouponShareResDTO;
 import com.xinfei.api.orders.dto.response.OrderResDTO;
 import com.xinfei.api.orders.dto.response.OrderSimpleResDTO;
 import com.xinfei.common.model.PageResult;
@@ -39,6 +40,14 @@ public interface IOrdersManagerService extends IService<Orders> {
      * @return
      */
     List<Orders> batchQuery(List<Long> ids);
+
+    /**
+     * 批量查询订单券分摊快照三字段（支付时固化，供结算读取）。
+     *
+     * @param orderIds 订单id列表
+     * @return 分摊快照列表；无快照/归档历史单返回三字段为 null
+     */
+    List<OrderCouponShareResDTO> queryCouponShare(List<Long> orderIds);
 
     Orders queryById(Long id);
 
