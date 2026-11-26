@@ -1,6 +1,6 @@
 <!-- 调度订单 -->
 <template>
-  <div class="base-up-wapper bgTable min-h">
+  <div class="base-up-wapper bgTable">
     <!-- 搜索表单区域 -->
     <searchFormBox
       :init-search="initSearch"
@@ -264,8 +264,3 @@ const handleClickAssign = (row) => {
   fetchData2(requestData.value)
 }
 </script>
-<style lang="less" scoped>
-.min-h {
-  min-height: 720px !important;
-}
-</style>

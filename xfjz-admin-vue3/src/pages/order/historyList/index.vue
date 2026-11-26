@@ -1,7 +1,7 @@
 <!-- 订单列表 -->
 <template>
   <router-view v-if="url !== '/order/historyList'"></router-view>
-  <div v-else class="base-up-wapper bgTable min-h">
+  <div v-else class="base-up-wapper bgTable">
     <!-- 搜索表单区域 -->
     <searchFormBox
       :init-search="initSearch"
@@ -170,8 +170,3 @@ watchEffect(() => {
   fetchData(resetData.value)
 })
 </script>
-<style lang="less" scoped>
-.min-h {
-  min-height: 720px !important;
-}
-</style>
