@@ -77,16 +77,16 @@ const normalRouter = [
       //     singles: true
       //   },
       // },
-      // {
-      //   path: 'refundList',
-      //   name: 'refundList',
-      //   component: () => import('@/pages/order/refundList/index.vue'),
-      //   meta: {
-      //     title: '退款订单',
-      //     // 用来修改当出现子菜单在active状态不会激活父元素的active状态
-      //     singles: true
-      //   },
-      // },
+      {
+        path: 'refundList',
+        name: 'refundList',
+        component: () => import('@/pages/order/refundList/index.vue'),
+        meta: {
+          title: '退款订单',
+          // 用来修改当出现子菜单在active状态不会激活父元素的active状态
+          singles: true
+        }
+      },
       {
         path: 'historyList',
         name: 'historyList',

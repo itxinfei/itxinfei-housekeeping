@@ -63,11 +63,14 @@
 
         <div class="card">
           <div class="sectionTitle">结算明细</div>
-          <t-table :data="items" :columns="ITEM_COLUMNS" row-key="id" vertical-align="middle" table-layout="fixed">
-            <template #empty>
-              <NoData></NoData>
-            </template>
-          </t-table>
+          <base-table-list
+            :columns="ITEM_COLUMNS"
+            :list-data="items"
+            row-key="id"
+            min-height="auto"
+            :with-sort="false"
+            empty-text="暂无明细"
+          ></base-table-list>
         </div>
 
         <!-- 操作区 -->
@@ -94,7 +97,7 @@
                 v-model="adjustForm.adjustAmount"
                 :step="0.01"
                 :precision="2"
-                style="width: 200px"
+                class="amount-input"
                 placeholder="可为负，单位元"
               />
             </t-form-item>
@@ -124,7 +127,7 @@
                 v-model="payForm.payAmount"
                 :step="0.01"
                 :precision="2"
-                style="width: 200px"
+                class="amount-input"
                 placeholder="须等于应结净额"
               />
             </t-form-item>
@@ -175,6 +178,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
+import BaseTableList from '@/components/baseTableList/index.vue'
 import {
   getSettlementDetail,
   paySettlement,
@@ -468,6 +472,9 @@ async function handleArchive() {
 }
 .readonly-amount {
   font-weight: 600;
+}
+.amount-input {
+  width: 200px;
 }
 .net-amount {
   font-weight: 600;

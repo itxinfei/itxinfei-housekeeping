@@ -127,14 +127,15 @@
 - `selectedRowKeys`：需要受控选中行时传，配合 `@select-change`；不传由表格自管
 - `emptyText`：空态文案（默认"暂无数据"）；要改图文间距用 `#empty` 插槽整段覆盖
 - `maxHeight` / `scroll`：长列表固定高度与虚拟滚动（领取记录、申请记录）
+- `minHeight`：默认 `300px` 撑住页面列表区；**弹窗内的表格传 `auto`**（`.min-h-auto`），高度随内容，避免把弹窗撑高
 - 表格上方内容（tab、批量按钮）走 `#before` 插槽；其余业务列插槽（`#op`、`#updateTime`…）同名透传给 `t-table`
 - 事件名沿用各页原有：`handleSortChange` / `onPageChange` / `handleClickDetail` / `selectChange` 等，父页面零改动
 - 页面级样式（`.description`、`.headPortrait` 等）仍在包装文件里 `src="../../index.less"` 引入
 - 弹窗内控件宽度不进模板：模板里不写 `style="width: 160px"`，统一挂 `.form-ctl`（160）/ `.form-ctl-lg`（180）类，样式写在页面 `<style scoped>` 末尾
 
-**迁移状态（2026-11-25）**
+**迁移状态（2026-11-26）**
 
-- 已统一到 `baseTableList`：orderList / afterSaleList / settlementList / refundList / historyList / dispatchList / custom.management / personnel.information / personnel.authentication / institution.authentication / institution.information / service.ServiceList / serviceType / region（含子表）/ couponList / passList / reply.index / sensitiveWord / config（主表 + 变更历史抽屉），exceptionList 同步接入 `baseSearchForm`
-- 例外：`order/settlementList/components/detailDialog.vue` 的结算明细表保留原生 `t-table`——它在弹窗内、行数少，`baseTableList` 的 `min-height: 300px` 会把弹窗撑高
-- 无路由（菜单不可达，代码已统一）：`/order/dispatchList`、`/order/refundList` 的路由在 `src/router/modules/components.ts` 里仍是注释状态；`/institution/authentication` 已启用，菜单"企业管理 → 企业认证管理"可达
+- 已统一到 `baseTableList`：orderList / afterSaleList / settlementList（含详情弹窗明细，`min-height="auto"`）/ refundList / historyList / dispatchList / custom.management / personnel.information / personnel.authentication / institution.authentication / institution.information / service.ServiceList / serviceType / region（含子表）/ couponList / passList / reply.index / sensitiveWord / config（主表 + 变更历史抽屉），exceptionList 同步接入 `baseSearchForm`
+- 全站已无原生直写 `t-table` 的业务表格，**不再保留例外**；弹窗内表格用 `min-height="auto"` 解决高度问题
+- 无路由（菜单不可达）：只剩 `/order/dispatchList` 在 `src/router/modules/components.ts` 里是注释状态，原因是页内含真实退款提交（`refundOrder`），待支付渠道联调后再放，且上线前应把标题"调度订单"改为"派单管理"；`/order/refundList` 已启用（纯只读视图），`/institution/authentication` 已启用
 - 需要用户拍板的 UI 取舍，按 `AGENTS.md`「七、决策请求」格式提：做法 / 优点 / 缺点代价 + 唯一推荐 +「保持现状」项，不给开放式提问

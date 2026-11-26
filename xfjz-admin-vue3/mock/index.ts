@@ -647,5 +647,88 @@ export default [
         })
       }
     })
+  },
+  // 结算单分页（mock 演示数据，仅 mock 模式生效）
+  {
+    url: `${BaseTag}/trade/operation/settlement`,
+    method: 'get',
+    response: () => ({
+      code: 200,
+      msg: 'ok',
+      data: {
+        total: 12,
+        list: Array.from({ length: 10 }, (_, i) => ({
+          id: 9001 + i,
+          settlementNo: `JS202611${String(100 + i)}`,
+          subjectType: i % 2 === 0 ? 2 : 3,
+          cityCode: '420100',
+          periodStart: '2026-11-01',
+          periodEnd: '2026-11-15',
+          orderCount: 12 + i,
+          grossAmount: 1280 + i * 100,
+          commissionAmount: 128 + i * 10,
+          refundAmount: i * 20,
+          penaltyAmount: 0,
+          adjustAmount: 0,
+          netAmount: 1152 + i * 90,
+          // 状态：1 待生成 2 待确认 3 已确认 4 已打款 5 已归档 6 有异议
+          status: [3, 4, 6, 2, 5][i % 5],
+          createTime: `2026-11-${String(16 + i).padStart(2, '0')} 09:30:00`
+        }))
+      }
+    })
+  },
+  // 结算单详情（表头 + 结算明细）
+  {
+    url: /\/api\/trade\/operation\/settlement\/\d+$/,
+    method: 'get',
+    response: () => ({
+      code: 200,
+      msg: 'ok',
+      data: {
+        settlement: {
+          id: 9001,
+          settlementNo: 'JS202611100',
+          subjectType: 2,
+          cityCode: '420100',
+          periodStart: '2026-11-01',
+          periodEnd: '2026-11-15',
+          orderCount: 12,
+          status: 4,
+          grossAmount: 1280,
+          commissionAmount: 128,
+          refundAmount: 0,
+          penaltyAmount: 0,
+          adjustAmount: 0,
+          netAmount: 1152,
+          platformSubsidy: 32,
+          couponShare: 18,
+          carryForward: 0,
+          confirmAt: '2026-11-16 10:00:00',
+          confirmBy: '运营-李四',
+          payAt: '2026-11-18 15:20:00',
+          payVoucher: 'PAY20261118001',
+          payOperator: '财务-王五',
+          disputeReason: ''
+        },
+        items: Array.from({ length: 6 }, (_, i) => ({
+          id: 1 + i,
+          // 明细类型：1 订单收入 2 退款扣回 3 罚金 4 人工调整 5 平台补贴 6 券分摊
+          itemType: [1, 1, 2, 5, 6, 4][i],
+          gross: 200 + i * 30,
+          commissionRate: 0.1,
+          commission: 20 + i * 3,
+          net: 180 + i * 27,
+          remark: ['日常保洁订单', '深度保洁订单', '用户取消退款', '平台补贴', '券分摊', '人工调整'][i],
+          createTime: `2026-11-${String(16 + i).padStart(2, '0')} 09:30:00`
+        }))
+      }
+    })
+  },
+  // 结算单写操作（打款/调整/归档/异议处理）统一成功响应
+  {
+    url: /\/api\/trade\/operation\/settlement\/\d+\/(pay|adjust|archive|dispute\/resolve)$/,
+    method: 'post',
+    response: () => ({ code: 200, msg: 'ok', data: true })
   }
 ] as MockMethod[]
