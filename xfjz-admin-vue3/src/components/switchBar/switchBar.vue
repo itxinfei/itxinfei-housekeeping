@@ -77,7 +77,7 @@ watch(
     color: var(--color-main);
     height: 28px;
     line-height: 28px;
-    background: #ffffff;
+    background: var(--color-white);
     box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
     border-radius: 2px;
     font-weight: 500;

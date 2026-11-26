@@ -67,7 +67,7 @@ const moveExp = (e) => {
   width: 50px;
   height: 50px;
   border-radius: 50px;
-  color: #fff;
+  color: var(--color-white);
   background: -webkit-radial-gradient(
     50% 120%,
     circle cover,
@@ -87,7 +87,7 @@ const moveExp = (e) => {
     background: -webkit-radial-gradient(
       50% 0px,
       circle,
-      #ffffff,
+      var(--color-white),
       rgba(255, 255, 255, 0) 58%
     );
     filter: blur(5px);

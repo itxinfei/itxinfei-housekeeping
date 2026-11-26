@@ -429,7 +429,7 @@ const closeModal = () => {
   background-color: var(--color-main);
   opacity: 0.5;
   z-index: 99999;
-  color: #fff;
+  color: var(--color-white);
   font-weight: bold;
   font-size: 20px;
   line-height: 100px;
@@ -485,7 +485,7 @@ const closeModal = () => {
   .responseData {
     label {
       display: block;
-      border-bottom: 1px solid #e8e8e8;
+      border-bottom: 1px solid var(--line);
       padding-bottom: 10px;
     }
   }
