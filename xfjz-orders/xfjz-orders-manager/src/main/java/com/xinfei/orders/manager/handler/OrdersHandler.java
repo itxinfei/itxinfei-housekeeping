@@ -123,6 +123,16 @@ public class OrdersHandler {
      * @param ordersRefund 退款记录
      */
     public void requestRefundOrder(OrdersRefund ordersRefund){
+        // 沙箱单没有真实交易单：调 trade 会因查不到交易单一直停在"退款中"，这里本地直通置成功
+        if (isSandboxRefund(ordersRefund)) {
+            log.info("沙箱订单退款本地直通，订单号：{}", ordersRefund.getId());
+            ExecutionResultResDTO sandboxResult = new ExecutionResultResDTO(
+                    ordersRefund.getId(),
+                    "sandbox-refund-" + ordersRefund.getId(),
+                    RefundStatusEnum.SUCCESS.getCode());
+            orderHandler.refundOrder(ordersRefund, sandboxResult);
+            return;
+        }
         //调用第三方进行退款
         ExecutionResultResDTO executionResultResDTO = null;
         try {
@@ -134,6 +144,17 @@ public class OrdersHandler {
             //退款后处理订单相关信息
             orderHandler.refundOrder(ordersRefund, executionResultResDTO);
         }
+    }
+
+    /**
+     * 是否沙箱订单退款：没有交易单号，或订单交易渠道被标成 SANDBOX。
+     */
+    private boolean isSandboxRefund(OrdersRefund ordersRefund) {
+        if (ObjectUtil.isEmpty(ordersRefund.getTradingOrderNo())) {
+            return true;
+        }
+        Orders orders = ordersManagerService.queryById(ordersRefund.getId());
+        return ObjectUtil.isNotNull(orders) && ObjectUtil.equal("SANDBOX", orders.getTradingChannel());
     }
 
 

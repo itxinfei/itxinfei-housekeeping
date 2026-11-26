@@ -637,9 +637,16 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
 
         PayChannelEnum channel = ordersPayReqDTO.getTradingChannel();
 
-        // GAP-PAY-001 支付开关：真实收款关闭时，仅沙箱白名单用户可免支付直通；其余拒绝发起支付
+        // GAP-PAY-001/GAP-PAY-006 支付开关：真实收款关闭时不发起真实支付，统一走沙箱直通
         if (!realPayEnabled(orders.getCityCode())) {
-            if (isSandboxUser(orders.getUserId(), orders.getCityCode())) {
+            String whitelist = sandboxWhitelist(orders.getCityCode());
+            // 白名单留空视为测试环境全放行：否则每新增一个测试账号都得先配进 pay.sandboxUserIds 才能下单付款
+            if (ObjectUtil.isEmpty(whitelist)) {
+                log.warn("pay.realEnabled=false 且 pay.sandboxUserIds 为空，订单 {} 走沙箱直通；上线收款前必须把 pay.realEnabled 置 true",
+                        orders.getId());
+                return sandboxPaySuccess(orders);
+            }
+            if (matchedSandboxUser(orders.getUserId(), whitelist)) {
                 return sandboxPaySuccess(orders);
             }
             throw new CommonException(TRADE_FAILED, "当前为测试模式，未开放真实支付");
@@ -662,14 +669,17 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
     }
 
     /**
-     * 是否沙箱白名单用户（`pay.sandboxUserIds` 逗号分隔用户 ID）。
+     * 沙箱直通白名单（`pay.sandboxUserIds`，逗号分隔用户 ID）。留空返回空串。
      */
-    private boolean isSandboxUser(Long userId, String cityCode) {
-        if (userId == null) {
-            return false;
-        }
-        String whitelist = sysConfigApi.get("pay.sandboxUserIds", cityCode);
-        if (ObjectUtil.isEmpty(whitelist)) {
+    private String sandboxWhitelist(String cityCode) {
+        return sysConfigApi.get("pay.sandboxUserIds", cityCode);
+    }
+
+    /**
+     * 用户是否命中沙箱白名单。
+     */
+    private boolean matchedSandboxUser(Long userId, String whitelist) {
+        if (userId == null || ObjectUtil.isEmpty(whitelist)) {
             return false;
         }
         for (String item : whitelist.split(",")) {
