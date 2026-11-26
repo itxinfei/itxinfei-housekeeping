@@ -136,4 +136,5 @@
 
 - 已统一到 `baseTableList`：orderList / afterSaleList / settlementList / refundList / historyList / dispatchList / custom.management / personnel.information / personnel.authentication / institution.authentication / institution.information / service.ServiceList / serviceType / region（含子表）/ couponList / passList / reply.index / sensitiveWord / config（主表 + 变更历史抽屉），exceptionList 同步接入 `baseSearchForm`
 - 例外：`order/settlementList/components/detailDialog.vue` 的结算明细表保留原生 `t-table`——它在弹窗内、行数少，`baseTableList` 的 `min-height: 300px` 会把弹窗撑高
-- 无路由（菜单不可达，代码已统一）：`/institution/authentication`、`/order/dispatchList`、`/order/refundList` 的路由在 `src/router/modules/components.ts` 里仍是注释状态
+- 无路由（菜单不可达，代码已统一）：`/order/dispatchList`、`/order/refundList` 的路由在 `src/router/modules/components.ts` 里仍是注释状态；`/institution/authentication` 已启用，菜单"企业管理 → 企业认证管理"可达
+- 需要用户拍板的 UI 取舍，按 `AGENTS.md`「七、决策请求」格式提：做法 / 优点 / 缺点代价 + 唯一推荐 +「保持现状」项，不给开放式提问
