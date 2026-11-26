@@ -157,13 +157,13 @@ defineExpose({ formData, resetData })
     width: 100%;
   }
 
-  :deep(.searchBtn) {
+  // 按钮列要用到 flex 与 gap：单写 .searchBtn（0,2,1）压不过列级规则给 t-col 的 display: block，
+  // 用「行 + 列 + 按钮类」把权重抬到 0,4,0，按钮间距（--space-2）才真正生效
+  :deep(.t-row > .t-col.searchBtn) {
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: var(--space-2);
-    // 与相邻字段列保持同一列间距，避免按钮贴着上一个输入框
-    padding-left: var(--space-4);
 
     button {
       display: inline-flex;
