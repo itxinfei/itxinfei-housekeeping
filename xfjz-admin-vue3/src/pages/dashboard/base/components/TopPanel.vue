@@ -145,8 +145,8 @@ const handleToPath = (url) => {
 
 <style lang="less" scoped>
 .quickEntry {
-  padding: 20px var(--space-5);
-  margin-bottom: 20px;
+  padding: var(--space-5) var(--space-5);
+  margin-bottom: var(--space-4);
   background-color: var(--surface-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);

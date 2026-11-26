@@ -158,7 +158,7 @@ defineExpose({
   width: 400px;
   font-size: var(--font-xs);
   span {
-    margin-right: 10px;
+    margin-right: var(--space-2);
     background-color: var(--color-bk7);
     color: var(--color-bk3);
     padding-left: var(--space-2);
@@ -168,7 +168,7 @@ defineExpose({
   }
 }
 :deep(.t-form-item__description) {
-  margin-bottom: 10px;
+  margin-bottom: var(--space-2);
 }
 :deep(.t-form) {
   margin-left: 41px;

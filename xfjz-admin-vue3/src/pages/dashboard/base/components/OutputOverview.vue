@@ -236,7 +236,7 @@ const onCurrencyChange = (
 <style lang="less" scoped>
 .leftCard,
 .rightCard {
-  padding: 20px var(--space-5);
+  padding: var(--space-5) var(--space-5);
   background-color: var(--surface-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -265,7 +265,7 @@ const onCurrencyChange = (
 }
 
 .leftCard {
-  margin-right: 20px;
+  margin-right: var(--space-4);
 }
 
 @media screen and (max-width: 1024px) {

@@ -73,7 +73,7 @@ const selectedRowKeys = ref([1, 2])
   background-color: var(--color-white);
   // 内容位于底部
   align-items: baseline;
-  padding-top: 20px;
+  padding-top: var(--space-4);
   padding-bottom: 0;
 }
 :deep(.t-dialog__body__icon) {
