@@ -1,6 +1,6 @@
 <!-- 列表表格：统一表格属性、分页、空态、排序图标；业务列渲染用同名插槽透传（见 DESIGN.md 第 9 节） -->
 <template>
-  <div class="baseList bg-wt min-h">
+  <div class="baseList bg-wt min-h" :class="`row-h-${props.rowHeight}`">
     <div class="tableBoxs">
       <slot name="before"></slot>
       <t-config-provider :global-config="globalLocale">
@@ -76,6 +76,8 @@ interface Props {
   scroll?: Record<string, any>
   // 空态文案（需要自定义图文间距时用 #empty 插槽覆盖）
   emptyText?: string
+  // 行高：默认 48，图文列较多的页面传 64
+  rowHeight?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -88,7 +90,8 @@ const props = withDefaults(defineProps<Props>(), {
   multipleSort: false,
   selectOnRowClick: false,
   withSort: true,
-  emptyText: '暂无数据'
+  emptyText: '暂无数据',
+  rowHeight: 48
 })
 
 const emit = defineEmits([
@@ -185,14 +188,19 @@ defineExpose({ dataLoading })
 <style lang="less" scoped>
 .baseList {
   min-height: 300px;
+
+  // 行高：默认 48，需要 64 的页面传 row-height=64（不再用 !important 覆盖）
+  &.row-h-48 :deep(.t-table td) {
+    height: 48px;
+  }
+
+  &.row-h-64 :deep(.t-table td) {
+    height: 64px;
+  }
 }
 
 :deep(.t-table__filter-icon) {
   display: none;
-}
-
-:deep(.t-table td) {
-  height: 48px;
 }
 
 // 分页右对齐 + 固定列右侧留白（全站统一）

@@ -49,7 +49,7 @@
         <t-input v-model="form.name" placeholder="如：10 次保洁卡" clearable />
       </t-form-item>
       <t-form-item label="总次数">
-        <t-input-number v-model="form.totalCount" :min="1" style="width: 160px" />
+        <t-input-number v-model="form.totalCount" :min="1" class="form-ctl" />
       </t-form-item>
       <t-form-item label="折扣率">
         <t-input-number
@@ -57,17 +57,17 @@
           :min="0"
           :max="1"
           :step="0.01"
-          style="width: 160px"
+          class="form-ctl"
         />
         <span class="form-tip"
           >0.90 表示九折，优惠金额 = 订单金额 × (1 - 折扣率)</span
         >
       </t-form-item>
       <t-form-item label="有效天数">
-        <t-input-number v-model="form.validDays" :min="1" style="width: 160px" />
+        <t-input-number v-model="form.validDays" :min="1" class="form-ctl" />
       </t-form-item>
       <t-form-item label="状态">
-        <t-select v-model="form.status" style="width: 160px">
+        <t-select v-model="form.status" class="form-ctl">
           <t-option :value="1" label="启用" />
           <t-option :value="0" label="禁用" />
         </t-select>
@@ -88,13 +88,13 @@
         v-model="userQuery.nickname"
         placeholder="用户昵称"
         clearable
-        style="width: 180px"
+        class="grant-input"
       />
       <t-input
         v-model="userQuery.phone"
         placeholder="手机号"
         clearable
-        style="width: 180px"
+        class="grant-input"
       />
       <t-button theme="primary" @click="fetchUsers">查询</t-button>
     </div>
@@ -344,6 +344,13 @@ fetchData()
   display: flex;
   gap: var(--space-3);
   margin-bottom: var(--space-4);
+}
+/* 弹窗表单控件统一宽度（替代模板内联 style） */
+.form-ctl {
+  width: 160px;
+}
+.grant-input {
+  width: 180px;
 }
 .grant-selected {
   margin-top: var(--space-3);

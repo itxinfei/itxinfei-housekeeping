@@ -165,12 +165,6 @@ const regionCOLUMN = computed(() => [
 
 <style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
-.baseList {
-  padding-top: 0 !important;
-}
-:deep(.tableBoxs) {
-  margin: 20px 0 0 0;
-}
 :deep(
     .t-table--bordered.t-table__content--scrollable-to-right
       .t-table__cell--fixed-right-first::after
@@ -179,7 +173,6 @@ const regionCOLUMN = computed(() => [
 }
 :deep(.t-table:not(.t-table--row-edit) .t-table__cell--editable .t-icon) {
   margin-left: 10px;
-  font-size: 14px !important;
   color: var(--color-bk1);
 }
 </style>

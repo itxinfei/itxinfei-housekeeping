@@ -52,7 +52,7 @@
         <t-input v-model="formData.value" placeholder="请输入新的配置值" />
       </t-form-item>
       <t-form-item label="生效范围">
-        <t-select v-model="formData.scopeType" style="width: 160px">
+        <t-select v-model="formData.scopeType" class="form-ctl">
           <t-option value="GLOBAL" label="平台级" />
           <t-option value="CITY" label="城市级" />
           <t-option value="CHANNEL" label="渠道级" />
@@ -61,8 +61,7 @@
           v-if="formData.scopeType !== 'GLOBAL'"
           v-model="formData.scopeValue"
           placeholder="城市码 / 渠道码"
-          style="width: 180px"
-          class="scope-input"
+          class="form-ctl-lg"
         />
       </t-form-item>
       <t-form-item label="变更原因">
@@ -243,7 +242,12 @@ fetchData()
 .log-link {
   margin-left: var(--space-3);
 }
-.scope-input {
+/* 弹窗表单控件宽度（替代模板内联 style） */
+.form-ctl {
+  width: 160px;
+}
+.form-ctl-lg {
+  width: 180px;
   margin-left: var(--space-3);
 }
 .text-muted {

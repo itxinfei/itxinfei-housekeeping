@@ -8,6 +8,7 @@
     :select-on-row-click="true"
     :multiple-sort="true"
     sort-by="updateTime"
+    :row-height="64"
     :max-height="tableHeight"
     @handle-sort-change="(v) => emit('handleSortChange', v)"
     @on-page-change="(v) => emit('onPageChange', v)"
@@ -140,11 +141,6 @@ const handleBuild = () => {
 
 <style lang="less" scoped src="../../index.less"></style>
 <style lang="less" scoped>
-.baseList {
-  :deep(.t-table td) {
-    height: 64px !important;
-  }
-}
 .headPortrait {
   display: flex;
   align-items: center;

@@ -121,6 +121,7 @@
 ```
 
 - 统一 `vertical-align` / `hover` / `fixed` 布局 / 排序图标 / 空态 `NoData` / 行高 48 / 分页右对齐；`pagination.total <= 10` 自动隐藏分页
+- **行高只改一个地方**：默认 48，图文列多、需要更松的页传 `:row-height="64"`。页面里不要再写 `:deep(.t-table td) { height: 64px !important }`——`baseTableList` 内部用 `.baseList.row-h-48/.row-h-64` 双类选择器控制，优先级已够，加 `!important` 只是跟组件库打架
 - **数据必须收敛成数组**：`listData` 支持数组、`{ list }`、`{ data }`，`columns` 非数组时退化为空数组。`t-table` 内部会直接展开 `data`，传对象或 `undefined` 会抛 `Invalid attempt to spread non-iterable` 并**连带整页白屏**，这条是在 2026-11-25 白屏事故后固化的
 - `multipleSort`、`selectOnRowClick`、`withSort`、`sortBy`、`sortDesc`、`rowKey` 按页传
 - `selectedRowKeys`：需要受控选中行时传，配合 `@select-change`；不传由表格自管
@@ -129,6 +130,7 @@
 - 表格上方内容（tab、批量按钮）走 `#before` 插槽；其余业务列插槽（`#op`、`#updateTime`…）同名透传给 `t-table`
 - 事件名沿用各页原有：`handleSortChange` / `onPageChange` / `handleClickDetail` / `selectChange` 等，父页面零改动
 - 页面级样式（`.description`、`.headPortrait` 等）仍在包装文件里 `src="../../index.less"` 引入
+- 弹窗内控件宽度不进模板：模板里不写 `style="width: 160px"`，统一挂 `.form-ctl`（160）/ `.form-ctl-lg`（180）类，样式写在页面 `<style scoped>` 末尾
 
 **迁移状态（2026-11-25）**
 

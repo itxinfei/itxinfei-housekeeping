@@ -8,6 +8,7 @@
     :selected-row-keys="selectedRowKeys"
     :column-controller="columnController"
     sort-by="serviceCallNumber"
+    :row-height="64"
     @handle-sort-change="onFilterChange"
     @filter-change="onFilterChange"
     @on-page-change="(v) => emit('handlePageChange', v)"
@@ -198,10 +199,3 @@ const handleAudit = (row: any, status: number) => {
 </script>
 
 <style lang="less" scoped src="../../index.less"></style>
-<style lang="less" scoped>
-.baseList {
-  :deep(.t-table td) {
-    height: 64px !important;
-  }
-}
-</style>

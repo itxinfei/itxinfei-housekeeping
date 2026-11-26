@@ -97,8 +97,4 @@ const handleViewServices = (val: any) => {
   display: flex;
   align-items: center;
 }
-
-:deep(.t-table--column-fixed .t-table__cell--fixed-right) {
-  width: 157px !important;
-}
 </style>
