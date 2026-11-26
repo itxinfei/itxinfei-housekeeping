@@ -146,7 +146,7 @@
 - **文字列统一省略号**：`tableColumns` 会给"没有 `cell`、也没显式 `ellipsis`"的纯文本列自动补 `ellipsis: true`。地址、备注这类长文本不再折行把行高从 48 撑到 70+；要自定义渲染或想要多行的列，自己写 `cell` 或显式 `ellipsis: false`
 - **固定右列不参与流式布局**：`.t-table--column-fixed .t-table__cell--fixed-right` 内含 `white-space: nowrap` + 右对齐，操作列按按钮数给宽度（单按钮 100、双按钮 140、三按钮以上 180），不要靠 `minWidth` 兜底
 - **页面不许写 `min-width` 兜底**：`personnel/information` 曾有 `min-width: 1024px`，容器只有 658px 时搜索区右侧字段被裁到视口外、且外层 overflow 把它藏了起来（肉眼像"少了一个字段"）。容器一律 100% 自适应，靠栅格断点解决窄屏
-- **搜索区按钮与字段同排时留间距**：`baseSearchForm` 的 `.searchBtn` 固定 `padding-left: var(--space-4)`，按钮不再贴着上一个输入框
+- **搜索区按钮与字段同排时留间距**：`baseSearchForm` 的 `.searchBtn` 写了 `padding-left: var(--space-4)`，但 `t-col` 的 `padding` 是 tdesign 用**行内样式**写进去的（实测 `style="padding-left: 0px; padding-right: 0px"`），样式表里的 padding 永远改不动它——实测生效间距来自列间距 8px 与按钮 `gap: var(--space-2)`，按钮与上方字段左边缘本就对齐。要再调间距就改列 `margin` 或按钮自身 `margin-left`，不要继续在 `padding` 上加声明（无效）
 - **空态仍会出现底部横滚条**：这是 `t-design` 在列宽总和大于容器时的固定行为，不是缺陷；真实 1440 桌面下表格底部可见，777 内嵌视口下会被页面高度盖住，不做额外处理
 - **操作列链接不再画竖线分隔**：原先各页 `<a class="font-bt btn-split-right">` / `class="font-bt line"` 靠 `border-right` 做分隔，边框宽窄和间距在各页各不相同。现在统一删掉这两个类，全部由 `baseTableList` 的 `a + a { margin-left: var(--space-3) }` 控制间距；`componentsReast/index.less` 里的 `.btn-split-*` 定义保留但不再引用
 - **带 `cell` 插槽的列必须给 `minWidth`**：`createTime` / `updateTime` 这类走插槽的时间列，只写 `width` 时表格分列会把它压到 190px 以下，"2026-11-01 09:00:00" 折成两行、行高从 48 涨到 64+。插槽列同样要写 `minWidth` 与 `width` 对齐
