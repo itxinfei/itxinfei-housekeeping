@@ -72,7 +72,10 @@ export default [
           distance: (1 + i * 0.8).toFixed(1),
           serveProviderStaffName: ['王秀兰', '李建国', '张美玲'][i % 3],
           serveProviderStaffPhone: `139****${String(2000 + i)}`,
-          serveProviderName: ['杭州安心家政服务有限公司', '武汉洁净到家服务有限公司'][i % 2],
+          serveProviderName: [
+            '杭州安心家政服务有限公司',
+            '武汉洁净到家服务有限公司'
+          ][i % 2],
           // 0 未超时 1 已超时转人工
           isTransferManual: i % 4 === 0 ? 1 : 0,
           serveStartTime: `2026-11-${String(12 + i).padStart(2, '0')} 09:00:00`,
@@ -733,7 +736,14 @@ export default [
           commissionRate: 0.1,
           commission: 20 + i * 3,
           net: 180 + i * 27,
-          remark: ['日常保洁订单', '深度保洁订单', '用户取消退款', '平台补贴', '券分摊', '人工调整'][i],
+          remark: [
+            '日常保洁订单',
+            '深度保洁订单',
+            '用户取消退款',
+            '平台补贴',
+            '券分摊',
+            '人工调整'
+          ][i],
           createTime: `2026-11-${String(16 + i).padStart(2, '0')} 09:30:00`
         }))
       }
@@ -811,7 +821,9 @@ export default [
         total: 6,
         list: Array.from({ length: 6 }, (_, i) => ({
           id: 300 + i,
-          name: ['日常保洁 10 次卡', '深度保洁 5 次卡', '家电清洗 3 次卡'][i % 3],
+          name: ['日常保洁 10 次卡', '深度保洁 5 次卡', '家电清洗 3 次卡'][
+            i % 3
+          ],
           totalCount: [10, 5, 3][i % 3],
           discountRate: [0.9, 0.85, 0.95][i % 3],
           validDays: 365,
@@ -833,7 +845,9 @@ export default [
         total: 30,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: 700 + i,
-          evaluatorInfo: { nickName: ['小*鱼', '阿*木', 'C*C', '老*张'][i % 4] },
+          evaluatorInfo: {
+            nickName: ['小*鱼', '阿*木', 'C*C', '老*张'][i % 4]
+          },
           content: [
             '阿姨很专业，厨房油烟机擦得非常干净，下次还找她 😀',
             '迟到二十分钟，也没有提前打电话说明，体验一般',
@@ -885,9 +899,12 @@ export default [
         list: Array.from({ length: 8 }, (_, i) => ({
           id: 10 + i,
           cityCode: `4201${String(100 + i)}`,
-          name: ['武汉市江汉区', '武汉市武昌区', '杭州市西湖区', '杭州市滨江区'][
-            i % 4
-          ],
+          name: [
+            '武汉市江汉区',
+            '武汉市武昌区',
+            '杭州市西湖区',
+            '杭州市滨江区'
+          ][i % 4],
           managerName: ['刘经理', '陈经理', '周经理'][i % 3],
           managerPhone: `139****${String(2000 + i)}`,
           // 0 草稿 1 禁用 2 启用
@@ -909,13 +926,18 @@ export default [
         list: Array.from({ length: 10 }, (_, i) => ({
           id: 80 + i,
           code: `SV2026${String(20 + i)}`,
-          name: ['日常保洁 2 小时', '深度保洁 4 小时', '油烟机清洗', '开荒保洁'][
-            i % 4
-          ],
+          name: [
+            '日常保洁 2 小时',
+            '深度保洁 4 小时',
+            '油烟机清洗',
+            '开荒保洁'
+          ][i % 4],
           serveTypeIcon: DemoPhoto,
           img: DemoPhoto,
           referencePrice: [88, 268, 158, 388][i % 4],
-          serveTypeName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][i % 4],
+          serveTypeName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][
+            i % 4
+          ],
           description:
             '含厨房、卫生间、客厅卧室日常清洁，不含高空外墙与地毯深度清洗，节假日价格另计',
           sortNum: i + 1,
@@ -944,7 +966,10 @@ export default [
           canPickUp: [1, 1, 0, -1][i % 4],
           // 0 正常 1 冻结
           status: i % 5 === 0 ? 1 : 0,
-          certificationTime: `2026-10-${String(10 + i).padStart(2, '0')} 09:20:00`
+          certificationTime: `2026-10-${String(10 + i).padStart(
+            2,
+            '0'
+          )} 09:20:00`
         }))
       }
     })
@@ -966,7 +991,10 @@ export default [
           cityName: ['武汉市', '杭州市'][i % 2],
           canPickUp: [1, 1, 0, -1][i % 4],
           status: i % 6 === 0 ? 1 : 0,
-          certificationTime: `2026-10-${String(12 + i).padStart(2, '0')} 15:00:00`
+          certificationTime: `2026-10-${String(12 + i).padStart(
+            2,
+            '0'
+          )} 15:00:00`
         }))
       }
     })
@@ -994,7 +1022,8 @@ export default [
           rejectReason: i % 3 === 2 ? '营业执照经营范围不含家政服务' : '',
           createTime: `2026-11-${String(2 + i).padStart(2, '0')} 08:30:00`,
           auditorName: i % 2 ? '运营-李四' : '',
-          auditTime: i % 2 ? `2026-11-${String(3 + i).padStart(2, '0')} 17:00:00` : ''
+          auditTime:
+            i % 2 ? `2026-11-${String(3 + i).padStart(2, '0')} 17:00:00` : ''
         }))
       }
     })
@@ -1010,7 +1039,9 @@ export default [
         total: 16,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: `XF202611${String(2000 + i)}`,
-          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][i % 4],
+          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][
+            i % 4
+          ],
           contactsName: ['张女士', '李先生', '王阿姨'][i % 3],
           contactsPhone: `138****${String(5000 + i)}`,
           realPayAmount: (86.5 + i * 12).toFixed(2),
@@ -1020,7 +1051,10 @@ export default [
             '浙江省杭州市西湖区文三路 XXX 号 XX 小区 X 幢 X 单元 XXX 室',
           // 100 派单中 200 待服务 300 服务中 ...
           ordersStatus: [100, 200, 300, 400][i % 4],
-          transferManualTime: `2026-11-${String(21 + i).padStart(2, '0')} 10:00:00`
+          transferManualTime: `2026-11-${String(21 + i).padStart(
+            2,
+            '0'
+          )} 10:00:00`
         }))
       }
     })
@@ -1036,7 +1070,9 @@ export default [
         total: 32,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: `XF202610${String(3000 + i)}`,
-          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][i % 4],
+          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][
+            i % 4
+          ],
           placeOrderTime: `2026-10-${String(10 + i).padStart(2, '0')} 10:00:00`,
           serveAddress:
             '浙江省杭州市西湖区文三路 XXX 号 XX 小区 X 幢 X 单元 XXX 室（门禁需提前登记）',
@@ -1068,9 +1104,11 @@ export default [
           id: 500 + i,
           ticketNo: `AS202611${String(100 + i)}`,
           ordersCode: `XF202611${String(1000 + i)}`,
-          title: ['退单申请：服务未上门', '投诉：阿姨迟到 40 分钟', '咨询：能否改约时间'][
-            i % 3
-          ],
+          title: [
+            '退单申请：服务未上门',
+            '投诉：阿姨迟到 40 分钟',
+            '咨询：能否改约时间'
+          ][i % 3],
           // 1 退款 2 投诉 3 咨询
           type: [1, 2, 3][i % 3],
           // 1 待处理 2 处理中 3 已完成
@@ -1130,7 +1168,8 @@ export default [
   },
   // 服务人员认证审核列表
   {
-    url: `${BaseTag}/customer/operation/worker-certification-audit/page`,    method: 'get',
+    url: `${BaseTag}/customer/operation/worker-certification-audit/page`,
+    method: 'get',
     response: () => ({
       code: 200,
       msg: 'ok',
@@ -1150,7 +1189,10 @@ export default [
           rejectReason: i % 3 === 0 ? '' : '身份证照片模糊，请重新上传清晰原件',
           createTime: `2026-11-${String(3 + i).padStart(2, '0')} 10:20:00`,
           auditorName: i % 3 === 0 ? '' : '李四',
-          auditTime: i % 3 === 0 ? '' : `2026-11-${String(4 + i).padStart(2, '0')} 15:30:00`
+          auditTime:
+            i % 3 === 0
+              ? ''
+              : `2026-11-${String(4 + i).padStart(2, '0')} 15:30:00`
         }))
       }
     })
@@ -1167,7 +1209,9 @@ export default [
         list: Array.from({ length: 10 }, (_, i) => ({
           id: 400 + i,
           code: `SI20261${String(100 + i)}`,
-          name: ['日常保洁 2 小时', '深度保洁 3 小时', '家电清洗（挂机）'][i % 3],
+          name: ['日常保洁 2 小时', '深度保洁 3 小时', '家电清洗（挂机）'][
+            i % 3
+          ],
           serveTypeIcon: DemoPhoto,
           img: DemoPhoto,
           referencePrice: [128, 268, 159][i % 3],
