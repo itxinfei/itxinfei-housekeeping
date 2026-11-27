@@ -14,4 +14,57 @@
         limit #{offset}, #{perNum}
         )
     </insert>
+
+    <!-- 多维统计分组聚合（OP-DASH-002）：groupBy 由 service 白名单校验后传入，仅用于选择分组列，不拼接前端原始串 -->
+    <select id="groupStatistics" resultType="java.util.LinkedHashMap">
+        SELECT
+        <choose>
+            <when test="groupBy == 'city'">
+                city_code AS dimensionKey, city_code AS dimensionName,
+            </when>
+            <when test="groupBy == 'serveType'">
+                serve_type_id AS dimensionKey, serve_type_name AS dimensionName,
+            </when>
+            <when test="groupBy == 'serveItem'">
+                serve_item_id AS dimensionKey, serve_item_name AS dimensionName,
+            </when>
+            <otherwise>
+                DATE(sort_time) AS dimensionKey, DATE(sort_time) AS dimensionName,
+            </otherwise>
+        </choose>
+            COUNT(*) AS totalOrderNum,
+            SUM(CASE WHEN pay_status = 4 THEN 1 ELSE 0 END) AS payOrderNum,
+            SUM(CASE WHEN orders_status = 500 THEN 1 ELSE 0 END) AS finishOrderNum,
+            SUM(CASE WHEN orders_status IN (600, 700) THEN 1 ELSE 0 END) AS cancelOrderNum,
+            SUM(CASE WHEN pay_status = 4 AND (refund_status IS NULL OR refund_status &lt;&gt; 2) THEN real_pay_amount ELSE 0 END) AS gmv,
+            AVG(CASE WHEN dispatch_time IS NOT NULL AND place_order_time IS NOT NULL
+                THEN TIMESTAMPDIFF(SECOND, place_order_time, dispatch_time) END) AS avgAcceptSeconds,
+            AVG(CASE WHEN real_serve_end_time IS NOT NULL AND real_serve_start_time IS NOT NULL
+                THEN TIMESTAMPDIFF(SECOND, real_serve_start_time, real_serve_end_time) END) AS avgServeSeconds
+        FROM history_orders
+        WHERE sort_time &gt;= #{req.minTime} AND sort_time &lt;= #{req.maxTime}
+        <if test="req.cityCode != null and req.cityCode != ''">
+            AND city_code = #{req.cityCode}
+        </if>
+        <if test="req.serveTypeId != null">
+            AND serve_type_id = #{req.serveTypeId}
+        </if>
+        <if test="req.serveItemId != null">
+            AND serve_item_id = #{req.serveItemId}
+        </if>
+        GROUP BY
+        <choose>
+            <when test="groupBy == 'city'">city_code</when>
+            <when test="groupBy == 'serveType'">serve_type_id</when>
+            <when test="groupBy == 'serveItem'">serve_item_id</when>
+            <otherwise>DATE(sort_time)</otherwise>
+        </choose>
+        ORDER BY
+        <choose>
+            <when test="groupBy == 'city'">city_code</when>
+            <when test="groupBy == 'serveType'">serve_type_id</when>
+            <when test="groupBy == 'serveItem'">serve_item_id</when>
+            <otherwise>DATE(sort_time)</otherwise>
+        </choose>
+    </select>
 </mapper>
