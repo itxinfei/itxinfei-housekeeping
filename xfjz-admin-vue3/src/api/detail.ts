@@ -28,3 +28,11 @@ export function getStatisticsGroupData(params) {
     params
   })
 }
+// 分组统计报表导出（OP-DASH-003，与页面同口径）
+export function exportStatisticsGroupData(params) {
+  return request.get({
+    url: '/orders-history/operation/orders-statistics/group/export',
+    params,
+    responseType: 'blob'
+  })
+}

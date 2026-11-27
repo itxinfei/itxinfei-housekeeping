@@ -8,6 +8,12 @@
       @search="onSearch"
     />
 
+    <div class="toolbar">
+      <t-button theme="primary" :loading="exporting" @click="handleExport">
+        导出统计报表
+      </t-button>
+    </div>
+
     <base-table-list
       :columns="columns"
       :list-data="listData"
@@ -39,12 +45,13 @@
 import { ref, onMounted } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import dayjs from 'dayjs'
-import { getStatisticsGroupData } from '@/api/detail'
+import { getStatisticsGroupData, exportStatisticsGroupData } from '@/api/detail'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
 import BaseTableList from '@/components/baseTableList/index.vue'
 
 const listData = ref<any[]>([])
 const loading = ref(false)
+const exporting = ref(false)
 const searchData = ref<Record<string, any>>({})
 
 const defaultRange = [
@@ -108,17 +115,21 @@ function isSuccess(res: any) {
   return (res?.code ?? res?.data?.code) === 200
 }
 
+function buildSearchParams() {
+  const params: Record<string, any> = { ...searchData.value }
+  const range = params.dateRange
+  if (range && range.length === 2) {
+    params.minTime = `${dayjs(range[0]).format('YYYY-MM-DD')} 00:00:00`
+    params.maxTime = `${dayjs(range[1]).format('YYYY-MM-DD')} 23:59:59`
+  }
+  delete params.dateRange
+  return params
+}
+
 async function fetchData() {
   loading.value = true
   try {
-    const params: Record<string, any> = { ...searchData.value }
-    const range = params.dateRange
-    if (range && range.length === 2) {
-      params.minTime = `${dayjs(range[0]).format('YYYY-MM-DD')} 00:00:00`
-      params.maxTime = `${dayjs(range[1]).format('YYYY-MM-DD')} 23:59:59`
-    }
-    delete params.dateRange
-    const res = await getStatisticsGroupData(params)
+    const res = await getStatisticsGroupData(buildSearchParams())
     if (isSuccess(res)) {
       listData.value = res.data || []
     } else {
@@ -128,6 +139,29 @@ async function fetchData() {
     console.error(e)
   } finally {
     loading.value = false
+  }
+}
+
+async function handleExport() {
+  exporting.value = true
+  try {
+    const res = await exportStatisticsGroupData(buildSearchParams())
+    const disposition = decodeURIComponent(res?.headers?.['content-disposition'] || '')
+    const parts = disposition.split("utf-8''")
+    const blob = new Blob([res.data], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    })
+    const objectUrl = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = objectUrl
+    link.download = parts[1] || '分组统计报表.xlsx'
+    link.click()
+    URL.revokeObjectURL(objectUrl)
+  } catch (e) {
+    console.error(e)
+    MessagePlugin.error('导出失败')
+  } finally {
+    exporting.value = false
   }
 }
 
@@ -145,5 +179,8 @@ onMounted(() => {
 <style scoped>
 .min-h {
   min-height: 720px;
+}
+.toolbar {
+  margin-bottom: var(--space-4);
 }
 </style>
