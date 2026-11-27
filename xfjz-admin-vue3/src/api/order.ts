@@ -33,6 +33,14 @@ export function getHistoryOrderById(id) {
     url: `/orders-history/operation/orders/${id}`
   })
 }
+// 历史订单明细导出（OP-ORD-005，单次 ≤10000 条）
+export function exportHistoryOrders(params) {
+  return request.get({
+    url: '/orders-history/operation/orders/export',
+    params,
+    responseType: 'blob'
+  })
+}
 // 异常订单池分页（派单连续失败转人工）
 export function getExceptionOrderList(value: any) {
   return request.get({
