@@ -6,10 +6,6 @@ export interface serviceTypeResult {
   pageNo: number
   pageSize: number
 }
-export interface serviceTypeStatus {
-  id: string
-  flag: number
-}
 export interface serviceTypeAdd {
   img: string
   serveTypeIcon: string
