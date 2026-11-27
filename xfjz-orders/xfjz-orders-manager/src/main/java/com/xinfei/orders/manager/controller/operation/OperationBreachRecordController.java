@@ -1,9 +1,13 @@
 package com.xinfei.orders.manager.controller.operation;
 
 import com.xinfei.common.model.PageResult;
+import com.xinfei.orders.manager.model.dto.request.BreachAggregateReqDTO;
 import com.xinfei.orders.manager.model.dto.request.BreachRecordPageQueryReqDTO;
+import com.xinfei.orders.manager.model.dto.response.BreachAggregateResDTO;
 import com.xinfei.orders.manager.model.dto.response.BreachRecordResDTO;
 import com.xinfei.orders.manager.service.IBreachRecordService;
+
+import java.util.List;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -29,5 +33,11 @@ public class OperationBreachRecordController {
     @Operation(summary = "违约记录分页查询")
     public PageResult<BreachRecordResDTO> page(BreachRecordPageQueryReqDTO req) {
         return breachRecordService.pageQuery(req);
+    }
+
+    @GetMapping("/aggregate")
+    @Operation(summary = "按服务者聚合违约次数（累计/近30天）")
+    public List<BreachAggregateResDTO> aggregate(BreachAggregateReqDTO req) {
+        return breachRecordService.aggregate(req);
     }
 }

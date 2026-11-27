@@ -10,10 +10,18 @@ import com.xinfei.mysql.utils.PageUtils;
 import com.xinfei.orders.base.enums.BreachHaviorTypeEnum;
 import com.xinfei.orders.base.mapper.BreachRecordMapper;
 import com.xinfei.orders.base.model.domain.BreachRecord;
+import com.xinfei.orders.manager.model.dto.request.BreachAggregateReqDTO;
 import com.xinfei.orders.manager.model.dto.request.BreachRecordPageQueryReqDTO;
+import com.xinfei.orders.manager.model.dto.response.BreachAggregateResDTO;
 import com.xinfei.orders.manager.model.dto.response.BreachRecordResDTO;
 import com.xinfei.orders.manager.service.IBreachRecordService;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -58,5 +66,45 @@ public class BreachRecordServiceImpl extends ServiceImpl<BreachRecordMapper, Bre
                 .orderByDesc(BreachRecord::getBreachTime);
         Page<BreachRecord> result = page(page, wrapper);
         return PageUtils.toPage(result, BreachRecordResDTO.class);
+    }
+
+    @Override
+    public List<BreachAggregateResDTO> aggregate(BreachAggregateReqDTO req) {
+        LambdaQueryWrapper<BreachRecord> wrapper = Wrappers.<BreachRecord>lambdaQuery()
+                .eq(req.getServeProviderId() != null, BreachRecord::getServeProviderId, req.getServeProviderId())
+                .eq(req.getServeProviderType() != null, BreachRecord::getServeProviderType, req.getServeProviderType())
+                .select(BreachRecord::getServeProviderId, BreachRecord::getServeProviderType, BreachRecord::getBreachTime);
+        List<BreachRecord> records = list(wrapper);
+
+        LocalDateTime threshold = LocalDateTime.now().minusDays(30);
+        Map<Long, BreachAggregateResDTO> map = new LinkedHashMap<>();
+        for (BreachRecord record : records) {
+            Long providerId = record.getServeProviderId();
+            if (providerId == null) {
+                continue;
+            }
+            BreachAggregateResDTO dto = map.computeIfAbsent(providerId, k -> {
+                BreachAggregateResDTO d = new BreachAggregateResDTO();
+                d.setServeProviderId(providerId);
+                d.setServeProviderType(record.getServeProviderType());
+                d.setTotalCount(0);
+                d.setRecent30Count(0);
+                return d;
+            });
+            dto.setTotalCount(dto.getTotalCount() + 1);
+            if (record.getBreachTime() != null && !record.getBreachTime().isBefore(threshold)) {
+                dto.setRecent30Count(dto.getRecent30Count() + 1);
+            }
+        }
+
+        List<BreachAggregateResDTO> list = new ArrayList<>(map.values());
+        list.sort((a, b) -> {
+            int compare = Integer.compare(b.getRecent30Count(), a.getRecent30Count());
+            if (compare != 0) {
+                return compare;
+            }
+            return Integer.compare(b.getTotalCount(), a.getTotalCount());
+        });
+        return list;
     }
 }

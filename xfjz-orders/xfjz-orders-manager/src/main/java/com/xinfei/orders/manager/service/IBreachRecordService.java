@@ -4,8 +4,12 @@ import com.baomidou.mybatisplus.spring.service.IService;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.orders.base.enums.BreachHaviorTypeEnum;
 import com.xinfei.orders.base.model.domain.BreachRecord;
+import com.xinfei.orders.manager.model.dto.request.BreachAggregateReqDTO;
 import com.xinfei.orders.manager.model.dto.request.BreachRecordPageQueryReqDTO;
+import com.xinfei.orders.manager.model.dto.response.BreachAggregateResDTO;
 import com.xinfei.orders.manager.model.dto.response.BreachRecordResDTO;
+
+import java.util.List;
 
 /**
  * <p>
@@ -41,5 +45,13 @@ public interface IBreachRecordService extends IService<BreachRecord> {
      * @return 违约记录分页
      */
     PageResult<BreachRecordResDTO> pageQuery(BreachRecordPageQueryReqDTO req);
+
+    /**
+     * 运营端违约聚合（OP-BRK-001）：按服务者汇总累计与近 30 天违约次数。
+     *
+     * @param req 筛选入参
+     * @return 违约聚合列表
+     */
+    List<BreachAggregateResDTO> aggregate(BreachAggregateReqDTO req);
 
 }
