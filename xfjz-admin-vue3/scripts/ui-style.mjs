@@ -2,35 +2,50 @@
  * 作者：心飞为你飞
  * 主页：https://gitee.com/itxinfei
  * 仓库：https://gitee.com/itxinfei/xfjz
- * 描述：样式存量基线守卫 —— stylelint 违规按「文件 + 规则 + 该行声明文本」生成指纹，
- *       基线内放行、新增即失败；同时盯内联 style= 与直写表格标签的数量只降不升。
+ * 描述：样式存量基线守卫（规则 7.7）—— 基线内放行、新增即失败，同时盯内联 style 与直写表格
+ */
+/**
+ * 样式存量基线守卫（规则 7.7）—— 由 ~/.aiglobal/ui-kit/init.ps1 生成
+ *
+ * stylelint 违规按「文件 + 规则 + 该行声明文本」生成指纹：
+ *   基线内放行、新增即失败；同时盯内联 style= 与直写表格标签的数量只降不升。
  *
  * 用法：
- *   npm run ui:check                检查（有新增就退出码 1）
- *   npm run ui:baseline       首次生成 / 清完一页后下调基线
+ *   npm run ui:check               检查（有新增就退出码 1）
+ *   npm run ui:baseline            首次生成 / 清完一页后下调基线
  *
  * 注意：基线是债务清单，不是许可证。清掉一页才允许下调一次，
  *       不要用它把新写的裸值洗成存量。
  */
-import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const require = createRequire(import.meta.url);
-
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE_FILE = path.join(ROOT, 'ui-style-baseline.json');
-const STYLELINT_BIN = path.join(ROOT, 'node_modules', 'stylelint', 'bin', 'stylelint.js');
 const GLOB = 'src/**/*.{vue,less,css}';
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', 'unpackage']);
 const UPDATE = process.argv.includes('--update-baseline') || process.argv.includes('--update');
 
 const toPosix = (p) => p.split(path.sep).join('/');
 
+/** stylelint 16+ 的 bin 是 bin/stylelint.mjs，13 是 bin/stylelint.js —— 以 package.json 的 bin 字段为准 */
+function resolveStylelintBin() {
+  const pkgFile = path.join(ROOT, 'node_modules', 'stylelint', 'package.json');
+  if (!existsSync(pkgFile)) return null;
+  try {
+    const pkg = JSON.parse(readFileSync(pkgFile, 'utf8'));
+    const bin = typeof pkg.bin === 'string' ? pkg.bin : pkg.bin && pkg.bin.stylelint;
+    return bin ? path.join(ROOT, 'node_modules', 'stylelint', bin) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** 递归收集 src 下的 .vue，用于统计内联 style 与表格标签 */
 function walkVue(dir, out = []) {
+  if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir)) {
     if (SKIP_DIRS.has(name)) continue;
     const full = path.join(dir, name);
@@ -41,7 +56,7 @@ function walkVue(dir, out = []) {
   return out;
 }
 
-/** 统计模板里的内联 style 与直写表格标签 */
+/** 统计模板里的内联 style（含 :style / v-bind:style）与直写表格标签 */
 function collectMetrics() {
   const metrics = {
     inlineStyle: { files: 0, occurrences: 0 },
@@ -63,25 +78,44 @@ function collectMetrics() {
   return metrics;
 }
 
+/** 从 stdout/stderr 里挑出 stylelint 的 JSON 结果（两代版本输出流不同，还可能混进警告文本） */
+function pickResults(stdout, stderr) {
+  for (const text of [stdout, stderr]) {
+    if (!text) continue;
+    const start = text.indexOf('[');
+    const end = text.lastIndexOf(']');
+    if (start === -1 || end <= start) continue;
+    try {
+      return JSON.parse(text.slice(start, end + 1));
+    } catch {
+      /* 换下一个流 */
+    }
+  }
+  return null;
+}
+
 /** 跑 stylelint，产出「指纹 -> 次数」以及每个指纹的一个位置样本 */
 function collectViolations() {
-  if (!existsSync(STYLELINT_BIN)) {
-    console.error(`找不到 stylelint：${STYLELINT_BIN}\n先在本项目执行 npm install。`);
+  const bin = resolveStylelintBin();
+  if (!bin || !existsSync(bin)) {
+    console.error('找不到 stylelint：先在本项目执行 npm install（或 npm i -D stylelint）。');
     process.exit(2);
   }
-  // 走 CLI 而不是 Node API：本项目 package.json 是 type=module，Node API 里 require 配置会踩 ESM 作用域
-  let out = '';
-  try {
-    out = execFileSync(process.execPath, [STYLELINT_BIN, GLOB, '--formatter', 'json'], {
-      cwd: ROOT,
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-    });
-  } catch (e) {
-    out = e.stdout || '';
-    if (!out.trim()) throw e;
+  // 走 CLI 而不是 Node API：package.json 为 type=module 时，Node API 里加载 CJS 配置会踩作用域问题
+  // stylelint 16/18 把 formatter 结果写到 stderr，13 写到 stdout —— 两个流都收，谁有 JSON 用谁
+  const run = spawnSync(process.execPath, [bin, GLOB, '--formatter', 'json'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (run.error) throw run.error;
+  const results = pickResults(run.stdout || '', run.stderr || '');
+  if (!results) {
+    console.error(`stylelint 没有返回可解析的 JSON（退出码 ${run.status}）`);
+    console.error((run.stderr || run.stdout || '').slice(0, 800));
+    process.exit(2);
   }
-  const results = JSON.parse(out);
+
   const counts = new Map();
   const sample = new Map();
   const lineCache = new Map();
@@ -130,7 +164,7 @@ function writeBaseline(counts, metrics) {
 const fmtMetric = (cur, base) =>
   `${cur.files} 文件 ${cur.occurrences} 处` + (base ? `（基线 ${base.files}/${base.occurrences}）` : '（基线未记录）');
 
-async function main() {
+function main() {
   const { counts, sample } = collectViolations();
   const metrics = collectMetrics();
   const currentTotal = [...counts.values()].reduce((a, b) => a + b, 0);
@@ -191,7 +225,4 @@ async function main() {
   process.exit(1);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(2);
-});
+main();
