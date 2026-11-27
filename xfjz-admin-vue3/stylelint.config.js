@@ -70,5 +70,5 @@ module.exports = {
       }
     ]
   },
-  ignoreFiles: ['src/style/**', 'node_modules/**', 'dist/**', '**/*.min.css']
+  ignoreFiles: ['src/style/**', 'src/styles/**', 'node_modules/**', 'dist/**', '**/*.min.css']
 }
