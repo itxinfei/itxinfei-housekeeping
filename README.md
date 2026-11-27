@@ -1,57 +1,87 @@
-<h1 align="center">心飞家政 · xfjz</h1>
+<div align="center">
 
-<h4 align="center">四端一体的家政 O2O 平台服务端 —— 用户下单、机构接单、平台抽成，一条链路跑完</h4>
+<img src="docs/images/logo.png" width="360" alt="心飞家政">
 
-<p align="center">
-  <a href="https://gitee.com/itxinfei/xfjz/stargazers"><img src="https://gitee.com/itxinfei/xfjz/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/xfjz/members"><img src="https://gitee.com/itxinfei/xfjz/badge/fork.svg?theme=gvp" alt="fork"></a>
-  <a href="https://gitee.com/itxinfei/xfjz/releases"><img src="https://img.shields.io/badge/release-v1.0.0-2563eb.svg" alt="release"></a>
-  <img src="https://img.shields.io/badge/%E4%B8%9A%E5%8A%A1-%E5%AE%B6%E6%94%AC%20O2O-important.svg" alt="business">
-  <img src="https://img.shields.io/badge/status-%E5%AD%A6%E4%B9%A0%E5%BD%92%E6%A1%A3-lightgrey.svg" alt="status">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
-</p>
+**用户下单、机构接单、平台抽成，一条链路跑完。**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
-  <img src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2025.1.0.0-6DB33F.svg?logo=spring&logoColor=white" alt="sca">
-  <img src="https://img.shields.io/badge/Nacos-registry-2B6CB0.svg" alt="nacos">
-  <img src="https://img.shields.io/badge/Redis-cache-DC382D.svg?logo=redis&logoColor=white" alt="redis">
-  <img src="https://img.shields.io/badge/Elasticsearch-search-FEC514.svg?logo=elasticsearch&logoColor=white" alt="es">
-  <img src="https://img.shields.io/badge/ShardingSphere-sharding-2B6CB0.svg" alt="sharding">
-  <img src="https://img.shields.io/badge/Seata-distributed%20tx-2B6CB0.svg" alt="seata">
-  <img src="https://img.shields.io/badge/RabbitMQ-mq-FF6600.svg?logo=rabbitmq&logoColor=white" alt="mq">
-  <img src="https://img.shields.io/badge/XXL--JOB-schedule-2B6CB0.svg" alt="job">
-</p>
+四端一体的家政 O2O 服务端 · 10 个可部署服务 / 14 个框架组件
 
-<p align="center">
-  <a href="#一亮点">亮点</a> ·
-  <a href="#二业务模型">业务模型</a> ·
-  <a href="#三服务拆分">服务拆分</a> ·
-  <a href="#五前端工程">前端</a> ·
-  <a href="#六快速开始">快速开始</a> ·
-  <a href="#七版本与发行">发版</a> ·
-  <a href="#八文档与版权">文档</a>
-</p>
+<a href="https://gitee.com/itxinfei/xfjz/stargazers"><img src="https://gitee.com/itxinfei/xfjz/badge/star.svg?theme=gvp" alt="star"></a>
+<a href="https://gitee.com/itxinfei/xfjz/members"><img src="https://gitee.com/itxinfei/xfjz/badge/fork.svg?theme=gvp" alt="fork"></a>
+<img src="https://img.shields.io/badge/release-v1.0.0-2563eb.svg" alt="release">
+<img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
+<img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
+<img src="https://img.shields.io/badge/status-%E5%AD%A6%E4%B9%A0%E5%BD%92%E6%A1%A3-lightgrey.svg" alt="status">
+<img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
 
----
+</div>
 
-## 一、亮点
+**是什么：** 一套覆盖用户下单、机构抢单/派单、上门服务、结算抽成的家政 O2O 服务端；运营后台、机构端、用户端共用一套订单模型。
 
-- **订单按压力分层**：`orders-manager` 管生命周期、`orders-seize` 管抢单、`orders-dispatch` 管派单、`orders-history` 管历史。抢单是秒级并发，订单管理是低频事务，混在一个工程里只能互相拖死，拆开才能各调各的。
-- **状态机驱动流转**：订单每一跳都由 `spring-statemachine` 约束，不靠散落的 if-else 拼状态。
-- **全链路微服务**：10 个可部署服务 + 14 个框架组件，Nacos 注册与配置、网关统一入口、Feign 远程调用。
-- **数据层不糊弄**：ShardingSphere 分库分表、Seata 分布式事务、Canal + RabbitMQ 异构数据同步、Elasticsearch 同时承担检索与地理定位。
-- **四端一体**：运营后台 / 机构端（Vue 3 + TS + TDesign）、用户端（uni-app 一套代码出 H5 / 小程序 / App），后端一套接口全撑住。
-- **整套升到 SDK 天花板**：从课程版的 Spring Boot 2.7 / JDK 11 硬升到 **Spring Boot 4.1.3 + JDK 25**，javax→jakarta、ES 客户端重写、MyBatis-Plus 与 sa-token 换 boot4 starter，坑怎么踩、怎么填全记录在 [改造与升级记录](docs/改造与升级记录.md)。
+## 60 秒看懂
 
-## 二、业务模型
+| 你关心的 | 这套系统怎么处理 |
+| --- | --- |
+| 订单状态乱 | `spring-statemachine` 管生命周期，每一跳都有约束，不靠散落的 if-else |
+| 抢单和订单管理互相拖累 | 按压力拆成 manager / seize / dispatch / history 四个工程，秒级抢单和低频事务分开跑 |
+| 区域服务怎么隔离 | 运营按区域上架服务，用户按定位取本区域服务，机构/服务人员设服务范围和技能 |
+| 用户、机构、平台怎么协同 | 用户下单进池 → 机构抢单或系统派单 → 上门完成 → 结算 → 平台按比例抽成 |
+| 一套后端怎么撑多端 | 运营后台 / 机构端 Vue 3，用户端 uni-app 出 H5 / 小程序 / App，共用接口 |
+| 老框架升级怎么落地 | 课程版 Spring Boot 2.7 / JDK 11 升到 4.1.3 / JDK 25，踩坑和修法都留了记录 |
+
+## 三条主线
+
+```text
+用户侧：定位 → 选服务 → 下单支付 → 订单进池 → 上门服务 → 完成 / 评价
+机构侧：设服务范围与技能 → 抢单 / 接派单 → 上门 → 结算
+平台侧：区域上架 → 定价 → 调度 / 抽成 → 对账
+```
+
+三条线共用一套订单与结算模型，B2B2C 和 C2B2C 只在“服务由谁上架”上有区别。
+
+## 关键数字
+
+| 指标 | 结果 |
+| --- | --- |
+| 可部署服务 | **10 个** |
+| 框架组件 | **14 个** |
+| 业务模式 | **2 种**（B2B2C / C2B2C） |
+| 前端形态 | **4 类端**（运营后台 / 机构端 / 用户 H5 / 小程序·App） |
+
+<sub>按仓库模块与文档统计，不是宣传口径。</sub>
+
+## 为什么选它
+
+| 差异点 | 做到什么 |
+| --- | --- |
+| 订单按压力分层 | manager 管生命周期、seize 管抢单、dispatch 管派单、history 管历史；秒级并发和低频事务互不拖死 |
+| 状态机驱动 | 订单每一跳由 `spring-statemachine` 约束，状态推进可查、可回放 |
+| 数据层完整 | ShardingSphere 分库分表、Seata 分布式事务、Canal + RabbitMQ 异构同步、Elasticsearch 检索与地理定位 |
+| 四端一体 | 运营后台 / 机构端 / 用户端共用一套接口，用户端一套代码出 H5 / 小程序 / App |
+| 版本升到新基线 | Spring Boot 4.1.3 + JDK 25；javax→jakarta、ES 客户端重写、Boot 4 starter 替换都有记录 |
+| 发版可复现 | `build.ps1` → `package.ps1` → `release.ps1`，产物固定为 `release/xfjz-1.0.0.zip` |
+
+## 界面
+
+<div align="center">
+<img src="docs/images/screens/admin-login.png" width="78%" alt="运营后台登录">
+</div>
+
+<p align="center"><sub>运营后台登录 · 机构端与平台后台共用</sub></p>
+
+<div align="center">
+<img src="docs/images/screens/admin-dashboard.png" width="100%" alt="运营后台工作台">
+</div>
+
+<p align="center"><sub>工作台 · 今日订单、经营分析、订单趋势（mock 数据）</sub></p>
+
+## 业务模型
 
 家政 O2O 平台的服务端。三种角色、两种模式，共用一套订单与结算模型。
 
 | 角色 | 干什么 |
-|---|---|
-| 用户 | 小程序里按定位找服务、下单、支付 |
+| --- | --- |
+| 用户 | 小程序 / H5 里按定位找服务、下单、支付 |
 | 服务人员 / 机构 | 设置服务范围和技能，抢单或接派单，上门服务 |
 | 运营方 | 按区域上架服务、定价、管区域、看结算 |
 
@@ -60,16 +90,18 @@
 
 两者的唯一区别是服务由谁上架，订单与结算模型完全一致。
 
-**业务闭环**：运营在某区域上架服务 → 用户按定位取到本区域服务并下单支付 → 订单进池，服务人员或机构抢单、或系统派单 → 上门完成、结算、平台按比例抽成。
+**业务闭环：** 运营在某区域上架服务 → 用户按定位取到本区域服务并下单支付 → 订单进池 → 服务人员或机构抢单、或系统派单 → 上门完成、结算、平台按比例抽成。
 
-![核心业务流程](docs/images/项目核心业务流程.png)
+完整流程图见 [项目核心业务流程](docs/images/项目核心业务流程.png)，两种模式对比：
 
-![两种模式的区别](docs/images/B2B2C与C2B2C的区别.png)
+<div align="center">
+<img src="docs/images/B2B2C与C2B2C的区别.png" width="72%" alt="B2B2C 与 C2B2C 的区别">
+</div>
 
-## 三、服务拆分
+## 服务拆分
 
 | 服务 | 职责 |
-|---|---|
+| --- | --- |
 | `xfjz-gateway` | 网关：过滤、负载、路由 |
 | `xfjz-customer` | 用户、服务人员、机构管理 |
 | `xfjz-foundations` | 服务管理、区域管理 |
@@ -79,39 +111,44 @@
 | `xfjz-publics` | 上传、定位等通用能力 |
 | `xfjz-api` | 微服务间远程调用接口 |
 | `xfjz-framework` | 架构封装：mvc / rabbitmq / es / mysql / redis / statemachine / seata / canal-sync 等 14 个组件 |
-| `xfjz-admin-vue3` / `xfjz-app-uniapp` | 前端两套工程，见第五节 |
+| `xfjz-admin-vue3` / `xfjz-app-uniapp` | 前端两套工程，见“前端工程” |
 
-![架构](docs/images/项目架构.png)
+<div align="center">
+<img src="docs/images/项目架构.png" width="78%" alt="项目架构">
+</div>
 
-## 四、技术栈
+## 技术栈
 
-- **框架**：Spring Boot 4.1.3 · Spring Cloud 2025.1.2 · Spring Cloud Alibaba 2025.1.0.0 · JDK 25
-- **注册配置**：Nacos
-- **数据**：MySQL + MyBatis-Plus · ShardingSphere 5.4 分库分表 · Seata 2.0 分布式事务
-- **缓存与检索**：Redis / Redisson · Elasticsearch（检索 + 地理定位）
-- **消息与同步**：RabbitMQ · Canal 异构数据同步
-- **调度**：XXL-JOB
-- **治理与文档**：Sentinel · sa-token · 状态机 · Knife4j
+| 层 | 选型 |
+| --- | --- |
+| 后端 | JDK 25 · Spring Boot 4.1.3 · Spring Cloud 2025.1.4 · Spring Cloud Alibaba 2025.1.0.0 |
+| 注册配置 | Nacos 3.3.0 |
+| 数据 | MySQL 8.4.13 · MyBatis-Plus · ShardingSphere 5.5.3 · Seata 2.6.0 |
+| 缓存与检索 | Redis 8.10.3 · Redisson · Elasticsearch（检索 + 地理定位） |
+| 消息与同步 | RabbitMQ · Canal 异构数据同步 |
+| 调度与治理 | XXL-JOB · Sentinel · sa-token · 状态机 · Knife4j |
 
-## 五、前端工程
+## 前端工程
 
 | 工程 | 面向 | 技术栈 | 本地端口 |
-|---|---|---|---|
-| `xfjz-admin-vue3` | 机构端 / 平台后台 | Vue 3 + TypeScript + TDesign + Vite + Pinia | 5173（Vite 默认） |
+| --- | --- | --- | --- |
+| `xfjz-admin-vue3` | 机构端 / 平台后台 | Vue 3 + TypeScript + TDesign + Vite + Pinia | 5173 |
 | `xfjz-app-uniapp` | 家庭用户（H5 / 小程序 / App） | uni-app（Vue 3）+ Vite + uni-ui | 8080 |
 
-两套前端统一走 `/api` 前缀，Vite 代理到网关 `http://localhost:11500`，后端换地址只改代理一处：`xfjz-admin-vue3/src/config/proxy.ts`、`vite.config.ts` 和 `xfjz-app-uniapp/vite.config.js`。
+两套前端统一走 `/api` 前缀，Vite 代理到网关 `http://localhost:11500`。后端换地址只改代理一处：`xfjz-admin-vue3/src/config/proxy.ts`、`vite.config.ts` 和 `xfjz-app-uniapp/vite.config.js`。
 
 ```bash
-cd xfjz-admin-vue3 && npm install && npm run dev     # mock 模式
-npm run dev:pro                                      # 连真实后端
+cd xfjz-admin-vue3
+npm install
+npm run dev       # mock 模式，不依赖后端
+npm run dev:pro   # 连真实网关
 ```
 
 用户端建议用 HBuilderX 导入后运行到 H5 或微信小程序。
 
 两个容易踩的点：机构端是 TS 工程，`npm run build` 会先跑 `vue-tsc --noEmit`，类型不过不出包；用户端 H5 浏览器定位不可靠，`utils/h5Data.js` 里有兜底坐标，拿不到定位也不会白屏。
 
-## 六、快速开始
+## 快速开始
 
 环境：JDK 25、Maven 3.9+、MySQL、Redis、Nacos、RabbitMQ、Elasticsearch、Canal、XXL-JOB。中间件不少，全起一遍对机器有要求，完整清单与部署步骤见 [环境与部署手册](docs/环境与部署手册.md)。
 
@@ -121,25 +158,27 @@ cd xfjz
 mvn clean install
 ```
 
-启动顺序有讲究，跟着来（网关 → 客户 → 通用 → 基础 → 订单 → 交易 → 营销）：
+启动顺序有讲究，按“网关 → 客户 → 通用 → 基础 → 订单 → 交易 → 营销”来。下面每行开一个终端，在仓库根目录执行：
 
 ```bash
-cd xfjz-gateway && mvn spring-boot:run
-cd ../xfjz-customer && mvn spring-boot:run
-cd ../xfjz-publics && mvn spring-boot:run
-cd ../xfjz-foundations && mvn spring-boot:run
-cd ../xfjz-orders/xfjz-orders-manager && mvn spring-boot:run
-cd ../xfjz-orders-seize && mvn spring-boot:run
-cd ../xfjz-trade && mvn spring-boot:run
-cd ../xfjz-market && mvn spring-boot:run
+mvn -f xfjz-gateway/pom.xml spring-boot:run
+mvn -f xfjz-customer/pom.xml spring-boot:run
+mvn -f xfjz-publics/pom.xml spring-boot:run
+mvn -f xfjz-foundations/pom.xml spring-boot:run
+mvn -f xfjz-orders/xfjz-orders-manager/pom.xml spring-boot:run
+mvn -f xfjz-orders/xfjz-orders-seize/pom.xml spring-boot:run
+mvn -f xfjz-orders/xfjz-orders-dispatch/pom.xml spring-boot:run
+mvn -f xfjz-orders/xfjz-orders-history/pom.xml spring-boot:run
+mvn -f xfjz-trade/pom.xml spring-boot:run
+mvn -f xfjz-market/pom.xml spring-boot:run
 ```
 
 Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `meta.dat`，否则位点对不上，同步不生效。
 
-服务起来后接口文档（Knife4j）：
+数据库脚本在 `sql/` 目录。服务起来后，Knife4j 接口文档：
 
 | 服务 | 地址 |
-|---|---|
+| --- | --- |
 | 客户管理 | `http://localhost:8080/doc.html` |
 | 订单 | `http://localhost:8081/doc.html` |
 | 基础 | `http://localhost:8082/doc.html` |
@@ -148,28 +187,35 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 没有公共演示环境，只能本地部署。
 
-![交互流程](docs/images/项目核心交互流程.jpg)
-
-## 七、版本与发行
+## 版本与发行
 
 当前版本 **v1.0.0**，版本号唯一真源是根 `pom.xml` 的 `<version>`，标签格式 `v<主>.<次>.<修订>`。发版后开发线已推进到 `1.0.1-SNAPSHOT`，不要在正式号上继续堆改动。
 
-发行版见 [Gitee Releases](https://gitee.com/itxinfei/xfjz/releases)，变更历史见 [CHANGELOG.md](CHANGELOG.md)，流程细则见 [发版与发行流程](docs/发版与发行流程.md)。
+发版三件套：`scripts/build.ps1` → `scripts/package.ps1` → `scripts/release.ps1`；产物为 `release/xfjz-1.0.0.zip`。详细步骤见 [发版与发行流程](docs/发版与发行流程.md)，变更历史见 [CHANGELOG.md](CHANGELOG.md)。
 
-```powershell
-.\scripts\build.ps1 -JdkHome "C:\Program Files\Java\jdk-25"
-.\scripts\package.ps1 -Version 1.0.0 -SkipBuild     # 产物 release/xfjz-1.0.0.zip
-$env:GITEE_TOKEN = "<Gitee 私人令牌>"
-.\scripts\release.ps1 -DryRun                       # 先看将提交的内容
-.\scripts\release.ps1                               # 建发行版，重复执行安全
-```
+发行版见 [Gitee Releases](https://gitee.com/itxinfei/xfjz/releases)。
 
-`release/` 与令牌文件均已被忽略，不进仓库。
+## 文档
 
-## 八、文档与版权
+| 内容 | 路径 |
+| --- | --- |
+| 文档总览 | [`docs/README.md`](docs/README.md) |
+| 环境与部署 | [`docs/环境与部署手册.md`](docs/环境与部署手册.md) |
+| 改造与升级 | [`docs/改造与升级记录.md`](docs/改造与升级记录.md) |
+| 方案设计 | [`docs/方案设计/`](docs/方案设计) |
+| 需求基线 | [`docs/需求文档/README.md`](docs/需求文档/README.md) |
 
-文档入口 [docs/README.md](docs/README.md)：方案设计、需求基线、环境部署、改造记录都在里面。参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，漏洞报告 [SECURITY.md](SECURITY.md)。
+## 边界
+
+- 当前是学习归档项目，基于公开的家政 O2O 课程项目二次开发，不是从零原创。
+- 没有公共演示环境，需要本地部署。
+- 支付保持测试模式：`pay.realEnabled=false`，沙箱直通，不产生真实扣款；真实商户号、私钥、证书、V3 密钥、回调域名上线前再填并联调。
+- 未做生产部署和长时间稳定性压测。
+
+## 版权与 License
 
 本项目基于公开的家政 O2O 课程项目二次开发，原始代码著作权归原课程机构所有。作者改造与新增的部分（服务拆分调整、品牌更名、文档、配置与部署脚本）以 **Apache-2.0** 授权，见 [LICENSE](LICENSE)；该授权不覆盖原始课程代码，也不构成对其再许可，完整归属见 [NOTICE](NOTICE)。
+
+参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，漏洞报告见 [SECURITY.md](SECURITY.md)。
 
 维护者 [itxinfei](https://gitee.com/itxinfei) ｜ [gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz) ｜ itxinfei@163.com
