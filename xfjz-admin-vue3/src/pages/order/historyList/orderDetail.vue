@@ -705,25 +705,24 @@ watch(
 <style lang="less" scoped>
 .detailBox {
   :deep(.t-card__body) {
-    padding: 20px 36px;
+    padding: var(--space-3) var(--space-4);
   }
   .Card {
-    margin-top: 25px;
-    padding: 36px 49px;
+    margin-top: var(--space-4);
+    padding: var(--space-4) var(--space-4);
     .title {
-      color: var(--color-bk1);
       font-weight: 600;
-      font-size: 18px;
+      font-size: var(--font-lg);
       color: var(--text-title);
       padding-bottom: var(--space-2);
     }
     .bodyBox {
       .serviceSplit {
         display: flex;
-        margin-top: 25px;
+        margin-top: var(--space-3);
         align-items: center;
         &:last-child {
-          margin-top: 35px;
+          margin-top: var(--space-4);
         }
         span {
           min-width: 42px;
@@ -751,7 +750,7 @@ watch(
       }
       .tagBox {
         display: flex;
-        margin-top: var(--space-6);
+        margin-top: var(--space-3);
         font-size: var(--font-base);
         width: 100%;
         .leftBox,
@@ -760,10 +759,10 @@ watch(
           display: flex;
         }
         .rightBox {
-          padding-left: 50px;
+          padding-left: var(--space-4);
         }
         .tag {
-          width: 172px;
+          width: 120px;
           color: var(--color-bk3);
         }
         .content {
