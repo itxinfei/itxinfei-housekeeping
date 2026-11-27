@@ -191,11 +191,6 @@ export const formatJson = (jsonObj, callback) => {
   // 返回的数据需要去除两边的空格和换行
   return formatted.trim().replace(new RegExp('^(<br />)+|(<br />)+$', 'g'), '')
 }
-// 时间格式换行以空格为界限分隔开
-export const timeSplit = (val) => {
-  const arr = val.split(' ')
-  return arr
-}
 // 服务费用保留两位小数
 export function formatNumber(number) {
   if (number >= 0.1) {

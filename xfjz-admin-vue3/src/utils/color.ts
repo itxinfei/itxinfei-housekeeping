@@ -1,5 +1,3 @@
-import * as echarts from 'echarts/core'
-
 export const LIGHT_CHART_COLORS = {
   textColor: 'rgba(0, 0, 0, 0.9)',
   placeholderColor: 'rgba(0, 0, 0, 0.35)',
@@ -27,30 +25,4 @@ export function getChartListColor(): Array<string> {
     '#834ec2'
   ]
   return res
-}
-
-// /**
-//  * 更改图表主题颜色
-//  *
-//  * @export
-//  * @param {Array<string>} chartsList
-//  * @param {string} theme
-//  */
-export function changeChartsTheme(chartsList: echarts.EChartsType[]): void {
-  if (chartsList && chartsList.length) {
-    const chartChangeColor = getChartListColor()
-
-    for (let index = 0; index < chartsList.length; index++) {
-      const elementChart = chartsList[index]
-
-      if (elementChart) {
-        const optionVal = elementChart.getOption()
-
-        // 更改主题颜色
-        optionVal.color = chartChangeColor
-
-        elementChart.setOption(optionVal, true)
-      }
-    }
-  }
 }
