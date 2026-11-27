@@ -15,7 +15,6 @@
       :list-data="listData"
       :pagination="pagination"
       @handleClickAssign="handleClickAssign"
-      @handleClickCancel="handleClickCancel"
       @fetchData="fetchData"
       @onPageChange="onPageChange"
       @handleClickRefund="handleClickRefund"
@@ -47,7 +46,7 @@ import { ref, onMounted, watch } from 'vue'
 import { forEach } from 'lodash'
 import { useRoute } from 'vue-router'
 import { MessagePlugin } from 'tdesign-vue-next'
-import { getOrderList, refundOrder } from '@/api/order'
+import { getOrderList, cancelOrder } from '@/api/order'
 import { serviceTypeSimpleList, regionOpenList } from '@/api/service'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
@@ -161,12 +160,6 @@ const handleClose = () => {
   visible.value = false // 关闭新增弹窗
   assignDialogVisible.value = false // 关闭指派弹窗
 }
-// 点击取消
-const handleClickCancel = () => {
-  visible.value = true
-  title.value = '请填写取消原因'
-  label.value = '取消原因：'
-}
 // 排序
 const handleSortChange = (val) => {
   forEach(val, (item) => {
@@ -204,7 +197,7 @@ const handleClickRefund = (row) => {
 }
 // 确定提交
 const handleSubmit = async (val) => {
-  await refundOrder({
+  await cancelOrder({
     id: refundId.value,
     cancelReason: val.description
   })
