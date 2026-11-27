@@ -120,13 +120,16 @@ const dataLoading = ref(true)
 // t-table 内部会直接展开 data，非数组会导致整页白屏，这里统一收敛为数组
 const tableData = computed(() => {
   const d: any = props.listData
-  const arr: any[] = Array.isArray(d)
-    ? d
-    : d && Array.isArray(d.list)
-    ? d.list
-    : d && Array.isArray(d.data)
-    ? d.data
-    : []
+  let arr: any[]
+  if (Array.isArray(d)) {
+    arr = d
+  } else if (d && Array.isArray(d.list)) {
+    arr = d.list
+  } else if (d && Array.isArray(d.data)) {
+    arr = d.data
+  } else {
+    arr = []
+  }
   // 页面普遍用 row-key="index"，后端不返回 index 时每行 key 都是 undefined，
   // t-table 会按重复 key 处理，实测十行只渲染三行，这里补当页序号兜底
   if (props.rowKey !== 'index') return arr

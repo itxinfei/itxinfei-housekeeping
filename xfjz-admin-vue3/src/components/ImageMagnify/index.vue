@@ -28,7 +28,7 @@ watch(props, () => {
   dialogPicVisible.value = props.dialogPicVisible
 })
 // ------定义变量------
-const emit: Function = defineEmits() // 子组件获取父组件事件传值
+const emit = defineEmits(['handleMagnifyClose']) // 子组件获取父组件事件传值
 // ------定义方法------
 const handleClose = () => {
   emit('handleMagnifyClose')
