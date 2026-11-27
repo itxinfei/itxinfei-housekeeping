@@ -65,6 +65,7 @@
           :assign-pagination="pagination"
           :active-status="1"
           @onPageChange="onPageChange"
+          @handleVoid="onVoid"
         ></TableList>
       </div>
     </template>
@@ -105,7 +106,7 @@ const props = defineProps({
 })
 
 // 触发父级事件
-const emit: Function = defineEmits(['handleClose', 'onPageChange'])
+const emit: Function = defineEmits(['handleClose', 'onPageChange', 'handleVoid'])
 const listData = ref([])
 // 弹窗
 const formVisible = ref(false)
@@ -140,6 +141,9 @@ const onPageChange = (val) => {
   pagination.value.defaultCurrent = val.defaultCurrent
   pagination.value.defaultPageSize = val.defaultPageSize
   emit('onPageChange', val)
+}
+const onVoid = (row) => {
+  emit('handleVoid', row)
 }
 
 defineExpose({

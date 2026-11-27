@@ -42,7 +42,28 @@
     @onPageChange="onAssignPageChange"
     @handleClose="handleClose"
     @fetchData="fetchData"
+    @handleVoid="handleVoid"
   />
+  <!-- 作废券弹窗 -->
+  <t-dialog
+    :visible="voidDialogVisible"
+    header="作废优惠券"
+    width="480px"
+    confirm-btn="确认作废"
+    @confirm="confirmVoid"
+    @close="voidDialogVisible = false"
+  >
+    <t-form label-width="90px">
+      <t-form-item label="作废原因">
+        <t-textarea
+          v-model="voidReason"
+          placeholder="必填，记录作废依据"
+          :maxlength="255"
+          :autosize="{ minRows: 3, maxRows: 6 }"
+        />
+      </t-form-item>
+    </t-form>
+  </t-dialog>
 </template>
 
 <script setup lang="ts">
@@ -53,7 +74,8 @@ import {
   getCouponList,
   getCouponRecordList,
   deleteCoupon,
-  getCouponDetail
+  getCouponDetail,
+  voidCoupon
 } from '@/api/coupon'
 
 import tableList from './components/TableList.vue' // 表格
@@ -74,6 +96,9 @@ const route = useRoute()
 const initSearch = ref() // 条转过来的携带数据
 const typeSelect = ref([]) // 服务类型下拉框数据
 const refundId = ref('') // 退款id
+const voidDialogVisible = ref(false) // 作废券弹窗
+const voidRow = ref({}) // 当前作废券
+const voidReason = ref('') // 作废原因
 const cityList = ref([]) // 城市下拉框数据
 // 列表的分页
 const pagination = ref({
@@ -227,6 +252,44 @@ const handleSubmit = async () => {
       MessagePlugin.error('撤销失败')
     })
 }
+// 点击作废（领取记录行内）
+const handleVoid = (row) => {
+  if (row.status !== 1) {
+    MessagePlugin.warning('仅未使用的优惠券可作废')
+    return
+  }
+  voidRow.value = row
+  voidReason.value = ''
+  voidDialogVisible.value = true
+}
+
+// 确认作废
+const confirmVoid = async () => {
+  const reason = voidReason.value.trim()
+  if (!reason) {
+    MessagePlugin.warning('作废原因不能为空')
+    return
+  }
+  try {
+    const res = await voidCoupon({ ids: [voidRow.value.id], reason })
+    if (res.code === 200) {
+      const failList = res.data?.failList || []
+      if (failList.length === 0) {
+        MessagePlugin.success('作废成功')
+      } else {
+        MessagePlugin.warning(`作废完成，${failList.length} 张未作废：${failList[0].reason}`)
+      }
+      voidDialogVisible.value = false
+      fetchData2(requestData2.value)
+    } else {
+      MessagePlugin.error(res.msg || '作废失败')
+    }
+  } catch (err) {
+    console.error(err)
+    MessagePlugin.error('作废失败')
+  }
+}
+
 // 翻页
 const onPageChange = (val) => {
   requestData.value.pageNo = val.defaultCurrent

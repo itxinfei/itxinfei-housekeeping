@@ -34,25 +34,34 @@
         :content="props.activeStatus === 1 ? '暂无领取记录哦~' : '暂无数据'"
       ></NoData>
     </template>
-    <!-- 操作列：撤销 / 编辑 / 领取记录 -->
+    <!-- 操作列：活动列表 撤销/编辑/领取记录；领取记录 作废 -->
     <template #op="{ row }">
-      <a
-        :class="
-          row.status === 3 || row.status === 4
-            ? 'text-forbidden font-bt'
-            : 'font-bt'
-        "
-        @click="handleClickCancel(row)"
-        >撤销</a
-      >
-      <a
-        :class="row.status !== 1 ? 'text-forbidden font-bt' : 'font-bt'"
-        @click="handleDetail(row)"
-        >编辑</a
-      >
-      <a class="font-bt" @click="handleClickAssign(row)"
-        >领取记录</a
-      >
+      <template v-if="isAssignTab">
+        <a
+          :class="row.status !== 1 ? 'text-forbidden font-bt' : 'font-bt'"
+          @click="handleVoid(row)"
+          >作废</a
+        >
+      </template>
+      <template v-else>
+        <a
+          :class="
+            row.status === 3 || row.status === 4
+              ? 'text-forbidden font-bt'
+              : 'font-bt'
+          "
+          @click="handleClickCancel(row)"
+          >撤销</a
+        >
+        <a
+          :class="row.status !== 1 ? 'text-forbidden font-bt' : 'font-bt'"
+          @click="handleDetail(row)"
+          >编辑</a
+        >
+        <a class="font-bt" @click="handleClickAssign(row)"
+          >领取记录</a
+        >
+      </template>
     </template>
     <!-- 地址文字过多悬浮 -->
     <template #serveAddress="{ row }">
@@ -107,7 +116,8 @@ const emit = defineEmits([
   'handleClickCancel',
   'handleSortChange',
   'onPageChange',
-  'handleClickAssign'
+  'handleClickAssign',
+  'handleVoid'
 ])
 
 const router = useRouter()
@@ -133,6 +143,9 @@ const handleClickCancel = (row: any) => {
 }
 const handleClickAssign = (row: any) => {
   emit('handleClickAssign', row)
+}
+const handleVoid = (row: any) => {
+  emit('handleVoid', row)
 }
 // 新增优惠券
 const handleBuild = () => {

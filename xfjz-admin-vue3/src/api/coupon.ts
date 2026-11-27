@@ -39,3 +39,10 @@ export function getCouponUseBackList(data) {
     params: data
   })
 }
+// 手动作废优惠券（OP-CPN-003）
+export function voidCoupon(data) {
+  return request.post({
+    url: '/market/operation/coupon/void',
+    data
+  })
+}
