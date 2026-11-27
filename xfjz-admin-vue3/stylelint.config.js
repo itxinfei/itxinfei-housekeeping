@@ -7,7 +7,8 @@
  *
  * 分级：新规则一律 severity=warning —— 存量 1000+ 处违规不会挂掉构建与提交，
  *       但会打印在 `npm run stylelint` 的输出里，作为迁移清单。
- *       迁移完成后把 severity 改成 error，脏值就再也进不了主干。
+ *       真正的门禁是 `npm run ui:style`（ui-style.mjs）：按「文件+规则+声明文本」生成指纹，
+ *       基线内放行、新增即失败。清掉一页才下调一次基线，不要用它洗新违规。
  *
  * 放行：src/style 目录是 token 定义处，天然允许字面量，故整体 ignore。
  */
@@ -25,6 +26,7 @@ module.exports = {
         'stroke',
         'box-shadow',
         'border-radius',
+        'font-size',
         'padding',
         'padding-top',
         'padding-right',
@@ -55,7 +57,7 @@ module.exports = {
         ],
         severity: 'warning',
         message:
-          '禁止裸值：请用 DESIGN.md 的 token（颜色 var(--brand)、间距 var(--space-N)、圆角 var(--radius-N)）'
+          '禁止裸值：请用 DESIGN.md 的 token（颜色 var(--brand)、间距 var(--space-N)、圆角 var(--radius-N)、字号 var(--font-base)）'
       }
     ],
 
