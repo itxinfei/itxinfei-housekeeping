@@ -179,7 +179,7 @@
 **`:deep()` 的处理边界（2026-11-26 分级后定）**
 
 - **不做整体清理**：187 处里绝大多数目标是 tdesign 内部元素（`.t-table td`、`.t-dialog__body`、`.t-textarea__limit`、`.t-form__item`），这些元素由子组件渲染、不在当前 scope，必须穿透才能改。硬删只会让样式静默失效
-- **目标是本组件模板里的元素就不要写 `:deep()`**：这类"伪穿透"共清掉 5 处（4 个详情页的 `.tdesign-demo-image-viewer__ui-image`、`ProdDisabled` 的 `.bt`）。判断方法：`class="目标类"` 是否出现在同一文件的 `<template>` 里；出现即本组件渲染、带本组件 scope id，直接写类名更强也更快（`.cls[data-v]` 不再依赖祖先）。反例是 `baseSearchForm` 的 `.form-item-content`：那些节点由调用页面的 slot 传入，带的是父页面 scope id，必须保留 `:deep()`
+- **目标是本组件模板里的元素就不要写 `:deep()`**：这类"伪穿透"共清掉 5 处（4 个详情页的 `.tdesign-demo-image-viewer__ui-image`）。判断方法：`class="目标类"` 是否出现在同一文件的 `<template>` 里；出现即本组件渲染、带本组件 scope id，直接写类名更强也更快（`.cls[data-v]` 不再依赖祖先）。反例是 `baseSearchForm` 的 `.form-item-content`：那些节点由调用页面的 slot 传入，带的是父页面 scope id，必须保留 `:deep()`
 - **同一穿透类跨多文件≠可以收敛**：实测 `.t-dialog__body` 的 7 处规则内容各不相同（`padding: 0` + 内嵌表格、固定 318×634 预览弹窗、`border-bottom` 分隔…），搬进全局基座会互相覆盖。全局基座只放"所有弹窗都要的"（如 `--dialog-body-max` 高度上限），页面局部布局留在页面
 - **只清两类**：① 目标是本组件自己的元素却套了 `:deep`（判断方法：该类在本文件模板里 `grep` 得到，如 `.searchBtn`）；② 目标类已无模板引用（死规则）。这两类删掉才安全
 - **别把"共享 less 被兄弟组件引入"误判成死规则**：8 个页面级 `pages/*/index.less` 里的 `.tdesign-demo-image-viewer__*`（约 60 行/份）一度被记成"顶层页面 scoped 命中不到插槽内容、疑似死规则"，2026-11-26 复核推翻了这个结论——这些 less 是被 `<style lang="less" scoped src="../../index.less">` 引进 `pages/*/components/TableList.vue` 的，图片元素就在同一个组件模板里渲染，同 scope id，规则**生效中**（dev server 的 cssRules 里能直接读到 `.bgTable .baseList .tdesign-demo-image-viewer__ui-image[data-v-26dbf4bb]`）。判断某条 less 规则是否死掉，要顺着 `src="..."` 找到真正引入它的组件，再比对类名是否在该组件模板里出现，只看"顶层页面"会得出相反结论
@@ -189,7 +189,7 @@
 **内联样式的处理边界（2026-11-26 清理后定，全站 24 → 8）**
 
 - **静态值一律不写在模板里**：`:style="{ minWidth: '134px' }"`、`style="width: 180px"`、`style="max-width: 100%"`、`style="position: sticky; top: 0"` 这类固定值，改成类或走 token。字段最小宽度用现成的 `.field-min-w`（`min-width: var(--field-min-width)`），金额类数字输入框用 `var(--input-num-width)`，不要每个弹窗再各写一份
-- **允许保留的是"值由运行时决定"**：`noData` 的 `photoWidth/photoHeight/PhotoMt`（props 驱动）、`OutputOverview` 与 `MiddleChart` 的 `${resizeTime * 400}px` 自适应高度、`ExpBall` 拖拽的 `top/left`、`baseTableList` 的 `minHeight` prop。这些用类替代就得把值塞进 CSS 变量，等于把组件 API 拆散，保留内联
+- **允许保留的是"值由运行时决定"**：`noData` 的 `photoWidth/photoHeight/PhotoMt`（props 驱动）、`OutputOverview` 与 `MiddleChart` 的 `${resizeTime * 400}px` 自适应高度、`baseTableList` 的 `minHeight` prop。这些用类替代就得把值塞进 CSS 变量，等于把组件 API 拆散，保留内联
 - **`v-html` 拼出的元素改类无效**：没有 `[data-v]`，scoped 类样式落不到，只能写全局类（如评价页 emoji 图标的 `.emoji-icon { vertical-align: text-top }` 放全局基座）
 - **已知冲突留观**：`LayoutContentSide` 页签栏的内联 `position: sticky; top: 0; width: 100%` 与全局 `.yldj-layout-tabs-nav { position: fixed }` 打架，且 `isUseTabsRouter` 默认 `false`、整块不渲染。开启多标签页功能时再统一到一处（全局已有 `&-tabs-nav + content-layout { padding-top }` 的 fixed 补偿，倾向 fixed）
 

@@ -50,17 +50,11 @@ Vue 3 + TypeScript +Tdesign + Vite + pinia
 │   ├── components                    - 公用组件
 │   │   ├── Delete                    - 删除弹层：只需从父组件传删除的内容提示
 │   │   ├── Confirm                   - 确认弹层：只需从父组件传确认的内容提示
-│   │   ├── expBall                   - 展示版本更新内容的小球球
 │   │   ├── ImageMagnify              - 查看图片弹层
 │   │   ├── NoData                    - 无数据的空页面形式
-│   │   ├── product-card              - 产品卡片
-│   │   ├── result                    - 结果
 │   │   ├── editDialog                - 编辑弹窗
 │   │   ├── thumbnail                 - 缩略图
 │   │   ├── trend                     - 趋势图
-│   │   ├── Message                   - 提示弹层
-│   │   │   ├──Success                - 成功通知弹窗
-│   │   │   ├──ProdDisabled           - 禁用提示弹窗
 │   │   ├── switchBar                 - tab切换
 │   │   │   ├──switchBar              - tab切换
 │   │   │   ├──switchBarindex         - 首页tab切换
