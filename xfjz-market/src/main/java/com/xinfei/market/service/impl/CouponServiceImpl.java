@@ -18,6 +18,7 @@ import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.common.expcetions.DBException;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
+import com.xinfei.common.model.CurrentUserInfo;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.*;
 import com.xinfei.market.enums.ActivityStatusEnum;
@@ -30,9 +31,11 @@ import com.xinfei.market.model.domain.Coupon;
 import com.xinfei.market.model.domain.CouponUseBack;
 import com.xinfei.market.model.domain.CouponWriteOff;
 import com.xinfei.market.model.dto.request.CouponOperationPageQueryReqDTO;
+import com.xinfei.market.model.dto.request.CouponVoidReqDTO;
 import com.xinfei.market.model.dto.request.SeizeCouponReqDTO;
 import com.xinfei.market.model.dto.response.ActivityInfoResDTO;
 import com.xinfei.market.model.dto.response.CouponInfoResDTO;
+import com.xinfei.market.model.dto.response.CouponVoidResultResDTO;
 import com.xinfei.market.service.IActivityService;
 import com.xinfei.market.service.ICouponService;
 import com.xinfei.market.service.ICouponUseBackService;
@@ -658,5 +661,49 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         resDTO.setDiscountAmount(coupon.getDiscountAmount());
         resDTO.setValidityTime(coupon.getValidityTime());
         return resDTO;
+    }
+
+    /**
+     * 运营端手动作废优惠券（OP-CPN-003）：仅未使用券可作废，逐条校验并收集失败明细。
+     */
+    @Override
+    public CouponVoidResultResDTO voidCoupons(CouponVoidReqDTO req) {
+        CouponVoidResultResDTO result = new CouponVoidResultResDTO();
+        List<Long> ids = req.getIds();
+        String reason = req.getReason().trim();
+        CurrentUserInfo currentUser = UserContext.currentUser();
+        String operatorId = ObjectUtils.isNull(currentUser) ? null : String.valueOf(currentUser.getId());
+        String operatorName = ObjectUtils.isNull(currentUser) ? null : currentUser.getName();
+        LocalDateTime now = DateUtils.now();
+
+        for (Long id : ids) {
+            if (ObjectUtils.isNull(id)) {
+                continue;
+            }
+            Coupon coupon = this.getById(id);
+            if (ObjectUtils.isNull(coupon) || (coupon.getIsDeleted() != null && coupon.getIsDeleted() == 1)) {
+                addVoidFail(result, id, "券不存在或已删除");
+                continue;
+            }
+            if (coupon.getStatus() == null || coupon.getStatus() != CouponStatusEnum.NO_USE.getStatus()) {
+                addVoidFail(result, id, "当前状态不可作废，仅未使用券可作废");
+                continue;
+            }
+            coupon.setStatus(CouponStatusEnum.VOIDED.getStatus());
+            coupon.setVoidReason(reason);
+            coupon.setVoidBy(operatorId);
+            coupon.setVoidName(operatorName);
+            coupon.setVoidTime(now);
+            this.updateById(coupon);
+            result.setSuccessCount(result.getSuccessCount() + 1);
+        }
+        return result;
+    }
+
+    private void addVoidFail(CouponVoidResultResDTO result, Long id, String reason) {
+        CouponVoidResultResDTO.FailItem item = new CouponVoidResultResDTO.FailItem();
+        item.setId(id);
+        item.setReason(reason);
+        result.getFailList().add(item);
     }
 }

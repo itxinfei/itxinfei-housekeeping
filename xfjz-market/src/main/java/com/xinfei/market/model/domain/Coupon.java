@@ -89,9 +89,29 @@ public class Coupon implements Serializable {
     private LocalDateTime useTime;
 
     /**
-     * 优惠券状态，1:未使用，2:已使用，3:已过期
+     * 优惠券状态，1:未使用，2:已使用，3:已过期，4:已作废
      */
     private Integer status;
+
+    /**
+     * 作废原因（运营手动作废时写入）
+     */
+    private String voidReason;
+
+    /**
+     * 作废操作人id
+     */
+    private String voidBy;
+
+    /**
+     * 作废操作人姓名
+     */
+    private String voidName;
+
+    /**
+     * 作废时间
+     */
+    private LocalDateTime voidTime;
 
     /**
      * 订单id
