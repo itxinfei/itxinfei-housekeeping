@@ -9,6 +9,7 @@ import com.xinfei.orders.manager.model.dto.request.*;
 import com.xinfei.orders.manager.model.dto.response.OrdersServeDetailResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersServeResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersServeStatusNumResDTO;
+import com.xinfei.orders.manager.model.dto.response.ServeMonitorResDTO;
 import com.xinfei.orders.manager.model.dto.response.ServeProviderServeResDTO;
 
 import java.util.List;
@@ -220,4 +221,12 @@ public interface IOrdersServeManagerService extends IService<OrdersServe> {
      */
     PageResult<com.xinfei.orders.manager.model.dto.response.NewbieCheckResDTO> pageNewbieCheck(Long pageNo, Long pageSize,
                                                                                                Long serveProviderId, Integer serveStatus);
+
+    /**
+     * 运营端服务单监管聚合（OP-ORD-006）：按服务者汇总接单/完成/取消/违约数与平均时长。
+     *
+     * @param req 筛选条件（城市/类型/服务者/预约时间区间）
+     * @return 服务者维度聚合分页
+     */
+    PageResult<ServeMonitorResDTO> pageServeMonitor(ServeMonitorPageReqDTO req);
 }

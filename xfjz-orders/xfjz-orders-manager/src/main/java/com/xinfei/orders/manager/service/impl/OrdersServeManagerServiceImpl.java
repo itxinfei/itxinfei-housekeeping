@@ -46,6 +46,7 @@ import com.xinfei.orders.manager.model.dto.request.*;
 import com.xinfei.orders.manager.model.dto.response.OrdersServeDetailResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersServeResDTO;
 import com.xinfei.orders.manager.model.dto.response.OrdersServeStatusNumResDTO;
+import com.xinfei.orders.manager.model.dto.response.ServeMonitorResDTO;
 import com.xinfei.orders.manager.model.dto.response.ServeProviderServeResDTO;
 import com.xinfei.orders.manager.service.*;
 import com.xinfei.orders.manager.strategy.OrderCancelStrategyManager;
@@ -57,6 +58,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.annotation.Resource;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -856,5 +860,101 @@ public class OrdersServeManagerServiceImpl extends ServiceImpl<OrdersServeMapper
                 .ne(OrdersServe::getSettlementStatus, 2)
                 .set(OrdersServe::getSettlementStatus, 2);
         baseMapper.update(null, updateWrapper);
+    }
+
+    @Override
+    public PageResult<ServeMonitorResDTO> pageServeMonitor(ServeMonitorPageReqDTO req) {
+        // 1. 查询符合筛选的在库服务单（未归档口径）
+        LambdaQueryWrapper<OrdersServe> wrapper = Wrappers.<OrdersServe>lambdaQuery()
+                .eq(ObjectUtils.isNotEmpty(req.getCityCode()), OrdersServe::getCityCode, req.getCityCode())
+                .eq(ObjectUtils.isNotNull(req.getServeProviderType()), OrdersServe::getServeProviderType, req.getServeProviderType())
+                .eq(ObjectUtils.isNotNull(req.getServeProviderId()), OrdersServe::getServeProviderId, req.getServeProviderId())
+                .ge(req.getMinServeTime() != null, OrdersServe::getServeStartTime, req.getMinServeTime())
+                .le(req.getMaxServeTime() != null, OrdersServe::getServeStartTime, req.getMaxServeTime())
+                .select(OrdersServe::getServeProviderId, OrdersServe::getServeProviderType, OrdersServe::getCityCode,
+                        OrdersServe::getServeStatus, OrdersServe::getServeStartTime,
+                        OrdersServe::getRealServeStartTime, OrdersServe::getRealServeEndTime);
+        List<OrdersServe> serves = baseMapper.selectList(wrapper);
+
+        // 2. 按服务者内存聚合接单/完成/取消与时长样本
+        Map<Long, ServeMonitorResDTO> monitorMap = new LinkedHashMap<>();
+        Map<Long, List<Long>> acceptSecondsMap = new HashMap<>();
+        Map<Long, List<Long>> serveSecondsMap = new HashMap<>();
+        for (OrdersServe s : serves) {
+            Long pid = s.getServeProviderId();
+            if (pid == null) {
+                continue;
+            }
+            ServeMonitorResDTO dto = monitorMap.computeIfAbsent(pid, k -> {
+                ServeMonitorResDTO d = new ServeMonitorResDTO();
+                d.setServeProviderId(pid);
+                d.setServeProviderType(s.getServeProviderType());
+                d.setCityCode(s.getCityCode());
+                d.setAcceptNum(0);
+                d.setFinishNum(0);
+                d.setCancelNum(0);
+                d.setBreachNum(0);
+                return d;
+            });
+            dto.setAcceptNum(dto.getAcceptNum() + 1);
+            if (SERVE_FINISHED.equals(s.getServeStatus())) {
+                dto.setFinishNum(dto.getFinishNum() + 1);
+            }
+            if (CANCLE.equals(s.getServeStatus())) {
+                dto.setCancelNum(dto.getCancelNum() + 1);
+            }
+            // 及时度样本：实际开始 - 预约时间（近似口径，非真实接单响应时长）
+            if (s.getRealServeStartTime() != null && s.getServeStartTime() != null) {
+                acceptSecondsMap.computeIfAbsent(pid, k -> new ArrayList<>())
+                        .add(Duration.between(s.getServeStartTime(), s.getRealServeStartTime()).getSeconds());
+            }
+            // 服务时长样本：实际结束 - 实际开始
+            if (s.getRealServeEndTime() != null && s.getRealServeStartTime() != null) {
+                serveSecondsMap.computeIfAbsent(pid, k -> new ArrayList<>())
+                        .add(Duration.between(s.getRealServeStartTime(), s.getRealServeEndTime()).getSeconds());
+            }
+        }
+
+        // 3. 违约数（同库 breach_record 按服务者计数；违约表无城市字段，不按城市过滤）
+        LambdaQueryWrapper<BreachRecord> breachWrapper = Wrappers.<BreachRecord>lambdaQuery()
+                .eq(ObjectUtils.isNotNull(req.getServeProviderType()), BreachRecord::getServeProviderType, req.getServeProviderType())
+                .ge(req.getMinServeTime() != null, BreachRecord::getBreachTime, req.getMinServeTime())
+                .le(req.getMaxServeTime() != null, BreachRecord::getBreachTime, req.getMaxServeTime());
+        List<BreachRecord> breaches = breachRecordService.list(breachWrapper);
+        Map<Long, Long> breachCountMap = breaches.stream()
+                .filter(b -> b.getServeProviderId() != null)
+                .collect(Collectors.groupingBy(BreachRecord::getServeProviderId, Collectors.counting()));
+
+        // 4. 回填违约数与时长均值
+        List<ServeMonitorResDTO> list = new ArrayList<>(monitorMap.values());
+        for (ServeMonitorResDTO dto : list) {
+            Long pid = dto.getServeProviderId();
+            dto.setBreachNum(breachCountMap.getOrDefault(pid, 0L).intValue());
+            dto.setAvgAcceptMinutes(avgMinutes(acceptSecondsMap.get(pid)));
+            dto.setAvgServeMinutes(avgMinutes(serveSecondsMap.get(pid)));
+        }
+        // 5. 按接单数降序
+        list.sort(Comparator.comparingInt(ServeMonitorResDTO::getAcceptNum).reversed());
+
+        // 6. 内存分页
+        long total = list.size();
+        long pageNo = req.getPageNo() == null ? 1L : req.getPageNo();
+        long pageSize = req.getPageSize() == null ? 10L : req.getPageSize();
+        long pages = pageSize == 0 ? 0 : (total + pageSize - 1) / pageSize;
+        int from = (int) Math.min((pageNo - 1) * pageSize, total);
+        int to = (int) Math.min(from + pageSize, total);
+        List<ServeMonitorResDTO> pageList = from >= to ? Collections.emptyList() : list.subList(from, to);
+        return PageResult.of(pageList, (int) pageSize, pages, total);
+    }
+
+    /**
+     * 秒样本均值换算为分钟，保留 2 位；无样本返回 0。
+     */
+    private BigDecimal avgMinutes(List<Long> seconds) {
+        if (CollUtils.isEmpty(seconds)) {
+            return BigDecimal.ZERO;
+        }
+        double avgSec = seconds.stream().mapToLong(Long::longValue).average().orElse(0);
+        return BigDecimal.valueOf(avgSec / 60).setScale(2, RoundingMode.HALF_UP);
     }
 }
