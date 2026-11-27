@@ -6,7 +6,21 @@
         <div class="cityBox">
           区域名称：<span>{{ regionData.name }}</span>
         </div>
-        <div class="bt newButton" @click="handleBuild">添加服务</div>
+        <div class="batchBox">
+          <div
+            class="bt newButton"
+            :class="{ 'btn-disabled': selectedRows.length === 0 }"
+            @click="handleBatchSale(2)"
+            >批量上架</div
+          >
+          <div
+            class="bt newButton"
+            :class="{ 'btn-disabled': selectedRows.length === 0 }"
+            @click="handleBatchSale(1)"
+            >批量下架</div
+          >
+          <div class="bt newButton" @click="handleBuild">添加服务</div>
+        </div>
       </div>
       <!-- 服务列表 -->
       <regionTableList
@@ -20,6 +34,7 @@
         @onPageChange="onPageChange"
         @handleClickConfirm="handleClickConfirm"
         @handleEditPrice="handleEditPrice"
+        @selectChange="onSelectChange"
       ></regionTableList>
       <!-- end -->
       <!-- 新增服务弹窗 -->
@@ -69,7 +84,8 @@ import {
   serviceOffHot,
   serviceDelete,
   serviceActiveStatus,
-  serviceInactiveStatus
+  serviceInactiveStatus,
+  serviceBatchSale
 } from '@/api/service'
 import regionTableList from './components/regionTableList.vue' // 服务列表
 import addServiceDialog from './components/addServiceDialog.vue'
@@ -85,6 +101,8 @@ const listData = ref([]) // 列表数据
 const hotId = ref('') // 设为热门的id
 const flag = ref(0) // 是否是热门
 const deleteId = ref('') // 删除的id
+const selectedRows = ref<any[]>([]) // 批量操作选中行
+const batchSaleStatus = ref(0) // 批量操作目标状态：1 下架，2 上架
 const addService = ref(null) // 新增服务弹窗
 const route = useRoute()
 const { id, isActive } = route.params
@@ -270,6 +288,28 @@ const handleConfirm = async () => {
         MessagePlugin.error('操作失败')
       })
   }
+  if (editStatus.value === 3 || editStatus.value === 4) {
+    const ids = selectedRows.value.map((r) => r.id)
+    await serviceBatchSale({ ids, saleStatus: batchSaleStatus.value })
+      .then((res) => {
+        const code = res.data?.code ?? res.code
+        if (code === 200) {
+          const fail = res.data?.failList || []
+          if (fail.length === 0) {
+            MessagePlugin.success('操作成功')
+          } else {
+            MessagePlugin.warning(`完成，${fail.length} 条未成功：${fail[0].reason}`)
+          }
+          fetchData(requestData.value)
+        } else {
+          MessagePlugin.error(res.data?.msg || res.msg || '操作失败')
+        }
+      })
+      .catch((err) => {
+        console.error(err)
+        MessagePlugin.error('操作失败')
+      })
+  }
   dialogConfirmVisible.value = false
   // fetchData(requestData.value)
 }
@@ -305,6 +345,22 @@ const handleClickConfirm = (val, flag) => {
     hotId.value = val.id
     dialogConfirmVisible.value = true
   }
+}
+// 表格选中行变化
+const onSelectChange = (rows: any[]) => {
+  selectedRows.value = rows || []
+}
+// 批量上下架入口
+const handleBatchSale = (status: number) => {
+  if (selectedRows.value.length === 0) {
+    MessagePlugin.warning('请先勾选要操作的服务')
+    return
+  }
+  batchSaleStatus.value = status
+  editStatus.value = status === 2 ? 3 : 4
+  confirmTitle.value = status === 2 ? '确认批量上架' : '确认批量下架'
+  confirmText.value = `是否确认对选中的 ${selectedRows.value.length} 条服务执行${status === 2 ? '上架' : '下架'}？`
+  dialogConfirmVisible.value = true
 }
 // 获取服务项数据
 const fetchServiceItemData = async () => {
@@ -405,6 +461,14 @@ watch(
       display: flex;
       justify-content: space-between;
       align-items: center;
+      .batchBox {
+        display: flex;
+        gap: var(--space-3);
+      }
+      .btn-disabled {
+        opacity: 0.5;
+        pointer-events: none;
+      }
       .cityBox {
         color: var(--color-bk3);
         span {

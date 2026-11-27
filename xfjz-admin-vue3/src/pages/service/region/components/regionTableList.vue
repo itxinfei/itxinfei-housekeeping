@@ -7,6 +7,7 @@
     :with-sort="false"
     row-key="index"
     @on-page-change="(v) => emit('onPageChange', v)"
+    @selectChange="onSelectChange"
   >
     <!-- 是否热门 -->
     <template #isHot="{ row }">
@@ -66,8 +67,13 @@ const emit = defineEmits([
   'handleClickDelete',
   'handleEditPrice',
   'onPageChange',
-  'handleClickConfirm'
+  'handleClickConfirm',
+  'selectChange'
 ])
+
+const onSelectChange = (_value: any, ctx: any) => {
+  emit('selectChange', ctx?.selectedRowData || [])
+}
 
 const handleClickSetHot = (val: any) => {
   emit('handleClickSetHot', val)
@@ -81,6 +87,11 @@ const handleClickConfirm = (row: any, flag: any) => {
 
 // 列定义：区域价格走单元格编辑，状态列用函数渲染
 const regionCOLUMN = computed(() => [
+  {
+    colKey: 'row-select',
+    type: 'multiple',
+    width: 40
+  },
   {
     title: '服务名称',
     align: 'left',

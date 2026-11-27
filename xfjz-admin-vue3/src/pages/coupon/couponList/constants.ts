@@ -214,5 +214,13 @@ export const PERSON_COLUMNS = [
     colKey: 'ordersId',
     sortType: 'all',
     cell: (h, { row }) => h('span', row.ordersId || '-')
+  },
+  {
+    align: 'left',
+    fixed: 'right',
+    width: 120,
+    minWidth: '120px',
+    colKey: 'op',
+    title: '操作'
   }
 ]

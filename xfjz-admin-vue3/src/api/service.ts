@@ -182,6 +182,13 @@ export function serviceInactiveStatus(id) {
     url: `/foundations/operation/serve/offSale/${id}`
   })
 }
+// 区域服务批量上下架（OP-SRV-008）
+export function serviceBatchSale(data) {
+  return request.put({
+    url: '/foundations/operation/serve/batch-sale',
+    data
+  })
+}
 // 服务删除
 export function serviceDelete(id) {
   return request.delete({
