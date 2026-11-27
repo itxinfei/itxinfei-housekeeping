@@ -51,8 +51,8 @@
 
 ## 4. 间距 / 圆角 / 阴影
 
-- 间距阶梯：`4 / 8 / 12 / 16 / 24 / 32`；页面外边距 24；卡片内边距 20–24；表单项间距 16。
-- 圆角：卡片 `12px`；按钮/输入 `6px`；标签 `4px`；头像/圆点 圆形。
+- 间距阶梯：`4 / 8 / 12 / 16 / 24 / 32`；页面外边距 16；卡片内边距 12–16；表单项间距 16。
+- 圆角：卡片 `6px`；按钮/输入 `6px`；标签 `4px`；头像/圆点 圆形。
 - 阴影（一次声明，二选一）：
   - 常驻卡片：`0 1px 2px rgba(16,24,40,.06)`（另加 1px `#EFEFEF` 描边可选，不同时使用重影）。
   - 浮层：`0 8px 24px -12px rgba(16,24,40,.18)`。
@@ -60,9 +60,9 @@
 
 ## 5. 组件规范
 
-- **卡片**：白底、`radius 12`、`padding 20-24`、标题 16/600 + 内容区间距 ≥ 20；卡片内不再嵌卡片。
+- **卡片**：白底、`radius 6`、`padding 12-16`、标题 16/600 + 内容区间距 ≥ 16；卡片内不再嵌卡片。
 - **按钮**：主按钮高 40、次按钮高 32/40 同尺寸体系；同排按钮间距 8；危险操作用文字按钮红色，不滥用实心红。
-- **表格**：表头 `#F7F7F7`、左内边距 20；行高 48；操作列右对齐、文字按钮间距 8、竖线 1px `#E8E8E8`；分页右对齐。
+- **表格**：表头 `#F7F7F7`、左右内边距 12；行高 46；操作列右对齐、文字按钮间距 8、竖线 1px `#E8E8E8`；分页右对齐。
 - **表单**：控件高 32；label 右对齐宽 70–90；必填星号品牌红；错误就地提示，不弹错。
 - **标签（Tag）**：浅色底 + 深字（如 `#FFEFEC` + `#F74346`），圆角 4；状态与色彩语义一一对应。
 - **空态**：说明 + 引导动作，禁止纯图标白屏。
@@ -88,12 +88,12 @@
 
 ## 9. 系统层约定（第二批，2026-11-25）
 
-- **表格**：表头高 48、左右内边距各 20（对称）、行高 48、hover `--fill-hover`；分页右对齐（全局声明，页面不再重复）。表头用全局字体栈，不写 `PingFangSC`。
+- **表格**：表头高 46、左右内边距各 12（对称）、行高 46、hover `--fill-hover`；分页右对齐（全局声明，页面不再重复）。表头用全局字体栈，不写 `PingFangSC`。
 - **按钮**：颜色交给 TDesign 的 `variant`，禁止全局给 `.t-button__text` 染色，也禁止用 `nth-child` 猜按钮顺序决定白字；同排间距 8、圆角 6；自定义 `.bt/.bt-grey/.bt-red` 与 TDesign 同取值。
 - **表单控件**：高 32、圆角 6、描边 `--line-strong`；placeholder `--text-placeholder`（#8C8C8C，白底 3.3:1）。`button/input/textarea/select` 继承全局字体栈。
 - **弹窗**：统一走 `src/components/baseDialogForm`（圆角 12；头部 48、padding `12 24`、白底浅灰 `--color-bk10`、标题 16/600；正文 padding 24；底栏右对齐、按钮 88×32、间距 8）。页面只写自己的 `t-form-item`，不再各自拼 `t-dialog` + 手写底部按钮；异步接口校验成功后才关闭的传 `:auto-close="false"`，含上传对象的传 `:clone-data="false"`。
 - **弹窗提示条**：用全局 `.dialog-tips`（浅蓝底、`t-icon info-circle`、圆角 4），不再用 png 图标 + 硬编码 `#e8f6ff`。
-- **页面容器**：外层 `content` 已给 24 内边距，列表页 `.base-up-wapper` 不再叠加左右留白（避免 48 双内边距）。
+- **页面容器**：外层 `content` 已给 16 内边距，列表页 `.base-up-wapper` 不再叠加左右留白（避免双内边距）。
 - **面包屑**：13px、下间距 16、路径灰 `--color-bk3`；刷新用 `t-icon refresh`，不再用 png。
 - **空态**（`components/noData`）：图 140×128、文案 14 `--text-body`、整体垂直居中；默认文案「暂无数据」，不再口语化。
 - **圆角**：全站 3px 圆角已收敛为 `--radius-md`（6）；标签/小徽标保持 `--radius-sm`（4）。
@@ -120,8 +120,8 @@
 <base-table-list :columns="COLUMNS" :list-data="listData" :pagination="pagination" row-key="id" />
 ```
 
-- 统一 `vertical-align` / `hover` / `fixed` 布局 / 排序图标 / 空态 `NoData` / 行高 48 / 分页右对齐；`pagination.total <= 10` 自动隐藏分页
-- **行高只改一个地方**：默认 48，图文列多、需要更松的页传 `:row-height="64"`。页面里不要再写 `:deep(.t-table td) { height: 64px !important }`——`baseTableList` 内部用 `.baseList.row-h-48/.row-h-64` 双类选择器控制，优先级已够，加 `!important` 只是跟组件库打架
+- 统一 `vertical-align` / `hover` / `fixed` 布局 / 排序图标 / 空态 `NoData` / 行高 46 / 分页右对齐；`pagination.total <= 10` 自动隐藏分页
+- **行高只改一个地方**：默认 46，图文列多、需要更松的页传 `:row-height="64"`。页面里不要再写 `:deep(.t-table td) { height: 64px !important }`——`baseTableList` 内部用 `.baseList.row-h-46/.row-h-64` 双类选择器控制，优先级已够，加 `!important` 只是跟组件库打架
 - **数据必须收敛成数组**：`listData` 支持数组、`{ list }`、`{ data }`，`columns` 非数组时退化为空数组。`t-table` 内部会直接展开 `data`，传对象或 `undefined` 会抛 `Invalid attempt to spread non-iterable` 并**连带整页白屏**，这条是在 2026-11-25 白屏事故后固化的
 - `multipleSort`、`selectOnRowClick`、`withSort`、`sortBy`、`sortDesc`、`rowKey` 按页传
 - `selectedRowKeys`：需要受控选中行时传，配合 `@select-change`；不传由表格自管
@@ -159,7 +159,7 @@
 **样式存量清理规则（2026-11-26 清 `!important` 批次固化）**
 
 - **`!important` 先抬权重，别留强制标记**：判定顺序三档。① 选择器权重已高过组件库：本仓库样式在 `tdesign-vue-next/es/style/index.css` 之后引入，同权重即胜出，`.t-table th`、`.t-date-picker__cell--active .t-date-picker__cell-inner` 这类直接删标记即可。② 被**后置的同权重规则反压**（`&-content-layout` 先 16px 后被 52px 盖掉）：合并成单处取值，不要让两条同权重规则并存。③ 只有覆盖 **popper 运行时写死的行内样式**（菜单 popup 宽度）、或需压过深层组合选择器（各页 `tr:nth-last-child` 的 hover 定位）才允许保留，且必须在该规则上方写一行注释说明为什么留
-- **菜单项间距不要用裸 `li` 选择器**：tdesign 的 `.t-default-menu .t-menu__item`（0,2,0）会带 `--td-comp-margin-xs` 4px 的 margin，压过 `li.t-menu__item`（0,1,1）。要改间距用 `.menuBox li.t-menu__item` 这类 0,2+ 写法，视觉口径是纵向 14px、首项上 14px
+- **菜单项间距不要用裸 `li` 选择器**：tdesign 的 `.t-default-menu .t-menu__item`（0,2,0）会带 `--td-comp-margin-xs` 4px 的 margin，压过 `li.t-menu__item`（0,1,1）。要改间距用 `.menuBox li.t-menu__item` 这类 0,2+ 写法，视觉口径是纵向 8px、首项上 8px
 - **scoped 里给库动态插入的节点写样式＝死规则**：`#nprogress` 由库 append 到 body，没有 `[data-v]`，`App.vue` 的 scoped 规则永远命中不到。这类样式写进全局 `componentsReast/index.less`，用 `body` 前缀提权，别用强制标记
 - **模板零引用的类块直接删**：`grep 'class="xxx"'` 当天查不到命中即删（`.grey` 渐变块、`.bd-non` 工具类都是这样清掉的）。留着当"备用样式"只会让样式表和巡检结果一起变脏
 - **裸色只做精确等值替换**：`#fff`/`#ffffff` 是同一个色的两种写法但不能凭感觉归并，`#999` 与 `#999999` 更不要合并。替换只在 `<style>` 块内做，跳过 `token/theme/td-bridge` 路径。新写代码直接用 token，不写字面值

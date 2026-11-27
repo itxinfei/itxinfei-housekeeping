@@ -236,9 +236,10 @@ const onCurrencyChange = (
 <style lang="less" scoped>
 .leftCard,
 .rightCard {
-  padding: var(--space-5) var(--space-5);
+  padding: var(--space-4) var(--space-4);
   background-color: var(--surface-card);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   width: calc((100% - 20px) * 0.5);
   height: calc(((100% - 20px) * 0.5) * 0.651);
