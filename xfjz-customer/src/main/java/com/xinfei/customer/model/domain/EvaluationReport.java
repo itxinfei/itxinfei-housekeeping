@@ -53,9 +53,39 @@ public class EvaluationReport implements Serializable {
     private Integer reason;
 
     /**
-     * 处理状态，0：待处理，1：已处理
+     * 处理状态，0：待处理，1：已处理，2：驳回举报
      */
     private Integer status;
+
+    /**
+     * 举报图片（逗号分隔，预留）
+     */
+    private String reportPictures;
+
+    /**
+     * 处理人id
+     */
+    private String handleBy;
+
+    /**
+     * 处理人姓名
+     */
+    private String handleName;
+
+    /**
+     * 处理说明
+     */
+    private String handleRemark;
+
+    /**
+     * 处理结果：1 隐藏评价/警告用户，2 驳回举报
+     */
+    private Integer handleResult;
+
+    /**
+     * 处理时间
+     */
+    private LocalDateTime handleTime;
 
     /**
      * 创建时间

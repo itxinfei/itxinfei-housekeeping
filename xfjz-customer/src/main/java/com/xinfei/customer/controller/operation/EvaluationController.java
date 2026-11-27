@@ -18,7 +18,13 @@ import com.xinfei.customer.model.dto.request.EvaluationReplyReqDTO;
 
 import com.xinfei.customer.model.dto.request.LikeOrCancelReqDTO;
 
+import com.xinfei.customer.model.dto.request.EvaluationReportPageReqDTO;
+
+import com.xinfei.customer.model.dto.request.EvaluationReportHandleReqDTO;
+
 import com.xinfei.customer.model.dto.response.EvaluationAndOrdersResDTO;
+
+import com.xinfei.customer.model.dto.response.EvaluationReportResDTO;
 
 import com.xinfei.customer.model.dto.response.EvaluationResDTO;
 
@@ -128,6 +134,29 @@ public class EvaluationController {
     public void audit(@PathVariable("id") String id, @RequestBody EvaluationAuditReqDTO req) {
 
         evaluationService.audit(id, req);
+
+    }
+
+
+    @GetMapping("/report/page")
+
+    @Operation(summary = "运营端评价举报分页查询")
+
+    public PageResult<EvaluationReportResDTO> reportPage(EvaluationReportPageReqDTO req) {
+
+        return evaluationService.pageReport(req);
+
+    }
+
+
+    @PostMapping("/report/handle/{id}")
+
+    @Operation(summary = "运营端处理评价举报（隐藏评价/警告用户或驳回举报）")
+    @Parameters({@Parameter(name = "id", description = "举报记录id", required = true)})
+
+    public void handleReport(@PathVariable("id") String id, @RequestBody EvaluationReportHandleReqDTO req) {
+
+        evaluationService.handleReport(id, req);
 
     }
 

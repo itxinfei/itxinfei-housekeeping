@@ -10,6 +10,8 @@ import com.xinfei.customer.model.dto.request.EvaluationOperationPageReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationReplyReqDTO;
 import com.xinfei.customer.model.dto.request.LikeOrCancelReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationReportPageReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationReportHandleReqDTO;
 import com.xinfei.customer.model.dto.response.*;
 
 import java.util.List;
@@ -149,4 +151,20 @@ public interface EvaluationService {
      * @param req 审核请求（结果、备注）
      */
     void audit(String id, EvaluationAuditReqDTO req);
+
+    /**
+     * 运营端举报记录分页查询（OP-EVL-002）。
+     *
+     * @param req 查询入参
+     * @return 举报分页
+     */
+    PageResult<EvaluationReportResDTO> pageReport(EvaluationReportPageReqDTO req);
+
+    /**
+     * 运营端处理举报（OP-EVL-002）：隐藏评价/警告用户，或驳回举报，必填处理说明。
+     *
+     * @param id  举报记录id
+     * @param req 处理请求（动作、说明）
+     */
+    void handleReport(String id, EvaluationReportHandleReqDTO req);
 }
