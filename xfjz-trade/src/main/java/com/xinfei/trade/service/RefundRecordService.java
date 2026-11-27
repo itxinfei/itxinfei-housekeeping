@@ -1,8 +1,11 @@
 package com.xinfei.trade.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
+import com.xinfei.common.model.PageResult;
 import com.xinfei.trade.enums.RefundStatusEnum;
 import com.xinfei.trade.model.domain.RefundRecord;
+import com.xinfei.trade.model.dto.request.RefundRecordPageReqDTO;
+import com.xinfei.trade.model.dto.response.RefundRecordResDTO;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -56,4 +59,12 @@ public interface RefundRecordService extends IService<RefundRecord> {
      * @return 退款单列表
      */
     List<RefundRecord> findListByStatusAndCreateTime(RefundStatusEnum refundStatus, LocalDateTime start, LocalDateTime end, Integer count);
+
+    /**
+     * 运营端退款记录分页查询（OP-REF-001）。
+     *
+     * @param req 查询入参
+     * @return 退款记录分页
+     */
+    PageResult<RefundRecordResDTO> pageOperation(RefundRecordPageReqDTO req);
 }
