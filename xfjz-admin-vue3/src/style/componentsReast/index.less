@@ -1132,7 +1132,10 @@ button {
 }
 
 .t-default-menu .t-menu__item:hover:not(.t-is-active):not(.t-is-disabled) {
-  background-color: transparent;
+  background-color: var(--fill-hover);
+  border-radius: var(--radius-sm);
+  margin-left: var(--space-2);
+  margin-right: var(--space-2);
   .t-menu__content{
     color: var(--color-main);
   }
@@ -1216,7 +1219,7 @@ button {
 }
 
 .t-menu__item:hover:not(.t-is-active):not(.t-is-opened):not(.t-is-disabled) {
-  background-color: transparent;
+  background-color: var(--fill-hover);
   .t-menu__content{
     color: var(--color-main);
   }

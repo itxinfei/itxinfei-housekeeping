@@ -484,10 +484,10 @@ const serviceData = async () => {
 
 <style lang="less" scoped>
 .topBox {
-  padding: 36px 49px;
-  margin-bottom: 25px;
+  padding: var(--space-4) var(--space-4);
+  margin-bottom: var(--space-4);
   .title {
-    font-size: 18px;
+    font-size: var(--font-lg);
     font-weight: 600;
     color: var(--color-bk1);
     margin-bottom: var(--space-6);
@@ -495,7 +495,7 @@ const serviceData = async () => {
   .body {
     display: flex;
     .left {
-      margin-right: 70px;
+      margin-right: var(--space-6);
       img {
         width: 70px;
         height: 70px;
@@ -515,7 +515,7 @@ const serviceData = async () => {
       .leftBox,
       .rightBox {
         width: 50%;
-        padding-left: 50px;
+        padding-left: var(--space-4);
         .tag {
           display: flex;
 
@@ -546,7 +546,7 @@ const serviceData = async () => {
   }
 }
 .bodyBox {
-  padding: var(--space-5) 20px 30px 23px;
+  padding: var(--space-5) var(--space-4) var(--space-6) var(--space-4);
   :deep(.headBox) {
     padding-bottom: var(--space-3);
     margin-bottom: 19.5px;
