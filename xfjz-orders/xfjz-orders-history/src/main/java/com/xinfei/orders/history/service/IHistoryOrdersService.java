@@ -8,7 +8,9 @@ import com.xinfei.orders.history.model.dto.request.HistoryOrdersPageQueryReqDTO;
 import com.xinfei.orders.history.model.dto.response.HistoryOrdersDetailResDTO;
 import com.xinfei.orders.history.model.dto.response.HistoryOrdersListResDTO;
 import com.xinfei.orders.history.model.dto.response.HistoryOrdersPageResDTO;
+import jakarta.servlet.http.HttpServletResponse;
 
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -35,6 +37,14 @@ public interface IHistoryOrdersService extends IService<HistoryOrders> {
      * @return
      */
     PageResult<HistoryOrdersPageResDTO> queryForPage(HistoryOrdersPageQueryReqDTO historyOrdersPageQueryReqDTO);
+
+    /**
+     * 运营端订单明细导出（OP-ORD-005），单次 ≤10000 条，流式写出 Excel。
+     *
+     * @param req      查询条件（复用历史订单分页条件）
+     * @param response 响应流
+     */
+    void exportOrders(HistoryOrdersPageQueryReqDTO req, HttpServletResponse response) throws IOException;
 
     HistoryOrdersDetailResDTO getDetailById(Long id);
 

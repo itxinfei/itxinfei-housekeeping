@@ -3,6 +3,10 @@ package com.xinfei.orders.history.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.alibaba.excel.EasyExcel;
+import cn.hutool.core.date.DatePattern;
+import cn.hutool.core.date.LocalDateTimeUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.xinfei.common.expcetions.BadRequestException;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.common.utils.*;
@@ -12,6 +16,7 @@ import com.xinfei.orders.base.config.OrdersBaseConfigReader;
 import com.xinfei.orders.history.model.domain.HistoryOrders;
 import com.xinfei.orders.history.mapper.HistoryOrdersMapper;
 import com.xinfei.orders.history.model.domain.HistoryOrdersServe;
+import com.xinfei.orders.history.model.dto.excel.OrdersExportResDTO;
 import com.xinfei.orders.history.model.dto.request.HistoryOrdersListQueryReqDTO;
 import com.xinfei.orders.history.model.dto.request.HistoryOrdersPageQueryReqDTO;
 import com.xinfei.orders.history.model.dto.response.HistoryOrdersDetailResDTO;
@@ -25,12 +30,18 @@ import org.springframework.stereotype.Service;
 import lombok.extern.slf4j.Slf4j;
 
 import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import static com.xinfei.mvc.constants.HeaderConstants.BODY_PROCESSED;
 
 /**
  * <p>
@@ -82,6 +93,102 @@ public class HistoryOrdersServiceImpl extends ServiceImpl<HistoryOrdersMapper, H
         List<HistoryOrders> historyOrdersAllInfo = baseMapper.selectBatchIds(ids);
         // 3.3.转换成dto，并返回
         return BeanUtils.copyToList(historyOrdersAllInfo, HistoryOrdersListResDTO.class);
+    }
+
+    /**
+     * 单次导出条数上限（OP-ORD-005）。
+     */
+    private static final int EXPORT_LIMIT = 10000;
+
+    @Override
+    public void exportOrders(HistoryOrdersPageQueryReqDTO req, HttpServletResponse response) throws IOException {
+        checkSortTime(req.getMinSortTime(), req.getMaxSortTime());
+        LambdaQueryWrapper<HistoryOrders> wrapper = buildExportWrapper(req);
+        Long total = baseMapper.selectCount(wrapper);
+        if (total != null && total > EXPORT_LIMIT) {
+            throw new BadRequestException("单次导出最多 " + EXPORT_LIMIT + " 条，当前符合条件 " + total + " 条，请缩小时间范围或增加筛选");
+        }
+        wrapper.orderByDesc(HistoryOrders::getSortTime);
+        List<HistoryOrders> orders = baseMapper.selectList(wrapper).stream().limit(EXPORT_LIMIT).toList();
+        List<OrdersExportResDTO> rows = orders.stream().map(this::toExportRow).collect(Collectors.toList());
+
+        String fileName = LocalDateTimeUtil.format(req.getMinSortTime(), DatePattern.NORM_DATE_PATTERN)
+                + "~" + LocalDateTimeUtil.format(req.getMaxSortTime(), DatePattern.NORM_DATE_PATTERN) + " 订单明细.xlsx";
+        fileName = URLEncoder.encode(fileName, StandardCharsets.UTF_8).replaceAll("\\+", "%20");
+
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setCharacterEncoding("utf-8");
+        response.setHeader(BODY_PROCESSED, "1");
+        response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + fileName);
+        EasyExcel.write(response.getOutputStream(), OrdersExportResDTO.class).sheet("订单明细").doWrite(rows);
+        log.info("订单明细导出完成：操作人={}，导出 {} 条", UserContext.currentUserId(), rows.size());
+    }
+
+    private LambdaQueryWrapper<HistoryOrders> buildExportWrapper(HistoryOrdersPageQueryReqDTO req) {
+        LambdaQueryWrapper<HistoryOrders> wrapper = new LambdaQueryWrapper<>();
+        wrapper.ge(HistoryOrders::getSortTime, req.getMinSortTime())
+                .le(HistoryOrders::getSortTime, req.getMaxSortTime())
+                .eq(ObjectUtils.isNotEmpty(req.getId()), HistoryOrders::getId, req.getId())
+                .eq(StringUtils.isNotEmpty(req.getServeProviderStaffPhone()), HistoryOrders::getServeProviderStaffPhone, req.getServeProviderStaffPhone())
+                .eq(ObjectUtils.isNotNull(req.getOrdersStatus()), HistoryOrders::getOrdersStatus, req.getOrdersStatus())
+                .eq(ObjectUtils.isNotNull(req.getPayStatus()), HistoryOrders::getPayStatus, req.getPayStatus())
+                .eq(ObjectUtils.isNotNull(req.getRefundStatus()), HistoryOrders::getRefundStatus, req.getRefundStatus());
+        return wrapper;
+    }
+
+    private OrdersExportResDTO toExportRow(HistoryOrders o) {
+        OrdersExportResDTO row = new OrdersExportResDTO();
+        row.setId(o.getId());
+        row.setPlaceOrderTime(fmt(o.getPlaceOrderTime()));
+        row.setCityCode(o.getCityCode());
+        row.setServeItemName(o.getServeItemName());
+        row.setPurNum(o.getPurNum());
+        row.setTotalAmount(o.getTotalAmount());
+        row.setDiscountAmount(o.getDiscountAmount());
+        row.setRealPayAmount(o.getRealPayAmount());
+        row.setOrdersStatus(orderStatusLabel(o.getOrdersStatus()));
+        row.setServeProviderType(providerTypeLabel(o.getServeProviderType()));
+        row.setServeProviderId(o.getServeProviderId());
+        row.setServeStartTime(fmt(o.getServeStartTime()));
+        row.setRealServeStartTime(fmt(o.getRealServeStartTime()));
+        row.setRealServeEndTime(fmt(o.getRealServeEndTime()));
+        row.setCancelReason(o.getCancelReason());
+        row.setRefundStatus(refundStatusLabel(o.getRefundStatus()));
+        return row;
+    }
+
+    private String fmt(LocalDateTime time) {
+        return ObjectUtil.isNull(time) ? "" : LocalDateTimeUtil.format(time, DatePattern.NORM_DATETIME_PATTERN);
+    }
+
+    private String orderStatusLabel(Integer status) {
+        if (status == null) return "";
+        return switch (status) {
+            case 500 -> "完成";
+            case 600 -> "已取消";
+            case 700 -> "已关闭";
+            default -> String.valueOf(status);
+        };
+    }
+
+    private String providerTypeLabel(Integer type) {
+        if (type == null) return "";
+        return switch (type) {
+            case 2 -> "服务人员";
+            case 3 -> "机构";
+            default -> String.valueOf(type);
+        };
+    }
+
+    private String refundStatusLabel(Integer status) {
+        if (status == null) return "";
+        return switch (status) {
+            case 0 -> "发起退款";
+            case 1 -> "退款中";
+            case 2 -> "退款成功";
+            case 3 -> "退款失败";
+            default -> String.valueOf(status);
+        };
     }
 
     @Override
