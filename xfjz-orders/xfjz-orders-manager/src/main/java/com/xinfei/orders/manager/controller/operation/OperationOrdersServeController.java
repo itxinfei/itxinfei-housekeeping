@@ -5,7 +5,7 @@ package com.xinfei.orders.manager.controller.operation;
 import com.xinfei.common.model.PageResult;
 
 import com.xinfei.orders.manager.model.dto.request.OrdersServePageQueryByServeProviderReqDTO;
-
+import com.xinfei.orders.manager.model.dto.request.ServeMonitorPageReqDTO;
 import com.xinfei.orders.manager.model.dto.response.*;
 
 import com.xinfei.orders.manager.service.IOrdersServeManagerService;
@@ -52,6 +52,12 @@ public class OperationOrdersServeController {
 
         return ordersServeManagerService.pageQueryByServeProvider(ordersServePageQueryByCurrentUserReqDTO);
 
+    }
+
+    @GetMapping("/monitor/page")
+    @Operation(summary = "服务单监管聚合（OP-ORD-006，按服务者汇总接单/完成/取消/违约与时长）")
+    public PageResult<ServeMonitorResDTO> monitorPage(ServeMonitorPageReqDTO req) {
+        return ordersServeManagerService.pageServeMonitor(req);
     }
 
     @GetMapping("/newbieCheck")
