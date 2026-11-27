@@ -79,7 +79,7 @@ interface Props {
   scroll?: Record<string, any>
   // 空态文案（需要自定义图文间距时用 #empty 插槽覆盖）
   emptyText?: string
-  // 行高：默认 48，图文列较多的页面传 64
+  // 行高：默认 46，图文列较多的页面传 64
   rowHeight?: number
   // 最小高度：默认 300px 撑住页面列表区；弹窗内的表格传 auto，避免把弹窗撑高
   minHeight?: string
@@ -96,7 +96,7 @@ const props = withDefaults(defineProps<Props>(), {
   selectOnRowClick: false,
   withSort: true,
   emptyText: '暂无数据',
-  rowHeight: 48,
+  rowHeight: 46,
   minHeight: '300px'
 })
 
@@ -231,9 +231,9 @@ defineExpose({ dataLoading })
     overflow: hidden;
   }
 
-  // 行高：默认 48，需要 64 的页面传 row-height=64（不要行内硬覆盖）
-  &.row-h-48 :deep(.t-table td) {
-    height: 48px;
+  // 行高：默认 46，需要 64 的页面传 row-height=64（不要行内硬覆盖）
+  &.row-h-46 :deep(.t-table td) {
+    height: var(--row-height);
   }
 
   &.row-h-64 :deep(.t-table td) {
@@ -248,7 +248,7 @@ defineExpose({ dataLoading })
 // 分页右对齐 + 固定列右侧留白（全站统一）
 :deep(.t-table__pagination) {
   justify-content: flex-end;
-  padding-right: var(--space-main);
+  padding-right: var(--space-3);
 }
 
 :deep(.t-table) {
@@ -266,7 +266,7 @@ defineExpose({ dataLoading })
 
 :deep(.t-table--column-fixed) {
   .t-table__header .t-table__cell--fixed-right {
-    padding-right: var(--space-main);
+    padding-right: var(--space-3);
     text-align: right;
   }
 

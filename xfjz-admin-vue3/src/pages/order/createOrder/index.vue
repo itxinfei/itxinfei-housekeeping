@@ -373,14 +373,15 @@ onMounted(async () => {
   flex-direction: column;
   gap: var(--space-5);
   min-height: 100%;
-  padding: var(--space-5);
+  padding: var(--space-4);
   background: var(--surface-page);
 }
 
 .panel {
-  padding: var(--space-5);
+  padding: var(--space-4);
   background: var(--surface-card);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
 }
 
