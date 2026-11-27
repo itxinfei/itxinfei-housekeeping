@@ -148,14 +148,6 @@ const resetData = ref({
   pageNo: 1,
   pageSize: 10
 })
-const replyData = ref({
-  ownerId: '',
-  evaluationId: '',
-  parentId: 0,
-  isAnonymous: 0,
-  content: '',
-  pictureArray: []
-})
 // 批量回复数据
 const batchRepliesData = reactive({
   ids: [],

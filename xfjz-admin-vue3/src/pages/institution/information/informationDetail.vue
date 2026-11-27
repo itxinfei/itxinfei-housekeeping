@@ -283,7 +283,6 @@ import {
 } from '@/api/service'
 import tableList from './components/TableList.vue' // 表格
 // 引用正则
-import { Score } from '@/constants'
 
 const isActive = ref() // 当前选中的tab
 const route = useRoute()
@@ -374,7 +373,7 @@ onMounted(() => {
 })
 watch(
   () => route.query,
-  (val) => {
+  () => {
     isActive.value = 1
     currentId.value = 1
     if (id) {

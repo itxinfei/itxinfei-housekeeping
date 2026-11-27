@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watchEffect, watch } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { useRoute, useRouter } from 'vue-router'
 import { forEach } from 'lodash'
@@ -76,7 +76,6 @@ const dialogFreezeVisible = ref(false) // 控制解冻弹层显示隐藏
 const deleteText = ref(
   '此操作将同意该服务人员入驻平台，认证通过后，该服务人员可开启接单业务，是否确认通过实名认证申请？'
 ) // 删除的内容
-const url = ref('') // 当前路由
 const applyVisible = ref(false) // 申请弹窗
 const initSearch = ref() // 条转过来的携带数据
 const typeSelect = ref([]) // 服务类型下拉框数据
