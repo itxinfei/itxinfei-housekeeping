@@ -4,6 +4,7 @@ import com.xinfei.orders.history.model.dto.request.OrderStatisticsGroupReqDTO;
 import com.xinfei.orders.history.model.dto.response.OrderStatisticsGroupResDTO;
 import com.xinfei.orders.history.model.dto.response.OperationHomePageResDTO;
 
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -36,4 +37,12 @@ public interface OrdersStatisticsService {
      * @return 各分组聚合结果
      */
     List<OrderStatisticsGroupResDTO> groupStatistics(OrderStatisticsGroupReqDTO req);
+
+    /**
+     * 分组统计报表导出（OP-DASH-003），与统计报表页面同口径。
+     *
+     * @param req      分组查询条件
+     * @param response 响应体
+     */
+    void exportGroupStatistics(OrderStatisticsGroupReqDTO req, HttpServletResponse response) throws IOException;
 }

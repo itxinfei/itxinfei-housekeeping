@@ -22,6 +22,7 @@ import com.xinfei.orders.history.model.dto.excel.AggregationStatisticsData;
 import com.xinfei.orders.history.model.dto.excel.ExcelMonthData;
 import com.xinfei.orders.history.model.dto.excel.MonthElement;
 import com.xinfei.orders.history.model.dto.excel.StatisticsData;
+import com.xinfei.orders.history.model.dto.excel.StatisticsGroupExportResDTO;
 import com.xinfei.orders.history.model.dto.request.OrderStatisticsGroupReqDTO;
 import com.xinfei.orders.history.model.dto.response.OrderStatisticsGroupResDTO;
 import com.xinfei.orders.history.model.dto.response.OperationHomePageResDTO;
@@ -29,6 +30,7 @@ import com.xinfei.orders.history.service.IStatDayService;
 import com.xinfei.orders.history.service.IStatHourService;
 import com.xinfei.orders.history.service.OrdersStatisticsService;
 import com.xinfei.orders.history.utils.EasyExcelUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.formula.functions.T;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
@@ -56,6 +58,7 @@ import static com.xinfei.mvc.constants.HeaderConstants.BODY_PROCESSED;
  * @author itxinfei
  * @create 2023/9/21 15:19
  **/
+@Slf4j
 @Service
 public class OrdersStatisticsServiceImpl implements OrdersStatisticsService {
     @Resource
@@ -600,5 +603,45 @@ public class OrdersStatisticsServiceImpl implements OrdersStatisticsService {
             return (BigDecimal) value;
         }
         return NumberUtil.toBigDecimal(value.toString());
+    }
+
+    /**
+     * 单次分组统计导出行数上限（OP-DASH-003）。
+     */
+    private static final int GROUP_EXPORT_LIMIT = 10000;
+
+    @Override
+    public void exportGroupStatistics(OrderStatisticsGroupReqDTO req, HttpServletResponse response) throws IOException {
+        List<OrderStatisticsGroupResDTO> data = groupStatistics(req);
+        if (data.size() > GROUP_EXPORT_LIMIT) {
+            throw new ForbiddenOperationException("单次导出最多 " + GROUP_EXPORT_LIMIT + " 行，请缩小时间范围或增加筛选");
+        }
+        List<StatisticsGroupExportResDTO> rows = data.stream().map(this::toExportRow).collect(Collectors.toList());
+
+        String fileName = LocalDateTimeUtil.format(req.getMinTime(), DatePattern.NORM_DATE_PATTERN)
+                + "~" + LocalDateTimeUtil.format(req.getMaxTime(), DatePattern.NORM_DATE_PATTERN) + " 分组统计报表.xlsx";
+        fileName = URLEncoder.encode(fileName, StandardCharsets.UTF_8).replaceAll("\\+", "%20");
+
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setCharacterEncoding("utf-8");
+        response.setHeader(BODY_PROCESSED, "1");
+        response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + fileName);
+        EasyExcel.write(response.getOutputStream(), StatisticsGroupExportResDTO.class).sheet("分组统计").doWrite(rows);
+        log.info("分组统计报表导出完成：分组维度={}，导出 {} 行", req.getGroupBy(), rows.size());
+    }
+
+    private StatisticsGroupExportResDTO toExportRow(OrderStatisticsGroupResDTO d) {
+        StatisticsGroupExportResDTO row = new StatisticsGroupExportResDTO();
+        row.setDimensionName(d.getDimensionName());
+        row.setTotalOrderNum(d.getTotalOrderNum());
+        row.setPayOrderNum(d.getPayOrderNum());
+        row.setFinishOrderNum(d.getFinishOrderNum());
+        row.setCancelOrderNum(d.getCancelOrderNum());
+        row.setRefundRate(d.getRefundRate());
+        row.setGmv(d.getGmv());
+        row.setAvgPrice(d.getAvgPrice());
+        row.setAvgAcceptMinutes(d.getAvgAcceptMinutes());
+        row.setAvgServeMinutes(d.getAvgServeMinutes());
+        return row;
     }
 }
