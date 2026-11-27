@@ -5,8 +5,10 @@ import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.foundations.model.domain.Serve;
 import com.xinfei.foundations.model.dto.request.ServePageQueryReqDTO;
+import com.xinfei.foundations.model.dto.request.ServeBatchSaleReqDTO;
 import com.xinfei.foundations.model.dto.request.ServeUpsertReqDTO;
 import com.xinfei.foundations.model.dto.response.ServeAggregationSimpleResDTO;
+import com.xinfei.foundations.model.dto.response.ServeBatchSaleResultResDTO;
 import com.xinfei.foundations.model.dto.response.ServeAggregationTypeSimpleResDTO;
 import com.xinfei.foundations.model.dto.response.ServeCategoryResDTO;
 import com.xinfei.foundations.model.dto.response.ServeResDTO;
@@ -142,6 +144,14 @@ public interface IServeService extends IService<Serve> {
      * @return 服务
      */
     Serve toDraft(Long id);
+
+    /**
+     * 批量上下架（OP-SRV-008）：逐条校验，失败条目收集明细，不中断整批。
+     *
+     * @param req 批量操作入参（服务id列表、目标售卖状态）
+     * @return 操作结果（成功数、失败明细）
+     */
+    ServeBatchSaleResultResDTO batchSale(ServeBatchSaleReqDTO req);
 
     /**
      * 根据id查询详情

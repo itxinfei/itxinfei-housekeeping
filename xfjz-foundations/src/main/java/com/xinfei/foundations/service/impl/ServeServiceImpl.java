@@ -15,8 +15,10 @@ import com.xinfei.foundations.enums.FoundationStatusEnum;
 import com.xinfei.foundations.mapper.*;
 import com.xinfei.foundations.model.domain.*;
 import com.xinfei.foundations.model.dto.request.ServePageQueryReqDTO;
+import com.xinfei.foundations.model.dto.request.ServeBatchSaleReqDTO;
 import com.xinfei.foundations.model.dto.request.ServeUpsertReqDTO;
 import com.xinfei.foundations.model.dto.response.ServeAggregationSimpleResDTO;
+import com.xinfei.foundations.model.dto.response.ServeBatchSaleResultResDTO;
 import com.xinfei.foundations.model.dto.response.ServeAggregationTypeSimpleResDTO;
 import com.xinfei.foundations.model.dto.response.ServeResDTO;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -30,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.annotation.Resource;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -436,5 +439,37 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
         return baseMapper.findServeDetailById(id);
     }
 
+    /**
+     * 批量上下架（OP-SRV-008）：逐条复用单条上下架校验，失败收集明细，不中断整批。
+     */
+    @Override
+    public ServeBatchSaleResultResDTO batchSale(ServeBatchSaleReqDTO req) {
+        ServeBatchSaleResultResDTO result = new ServeBatchSaleResultResDTO();
+        Integer saleStatus = req.getSaleStatus();
+        boolean on = FoundationStatusEnum.ENABLE.getStatus() == saleStatus;
+        boolean off = FoundationStatusEnum.DISABLE.getStatus() == saleStatus;
+        if (!on && !off) {
+            throw new ForbiddenOperationException("目标售卖状态不合法：1 下架，2 上架");
+        }
+        for (Long id : req.getIds()) {
+            if (ObjectUtil.isNull(id)) {
+                continue;
+            }
+            try {
+                if (on) {
+                    onSale(id);
+                } else {
+                    offSale(id);
+                }
+                result.setSuccessCount(result.getSuccessCount() + 1);
+            } catch (Exception e) {
+                ServeBatchSaleResultResDTO.FailItem item = new ServeBatchSaleResultResDTO.FailItem();
+                item.setId(id);
+                item.setReason(e.getMessage());
+                result.getFailList().add(item);
+            }
+        }
+        return result;
+    }
 
 }
