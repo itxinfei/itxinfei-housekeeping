@@ -2,6 +2,10 @@ package com.xinfei.orders.history.controller.operation;
 
 
 
+import com.xinfei.orders.history.model.dto.request.OrderStatisticsGroupReqDTO;
+
+import com.xinfei.orders.history.model.dto.response.OrderStatisticsGroupResDTO;
+
 import com.xinfei.orders.history.model.dto.response.OperationHomePageResDTO;
 
 import com.xinfei.orders.history.service.OrdersStatisticsService;
@@ -31,6 +35,8 @@ import jakarta.annotation.Resource;
 import java.io.IOException;
 
 import java.time.LocalDateTime;
+
+import java.util.List;
 
 
 
@@ -71,6 +77,18 @@ public class OrdersStatisticsController {
                                             @RequestParam("maxTime") @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") LocalDateTime maxTime) {
 
         return ordersStatisticsService.homePage(minTime, maxTime);
+
+    }
+
+
+
+    @GetMapping("/group")
+
+    @Operation(summary = "订单多维统计分组（OP-DASH-002）")
+
+    public List<OrderStatisticsGroupResDTO> groupStatistics(OrderStatisticsGroupReqDTO req) {
+
+        return ordersStatisticsService.groupStatistics(req);
 
     }
 

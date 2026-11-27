@@ -15,12 +15,15 @@ import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.utils.BeanUtils;
 import com.xinfei.common.utils.ObjectUtils;
 import com.xinfei.mvc.utils.ResponseUtils;
+import com.xinfei.orders.history.mapper.HistoryOrdersMapper;
 import com.xinfei.orders.history.model.domain.StatDay;
 import com.xinfei.orders.history.model.domain.StatHour;
 import com.xinfei.orders.history.model.dto.excel.AggregationStatisticsData;
 import com.xinfei.orders.history.model.dto.excel.ExcelMonthData;
 import com.xinfei.orders.history.model.dto.excel.MonthElement;
 import com.xinfei.orders.history.model.dto.excel.StatisticsData;
+import com.xinfei.orders.history.model.dto.request.OrderStatisticsGroupReqDTO;
+import com.xinfei.orders.history.model.dto.response.OrderStatisticsGroupResDTO;
 import com.xinfei.orders.history.model.dto.response.OperationHomePageResDTO;
 import com.xinfei.orders.history.service.IStatDayService;
 import com.xinfei.orders.history.service.IStatHourService;
@@ -34,6 +37,7 @@ import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
@@ -41,6 +45,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.xinfei.mvc.constants.HeaderConstants.BODY_PROCESSED;
@@ -57,6 +62,8 @@ public class OrdersStatisticsServiceImpl implements OrdersStatisticsService {
     private IStatDayService statDayService;
     @Resource
     private IStatHourService statHourService;
+    @Resource
+    private HistoryOrdersMapper historyOrdersMapper;
 
     /**
      * 最小小时值
@@ -524,5 +531,74 @@ public class OrdersStatisticsServiceImpl implements OrdersStatisticsService {
                 .effectiveOrderTotalAmount(effectiveOrderTotalAmount)
                 .realPayAveragePrice(realPayAveragePrice)
                 .build();
+    }
+
+    /**
+     * 支持的分组维度白名单（OP-DASH-002）。
+     */
+    private static final Set<String> GROUP_BY_DIMENSIONS = Set.of("date", "city", "serveType", "serveItem");
+
+    @Override
+    public List<OrderStatisticsGroupResDTO> groupStatistics(OrderStatisticsGroupReqDTO req) {
+        if (req.getMinTime() == null || req.getMaxTime() == null) {
+            throw new ForbiddenOperationException("请选择统计时间区间");
+        }
+        if (LocalDateTimeUtil.between(req.getMinTime(), req.getMaxTime(), ChronoUnit.DAYS) > 365) {
+            throw new ForbiddenOperationException("查询时间区间不能超过一年");
+        }
+        String groupBy = ObjectUtil.isEmpty(req.getGroupBy()) ? "date" : req.getGroupBy();
+        if (!GROUP_BY_DIMENSIONS.contains(groupBy)) {
+            throw new ForbiddenOperationException("不支持的分组维度：" + groupBy);
+        }
+        List<Map<String, Object>> rows = historyOrdersMapper.groupStatistics(req, groupBy);
+        return rows.stream().map(this::toGroupResDTO).collect(Collectors.toList());
+    }
+
+    private OrderStatisticsGroupResDTO toGroupResDTO(Map<String, Object> row) {
+        OrderStatisticsGroupResDTO dto = new OrderStatisticsGroupResDTO();
+        Object key = row.get("dimensionKey");
+        Object name = row.get("dimensionName");
+        dto.setDimensionKey(key == null ? "" : String.valueOf(key));
+        dto.setDimensionName(name == null ? dto.getDimensionKey() : String.valueOf(name));
+
+        int payOrderNum = toInt(row.get("payOrderNum"));
+        int cancelOrderNum = toInt(row.get("cancelOrderNum"));
+        dto.setTotalOrderNum(toInt(row.get("totalOrderNum")));
+        dto.setPayOrderNum(payOrderNum);
+        dto.setFinishOrderNum(toInt(row.get("finishOrderNum")));
+        dto.setCancelOrderNum(cancelOrderNum);
+
+        BigDecimal gmv = toBig(row.get("gmv"));
+        dto.setGmv(gmv);
+        // 退单率 = 取消量 / 支付量（需求口径），无支付量时记 0
+        dto.setRefundRate(payOrderNum == 0 ? BigDecimal.ZERO
+                : NumberUtil.toBigDecimal(cancelOrderNum * 100.0 / payOrderNum).setScale(2, RoundingMode.HALF_UP));
+        // 客单价 = GMV / 支付量
+        dto.setAvgPrice(payOrderNum == 0 ? BigDecimal.ZERO : NumberUtil.div(gmv, BigDecimal.valueOf(payOrderNum), 2));
+        dto.setAvgAcceptMinutes(toMinutes(row.get("avgAcceptSeconds")));
+        dto.setAvgServeMinutes(toMinutes(row.get("avgServeSeconds")));
+        return dto;
+    }
+
+    private BigDecimal toMinutes(Object seconds) {
+        BigDecimal sec = toBig(seconds);
+        if (sec.signum() == 0) {
+            return BigDecimal.ZERO;
+        }
+        return NumberUtil.div(sec, BigDecimal.valueOf(60), 2);
+    }
+
+    private int toInt(Object value) {
+        return value == null ? 0 : ((Number) value).intValue();
+    }
+
+    private BigDecimal toBig(Object value) {
+        if (value == null) {
+            return BigDecimal.ZERO;
+        }
+        if (value instanceof BigDecimal) {
+            return (BigDecimal) value;
+        }
+        return NumberUtil.toBigDecimal(value.toString());
     }
 }
