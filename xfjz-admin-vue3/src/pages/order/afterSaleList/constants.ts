@@ -44,7 +44,9 @@ export const PRIORITY = [
   { label: '重大', value: 2 }
 ]
 
-const STATUS_MAP = Object.fromEntries(TICKET_STATUS.map((i) => [i.value, i.label]))
+const STATUS_MAP = Object.fromEntries(
+  TICKET_STATUS.map((i) => [i.value, i.label])
+)
 const TYPE_MAP = Object.fromEntries(TICKET_TYPE.map((i) => [i.value, i.label]))
 
 export function statusLabel(status) {
@@ -93,7 +95,11 @@ export const COLUMNS = [
     minWidth: '110px',
     colKey: 'status',
     cell: (h, { row }) =>
-      h('span', { class: `status-dot ${statusDotClass(row.status)}` }, statusLabel(row.status))
+      h(
+        'span',
+        { class: `status-dot ${statusDotClass(row.status)}` },
+        statusLabel(row.status)
+      )
   },
   {
     title: '创建时间',

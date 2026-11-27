@@ -13,7 +13,9 @@
         {{ item.title }}
       </t-breadcrumbItem>
     </t-breadcrumb>
-    <div class="fresh" @click="handleRefresh"><t-icon name="refresh" />刷新</div>
+    <div class="fresh" @click="handleRefresh">
+      <t-icon name="refresh" />刷新
+    </div>
   </div>
 </template>
 

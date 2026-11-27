@@ -18,7 +18,11 @@
     </template>
     <template #serveTypeIcon="{ row }">
       <div class="headPortrait">
-        <img :src="row.serveItemIcon" alt="" class="tdesign-demo-image-viewer__ui-image--img" />
+        <img
+          :src="row.serveItemIcon"
+          alt=""
+          class="tdesign-demo-image-viewer__ui-image--img"
+        />
       </div>
     </template>
     <template #img="{ row }">
@@ -26,8 +30,15 @@
         <t-image-viewer :images="[row.img]">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.img" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.img"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -41,8 +52,15 @@
         <t-image-viewer :images="[row.frontImg]">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.frontImg" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.frontImg"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -56,8 +74,15 @@
         <t-image-viewer :images="[row.backImg]">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.backImg" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.backImg"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -71,8 +96,15 @@
         <t-image-viewer :images="[row.certificationMaterial]">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.certificationMaterial" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.certificationMaterial"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -136,7 +168,13 @@ const tableColumns = computed(() => (isApplyTab.value ? APPLY_DATA : COLUMNS))
 const maxHeight = computed(() => (isApplyTab.value ? '300' : undefined))
 const scroll = computed(() =>
   isApplyTab.value
-    ? { type: 'virtual', isFixedRowHeight: true, rowHeight: 64, bufferSize: 20, threshold: 5 }
+    ? {
+        type: 'virtual',
+        isFixedRowHeight: true,
+        rowHeight: 64,
+        bufferSize: 20,
+        threshold: 5
+      }
     : undefined
 )
 </script>

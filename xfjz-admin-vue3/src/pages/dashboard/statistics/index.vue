@@ -81,9 +81,24 @@ const searchFields = [
     placeholder: '请选择分组维度'
   },
   { key: 'dateRange', label: '统计时间', type: 'date-range', labelWidth: 90 },
-  { key: 'cityCode', label: '城市编码', type: 'input', placeholder: '可选，城市编码' },
-  { key: 'serveTypeId', label: '服务类型ID', type: 'input', placeholder: '可选，服务类型id' },
-  { key: 'serveItemId', label: '服务项ID', type: 'input', placeholder: '可选，服务项id' }
+  {
+    key: 'cityCode',
+    label: '城市编码',
+    type: 'input',
+    placeholder: '可选，城市编码'
+  },
+  {
+    key: 'serveTypeId',
+    label: '服务类型ID',
+    type: 'input',
+    placeholder: '可选，服务类型id'
+  },
+  {
+    key: 'serveItemId',
+    label: '服务项ID',
+    type: 'input',
+    placeholder: '可选，服务项id'
+  }
 ]
 
 const columns = [
@@ -95,8 +110,18 @@ const columns = [
   { colKey: 'refundRate', title: '退单率', width: 110, cell: 'refundRate' },
   { colKey: 'gmv', title: 'GMV（元）', width: 130, cell: 'gmv' },
   { colKey: 'avgPrice', title: '客单价（元）', width: 130, cell: 'avgPrice' },
-  { colKey: 'avgAcceptMinutes', title: '平均接单（分钟）', width: 140, cell: 'avgAcceptMinutes' },
-  { colKey: 'avgServeMinutes', title: '平均服务（分钟）', width: 140, cell: 'avgServeMinutes' }
+  {
+    colKey: 'avgAcceptMinutes',
+    title: '平均接单（分钟）',
+    width: 140,
+    cell: 'avgAcceptMinutes'
+  },
+  {
+    colKey: 'avgServeMinutes',
+    title: '平均服务（分钟）',
+    width: 140,
+    cell: 'avgServeMinutes'
+  }
 ]
 
 function fmtMoney(v: any) {
@@ -104,7 +129,7 @@ function fmtMoney(v: any) {
 }
 
 function fmtRate(v: any) {
-  return v == null || v === '' ? '—' : Number(v).toFixed(2) + '%'
+  return v == null || v === '' ? '—' : `${Number(v).toFixed(2)}%`
 }
 
 function fmtMinutes(v: any) {
@@ -146,7 +171,9 @@ async function handleExport() {
   exporting.value = true
   try {
     const res = await exportStatisticsGroupData(buildSearchParams())
-    const disposition = decodeURIComponent(res?.headers?.['content-disposition'] || '')
+    const disposition = decodeURIComponent(
+      res?.headers?.['content-disposition'] || ''
+    )
     const parts = disposition.split("utf-8''")
     const blob = new Blob([res.data], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'

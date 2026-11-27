@@ -25,7 +25,10 @@
       @on-page-change="onPageChange"
     >
       <template #serveProviderType="{ row }">
-        <t-tag variant="light" :theme="row.serveProviderType === 3 ? 'primary' : 'success'">
+        <t-tag
+          variant="light"
+          :theme="row.serveProviderType === 3 ? 'primary' : 'success'"
+        >
           {{ typeLabel(row.serveProviderType) }}
         </t-tag>
       </template>
@@ -80,14 +83,29 @@ const searchFields = computed(() => [
 
 const columns = [
   { colKey: 'serveProviderId', title: '服务者ID', width: 150 },
-  { colKey: 'serveProviderType', title: '类型', width: 90, cell: 'serveProviderType' },
+  {
+    colKey: 'serveProviderType',
+    title: '类型',
+    width: 90,
+    cell: 'serveProviderType'
+  },
   { colKey: 'cityCode', title: '城市编码', width: 120 },
   { colKey: 'acceptNum', title: '接单数', width: 100 },
   { colKey: 'finishNum', title: '完成数', width: 100 },
   { colKey: 'cancelNum', title: '取消数', width: 100 },
   { colKey: 'breachNum', title: '违约数', width: 100 },
-  { colKey: 'avgAcceptMinutes', title: '平均及时度（分钟，近似）', minWidth: 170, cell: 'avgAcceptMinutes' },
-  { colKey: 'avgServeMinutes', title: '平均服务时长（分钟）', minWidth: 160, cell: 'avgServeMinutes' }
+  {
+    colKey: 'avgAcceptMinutes',
+    title: '平均及时度（分钟，近似）',
+    minWidth: 170,
+    cell: 'avgAcceptMinutes'
+  },
+  {
+    colKey: 'avgServeMinutes',
+    title: '平均服务时长（分钟）',
+    minWidth: 160,
+    cell: 'avgServeMinutes'
+  }
 ]
 
 function typeLabel(type?: number) {

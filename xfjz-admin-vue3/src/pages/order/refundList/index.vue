@@ -64,19 +64,60 @@
       @close="detailVisible = false"
     >
       <div v-if="currentRow" class="detail-body">
-        <div class="detail-item"><span class="label">退款单号</span><span class="value">{{ currentRow.refundNo || '—' }}</span></div>
-        <div class="detail-item"><span class="label">交易单号</span><span class="value">{{ currentRow.tradingOrderNo || '—' }}</span></div>
-        <div class="detail-item"><span class="label">业务订单号</span><span class="value">{{ currentRow.productOrderNo || '—' }}</span></div>
-        <div class="detail-item"><span class="label">退款渠道</span><span class="value">{{ channelLabel(currentRow.tradingChannel) }}</span></div>
-        <div class="detail-item"><span class="label">退款状态</span><span class="value">{{ statusLabel(currentRow) }}</span></div>
-        <div class="detail-item"><span class="label">退款金额</span><span class="value">¥{{ currentRow.refundAmount ?? '—' }}</span></div>
-        <div class="detail-item"><span class="label">原订单金额</span><span class="value">¥{{ currentRow.total ?? '—' }}</span></div>
-        <div class="detail-item"><span class="label">第三方退款单号</span><span class="value">{{ currentRow.refundId || '—' }}</span></div>
-        <div class="detail-item"><span class="label">返回编码</span><span class="value">{{ currentRow.refundCode || '—' }}</span></div>
-        <div class="detail-item"><span class="label">返回信息</span><span class="value">{{ currentRow.refundMsg || '—' }}</span></div>
-        <div class="detail-item"><span class="label">备注</span><span class="value">{{ currentRow.memo || '—' }}</span></div>
-        <div class="detail-item"><span class="label">创建时间</span><span class="value">{{ formatTime(currentRow.createTime) }}</span></div>
-        <div class="detail-item"><span class="label">更新时间</span><span class="value">{{ formatTime(currentRow.updateTime) }}</span></div>
+        <div class="detail-item">
+          <span class="label">退款单号</span
+          ><span class="value">{{ currentRow.refundNo || '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">交易单号</span
+          ><span class="value">{{ currentRow.tradingOrderNo || '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">业务订单号</span
+          ><span class="value">{{ currentRow.productOrderNo || '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">退款渠道</span
+          ><span class="value">{{
+            channelLabel(currentRow.tradingChannel)
+          }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">退款状态</span
+          ><span class="value">{{ statusLabel(currentRow) }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">退款金额</span
+          ><span class="value">¥{{ currentRow.refundAmount ?? '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">原订单金额</span
+          ><span class="value">¥{{ currentRow.total ?? '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">第三方退款单号</span
+          ><span class="value">{{ currentRow.refundId || '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">返回编码</span
+          ><span class="value">{{ currentRow.refundCode || '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">返回信息</span
+          ><span class="value">{{ currentRow.refundMsg || '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">备注</span
+          ><span class="value">{{ currentRow.memo || '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">创建时间</span
+          ><span class="value">{{ formatTime(currentRow.createTime) }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">更新时间</span
+          ><span class="value">{{ formatTime(currentRow.updateTime) }}</span>
+        </div>
       </div>
     </t-dialog>
 
@@ -91,10 +132,16 @@
     >
       <div v-if="retryRow" class="retry-body">
         <div class="retry-item">退款单号：{{ retryRow.refundNo || '—' }}</div>
-        <div class="retry-item">交易单号：{{ retryRow.tradingOrderNo || '—' }}</div>
-        <div class="retry-item">退款金额：¥{{ retryRow.refundAmount ?? '—' }}</div>
+        <div class="retry-item">
+          交易单号：{{ retryRow.tradingOrderNo || '—' }}
+        </div>
+        <div class="retry-item">
+          退款金额：¥{{ retryRow.refundAmount ?? '—' }}
+        </div>
         <div class="retry-item">失败原因：{{ retryRow.refundMsg || '—' }}</div>
-        <div class="retry-tip">确认后将按原订单金额重新发起退款，请避免短时间内重复触发。</div>
+        <div class="retry-tip">
+          确认后将按原订单金额重新发起退款，请避免短时间内重复触发。
+        </div>
       </div>
     </t-dialog>
   </div>
@@ -165,9 +212,19 @@ const columns = [
   { colKey: 'tradingOrderNo', title: '交易单号', width: 160, ellipsis: true },
   { colKey: 'productOrderNo', title: '业务订单号', width: 160, ellipsis: true },
   { colKey: 'refundNo', title: '退款单号', width: 160, ellipsis: true },
-  { colKey: 'tradingChannel', title: '渠道', width: 100, cell: 'tradingChannel' },
+  {
+    colKey: 'tradingChannel',
+    title: '渠道',
+    width: 100,
+    cell: 'tradingChannel'
+  },
   { colKey: 'refundStatus', title: '状态', width: 100, cell: 'refundStatus' },
-  { colKey: 'refundAmount', title: '退款金额', width: 110, cell: 'refundAmount' },
+  {
+    colKey: 'refundAmount',
+    title: '退款金额',
+    width: 110,
+    cell: 'refundAmount'
+  },
   { colKey: 'memo', title: '备注', minWidth: 160, ellipsis: true },
   { colKey: 'createTime', title: '申请时间', width: 170, cell: 'createTime' },
   { colKey: 'action', title: '操作', width: 160, fixed: 'right' }

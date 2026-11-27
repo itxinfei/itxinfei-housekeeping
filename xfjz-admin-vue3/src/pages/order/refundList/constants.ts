@@ -127,7 +127,11 @@ export const COLUMNS = [
         4: { label: '已支付', cls: 2 }
       }
       const item = statusList[row.payStatus] || { label: '-', cls: 3 }
-      return h('span', { class: `status-dot status-dot-${item.cls}` }, item.label)
+      return h(
+        'span',
+        { class: `status-dot status-dot-${item.cls}` },
+        item.label
+      )
     }
   },
   {

@@ -12,12 +12,18 @@
   >
     <template #before>
       <div class="newBox">
-        <button class="bt newBoxbutton" @click="emit('handleBuild')">新建</button>
+        <button class="bt newBoxbutton" @click="emit('handleBuild')">
+          新建
+        </button>
       </div>
     </template>
     <template #serveTypeIcon="{ row }">
       <div class="headPortrait">
-        <img :src="row.serveTypeIcon" alt="" class="tdesign-demo-image-viewer__ui-image--img" />
+        <img
+          :src="row.serveTypeIcon"
+          alt=""
+          class="tdesign-demo-image-viewer__ui-image--img"
+        />
       </div>
     </template>
     <template #img="{ row }">
@@ -25,8 +31,15 @@
         <t-image-viewer :images="[row.img]">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.img" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.img"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -46,8 +59,15 @@
         >删除</a
       >
       <a :class="'font-bt'" @click="handleViewServices(row)">查看服务项</a>
-      <a class="font-bt" :class="row.activeStatus === 2 ? 'text-forbidden' : ''" @click="emit('handleEdit', row)">编辑</a>
-      <a class="font-bt" @click="emit('handleDisable', row)">{{ row.activeStatus === 2 ? '禁用' : '启用' }}</a>
+      <a
+        class="font-bt"
+        :class="row.activeStatus === 2 ? 'text-forbidden' : ''"
+        @click="emit('handleEdit', row)"
+        >编辑</a
+      >
+      <a class="font-bt" @click="emit('handleDisable', row)">{{
+        row.activeStatus === 2 ? '禁用' : '启用'
+      }}</a>
     </template>
   </base-table-list>
 </template>

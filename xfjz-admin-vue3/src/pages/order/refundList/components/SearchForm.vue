@@ -23,10 +23,31 @@ import BaseSearchForm from '@/components/baseSearchForm/index.vue'
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
 const fields = [
-  { key: 'ordersCode', label: '订单编号：', type: 'input', inputType: 'search' },
-  { key: 'contactsName', label: '服务人员电话：', type: 'input', inputType: 'search', labelWidth: 98 },
-  { key: 'ordersStatus', label: '订单状态：', type: 'select', options: ORDER_STATUS },
-  { key: 'createTime', label: '交易完成时间：', type: 'date-range', labelWidth: 98 }
+  {
+    key: 'ordersCode',
+    label: '订单编号：',
+    type: 'input',
+    inputType: 'search'
+  },
+  {
+    key: 'contactsName',
+    label: '服务人员电话：',
+    type: 'input',
+    inputType: 'search',
+    labelWidth: 98
+  },
+  {
+    key: 'ordersStatus',
+    label: '订单状态：',
+    type: 'select',
+    options: ORDER_STATUS
+  },
+  {
+    key: 'createTime',
+    label: '交易完成时间：',
+    type: 'date-range',
+    labelWidth: 98
+  }
 ]
 
 const initial = {

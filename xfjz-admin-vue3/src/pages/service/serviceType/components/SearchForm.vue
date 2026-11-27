@@ -17,7 +17,13 @@ const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
 const fields = [
   { key: 'index', label: '规则编号：', type: 'input', inputType: 'search' },
-  { key: 'status', label: '状态：', type: 'select', options: STATUS, labelWidth: 42 },
+  {
+    key: 'status',
+    label: '状态：',
+    type: 'select',
+    options: STATUS,
+    labelWidth: 42
+  },
   { key: 'serviceCallNumber', label: '规则：', type: 'input' },
   { key: 'updateTime', label: '创建时间：', type: 'date-range' }
 ]

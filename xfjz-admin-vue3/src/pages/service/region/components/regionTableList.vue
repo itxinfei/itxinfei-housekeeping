@@ -29,11 +29,9 @@
         @click="handleClickDelete(row)"
         >删除</a
       >
-      <a
-        class="font-bt"
-        @click="handleClickConfirm(row, row.saleStatus)"
-        >{{ row.saleStatus !== 2 ? '上架' : '下架' }}</a
-      >
+      <a class="font-bt" @click="handleClickConfirm(row, row.saleStatus)">{{
+        row.saleStatus !== 2 ? '上架' : '下架'
+      }}</a>
     </template>
   </base-table-list>
 </template>

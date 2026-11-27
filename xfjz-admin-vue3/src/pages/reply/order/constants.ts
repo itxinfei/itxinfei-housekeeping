@@ -58,7 +58,11 @@ export const COLUMNS = [
         2: { label: '已驳回', cls: 1 }
       }
       const item = statusList[row.auditStatus] || { label: '-', cls: 3 }
-      return h('span', { class: `status-dot status-dot-${item.cls}` }, item.label)
+      return h(
+        'span',
+        { class: `status-dot status-dot-${item.cls}` },
+        item.label
+      )
     }
   },
   {

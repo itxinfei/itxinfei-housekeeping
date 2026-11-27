@@ -3,11 +3,16 @@
   <div class="base-up-wapper bgTable min-h">
     <div class="toolbar">
       <span class="text-muted">
-        记录服务人员/机构接单后取消、拒绝接单等违约行为；近 30 天违约 ≥3 次由运营人工判断是否冻结账号。
+        记录服务人员/机构接单后取消、拒绝接单等违约行为；近 30 天违约 ≥3
+        次由运营人工判断是否冻结账号。
       </span>
     </div>
 
-    <t-radio-group v-model="activeView" variant="default-filled" class="view-switch">
+    <t-radio-group
+      v-model="activeView"
+      variant="default-filled"
+      class="view-switch"
+    >
       <t-radio-button value="detail">违约明细</t-radio-button>
       <t-radio-button value="aggregate">违约聚合</t-radio-button>
     </t-radio-group>
@@ -32,7 +37,10 @@
       @on-page-change="onPageChange"
     >
       <template #serveProviderType="{ row }">
-        <t-tag variant="light" :theme="row.serveProviderType === 3 ? 'primary' : 'success'">
+        <t-tag
+          variant="light"
+          :theme="row.serveProviderType === 3 ? 'primary' : 'success'"
+        >
           {{ typeLabel(row.serveProviderType) }}
         </t-tag>
       </template>
@@ -54,13 +62,23 @@
       empty-text="暂无违约聚合数据"
     >
       <template #serveProviderType="{ row }">
-        <t-tag variant="light" :theme="row.serveProviderType === 3 ? 'primary' : 'success'">
+        <t-tag
+          variant="light"
+          :theme="row.serveProviderType === 3 ? 'primary' : 'success'"
+        >
           {{ typeLabel(row.serveProviderType) }}
         </t-tag>
       </template>
       <template #risk="{ row }">
-        <t-tag v-if="row.recent30Count >= 3" variant="light" theme="danger">高风险，建议冻结</t-tag>
-        <t-tag v-else-if="row.recent30Count >= 1" variant="light" theme="warning">关注</t-tag>
+        <t-tag v-if="row.recent30Count >= 3" variant="light" theme="danger"
+          >高风险，建议冻结</t-tag
+        >
+        <t-tag
+          v-else-if="row.recent30Count >= 1"
+          variant="light"
+          theme="warning"
+          >关注</t-tag
+        >
         <t-tag v-else variant="light" theme="default">正常</t-tag>
       </template>
     </base-table-list>
@@ -123,8 +141,18 @@ const searchFields = computed(() => [
 const columns = [
   { colKey: 'id', title: '记录ID', width: 170 },
   { colKey: 'serveProviderId', title: '服务者ID', width: 130 },
-  { colKey: 'serveProviderType', title: '类型', width: 90, cell: 'serveProviderType' },
-  { colKey: 'behaviorType', title: '违约行为', width: 120, cell: 'behaviorType' },
+  {
+    colKey: 'serveProviderType',
+    title: '类型',
+    width: 90,
+    cell: 'serveProviderType'
+  },
+  {
+    colKey: 'behaviorType',
+    title: '违约行为',
+    width: 120,
+    cell: 'behaviorType'
+  },
   { colKey: 'serveItemName', title: '服务项', width: 150, ellipsis: true },
   { colKey: 'breachReason', title: '违约原因', minWidth: 180, ellipsis: true },
   { colKey: 'serveAddress', title: '服务地址', minWidth: 200, ellipsis: true },
@@ -135,7 +163,12 @@ const columns = [
 
 const aggColumns = [
   { colKey: 'serveProviderId', title: '服务者ID', width: 170 },
-  { colKey: 'serveProviderType', title: '类型', width: 100, cell: 'serveProviderType' },
+  {
+    colKey: 'serveProviderType',
+    title: '类型',
+    width: 100,
+    cell: 'serveProviderType'
+  },
   { colKey: 'totalCount', title: '累计违约', width: 120 },
   { colKey: 'recent30Count', title: '近30天违约', width: 120 },
   { colKey: 'risk', title: '风险提示', minWidth: 160, cell: 'risk' }

@@ -21,7 +21,13 @@ const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
 const fields = [
   { key: 'name', label: '企业名称：', type: 'input', inputType: 'search' },
-  { key: 'legalPersonName', label: '法定代表人姓名：', type: 'input', inputType: 'search', labelWidth: 115 },
+  {
+    key: 'legalPersonName',
+    label: '法定代表人姓名：',
+    type: 'input',
+    inputType: 'search',
+    labelWidth: 115
+  },
   {
     key: 'auditStatus',
     label: '审核状态：',

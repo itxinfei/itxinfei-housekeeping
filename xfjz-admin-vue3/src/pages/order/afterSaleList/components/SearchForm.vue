@@ -10,9 +10,27 @@ import BaseSearchForm from '@/components/baseSearchForm/index.vue'
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
 const fields = [
-  { key: 'status', label: '工单状态：', type: 'select', options: TICKET_STATUS, labelWidth: 88 },
-  { key: 'type', label: '工单类型：', type: 'select', options: TICKET_TYPE, labelWidth: 88 },
-  { key: 'cityCode', label: '城市编码：', type: 'input', inputType: 'search', labelWidth: 88 },
+  {
+    key: 'status',
+    label: '工单状态：',
+    type: 'select',
+    options: TICKET_STATUS,
+    labelWidth: 88
+  },
+  {
+    key: 'type',
+    label: '工单类型：',
+    type: 'select',
+    options: TICKET_TYPE,
+    labelWidth: 88
+  },
+  {
+    key: 'cityCode',
+    label: '城市编码：',
+    type: 'input',
+    inputType: 'search',
+    labelWidth: 88
+  },
   { key: 'overdueOnly', label: '仅看超时：', type: 'switch', labelWidth: 98 }
 ]
 

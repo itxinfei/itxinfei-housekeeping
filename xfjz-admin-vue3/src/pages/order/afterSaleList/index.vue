@@ -121,4 +121,3 @@ const handleClickDetail = (row) => {
   detailDialogVisible.value = true
 }
 </script>
-

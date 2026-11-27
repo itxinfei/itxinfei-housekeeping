@@ -38,7 +38,13 @@ const fields = computed(() => [
       value: item.id
     }))
   },
-  { key: 'activeStatus', label: '状态：', type: 'select', options: SERVICE_STATUS, labelWidth: 42 }
+  {
+    key: 'activeStatus',
+    label: '状态：',
+    type: 'select',
+    options: SERVICE_STATUS,
+    labelWidth: 42
+  }
 ])
 
 const initial = {
@@ -48,7 +54,9 @@ const initial = {
 }
 
 // 路由带入的服务类型
-const inject = computed(() => (props.initSearch ? { serveTypeId: props.initSearch } : {}))
+const inject = computed(() =>
+  props.initSearch ? { serveTypeId: props.initSearch } : {}
+)
 
 const onSearch = (data: Record<string, any>) => {
   emit('handleSearch', data)

@@ -172,7 +172,9 @@ const handleExport = async () => {
     delete params.pageNo
     delete params.pageSize
     const res = await exportHistoryOrders(params)
-    const disposition = decodeURIComponent(res?.headers?.['content-disposition'] || '')
+    const disposition = decodeURIComponent(
+      res?.headers?.['content-disposition'] || ''
+    )
     const parts = disposition.split("utf-8''")
     const blob = new Blob([res.data], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'

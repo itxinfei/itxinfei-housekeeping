@@ -11,12 +11,20 @@
   >
     <template #before>
       <div class="newBox">
-        <button class="bt newBoxbutton" @click="emit('handleBuild')">新建</button>
+        <button class="bt newBoxbutton" @click="emit('handleBuild')">
+          新建
+        </button>
       </div>
     </template>
     <template #updateTime="{ row }">
       <div>
-        <div>{{ row.updateTime ? formatDateTimeToDateTimeString(new Date(row.updateTime)) : '-' }}</div>
+        <div>
+          {{
+            row.updateTime
+              ? formatDateTimeToDateTimeString(new Date(row.updateTime))
+              : '-'
+          }}
+        </div>
       </div>
     </template>
     <template #op="{ row }">
@@ -28,8 +36,14 @@
       <a class="font-bt" @click="emit('handleClickEdit', row)">编辑</a>
       <a class="font-bt" @click="handleClickBusiness(row)">调度配置</a>
       <a class="font-bt" @click="handleClickDetail(row)">设置服务</a>
-      <a class="font-bt" @click="emit('handleClickDelete', row, row.activeStatus)">{{ row.activeStatus === 2 ? '禁用' : '启用' }}</a>
-      <a class="font-bt" @click="emit('handleRefreshCache', row.id)">缓存刷新</a>
+      <a
+        class="font-bt"
+        @click="emit('handleClickDelete', row, row.activeStatus)"
+        >{{ row.activeStatus === 2 ? '禁用' : '启用' }}</a
+      >
+      <a class="font-bt" @click="emit('handleRefreshCache', row.id)"
+        >缓存刷新</a
+      >
     </template>
   </base-table-list>
 </template>

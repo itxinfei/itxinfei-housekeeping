@@ -18,7 +18,11 @@
     </template>
     <template #serveTypeIcon="{ row }">
       <div v-if="row.serveItemIcon" class="headPortrait">
-        <img :src="row.serveItemIcon" alt="" class="tdesign-demo-image-viewer__ui-image--img" />
+        <img
+          :src="row.serveItemIcon"
+          alt=""
+          class="tdesign-demo-image-viewer__ui-image--img"
+        />
       </div>
       <div v-else>-</div>
     </template>
@@ -27,8 +31,15 @@
         <t-image-viewer :images="[row.businessLicense]">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.businessLicense" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.businessLicense"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -40,7 +51,11 @@
     <template #rejectReason="{ row, rowIndex }">
       <div class="description" :class="rowIndex < 3 ? 'shortDescription' : ''">
         <span>{{ row.rejectReason ? row.rejectReason : '-' }}</span>
-        <span v-if="row.rejectReason.length > 36 && row.rejectReason.length <= 200" class="hover">{{ row.rejectReason }}</span>
+        <span
+          v-if="row.rejectReason.length > 36 && row.rejectReason.length <= 200"
+          class="hover"
+          >{{ row.rejectReason }}</span
+        >
       </div>
     </template>
     <template #phoneNumber="{ row }">
@@ -112,7 +127,13 @@ const tableColumns = computed(() => (isApplyTab.value ? APPLY_DATA : COLUMNS))
 const maxHeight = computed(() => (isApplyTab.value ? '300' : undefined))
 const scroll = computed(() =>
   isApplyTab.value
-    ? { type: 'virtual', isFixedRowHeight: true, rowHeight: 64, bufferSize: 20, threshold: 5 }
+    ? {
+        type: 'virtual',
+        isFixedRowHeight: true,
+        rowHeight: 64,
+        bufferSize: 20,
+        threshold: 5
+      }
     : undefined
 )
 </script>

@@ -23,11 +23,7 @@
           />
         </t-form-item>
         <t-form-item label="手机号：">
-          <t-input
-            v-model="form.phone"
-            placeholder="按手机号检索"
-            clearable
-          />
+          <t-input v-model="form.phone" placeholder="按手机号检索" clearable />
         </t-form-item>
         <t-form-item label=" " :label-width="96">
           <t-button theme="primary" variant="outline" @click="queryProviders">
@@ -66,11 +62,7 @@
       />
       <div class="assign-footer">
         <t-button variant="outline" @click="close">取消</t-button>
-        <t-button
-          theme="primary"
-          :loading="submitting"
-          @click="confirmAssign"
-        >
+        <t-button theme="primary" :loading="submitting" @click="confirmAssign">
           确定指派
         </t-button>
       </div>

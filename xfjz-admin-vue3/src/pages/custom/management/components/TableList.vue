@@ -10,7 +10,9 @@
     @on-page-change="(v) => emit('onPageChange', v)"
   >
     <template #op="{ row }">
-      <a class="font-bt" @click="emit('handleClickFreeze', row, row.status)">{{ row.status === 0 ? '冻结' : '解冻' }}</a>
+      <a class="font-bt" @click="emit('handleClickFreeze', row, row.status)">{{
+        row.status === 0 ? '冻结' : '解冻'
+      }}</a>
     </template>
   </base-table-list>
 </template>
@@ -33,7 +35,11 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['handleClickFreeze', 'handleSortChange', 'onPageChange'])
+const emit = defineEmits([
+  'handleClickFreeze',
+  'handleSortChange',
+  'onPageChange'
+])
 </script>
 
 <style lang="less" scoped src="../../index.less"></style>

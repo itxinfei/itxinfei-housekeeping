@@ -54,7 +54,11 @@ export const COLUMNS = [
         1: { label: '已转人工', cls: 1 }
       }
       const item = list[row.isTransferManual] || { label: '-', cls: 3 }
-      return h('span', { class: `status-dot status-dot-${item.cls}` }, item.label)
+      return h(
+        'span',
+        { class: `status-dot status-dot-${item.cls}` },
+        item.label
+      )
     }
   },
   {

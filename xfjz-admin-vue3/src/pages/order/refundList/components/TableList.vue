@@ -19,20 +19,32 @@
     </template>
     <template #updateTime="{ row }">
       <div class="updateTime">
-        <span>{{ row.updateTime ? formatDateTimeToDateTimeString(new Date(row.updateTime)) : '-' }}</span>
+        <span>{{
+          row.updateTime
+            ? formatDateTimeToDateTimeString(new Date(row.updateTime))
+            : '-'
+        }}</span>
       </div>
     </template>
     <template #contactsPhone="{ row }">
       <span>
         {{
           row.contactsPhone
-            ? row.contactsPhone.slice(0, 4) + ' ' + row.contactsPhone.slice(4, 7) + ' ' + row.contactsPhone.slice(7, 11)
+            ? row.contactsPhone.slice(0, 4) +
+              ' ' +
+              row.contactsPhone.slice(4, 7) +
+              ' ' +
+              row.contactsPhone.slice(7, 11)
             : '-'
         }}
       </span>
     </template>
     <template #op2="{ row }">
-      <a :class="row.saleStatus === 2 ? 'text-forbidden font-bt' : 'font-bt'" @click="emit('handleClickDetail', row)">查看</a>
+      <a
+        :class="row.saleStatus === 2 ? 'text-forbidden font-bt' : 'font-bt'"
+        @click="emit('handleClickDetail', row)"
+        >查看</a
+      >
     </template>
   </base-table-list>
 </template>

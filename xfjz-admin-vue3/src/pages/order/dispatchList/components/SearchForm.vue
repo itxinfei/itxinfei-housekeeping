@@ -35,7 +35,12 @@ const fields = computed(() => [
       value: item.id
     }))
   },
-  { key: 'contactsName', label: '服务名称：', type: 'input', inputType: 'search' },
+  {
+    key: 'contactsName',
+    label: '服务名称：',
+    type: 'input',
+    inputType: 'search'
+  },
   {
     key: 'cityCode',
     label: '城市：',

@@ -17,7 +17,9 @@
   >
     <template #updateTime="{ row }">
       <div class="updateTime">
-        <span>{{ formatDateTimeToDateTimeString(new Date(row.updateTime)) }}</span>
+        <span>{{
+          formatDateTimeToDateTimeString(new Date(row.updateTime))
+        }}</span>
       </div>
     </template>
     <template #contactsPhone="{ row }">

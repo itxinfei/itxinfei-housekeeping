@@ -64,7 +64,8 @@ onMounted(() => {
 
 const handleSearch = (val) => {
   requestData.value.status = val.status === '' ? undefined : val.status
-  requestData.value.subjectType = val.subjectType === '' ? undefined : val.subjectType
+  requestData.value.subjectType =
+    val.subjectType === '' ? undefined : val.subjectType
   pagination.value.defaultCurrent = 1
   fetchData(requestData.value)
 }
@@ -115,4 +116,3 @@ const handleClickDetail = (row) => {
   detailDialogVisible.value = true
 }
 </script>
-

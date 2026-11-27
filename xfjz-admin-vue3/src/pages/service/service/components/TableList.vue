@@ -13,12 +13,18 @@
   >
     <template #before>
       <div class="newBox">
-        <button class="bt newBoxbutton" @click="emit('handleBuild')">新建</button>
+        <button class="bt newBoxbutton" @click="emit('handleBuild')">
+          新建
+        </button>
       </div>
     </template>
     <template #serveTypeIcon="{ row }">
       <div class="headPortrait">
-        <img :src="row.serveTypeIcon || row.serveItemIcon" alt="" class="tdesign-demo-image-viewer__ui-image--img" />
+        <img
+          :src="row.serveTypeIcon || row.serveItemIcon"
+          alt=""
+          class="tdesign-demo-image-viewer__ui-image--img"
+        />
       </div>
     </template>
     <template #img="{ row }">
@@ -26,8 +32,15 @@
         <t-image-viewer :images="[row.img]">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.img" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.img"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -38,7 +51,14 @@
     <template #description="{ row, rowIndex }">
       <div class="description" :class="rowIndex < 3 ? 'shortDescription' : ''">
         <span>{{ row.description }}</span>
-        <span v-if="(row.description || '').length > 36 && (row.description || '').length <= 200" class="hover">{{ row.description }}</span>
+        <span
+          v-if="
+            (row.description || '').length > 36 &&
+            (row.description || '').length <= 200
+          "
+          class="hover"
+          >{{ row.description }}</span
+        >
       </div>
     </template>
     <template #op="{ row }">
@@ -52,7 +72,11 @@
         @click="handleClickEdit(row)"
         >编辑</a
       >
-      <a class="font-bt" @click="emit('handleSetupContract', row, row.activeStatus)">{{ row.activeStatus !== 2 ? '启用' : '禁用' }}</a>
+      <a
+        class="font-bt"
+        @click="emit('handleSetupContract', row, row.activeStatus)"
+        >{{ row.activeStatus !== 2 ? '启用' : '禁用' }}</a
+      >
     </template>
   </base-table-list>
 </template>
