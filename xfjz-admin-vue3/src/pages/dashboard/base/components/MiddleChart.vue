@@ -48,7 +48,7 @@ const props = defineProps({
 const dataTime = JSON.parse(JSON.stringify(dateTag))
 const store = useSettingStore()
 // 触发父组件方法
-const emit = defineEmits(['changeLineData'])
+defineEmits(['changeLineData'])
 // 大小变化比例
 const resizeTime = ref(1)
 // 颜色
