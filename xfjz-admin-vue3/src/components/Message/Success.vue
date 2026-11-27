@@ -18,7 +18,7 @@ import { MessagePlugin } from 'tdesign-vue-next'
 const confirmBody = ref('this is a 消息通知')
 const confirmVisible = ref(false)
 
-const emit: Function = defineEmits() // 调用父组件的方法
+const emit = defineEmits(['handleClose']) // 调用父组件的方法
 // 接收父组件传递的值
 const props = defineProps({
   confirmVisible: {
