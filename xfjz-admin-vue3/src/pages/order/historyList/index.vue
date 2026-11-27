@@ -10,6 +10,11 @@
       @handleReset="handleReset"
     ></searchFormBox>
     <!-- end -->
+    <div class="toolbar">
+      <t-button theme="primary" :loading="exporting" @click="handleExport">
+        导出订单明细
+      </t-button>
+    </div>
     <!-- 表格 -->
     <tableList
       :list-data="listData"
@@ -38,7 +43,7 @@ import { ref, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { MessagePlugin } from 'tdesign-vue-next'
 import dayjs from 'dayjs'
-import { getHistoryOrderList } from '@/api/order'
+import { getHistoryOrderList, exportHistoryOrders } from '@/api/order'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import searchFormBox from './components/SearchForm.vue' // 搜索框表单
@@ -48,6 +53,7 @@ const visible = ref(false) // 新增，编辑弹窗
 const listData = ref([]) // 列表数据
 const label = ref('') // 弹窗label
 const dataLoading = ref(false) // 列表数据加载loading
+const exporting = ref(false) // 导出中
 const DialogFormData = ref({}) // 弹窗表单内容
 const title = ref('新建') // 弹窗标题
 const url = ref('') // 当前路由
@@ -158,6 +164,32 @@ const onPageChange = (val) => {
   requestData.value.pageSize = val.defaultPageSize
   fetchData(requestData.value)
 }
+// 导出订单明细（复用当前筛选条件）
+const handleExport = async () => {
+  exporting.value = true
+  try {
+    const params = { ...requestData.value }
+    delete params.pageNo
+    delete params.pageSize
+    const res = await exportHistoryOrders(params)
+    const disposition = decodeURIComponent(res?.headers?.['content-disposition'] || '')
+    const parts = disposition.split("utf-8''")
+    const blob = new Blob([res.data], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    })
+    const objectUrl = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = objectUrl
+    link.download = parts[1] || '订单明细.xlsx'
+    link.click()
+    URL.revokeObjectURL(objectUrl)
+  } catch (e) {
+    console.error(e)
+    MessagePlugin.error('导出失败')
+  } finally {
+    exporting.value = false
+  }
+}
 watchEffect(() => {
   pagination.value.defaultCurrent = 1
   pagination.value.current = 1
@@ -170,3 +202,9 @@ watchEffect(() => {
   fetchData(resetData.value)
 })
 </script>
+
+<style scoped>
+.toolbar {
+  margin-bottom: var(--space-4);
+}
+</style>
