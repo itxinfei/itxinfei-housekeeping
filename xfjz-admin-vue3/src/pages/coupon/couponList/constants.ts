@@ -147,6 +147,14 @@ export const COLUMNS = [
 ]
 export const PERSON_COLUMNS = [
   {
+    title: '券编号',
+    align: 'left',
+    width: 147,
+    minWidth: '147px',
+    colKey: 'id',
+    cell: (h, { row }) => h('span', row.id || '-')
+  },
+  {
     title: '用户手机号',
     align: 'left',
     width: 147,
@@ -214,6 +222,14 @@ export const PERSON_COLUMNS = [
     colKey: 'ordersId',
     sortType: 'all',
     cell: (h, { row }) => h('span', row.ordersId || '-')
+  },
+  {
+    title: '优惠金额（元）',
+    minWidth: '130px',
+    width: 130,
+    colKey: 'discountAmount',
+    cell: (h, { row }) =>
+      h('span', row.discountAmount != null ? row.discountAmount : '-')
   },
   {
     align: 'left',
