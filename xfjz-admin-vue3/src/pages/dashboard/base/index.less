@@ -37,6 +37,40 @@
     margin-left: 18px;
   }
 
+  // ---- 今日概览指标（OP-DASH-001）----
+  .overview-cards {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--space-4);
+
+    .ov-card {
+      padding: var(--space-5);
+      background-color: var(--surface-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+
+      .ov-title {
+        margin-bottom: var(--space-3);
+        font-size: var(--font-base);
+        color: var(--text-caption);
+      }
+
+      .ov-num {
+        font-size: var(--font-xl);
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--text-title);
+        font-variant-numeric: tabular-nums;
+
+        span {
+          margin-left: var(--space-1);
+          font-size: var(--font-base);
+          font-weight: 400;
+        }
+      }
+    }
+  }
+
   // ---- 指标分析双卡 ----
   .analysis {
     display: flex;
@@ -257,5 +291,15 @@
       width: 100%;
       flex: none;
     }
+  }
+
+  .home-wrapper .overview-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .home-wrapper .overview-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

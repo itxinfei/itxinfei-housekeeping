@@ -93,3 +93,10 @@ export function getServeMonitorList(value: any) {
     params: value
   })
 }
+
+// 运营看板首页汇总（OP-DASH-001 全量指标）
+export function getDashboardSummary() {
+  return request.get({
+    url: '/orders-manager/operation/orders/dashboard-summary'
+  })
+}
