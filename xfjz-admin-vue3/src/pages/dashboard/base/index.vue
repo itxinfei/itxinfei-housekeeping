@@ -3,6 +3,13 @@
   <div class="container home-wrapper">
     <!-- 顶部 card  -->
     <top-panel :top-panel-data="topPanelData" />
+    <!-- 今日概览指标（OP-DASH-001） -->
+    <div class="overview-cards row-container">
+      <div v-for="item in overviewCards" :key="item.key" class="ov-card">
+        <div class="ov-title">{{ item.title }}</div>
+        <div class="ov-num">{{ item.display }}<span>{{ item.unit }}</span></div>
+      </div>
+    </div>
     <!-- 经营分析 -->
     <Operate
       @fetchData="fetchData"
@@ -107,11 +114,12 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, ref, watch, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import dayjs from 'dayjs'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { getDashBoardData, exportStatisticsData } from '@/api/detail'
+import { getDashboardSummary } from '@/api/order'
 import TopPanel from './components/TopPanel.vue'
 import MiddleChart from './components/MiddleChart.vue'
 import OutputOverview from './components/OutputOverview.vue'
@@ -140,11 +148,48 @@ const topPanelData = ref({
 }) // 顶部card数据
 const outputOverviewData = ref([]) // 综合评分详情概览数据
 
+const summary = ref<Record<string, any>>({}) // 看板全量指标（OP-DASH-001）
+
+function fmtCount(v: any) {
+  return v === null || v === undefined ? '—' : Number(v)
+}
+
+function fmtMoney(v: any) {
+  return v === null || v === undefined ? '—' : Number(v).toFixed(2)
+}
+
+const overviewCards = computed(() => {
+  const s = summary.value || {}
+  const ot = s.overTimeCount || {}
+  return [
+    { key: 'todayOrderCount', title: '今日订单量', display: fmtCount(s.todayOrderCount), unit: '笔' },
+    { key: 'todayGmv', title: '今日成交额', display: fmtMoney(s.todayGmv), unit: '元' },
+    { key: 'pendingAcceptCount', title: '待接单', display: fmtCount(s.pendingAcceptCount), unit: '笔' },
+    { key: 'overTimeCount', title: '超时订单', display: fmtCount(ot.total), unit: '笔' },
+    { key: 'pendingCertCount', title: '待审核认证', display: fmtCount(s.pendingCertCount), unit: '个' },
+    { key: 'refundFailCount', title: '退款失败', display: fmtCount(s.refundFailCount), unit: '笔' },
+    { key: 'activeProviderCount', title: '活跃服务者', display: fmtCount(s.activeProviderCount), unit: '人' },
+    { key: 'badReviewPendingCount', title: '差评待处理', display: fmtCount(s.badReviewPendingCount), unit: '条' }
+  ]
+})
+
+async function fetchSummary() {
+  try {
+    const res = await getDashboardSummary()
+    if ((res?.code ?? res?.data?.code) === 200) {
+      summary.value = res.data || {}
+    }
+  } catch (e) {
+    console.error(e)
+  }
+}
+
 // 获取tab栏切换数据
 
 // 生命周期
 onMounted(() => {
   fetchData(dateRange.value)
+  fetchSummary()
 })
 // 刷新
 watch(
