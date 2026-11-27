@@ -1,0 +1,9 @@
+node_modules/
+dist/
+unpackage/
+.vscode/
+.idea/
+.hbuilderx/
+*.log
+shot-*.png
+.DS_Store

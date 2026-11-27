@@ -1,0 +1,69 @@
+// C 端登录页
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: var(--space-6) var(--space-5);
+  background-color: var(--surface-card);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30vh;
+}
+.logo {
+  width: 240rpx;
+  height: 240rpx;
+  // uni-image 组件根元素需要显式约束并裁掉内部 img 的多余高度，否则 H5 端会被撑高
+  flex: none;
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-card);
+}
+.title {
+  font-size: var(--font-size-16);
+  color: var(--text-title);
+  font-weight: bold;
+}
+.subtitle {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-13);
+  color: var(--text-caption);
+}
+
+.action {
+  width: 100%;
+  margin-bottom: 12vh;
+}
+.tips {
+  margin-top: var(--space-3);
+  text-align: center;
+  font-size: var(--font-size-12);
+  color: var(--text-caption);
+}
+
+.primary-btn {
+  width: 100%;
+  height: var(--control-md);
+  line-height: var(--control-md);
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--brand);
+  color: var(--neutral-color-white);
+  font-size: var(--font-size-14);
+}
+.primary-btn[disabled] {
+  background-color: var(--neutral-color-border);
+  color: var(--text-caption);
+}
+.primary-btn::after {
+  border: none;
+}

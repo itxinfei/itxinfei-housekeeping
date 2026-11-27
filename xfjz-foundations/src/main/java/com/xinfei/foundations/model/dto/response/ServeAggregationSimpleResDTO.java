@@ -90,26 +90,28 @@ public class ServeAggregationSimpleResDTO {
 
 
     /**
-
      * 服务单位
-
      */
-
     @Schema(description = "服务单位")
-
     private Integer unit;
 
-
+    /**
+     * 价格
+     */
+    @Schema(description = "价格")
+    private BigDecimal price;
 
     /**
-
-     * 价格
-
+     * 每单上门费（007 方案：按单不按件，下单页金额明细需要）
      */
+    @Schema(description = "每单上门费")
+    private BigDecimal visitFee;
 
-    @Schema(description = "价格")
-
-    private BigDecimal price;
+    /**
+     * 售卖状态，2=上架
+     */
+    @Schema(description = "售卖状态，2=上架")
+    private Integer saleStatus;
 
 
 

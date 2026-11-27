@@ -25,6 +25,7 @@ import com.xinfei.customer.model.dto.response.LoginResDTO;
 import com.xinfei.customer.service.ICommonUserService;
 import com.xinfei.customer.service.ILoginService;
 import com.xinfei.customer.service.IServeProviderService;
+import org.springframework.core.env.Environment;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -32,6 +33,17 @@ import jakarta.annotation.Resource;
 
 @Service
 public class ILoginServiceImpl implements ILoginService {
+
+    /**
+     * 开发环境专用登录 code：H5/浏览器拿不到微信 code，用固定 openId 直接建/查 C 端用户。
+     * 仅在 dev/test profile 下生效，prod 走正常微信换 openId。
+     */
+    private static final String DEV_LOGIN_CODE = "__DEV_WX_CODE__";
+
+    private static final String DEV_OPEN_ID = "dev-open-id-c-user";
+
+    @Resource
+    private Environment environment;
 
     @Resource
     private ICommonUserService commonUserService;
@@ -105,19 +117,25 @@ public class ILoginServiceImpl implements ILoginService {
 
     @Override
     public LoginResDTO loginForCommonUser(LoginForCustomerReqDTO loginForCustomerReqDTO) {
-        // code换openId
-        OpenIdResDTO openIdResDTO = wechatApi.getOpenId(loginForCustomerReqDTO.getCode());
-        if(ObjectUtil.isEmpty(openIdResDTO) || ObjectUtil.isEmpty(openIdResDTO.getOpenId())){
-            // openid申请失败
-            throw new CommonException(ErrorInfo.Code.LOGIN_TIMEOUT, ErrorInfo.Msg.REQUEST_FAILD);
+        // code换openId；dev/test 下允许用约定 code 走固定测试账号（前端 H5 联调用）
+        String openId;
+        if (isDevProfile() && DEV_LOGIN_CODE.equals(loginForCustomerReqDTO.getCode())) {
+            openId = DEV_OPEN_ID;
+        } else {
+            OpenIdResDTO openIdResDTO = wechatApi.getOpenId(loginForCustomerReqDTO.getCode());
+            if (ObjectUtil.isEmpty(openIdResDTO) || ObjectUtil.isEmpty(openIdResDTO.getOpenId())) {
+                // openid申请失败
+                throw new CommonException(ErrorInfo.Code.LOGIN_TIMEOUT, ErrorInfo.Msg.REQUEST_FAILD);
+            }
+            openId = openIdResDTO.getOpenId();
         }
-        CommonUser commonUser = commonUserService.findByOpenId(openIdResDTO.getOpenId());
+        CommonUser commonUser = commonUserService.findByOpenId(openId);
         //如果未从数据库查到，需要新增数据
         if (ObjectUtil.isEmpty(commonUser)) {
             commonUser = BeanUtil.toBean(loginForCustomerReqDTO, CommonUser.class);
             long snowflakeNextId = IdUtil.getSnowflakeNextId();
             commonUser.setId(snowflakeNextId);
-            commonUser.setOpenId(openIdResDTO.getOpenId());
+            commonUser.setOpenId(openId);
             commonUser.setNickname("普通用户"+ RandomUtil.randomInt(10000,99999));
             commonUser.setIsDeleted(0);
             commonUserService.save(commonUser);
@@ -132,6 +150,15 @@ public class ILoginServiceImpl implements ILoginService {
         //构建token
         String token = login(commonUser.getId(), commonUser.getNickname(), commonUser.getAvatar(), UserType.C_USER);
         return new LoginResDTO(token);
+    }
+
+    /**
+     * 是否为开发/测试环境（用于放行前端联调专用登录 code）
+     *
+     * @return true=dev 或 test
+     */
+    private boolean isDevProfile() {
+        return environment.matchesProfiles("dev") || environment.matchesProfiles("test");
     }
 
     /**

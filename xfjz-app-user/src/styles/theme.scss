@@ -1,0 +1,82 @@
+// 必须同时写 page 和 :root：小程序没有 :root，只有 page 是根节点。
+// 只写 :root 时 H5 正常、MP-WEIXIN 下全套令牌取值失败（颜色回落成初始值），
+// 这个坑只在真机上看得见，H5 调试完全发现不了。
+page,
+:root {
+	// ===== 品牌语义令牌（与 admin 端 default.less 对齐，见 DESIGN.md）=====
+	--brand: #F74346;
+	--brand-hover: #FF6F72;
+	--brand-active: #DB3235;
+	--brand-tint: #FFEFEC;
+  --color-gray-8:#888888;
+	--color-gray-9:#999999;
+	--color-black-19:#191919;
+  --color-black-15:#151515;
+	--color-red-bg:#F74346;
+  --color-red-ffeaea:#FFEAEA;
+  --color-red-ffdbdc:#FFDBDC;
+  --color-gray-f8:#F8F8F8;
+  --color-gray-e9:#E9E9E9;
+  --color-gray-e8:#E8E8E8;
+  --color-gray-59:#595959;
+  --color-gray-f2:#F2F2F2;
+  --color-gray-93:#939393;
+  --color-gray-96:#969696;
+  --color-gray-fa:#fafafa;
+  --color-gray-eb:#EBEBEB;
+  --neutral-color-white:#FFFFFF;
+  --color-green-27BA9B:#27BA9B;
+  --neutral-color-background:#F4F4F4;
+
+
+	--essential-color-red:#EF4F3F;
+	--assist-color-green:#27BA9B;
+	--assist-color-orange:#E19A30; 
+	--assist-color-logbtn:#FADCD9; 
+	--neutral-color-main:#2A2929;
+	--neutral-color-border:#D9D9D9;
+	--neutral-color-font:#818181;
+	--neutral-color-segmentation:#EEEEEE;
+
+	--neutral-color-placeholder:#C2C1C1;
+
+	--font-size-16:32rpx;
+	--font-size-14:28rpx;
+	--font-size-13:26rpx;
+	--font-size-12:24rpx;
+
+	// ===== 移动端语义令牌（与 DESIGN.md 对齐，供新页面/改造页面取值）=====
+	--text-title: #191919;
+	--text-body: #595959;
+	--text-caption: #999999;
+	--surface-page: #F8F8F8;
+	--surface-card: #FFFFFF;
+	--line: #E8E8E8;
+	--fill-hover: #F5F5F5;
+	--state-success: #27BA9B;
+	--state-warning: #FFAB2E;
+	--state-danger: #E34D59;
+	--state-info: #0398FF;
+
+	--radius-sm: 8rpx;
+	--radius-md: 16rpx;
+	--radius-lg: 24rpx;
+	--radius-full: 999rpx;
+
+	--shadow-card: 0 4rpx 16rpx rgba(16, 24, 40, 0.06);
+	--shadow-float: 0 12rpx 32rpx -12rpx rgba(16, 24, 40, 0.18);
+	// 卡片/输入框的轻投影：原先 8 个页面各写一遍 0 0 12rpx 0 #0000001a
+	--shadow-soft: 0 0 12rpx 0 #0000001a;
+	// 弹层遮罩
+	--mask: rgba(0, 0, 0, 0.5);
+
+	--space-1: 8rpx;
+	--space-2: 16rpx;
+	--space-3: 24rpx;
+	--space-4: 32rpx;
+	--space-5: 48rpx;
+	--space-6: 64rpx;
+
+	--control-md: 88rpx;
+	--control-sm: 56rpx;
+}

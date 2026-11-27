@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.xinfei.api.foundations.dto.response.ServeAggregationResDTO;
 import com.xinfei.common.enums.EnableStatusEnum;
+import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.common.expcetions.ForbiddenOperationException;
 import com.xinfei.common.model.PageResult;
 import com.xinfei.foundations.constants.RedisConstants;
@@ -250,9 +251,15 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
     public ServeAggregationSimpleResDTO findDetailById(Long id) {
         //1.查询服务信息
         Serve serve = homeService.queryServeByIdCache(id);
+        if (serve == null) {
+            throw new CommonException("服务不存在或已下架，请刷新列表后重试");
+        }
 
         //2.查询服务项信息
         ServeItem serveItem = homeService.queryServeItemByIdCache(serve.getServeItemId());
+        if (serveItem == null) {
+            throw new CommonException("服务项缺失，请联系运营核对服务数据");
+        }
 
         //3.封装数据
         ServeAggregationSimpleResDTO serveAggregationSimpleResDTO = BeanUtil.toBean(serve, ServeAggregationSimpleResDTO.class);
@@ -260,6 +267,8 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
         serveAggregationSimpleResDTO.setServeItemImg(serveItem.getImg());
         serveAggregationSimpleResDTO.setDetailImg(serveItem.getDetailImg());
         serveAggregationSimpleResDTO.setUnit(serveItem.getUnit());
+        // 上门费按服务项取（007 方案：serve 表不存上门费），下单页金额明细要用
+        serveAggregationSimpleResDTO.setVisitFee(serveItem.getVisitFee() == null ? BigDecimal.ZERO : serveItem.getVisitFee());
         return serveAggregationSimpleResDTO;
     }
 
