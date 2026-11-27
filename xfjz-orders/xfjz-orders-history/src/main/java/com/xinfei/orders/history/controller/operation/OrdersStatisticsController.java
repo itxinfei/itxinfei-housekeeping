@@ -31,7 +31,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 
 import jakarta.annotation.Resource;
-
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 import java.time.LocalDateTime;
@@ -89,6 +89,17 @@ public class OrdersStatisticsController {
     public List<OrderStatisticsGroupResDTO> groupStatistics(OrderStatisticsGroupReqDTO req) {
 
         return ordersStatisticsService.groupStatistics(req);
+
+    }
+
+
+    @GetMapping("/group/export")
+
+    @Operation(summary = "分组统计报表导出（OP-DASH-003，与页面同口径）")
+
+    public void exportGroupStatistics(OrderStatisticsGroupReqDTO req, HttpServletResponse response) throws IOException {
+
+        ordersStatisticsService.exportGroupStatistics(req, response);
 
     }
 
