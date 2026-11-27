@@ -7,7 +7,13 @@
       </span>
     </div>
 
+    <t-radio-group v-model="activeView" variant="default-filled" class="view-switch">
+      <t-radio-button value="detail">违约明细</t-radio-button>
+      <t-radio-button value="aggregate">违约聚合</t-radio-button>
+    </t-radio-group>
+
     <base-search-form
+      v-if="activeView === 'detail'"
       :fields="searchFields"
       label-width="80px"
       @search="onSearch"
@@ -15,6 +21,7 @@
     />
 
     <base-table-list
+      v-if="activeView === 'detail'"
       :columns="columns"
       :list-data="listData"
       :pagination="pagination"
@@ -36,13 +43,34 @@
         <span>{{ formatTime(row.breachTime) }}</span>
       </template>
     </base-table-list>
+
+    <base-table-list
+      v-else
+      :columns="aggColumns"
+      :list-data="aggregateList"
+      :loading="aggregateLoading"
+      :with-sort="false"
+      row-key="serveProviderId"
+      empty-text="暂无违约聚合数据"
+    >
+      <template #serveProviderType="{ row }">
+        <t-tag variant="light" :theme="row.serveProviderType === 3 ? 'primary' : 'success'">
+          {{ typeLabel(row.serveProviderType) }}
+        </t-tag>
+      </template>
+      <template #risk="{ row }">
+        <t-tag v-if="row.recent30Count >= 3" variant="light" theme="danger">高风险，建议冻结</t-tag>
+        <t-tag v-else-if="row.recent30Count >= 1" variant="light" theme="warning">关注</t-tag>
+        <t-tag v-else variant="light" theme="default">正常</t-tag>
+      </template>
+    </base-table-list>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
-import { getBreachRecordList } from '@/api/order'
+import { getBreachRecordList, getBreachAggregateList } from '@/api/order'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
 import BaseTableList from '@/components/baseTableList/index.vue'
 
@@ -50,6 +78,10 @@ const listData = ref<any[]>([])
 const loading = ref(false)
 const searchData = ref<Record<string, string>>({})
 const pagination = ref({ current: 1, pageSize: 10, total: 0 })
+
+const activeView = ref<'detail' | 'aggregate'>('detail')
+const aggregateList = ref<any[]>([])
+const aggregateLoading = ref(false)
 
 const searchFields = computed(() => [
   {
@@ -99,6 +131,14 @@ const columns = [
   { colKey: 'servedPhone', title: '联系人电话', width: 130 },
   { colKey: 'ordersId', title: '订单ID', width: 170 },
   { colKey: 'breachTime', title: '违约时间', width: 170, cell: 'breachTime' }
+]
+
+const aggColumns = [
+  { colKey: 'serveProviderId', title: '服务者ID', width: 170 },
+  { colKey: 'serveProviderType', title: '类型', width: 100, cell: 'serveProviderType' },
+  { colKey: 'totalCount', title: '累计违约', width: 120 },
+  { colKey: 'recent30Count', title: '近30天违约', width: 120 },
+  { colKey: 'risk', title: '风险提示', minWidth: 160, cell: 'risk' }
 ]
 
 function typeLabel(type?: number) {
@@ -161,6 +201,28 @@ function onPageChange(val: any) {
   fetchData()
 }
 
+async function fetchAggregate() {
+  aggregateLoading.value = true
+  try {
+    const res = await getBreachAggregateList({})
+    if (isSuccess(res)) {
+      aggregateList.value = res.data?.list || res.data || []
+    } else {
+      MessagePlugin.error(res?.msg || '违约聚合加载失败')
+    }
+  } catch (e) {
+    console.error(e)
+  } finally {
+    aggregateLoading.value = false
+  }
+}
+
+watch(activeView, (view) => {
+  if (view === 'aggregate') {
+    fetchAggregate()
+  }
+})
+
 onMounted(() => {
   fetchData()
 })
@@ -175,5 +237,8 @@ onMounted(() => {
 }
 .text-muted {
   color: var(--td-text-color-placeholder, var(--text-placeholder));
+}
+.view-switch {
+  margin-bottom: var(--space-4);
 }
 </style>
