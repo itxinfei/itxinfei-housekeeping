@@ -10,9 +10,13 @@ import com.xinfei.common.model.PageResult;
 
 import com.xinfei.foundations.model.dto.request.ServePageQueryReqDTO;
 
+import com.xinfei.foundations.model.dto.request.ServeBatchSaleReqDTO;
+
 import com.xinfei.foundations.model.dto.request.ServeUpsertReqDTO;
 
 import com.xinfei.foundations.model.dto.response.ServeAggregationSimpleResDTO;
+
+import com.xinfei.foundations.model.dto.response.ServeBatchSaleResultResDTO;
 
 import com.xinfei.foundations.model.dto.response.ServeResDTO;
 
@@ -175,6 +179,16 @@ public class ServeController {
     public void toDraft(@PathVariable("id") Long id) {
 
         serveService.toDraft(id);
+
+    }
+
+    @PutMapping("/batch-sale")
+
+    @Operation(summary = "区域服务批量上下架（OP-SRV-008）")
+
+    public ServeBatchSaleResultResDTO batchSale(@Validated @RequestBody ServeBatchSaleReqDTO req) {
+
+        return serveService.batchSale(req);
 
     }
 
