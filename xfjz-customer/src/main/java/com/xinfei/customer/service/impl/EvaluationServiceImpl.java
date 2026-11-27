@@ -39,9 +39,12 @@ import com.xinfei.customer.model.dto.request.EvaluationOperationPageReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationPageByTargetReqDTO;
 import com.xinfei.customer.model.dto.request.EvaluationReplyReqDTO;
 import com.xinfei.customer.model.dto.request.LikeOrCancelReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationReportPageReqDTO;
+import com.xinfei.customer.model.dto.request.EvaluationReportHandleReqDTO;
 import com.xinfei.customer.model.dto.response.AllEvaluationSystemInfoResDTO;
 import com.xinfei.customer.model.dto.response.BooleanResDTO;
 import com.xinfei.customer.model.dto.response.EvaluationAndOrdersResDTO;
+import com.xinfei.customer.model.dto.response.EvaluationReportResDTO;
 import com.xinfei.customer.model.dto.response.EvaluationResDTO;
 import com.xinfei.customer.model.dto.response.EvaluationSystemInfoResDTO;
 import com.xinfei.customer.model.dto.response.EvaluationTokenDto;
@@ -834,6 +837,96 @@ public class EvaluationServiceImpl implements EvaluationService {
                 .set(Evaluation::getAuditTime, LocalDateTime.now())
                 .set(Evaluation::getAuditRemark, ObjectUtil.equal(AUDIT_PASSED, req.getStatus()) ? null : remark);
         evaluationMapper.update(null, updateWrapper);
+    }
+
+    /**
+     * 运营端举报记录分页查询（OP-EVL-002）。
+     */
+    @Override
+    public PageResult<EvaluationReportResDTO> pageReport(EvaluationReportPageReqDTO req) {
+        LambdaQueryWrapper<EvaluationReport> wrapper = Wrappers.lambdaQuery(EvaluationReport.class)
+                .eq(ObjectUtil.isNotNull(req.getStatus()), EvaluationReport::getStatus, req.getStatus())
+                .eq(ObjectUtil.isNotNull(req.getReason()), EvaluationReport::getReason, req.getReason())
+                .eq(StrUtil.isNotBlank(req.getEvaluationId()), EvaluationReport::getEvaluationId, req.getEvaluationId())
+                .orderByDesc(EvaluationReport::getCreateTime);
+
+        long pageNo = ObjectUtil.defaultIfNull(req.getPageNo(), 1L);
+        long pageSize = ObjectUtil.defaultIfNull(req.getPageSize(), 10L);
+        Page<EvaluationReport> page = evaluationReportMapper.selectPage(new Page<>(pageNo, pageSize), wrapper);
+
+        List<EvaluationReport> records = page.getRecords();
+        if (CollUtil.isEmpty(records)) {
+            return PageResult.of(Collections.emptyList(), (int) pageSize, page.getPages(), page.getTotal());
+        }
+        List<String> evaluationIds = records.stream()
+                .map(EvaluationReport::getEvaluationId).distinct().collect(Collectors.toList());
+        Map<String, Evaluation> evaluationMap = evaluationMapper.selectBatchIds(evaluationIds).stream()
+                .collect(Collectors.toMap(e -> String.valueOf(e.getId()), e -> e, (a, b) -> a));
+
+        List<EvaluationReportResDTO> list = records.stream().map(r -> {
+            EvaluationReportResDTO dto = new EvaluationReportResDTO();
+            dto.setId(r.getId());
+            dto.setEvaluationId(r.getEvaluationId());
+            dto.setReportUserId(r.getReportUserId());
+            dto.setBizType(r.getBizType());
+            dto.setReason(r.getReason());
+            dto.setStatus(r.getStatus());
+            dto.setReportPictures(r.getReportPictures());
+            dto.setHandleBy(r.getHandleBy());
+            dto.setHandleName(r.getHandleName());
+            dto.setHandleRemark(r.getHandleRemark());
+            dto.setHandleResult(r.getHandleResult());
+            dto.setHandleTime(r.getHandleTime());
+            dto.setCreateTime(r.getCreateTime());
+            Evaluation evaluation = evaluationMap.get(r.getEvaluationId());
+            if (ObjectUtil.isNotNull(evaluation)) {
+                dto.setTargetName(evaluation.getTargetName());
+                dto.setScoreLevel(evaluation.getScoreLevel());
+                dto.setContent(evaluation.getContent());
+                dto.setRelationId(evaluation.getRelationId());
+            }
+            return dto;
+        }).collect(Collectors.toList());
+        return PageResult.of(list, (int) pageSize, page.getPages(), page.getTotal());
+    }
+
+    /**
+     * 运营端处理举报（OP-EVL-002）：hide 隐藏评价/警告用户，reject 驳回举报；必填处理说明。
+     */
+    @Override
+    public void handleReport(String id, EvaluationReportHandleReqDTO req) {
+        if (StrUtil.isBlank(id)) {
+            throw new BadRequestException("举报记录缺失");
+        }
+        EvaluationReport report = evaluationReportMapper.selectById(id);
+        if (null == report) {
+            throw new ForbiddenOperationException("举报记录不存在");
+        }
+        if (!ObjectUtil.equal(0, report.getStatus())) {
+            throw new BadRequestException("该举报已处理，请勿重复操作");
+        }
+        String action = StrUtil.trim(req.getAction());
+        String remark = StrUtil.trim(req.getRemark());
+        if (StrUtil.isBlank(remark)) {
+            throw new BadRequestException("处理说明不能为空");
+        }
+        boolean hide = ObjectUtil.equal("hide", action);
+        boolean reject = ObjectUtil.equal("reject", action);
+        if (!hide && !reject) {
+            throw new BadRequestException("处理动作不合法");
+        }
+        // 隐藏评价走逻辑删除，保留原始内容与操作日志，不做物理删除
+        if (hide) {
+            deleteByOperation(report.getEvaluationId());
+        }
+        CurrentUserInfo currentUser = UserContext.currentUser();
+        report.setStatus(reject ? 2 : 1);
+        report.setHandleResult(reject ? 2 : 1);
+        report.setHandleBy(ObjectUtil.isNull(currentUser) ? null : String.valueOf(currentUser.getId()));
+        report.setHandleName(ObjectUtil.isNull(currentUser) ? null : currentUser.getName());
+        report.setHandleRemark(remark);
+        report.setHandleTime(LocalDateTime.now());
+        evaluationReportMapper.updateById(report);
     }
 
     /**
