@@ -32,3 +32,10 @@ export function deleteCoupon(id) {
     url: `/market/operation/activity/revoke/${id}`
   })
 }
+// 券回退流水分页查询（OP-CPN-002）
+export function getCouponUseBackList(data) {
+  return request.get({
+    url: '/market/operation/coupon/use-back/page',
+    params: data
+  })
+}
