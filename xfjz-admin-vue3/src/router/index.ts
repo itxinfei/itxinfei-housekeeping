@@ -28,16 +28,47 @@ const defaultRouterList: Array<RouteRecordRaw> = [
   {
     path: '/login',
     name: 'login',
-    component: () => import('@/pages/login/index.vue')
+    component: () => import('@/pages/login/index.vue'),
+    meta: { title: '登录' }
   },
   {
     path: '/',
     redirect: '/dashboard/base'
   },
   {
-    path: '/:w+',
+    path: '/404',
+    name: 'pageNotFound',
+    component: () => import('@/pages/default/404.vue'),
+    meta: { title: '页面不存在', hidden: true }
+  },
+  {
+    path: '/forbidden',
+    name: 'forbidden',
+    component: () => import('@/pages/default/forbidden.vue'),
+    meta: { title: '无权限', hidden: true }
+  },
+  {
+    path: '/500',
+    name: 'serviceError',
+    component: () => import('@/pages/default/serviceError.vue'),
+    meta: { title: '服务器出错', hidden: true }
+  },
+  {
+    path: '/network-anomaly',
+    name: 'networkAnomaly',
+    component: () => import('@/pages/default/netWorkAnomaly.vue'),
+    meta: { title: '网络崩溃', hidden: true }
+  },
+  {
+    path: '/network-disconnect',
+    name: 'networkDisconnect',
+    component: () => import('@/pages/default/netWorkDisconnection.vue'),
+    meta: { title: '网络开小差', hidden: true }
+  },
+  {
+    path: '/:pathMatch(.*)*',
     name: '404Page',
-    redirect: '/result/404'
+    redirect: '/404'
   }
 ]
 // 所有路由合并

@@ -29,7 +29,14 @@ function filterPermissionsRouters(
 
 export const usePermissionStore = defineStore('permission', {
   state: () => ({
-    whiteListRouters: ['/login'],
+    whiteListRouters: [
+      '/login',
+      '/404',
+      '/forbidden',
+      '/500',
+      '/network-anomaly',
+      '/network-disconnect'
+    ],
     routers: [],
     removeRoutes: []
   }),
