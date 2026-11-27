@@ -87,6 +87,9 @@
       :with-sort="false"
       row-key="id"
     >
+      <template #createTime="{ row }">
+        <span>{{ formatTime(row.createTime) }}</span>
+      </template>
       <template #oldValue="{ row }">
         <span>{{ row.oldValue ?? '—' }}</span>
       </template>
@@ -144,8 +147,8 @@ const columns = [
 ]
 
 const logColumns = [
-  { colKey: 'updateTime', title: '时间', width: 160 },
-  { colKey: 'updateBy', title: '操作人', width: 100 },
+  { colKey: 'createTime', title: '时间', width: 160, cell: 'createTime' },
+  { colKey: 'operatorName', title: '操作人', width: 100 },
   { colKey: 'oldValue', title: '旧值', cell: 'oldValue' },
   { colKey: 'newValue', title: '新值', cell: 'newValue' },
   { colKey: 'reason', title: '原因', minWidth: 140, ellipsis: true },
@@ -161,6 +164,11 @@ const constraintText = computed(() => {
   if (row.enumOptions) parts.push(`可选项 ${row.enumOptions}`)
   return parts.join(' / ')
 })
+
+function formatTime(time?: string) {
+  if (!time) return '—'
+  return String(time).replace('T', ' ').slice(0, 19)
+}
 
 async function fetchData() {
   loading.value = true
@@ -228,7 +236,7 @@ async function handleRollback(row: any) {
   await rollbackConfig({
     key: currentKey.value,
     logId: row.id,
-    reason: `页面一键回滚：${row.updateTime}`
+    reason: `页面一键回滚：${row.createTime}`
   })
   MessagePlugin.success('已回滚')
   logVisible.value = false
