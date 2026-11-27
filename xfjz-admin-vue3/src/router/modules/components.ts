@@ -57,6 +57,15 @@ const normalRouter = [
         }
       },
       {
+        path: 'serveMonitor',
+        name: 'serveMonitor',
+        component: () => import('@/pages/order/serveMonitor/index.vue'),
+        meta: {
+          title: '服务单监管',
+          singles: true
+        }
+      },
+      {
         path: 'createOrder',
         name: 'createOrder',
         component: () => import('@/pages/order/createOrder/index.vue'),

@@ -85,3 +85,11 @@ export function getBreachRecordList(value: any) {
     params: value
   })
 }
+
+// 服务单监管聚合（OP-ORD-006，按服务者汇总接单/完成/取消/违约与时长）
+export function getServeMonitorList(value: any) {
+  return request.get({
+    url: '/orders-manager/operation/ordersServe/monitor/page',
+    params: value
+  })
+}
