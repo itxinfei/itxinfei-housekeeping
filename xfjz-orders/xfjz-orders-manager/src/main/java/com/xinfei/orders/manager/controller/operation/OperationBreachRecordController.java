@@ -1,0 +1,33 @@
+package com.xinfei.orders.manager.controller.operation;
+
+import com.xinfei.common.model.PageResult;
+import com.xinfei.orders.manager.model.dto.request.BreachRecordPageQueryReqDTO;
+import com.xinfei.orders.manager.model.dto.response.BreachRecordResDTO;
+import com.xinfei.orders.manager.service.IBreachRecordService;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.annotation.Resource;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * 运营端-违约记录（OP-BRK-001）。
+ *
+ * @author itxinfei
+ */
+@RestController("operationBreachRecordController")
+@Tag(name = "运营端-违约记录")
+@RequestMapping("/operation/breach-record")
+public class OperationBreachRecordController {
+
+    @Resource
+    private IBreachRecordService breachRecordService;
+
+    @GetMapping("/page")
+    @Operation(summary = "违约记录分页查询")
+    public PageResult<BreachRecordResDTO> page(BreachRecordPageQueryReqDTO req) {
+        return breachRecordService.pageQuery(req);
+    }
+}
