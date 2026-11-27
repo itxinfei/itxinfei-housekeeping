@@ -308,7 +308,7 @@ const getServiceTypeSimpleList = async () => {
     })
 }
 // 上传图片失败
-const handleFail = (file) => {
+const handleFail = () => {
   MessagePlugin.error(`文件上传失败`)
 }
 // 超过大小或者文件格式错误报错提示

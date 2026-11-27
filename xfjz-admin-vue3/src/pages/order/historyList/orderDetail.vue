@@ -696,7 +696,7 @@ const splitText = (val) => {
 }
 watch(
   () => route.query,
-  (val) => {
+  () => {
     getDetailData()
   }
 )

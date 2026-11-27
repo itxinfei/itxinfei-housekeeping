@@ -105,7 +105,7 @@ const handleClose = () => {
   detailDialogVisible.value = false
 }
 
-const handleSortChange = (val) => {
+const handleSortChange = () => {
   fetchData(requestData.value)
 }
 

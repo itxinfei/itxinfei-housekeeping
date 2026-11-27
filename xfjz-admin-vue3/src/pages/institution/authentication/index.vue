@@ -232,7 +232,7 @@ const onPageChange = (val) => {
   fetchData(requestData.value)
 }
 // 打开申请弹窗
-const handleApply = (val) => {
+const handleApply = () => {
   applyData.value = listData.value
   applyVisible.value = true
 }
