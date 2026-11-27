@@ -1,16 +1,24 @@
 package com.xinfei.trade.service.impl;
 
 import cn.hutool.core.util.NumberUtil;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.xinfei.common.model.PageResult;
+import com.xinfei.mysql.utils.PageUtils;
 import com.xinfei.trade.enums.RefundStatusEnum;
 import com.xinfei.trade.mapper.RefundRecordMapper;
 import com.xinfei.trade.model.domain.RefundRecord;
+import com.xinfei.trade.model.dto.request.RefundRecordPageReqDTO;
+import com.xinfei.trade.model.dto.response.RefundRecordResDTO;
 import com.xinfei.trade.service.RefundRecordService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @author itxinfei
@@ -63,5 +71,48 @@ public class RefundRecordServiceImpl extends ServiceImpl<RefundRecordMapper, Ref
                 .orderByAsc(RefundRecord::getCreateTime);
         // 不用 last("LIMIT N")：与全局分页拦截器叠加成非法 SQL（见 05 清单 P1-3）；条数限制改由内存截断
         return list(queryWrapper).stream().limit(count).toList();
+    }
+
+    @Override
+    public PageResult<RefundRecordResDTO> pageOperation(RefundRecordPageReqDTO req) {
+        RefundStatusEnum status = RefundStatusEnum.of(req.getRefundStatus());
+        LambdaQueryWrapper<RefundRecord> wrapper = Wrappers.<RefundRecord>lambdaQuery()
+                .eq(req.getTradingOrderNo() != null, RefundRecord::getTradingOrderNo, req.getTradingOrderNo())
+                .eq(req.getProductOrderNo() != null, RefundRecord::getProductOrderNo, req.getProductOrderNo())
+                .eq(req.getRefundNo() != null, RefundRecord::getRefundNo, req.getRefundNo())
+                .eq(status != null, RefundRecord::getRefundStatus, status)
+                .ge(StrUtil.isNotBlank(req.getMinTime()), RefundRecord::getCreateTime, req.getMinTime())
+                .le(StrUtil.isNotBlank(req.getMaxTime()), RefundRecord::getCreateTime, req.getMaxTime())
+                .orderByDesc(RefundRecord::getId);
+
+        Page<RefundRecord> page = PageUtils.parsePageQuery(req, RefundRecord.class);
+        Page<RefundRecord> result = this.page(page, wrapper);
+        List<RefundRecordResDTO> list = result.getRecords().stream()
+                .map(this::toResDTO).collect(Collectors.toList());
+        return PageResult.of(list, (int) page.getSize(), result.getPages(), result.getTotal());
+    }
+
+    private RefundRecordResDTO toResDTO(RefundRecord record) {
+        RefundRecordResDTO dto = new RefundRecordResDTO();
+        dto.setId(record.getId());
+        dto.setTradingOrderNo(record.getTradingOrderNo());
+        dto.setProductAppId(record.getProductAppId());
+        dto.setProductOrderNo(record.getProductOrderNo());
+        dto.setRefundNo(record.getRefundNo());
+        dto.setRefundId(record.getRefundId());
+        dto.setTradingChannel(record.getTradingChannel());
+        RefundStatusEnum status = record.getRefundStatus();
+        if (status != null) {
+            dto.setRefundStatus(status.getCode());
+            dto.setRefundStatusName(status.getValue());
+        }
+        dto.setRefundCode(record.getRefundCode());
+        dto.setRefundMsg(record.getRefundMsg());
+        dto.setMemo(record.getMemo());
+        dto.setRefundAmount(record.getRefundAmount());
+        dto.setTotal(record.getTotal());
+        dto.setCreateTime(record.getCreateTime());
+        dto.setUpdateTime(record.getUpdateTime());
+        return dto;
     }
 }

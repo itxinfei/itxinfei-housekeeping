@@ -33,4 +33,22 @@ public enum RefundStatusEnum {
     public String getValue() {
         return this.value;
     }
+
+    /**
+     * 按状态码反查枚举，未匹配返回 null。
+     *
+     * @param code 状态码
+     * @return 枚举
+     */
+    public static RefundStatusEnum of(Integer code) {
+        if (code == null) {
+            return null;
+        }
+        for (RefundStatusEnum e : values()) {
+            if (e.code.equals(code)) {
+                return e;
+            }
+        }
+        return null;
+    }
 }
