@@ -21,3 +21,10 @@ export function exportStatisticsData(params) {
     responseType: 'blob'
   })
 }
+// 订单多维统计分组（OP-DASH-002）
+export function getStatisticsGroupData(params) {
+  return request.get({
+    url: '/orders-history/operation/orders-statistics/group',
+    params
+  })
+}

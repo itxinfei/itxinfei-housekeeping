@@ -14,6 +14,12 @@ export default [
         name: 'DashboardBase',
         component: () => import('@/pages/dashboard/base/index.vue'),
         meta: { title: '概览仪表盘' }
+      },
+      {
+        path: 'statistics',
+        name: 'DashboardStatistics',
+        component: () => import('@/pages/dashboard/statistics/index.vue'),
+        meta: { title: '统计报表' }
       }
     ]
   }
