@@ -520,17 +520,18 @@ const serviceData = async () => {
           display: flex;
 
           .label {
-            width: 56px;
-            min-width: 56px;
+            width: 72px;
+            min-width: 72px;
             height: 20px;
             font-weight: 400;
             font-size: var(--font-base);
             color: var(--color-bk3);
-            margin-right: 114px;
+            margin-right: var(--space-3);
             letter-spacing: 0;
             text-align: justify;
           }
           .content {
+            flex: 1;
             font-weight: 400;
             font-size: var(--font-base);
             color: var(--color-bk1);

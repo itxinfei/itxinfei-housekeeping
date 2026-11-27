@@ -4,42 +4,42 @@ export const COLUMNS = [
   {
     title: '服务编号',
     align: 'left',
-    width: 200,
-    minWidth: '200px',
+    width: 160,
+    minWidth: '160px',
     colKey: 'code'
   },
-  { title: '服务名称', width: 190, minWidth: '150px', colKey: 'name' },
+  { title: '服务名称', width: 150, minWidth: '150px', colKey: 'name' },
   {
     title: '服务图标',
     colKey: 'serveTypeIcon',
-    width: 125,
-    minWidth: '125px',
+    width: 84,
+    minWidth: '84px',
     cell: 'serveTypeIcon'
   },
   {
     title: '服务图片',
     colKey: 'img',
-    width: 125,
-    minWidth: '125px',
+    width: 84,
+    minWidth: '84px',
     cell: 'img'
   },
   {
     title: '服务单价（元）',
-    minWidth: '170px',
+    minWidth: '130px',
     sortType: 'all',
     colKey: 'referencePrice'
   },
-  { title: '服务类型', width: 150, minWidth: '150px', colKey: 'serveTypeName' },
+  { title: '服务类型', width: 120, minWidth: '120px', colKey: 'serveTypeName' },
   {
     title: '服务描述',
     colKey: 'description',
     width: 200,
-    minWidth: '288px',
+    minWidth: '200px',
     cell: 'description'
   },
   {
     title: '排序',
-    minWidth: '150px',
+    minWidth: '90px',
     sorter: true,
     sortType: 'all',
     colKey: 'sortNum'
@@ -47,8 +47,8 @@ export const COLUMNS = [
   {
     title: '状态',
     colKey: 'activeStatus',
-    width: 120,
-    minWidth: '120px',
+    width: 110,
+    minWidth: '110px',
     // 添加筛选
     filter: {
       type: 'single',
@@ -92,7 +92,7 @@ export const COLUMNS = [
   },
   {
     title: '更新时间',
-    minWidth: '180px',
+    minWidth: '170px',
     colKey: 'updateTime',
     sorter: true,
     sortType: 'all',
