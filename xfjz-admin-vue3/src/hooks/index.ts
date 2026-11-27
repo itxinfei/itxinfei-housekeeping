@@ -1,37 +1,4 @@
-import { ref, Ref, onUnmounted, onMounted } from 'vue'
-import * as echarts from 'echarts/core'
-
-/**
- * eChart hook
- * @param domId
- * @param chart
- */
-export const useChart = (domId: string): Ref<echarts.ECharts> => {
-  let chartContainer: HTMLElement | null = null
-  const selfChart = ref<echarts.ECharts | any>()
-  const updateContainer = () => {
-    // 实例或容器未就绪时跳过，避免挂载前/卸载后触发 resize 报错
-    if (!selfChart.value || !chartContainer) return
-    selfChart.value.resize()
-  }
-
-  onMounted(() => {
-    if (!chartContainer) {
-      chartContainer = document.getElementById(domId)
-    }
-    if (chartContainer) {
-      selfChart.value = echarts.init(chartContainer)
-    }
-  })
-
-  window.addEventListener('resize', updateContainer, false)
-
-  onUnmounted(() => {
-    window.removeEventListener('resize', updateContainer)
-  })
-
-  return selfChart
-}
+import { ref, Ref, onUnmounted } from 'vue'
 
 /**
  * counter utils
