@@ -7,21 +7,21 @@ import * as echarts from 'echarts/core'
  * @param chart
  */
 export const useChart = (domId: string): Ref<echarts.ECharts> => {
-  let chartContainer: HTMLCanvasElement
+  let chartContainer: HTMLElement | null = null
   const selfChart = ref<echarts.ECharts | any>()
   const updateContainer = () => {
-    // TODO resize 报错，响应式的问题，待处理
-    selfChart.value.resize({
-      width: chartContainer.clientWidth,
-      height: chartContainer.clientHeight
-    })
+    // 实例或容器未就绪时跳过，避免挂载前/卸载后触发 resize 报错
+    if (!selfChart.value || !chartContainer) return
+    selfChart.value.resize()
   }
 
   onMounted(() => {
     if (!chartContainer) {
-      chartContainer = document.getElementById(domId) as HTMLCanvasElement
+      chartContainer = document.getElementById(domId)
     }
-    selfChart.value = echarts.init(chartContainer)
+    if (chartContainer) {
+      selfChart.value = echarts.init(chartContainer)
+    }
   })
 
   window.addEventListener('resize', updateContainer, false)
@@ -39,21 +39,24 @@ export const useChart = (domId: string): Ref<echarts.ECharts> => {
  * @returns
  */
 export const useCounter = (duration = 60): [Ref<number>, () => void] => {
-  let intervalTimer
+  let intervalTimer: ReturnType<typeof setInterval> | undefined
   onUnmounted(() => {
-    clearInterval(intervalTimer)
+    if (intervalTimer) clearInterval(intervalTimer)
   })
   const countDown = ref(0)
 
   return [
     countDown,
     () => {
+      // 重复触发先清旧定时器，避免句柄覆盖导致旧 interval 泄漏
+      if (intervalTimer) clearInterval(intervalTimer)
       countDown.value = duration
       intervalTimer = setInterval(() => {
         if (countDown.value > 0) {
           countDown.value -= 1
         } else {
-          clearInterval(intervalTimer)
+          if (intervalTimer) clearInterval(intervalTimer)
+          intervalTimer = undefined
           countDown.value = 0
         }
       }, 1000)
