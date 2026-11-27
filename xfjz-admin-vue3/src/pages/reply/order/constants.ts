@@ -4,7 +4,7 @@ export const COLUMNS = [
   {
     title: '评价人',
     colKey: 'name',
-    width: 150,
+    width: 120,
     minWidth: '120px'
   },
   {
@@ -16,14 +16,14 @@ export const COLUMNS = [
   },
   {
     title: '评价对象',
-    minWidth: '120px',
-    width: 160,
+    minWidth: '130px',
+    width: 130,
     colKey: 'targetName'
   },
   {
     title: '评价图片',
-    width: 150,
-    minWidth: '150px',
+    width: 90,
+    minWidth: '90px',
     colKey: 'picture'
   },
   {
