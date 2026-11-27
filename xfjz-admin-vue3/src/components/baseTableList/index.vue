@@ -3,7 +3,9 @@
   <div
     class="baseList bg-wt"
     :class="[`row-h-${props.rowHeight}`]"
-    :style="{ minHeight: props.minHeight === 'auto' ? undefined : props.minHeight }"
+    :style="{
+      minHeight: props.minHeight === 'auto' ? undefined : props.minHeight
+    }"
   >
     <div class="tableBoxs">
       <slot name="before"></slot>
@@ -38,10 +40,7 @@
               <NoData :content="props.emptyText"></NoData>
             </slot>
           </template>
-          <template
-            v-for="name in passThroughSlots"
-            #[name]="scope"
-          >
+          <template v-for="name in passThroughSlots" #[name]="scope">
             <slot :name="name" v-bind="scope" />
           </template>
         </t-table>
@@ -137,7 +136,9 @@ const tableData = computed(() => {
 })
 
 const sort = ref<any[] | undefined>(
-  props.withSort ? [{ sortBy: props.sortBy, descending: props.sortDesc }] : undefined
+  props.withSort
+    ? [{ sortBy: props.sortBy, descending: props.sortDesc }]
+    : undefined
 )
 // 列定义同样收敛为数组，避免父级传空值导致 t-table 内部展开报错；
 // 纯文本列统一 ellipsis：地址/备注等长文本不再把行撑成两行

@@ -79,7 +79,12 @@ import { useRoute, useRouter } from 'vue-router'
 import { ref, reactive, watchEffect } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import moment from 'moment'
-import { evaluationPage, evaluationReply, evaluationDelete, evaluationAudit } from '@/api/evaluation'
+import {
+  evaluationPage,
+  evaluationReply,
+  evaluationDelete,
+  evaluationAudit
+} from '@/api/evaluation'
 import DialogForm from '@/components/editDialog/index.vue' // 新增,编辑弹窗.
 import Delete from '@/components/Delete/index.vue' // 删除弹层
 import tableList from './components/TableList.vue' // 表格
@@ -255,9 +260,10 @@ const fetchData = async (val) => {
       targetTypeId: TYPE_MAP[val.targetTypeId] || val.targetTypeId,
       targetId: val.targetId || undefined,
       scoreLevel: val.scoreLevel || undefined,
-      auditStatus: val.auditStatus === '' || val.auditStatus === undefined
-        ? undefined
-        : val.auditStatus,
+      auditStatus:
+        val.auditStatus === '' || val.auditStatus === undefined
+          ? undefined
+          : val.auditStatus,
       minTime: val.minEvaluationTime || undefined,
       maxTime: val.maxEvaluationTime || undefined,
       pageNo: val.pageNo,

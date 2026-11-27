@@ -34,7 +34,9 @@
     <!-- 评价对象 -->
     <template #targetName="{ row }">
       <div class="name">
-        <a class="font-bt" @click="handleClickObject(row)">{{ row.targetName }}</a>
+        <a class="font-bt" @click="handleClickObject(row)">{{
+          row.targetName
+        }}</a>
       </div>
     </template>
     <!-- 评价图片 -->
@@ -73,14 +75,10 @@
     <template #op="{ row }">
       <template v-if="row.auditStatus === 0">
         <a class="font-bt" @click="handleAudit(row, 1)">通过</a>
-        <a class="btn-dl text-forbidden" @click="handleAudit(row, 2)"
-          >驳回</a
-        >
+        <a class="btn-dl text-forbidden" @click="handleAudit(row, 2)">驳回</a>
       </template>
       <a class="font-bt" @click="handleSetupContract(row)">回复</a>
-      <a class="btn-dl text-forbidden" @click="handleClickDelete(row)"
-        >删除</a
-      >
+      <a class="btn-dl text-forbidden" @click="handleClickDelete(row)">删除</a>
       <a class="font-bt" @click="handleClickDetail(row)">详情</a>
     </template>
   </base-table-list>

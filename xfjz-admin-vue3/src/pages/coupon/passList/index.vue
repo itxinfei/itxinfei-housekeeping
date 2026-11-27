@@ -2,7 +2,11 @@
 <template>
   <div class="base-up-wapper bgTable">
     <!-- 视图切换 -->
-    <t-radio-group v-model="activeView" variant="default-filled" class="view-switch">
+    <t-radio-group
+      v-model="activeView"
+      variant="default-filled"
+      class="view-switch"
+    >
       <t-radio-button value="template">模板与发放</t-radio-button>
       <t-radio-button value="ledger">持有台账</t-radio-button>
     </t-radio-group>
@@ -20,7 +24,8 @@
       <template #before>
         <div class="pass-toolbar">
           <span class="text-muted">
-            支付暂缓期间次卡由运营手动发放；折扣率按模板快照计算（如 0.90 = 九折）
+            支付暂缓期间次卡由运营手动发放；折扣率按模板快照计算（如 0.90 =
+            九折）
           </span>
           <t-button theme="primary" @click="openAdd">新增模板</t-button>
         </div>
@@ -29,7 +34,10 @@
         <span>{{ formatDiscount(row.discountRate) }}</span>
       </template>
       <template #status="{ row }">
-        <t-tag :theme="row.status === 1 ? 'success' : 'default'" variant="light">
+        <t-tag
+          :theme="row.status === 1 ? 'success' : 'default'"
+          variant="light"
+        >
           {{ row.status === 1 ? '启用' : '禁用' }}
         </t-tag>
       </template>

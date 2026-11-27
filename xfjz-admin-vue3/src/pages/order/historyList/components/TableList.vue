@@ -12,7 +12,11 @@
   >
     <template #updateTime="{ row }">
       <div class="updateTime">
-        <span>{{ row.updateTime ? formatDateTimeToDateTimeString(new Date(row.updateTime)) : '-' }}</span>
+        <span>{{
+          row.updateTime
+            ? formatDateTimeToDateTimeString(new Date(row.updateTime))
+            : '-'
+        }}</span>
       </div>
     </template>
     <template #op="{ row }">

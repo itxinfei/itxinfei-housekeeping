@@ -1,6 +1,11 @@
 <!-- 历史订单搜索区（复用 baseSearchForm，交易结束时间保留区间限制） -->
 <template>
-  <base-search-form :fields="fields" :initial="initial" :inject="inject" @search="onSearch">
+  <base-search-form
+    :fields="fields"
+    :initial="initial"
+    :inject="inject"
+    @search="onSearch"
+  >
     <template #field-createTime="{ formData }">
       <t-date-range-picker
         v-model="formData.createTime"
@@ -33,7 +38,13 @@ const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
 const fields = [
   { key: 'id', label: '订单编号：', type: 'input', inputType: 'search' },
-  { key: 'serveProviderStaffPhone', label: '服务人员电话：', type: 'input', inputType: 'search', labelWidth: 98 },
+  {
+    key: 'serveProviderStaffPhone',
+    label: '服务人员电话：',
+    type: 'input',
+    inputType: 'search',
+    labelWidth: 98
+  },
   {
     key: 'ordersStatus',
     label: '订单状态：',
@@ -44,8 +55,18 @@ const fields = [
       { label: '已关闭', value: '700' }
     ]
   },
-  { key: 'createTime', label: '交易结束时间：', type: 'date-range', labelWidth: 98 },
-  { key: 'payStatus', label: '支付状态：', type: 'select', options: TRADE_STATUS },
+  {
+    key: 'createTime',
+    label: '交易结束时间：',
+    type: 'date-range',
+    labelWidth: 98
+  },
+  {
+    key: 'payStatus',
+    label: '支付状态：',
+    type: 'select',
+    options: TRADE_STATUS
+  },
   {
     key: 'refundStatus',
     label: '退款状态：',

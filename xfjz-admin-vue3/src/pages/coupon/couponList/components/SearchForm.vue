@@ -12,7 +12,13 @@ const emit: Function = defineEmits(['handleSearch'])
 const fields = [
   { key: 'id', label: '活动编号：', type: 'input', inputType: 'search' },
   { key: 'name', label: '活动名称：', type: 'input', inputType: 'search' },
-  { key: 'type', label: '优惠券类型：', type: 'select', options: COUPON_TYPE, labelWidth: 84 },
+  {
+    key: 'type',
+    label: '优惠券类型：',
+    type: 'select',
+    options: COUPON_TYPE,
+    labelWidth: 84
+  },
   { key: 'status', label: '发放状态：', type: 'select', options: GRANT_STATUS }
 ]
 

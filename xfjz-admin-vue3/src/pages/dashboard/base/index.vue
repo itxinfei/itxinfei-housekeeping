@@ -7,7 +7,9 @@
     <div class="overview-cards row-container">
       <div v-for="item in overviewCards" :key="item.key" class="ov-card">
         <div class="ov-title">{{ item.title }}</div>
-        <div class="ov-num">{{ item.display }}<span>{{ item.unit }}</span></div>
+        <div class="ov-num">
+          {{ item.display }}<span>{{ item.unit }}</span>
+        </div>
       </div>
     </div>
     <!-- 经营分析 -->
@@ -162,14 +164,54 @@ const overviewCards = computed(() => {
   const s = summary.value || {}
   const ot = s.overTimeCount || {}
   return [
-    { key: 'todayOrderCount', title: '今日订单量', display: fmtCount(s.todayOrderCount), unit: '笔' },
-    { key: 'todayGmv', title: '今日成交额', display: fmtMoney(s.todayGmv), unit: '元' },
-    { key: 'pendingAcceptCount', title: '待接单', display: fmtCount(s.pendingAcceptCount), unit: '笔' },
-    { key: 'overTimeCount', title: '超时订单', display: fmtCount(ot.total), unit: '笔' },
-    { key: 'pendingCertCount', title: '待审核认证', display: fmtCount(s.pendingCertCount), unit: '个' },
-    { key: 'refundFailCount', title: '退款失败', display: fmtCount(s.refundFailCount), unit: '笔' },
-    { key: 'activeProviderCount', title: '活跃服务者', display: fmtCount(s.activeProviderCount), unit: '人' },
-    { key: 'badReviewPendingCount', title: '差评待处理', display: fmtCount(s.badReviewPendingCount), unit: '条' }
+    {
+      key: 'todayOrderCount',
+      title: '今日订单量',
+      display: fmtCount(s.todayOrderCount),
+      unit: '笔'
+    },
+    {
+      key: 'todayGmv',
+      title: '今日成交额',
+      display: fmtMoney(s.todayGmv),
+      unit: '元'
+    },
+    {
+      key: 'pendingAcceptCount',
+      title: '待接单',
+      display: fmtCount(s.pendingAcceptCount),
+      unit: '笔'
+    },
+    {
+      key: 'overTimeCount',
+      title: '超时订单',
+      display: fmtCount(ot.total),
+      unit: '笔'
+    },
+    {
+      key: 'pendingCertCount',
+      title: '待审核认证',
+      display: fmtCount(s.pendingCertCount),
+      unit: '个'
+    },
+    {
+      key: 'refundFailCount',
+      title: '退款失败',
+      display: fmtCount(s.refundFailCount),
+      unit: '笔'
+    },
+    {
+      key: 'activeProviderCount',
+      title: '活跃服务者',
+      display: fmtCount(s.activeProviderCount),
+      unit: '人'
+    },
+    {
+      key: 'badReviewPendingCount',
+      title: '差评待处理',
+      display: fmtCount(s.badReviewPendingCount),
+      unit: '条'
+    }
   ]
 })
 

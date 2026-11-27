@@ -13,28 +13,72 @@
         <div class="card">
           <div class="tagBox">
             <div class="leftBox">
-              <div class="tag"><span class="label">结算单号</span><span class="item">{{ settlement.settlementNo || '-' }}</span></div>
-              <div class="tag"><span class="label">主体类型</span><span class="item">{{ subjectLabel(settlement.subjectType) }}</span></div>
-              <div class="tag"><span class="label">城市编码</span><span class="item">{{ settlement.cityCode || '-' }}</span></div>
+              <div class="tag">
+                <span class="label">结算单号</span
+                ><span class="item">{{ settlement.settlementNo || '-' }}</span>
+              </div>
+              <div class="tag">
+                <span class="label">主体类型</span
+                ><span class="item">{{
+                  subjectLabel(settlement.subjectType)
+                }}</span>
+              </div>
+              <div class="tag">
+                <span class="label">城市编码</span
+                ><span class="item">{{ settlement.cityCode || '-' }}</span>
+              </div>
               <div class="tag">
                 <span class="label">结算周期</span>
-                <span class="item">{{ settlement.periodStart ?? '-' }} ~ {{ settlement.periodEnd ?? '-' }}</span>
+                <span class="item"
+                  >{{ settlement.periodStart ?? '-' }} ~
+                  {{ settlement.periodEnd ?? '-' }}</span
+                >
               </div>
-              <div class="tag"><span class="label">订单数</span><span class="item">{{ settlement.orderCount ?? 0 }}</span></div>
+              <div class="tag">
+                <span class="label">订单数</span
+                ><span class="item">{{ settlement.orderCount ?? 0 }}</span>
+              </div>
               <div class="tag">
                 <span class="label">状态</span>
                 <span class="item">{{ statusLabel(settlement.status) }}</span>
               </div>
             </div>
             <div class="rightBox">
-              <div class="tag"><span class="label">佣金基数</span><span class="item">{{ formatAmount(settlement.grossAmount) }} 元</span></div>
-              <div class="tag"><span class="label">佣金合计</span><span class="item">{{ formatAmount(settlement.commissionAmount) }} 元</span></div>
-              <div class="tag"><span class="label">退款扣回</span><span class="item">{{ formatAmount(settlement.refundAmount) }} 元</span></div>
-              <div class="tag"><span class="label">违规罚金</span><span class="item">{{ formatAmount(settlement.penaltyAmount) }} 元</span></div>
-              <div class="tag"><span class="label">人工调整</span><span class="item">{{ formatAmount(settlement.adjustAmount) }} 元</span></div>
+              <div class="tag">
+                <span class="label">佣金基数</span
+                ><span class="item"
+                  >{{ formatAmount(settlement.grossAmount) }} 元</span
+                >
+              </div>
+              <div class="tag">
+                <span class="label">佣金合计</span
+                ><span class="item"
+                  >{{ formatAmount(settlement.commissionAmount) }} 元</span
+                >
+              </div>
+              <div class="tag">
+                <span class="label">退款扣回</span
+                ><span class="item"
+                  >{{ formatAmount(settlement.refundAmount) }} 元</span
+                >
+              </div>
+              <div class="tag">
+                <span class="label">违规罚金</span
+                ><span class="item"
+                  >{{ formatAmount(settlement.penaltyAmount) }} 元</span
+                >
+              </div>
+              <div class="tag">
+                <span class="label">人工调整</span
+                ><span class="item"
+                  >{{ formatAmount(settlement.adjustAmount) }} 元</span
+                >
+              </div>
               <div class="tag">
                 <span class="label">应结净额</span>
-                <span class="item net-amount">{{ formatAmount(settlement.netAmount) }} 元</span>
+                <span class="item net-amount"
+                  >{{ formatAmount(settlement.netAmount) }} 元</span
+                >
               </div>
             </div>
           </div>
@@ -43,16 +87,48 @@
         <div class="card">
           <div class="tagBox">
             <div class="leftBox">
-              <div class="tag"><span class="label">平台补贴</span><span class="item">{{ formatAmount(settlement.platformSubsidy) }} 元</span></div>
-              <div class="tag"><span class="label">券分摊额</span><span class="item">{{ formatAmount(settlement.couponShare) }} 元</span></div>
-              <div class="tag"><span class="label">结转下期</span><span class="item">{{ formatAmount(settlement.carryForward) }} 元</span></div>
+              <div class="tag">
+                <span class="label">平台补贴</span
+                ><span class="item"
+                  >{{ formatAmount(settlement.platformSubsidy) }} 元</span
+                >
+              </div>
+              <div class="tag">
+                <span class="label">券分摊额</span
+                ><span class="item"
+                  >{{ formatAmount(settlement.couponShare) }} 元</span
+                >
+              </div>
+              <div class="tag">
+                <span class="label">结转下期</span
+                ><span class="item"
+                  >{{ formatAmount(settlement.carryForward) }} 元</span
+                >
+              </div>
             </div>
             <div class="rightBox">
-              <div class="tag"><span class="label">确认时间</span><span class="item">{{ formatDate(settlement.confirmAt) }}</span></div>
-              <div class="tag"><span class="label">确认人</span><span class="item">{{ settlement.confirmBy || '-' }}</span></div>
-              <div class="tag"><span class="label">打款时间</span><span class="item">{{ formatDate(settlement.payAt) }}</span></div>
-              <div class="tag"><span class="label">凭证号</span><span class="item">{{ settlement.payVoucher || '-' }}</span></div>
-              <div class="tag"><span class="label">打款操作人</span><span class="item">{{ settlement.payOperator || '-' }}</span></div>
+              <div class="tag">
+                <span class="label">确认时间</span
+                ><span class="item">{{
+                  formatDate(settlement.confirmAt)
+                }}</span>
+              </div>
+              <div class="tag">
+                <span class="label">确认人</span
+                ><span class="item">{{ settlement.confirmBy || '-' }}</span>
+              </div>
+              <div class="tag">
+                <span class="label">打款时间</span
+                ><span class="item">{{ formatDate(settlement.payAt) }}</span>
+              </div>
+              <div class="tag">
+                <span class="label">凭证号</span
+                ><span class="item">{{ settlement.payVoucher || '-' }}</span>
+              </div>
+              <div class="tag">
+                <span class="label">打款操作人</span
+                ><span class="item">{{ settlement.payOperator || '-' }}</span>
+              </div>
             </div>
           </div>
           <div v-if="settlement.disputeReason" class="disputeReason">
@@ -74,7 +150,7 @@
         </div>
 
         <!-- 操作区 -->
-        <div class="op" v-if="mode === 'idle'">
+        <div v-if="mode === 'idle'" class="op">
           <template v-if="canAdjust">
             <button class="bt-grey" @click="enterAdjust">人工调整</button>
           </template>
@@ -112,7 +188,9 @@
           </t-form>
           <div class="opBtns">
             <button class="bt-grey" @click="cancelForm">取消</button>
-            <button class="bt" :loading="submitting" @click="submitAdjust">提交调整</button>
+            <button class="bt" :loading="submitting" @click="submitAdjust">
+              提交调整
+            </button>
           </div>
         </div>
 
@@ -120,7 +198,9 @@
         <div v-else-if="mode === 'pay'" class="formPanel">
           <t-form :data="payForm" :label-width="90">
             <t-form-item label="应结净额：">
-              <span class="readonly-amount">{{ formatAmount(settlement.netAmount) }} 元</span>
+              <span class="readonly-amount"
+                >{{ formatAmount(settlement.netAmount) }} 元</span
+              >
             </t-form-item>
             <t-form-item label="本次打款：">
               <t-input-number
@@ -132,10 +212,16 @@
               />
             </t-form-item>
             <t-form-item label="凭证号：">
-              <t-input v-model="payForm.payVoucher" placeholder="线下付款凭证号，不可重复" />
+              <t-input
+                v-model="payForm.payVoucher"
+                placeholder="线下付款凭证号，不可重复"
+              />
             </t-form-item>
             <t-form-item label="打款时间：">
-              <t-input v-model="payForm.payAt" placeholder="YYYY-MM-DD HH:mm:ss" />
+              <t-input
+                v-model="payForm.payAt"
+                placeholder="YYYY-MM-DD HH:mm:ss"
+              />
             </t-form-item>
             <t-form-item label="操作人：">
               <t-input v-model="payForm.payOperator" placeholder="打款操作人" />
@@ -143,7 +229,9 @@
           </t-form>
           <div class="opBtns">
             <button class="bt-grey" @click="cancelForm">取消</button>
-            <button class="bt" :loading="submitting" @click="submitPay">提交登记</button>
+            <button class="bt" :loading="submitting" @click="submitPay">
+              提交登记
+            </button>
           </div>
         </div>
 
@@ -167,7 +255,9 @@
           </t-form>
           <div class="opBtns">
             <button class="bt-grey" @click="cancelForm">取消</button>
-            <button class="bt" :loading="submitting" @click="submitDispute">提交处理</button>
+            <button class="bt" :loading="submitting" @click="submitDispute">
+              提交处理
+            </button>
           </div>
         </div>
       </div>
@@ -211,17 +301,63 @@ const settlement = ref<any>({})
 const items = ref<any[]>([])
 
 const adjustForm = ref({ adjustAmount: null, reason: '' })
-const payForm = ref({ payAmount: null, payVoucher: '', payAt: '', payOperator: '' })
+const payForm = ref({
+  payAmount: null,
+  payVoucher: '',
+  payAt: '',
+  payOperator: ''
+})
 const disputeForm = ref({ accepted: false, reply: '' })
 
 const ITEM_COLUMNS = [
-  { title: '明细类型', width: 110, minWidth: '110px', colKey: 'itemType', cell: (h, { row }) => h('span', itemTypeLabel(row.itemType)) },
-  { title: '佣金基数', width: 120, minWidth: '120px', colKey: 'gross', cell: (h, { row }) => h('span', formatAmount(row.gross)) },
-  { title: '佣金率', width: 100, minWidth: '100px', colKey: 'commissionRate', cell: (h, { row }) => h('span', row.commissionRate ?? '-') },
-  { title: '佣金', width: 110, minWidth: '110px', colKey: 'commission', cell: (h, { row }) => h('span', formatAmount(row.commission)) },
-  { title: '本明细净额', width: 120, minWidth: '120px', colKey: 'net', cell: (h, { row }) => h('span', formatAmount(row.net)) },
-  { title: '备注', minWidth: '160px', colKey: 'remark', cell: (h, { row }) => h('span', row.remark || '-') },
-  { title: '创建时间', width: 170, minWidth: '170px', colKey: 'createTime', cell: (h, { row }) => h('span', formatDate(row.createTime)) }
+  {
+    title: '明细类型',
+    width: 110,
+    minWidth: '110px',
+    colKey: 'itemType',
+    cell: (h, { row }) => h('span', itemTypeLabel(row.itemType))
+  },
+  {
+    title: '佣金基数',
+    width: 120,
+    minWidth: '120px',
+    colKey: 'gross',
+    cell: (h, { row }) => h('span', formatAmount(row.gross))
+  },
+  {
+    title: '佣金率',
+    width: 100,
+    minWidth: '100px',
+    colKey: 'commissionRate',
+    cell: (h, { row }) => h('span', row.commissionRate ?? '-')
+  },
+  {
+    title: '佣金',
+    width: 110,
+    minWidth: '110px',
+    colKey: 'commission',
+    cell: (h, { row }) => h('span', formatAmount(row.commission))
+  },
+  {
+    title: '本明细净额',
+    width: 120,
+    minWidth: '120px',
+    colKey: 'net',
+    cell: (h, { row }) => h('span', formatAmount(row.net))
+  },
+  {
+    title: '备注',
+    minWidth: '160px',
+    colKey: 'remark',
+    cell: (h, { row }) => h('span', row.remark || '-')
+  },
+  {
+    title: '创建时间',
+    width: 170,
+    minWidth: '170px',
+    colKey: 'createTime',
+    cell: (h, { row }) => h('span', formatDate(row.createTime))
+  }
 ]
 
 const status = computed(() => settlement.value.status)
@@ -252,7 +388,12 @@ watch(
     formVisible.value = val
     mode.value = 'idle'
     adjustForm.value = { adjustAmount: null, reason: '' }
-    payForm.value = { payAmount: null, payVoucher: '', payAt: '', payOperator: '' }
+    payForm.value = {
+      payAmount: null,
+      payVoucher: '',
+      payAt: '',
+      payOperator: ''
+    }
     disputeForm.value = { accepted: false, reply: '' }
     if (val && props.data?.id) {
       loadDetail(props.data.id)
@@ -280,7 +421,10 @@ function cancelForm() {
 }
 
 async function submitAdjust() {
-  if (adjustForm.value.adjustAmount === null || adjustForm.value.adjustAmount === undefined) {
+  if (
+    adjustForm.value.adjustAmount === null ||
+    adjustForm.value.adjustAmount === undefined
+  ) {
     MessagePlugin.error('请填写调整金额')
     return
   }
@@ -311,7 +455,10 @@ async function submitAdjust() {
 }
 
 async function submitPay() {
-  if (payForm.value.payAmount === null || payForm.value.payAmount === undefined) {
+  if (
+    payForm.value.payAmount === null ||
+    payForm.value.payAmount === undefined
+  ) {
     MessagePlugin.error('请填写本次打款金额')
     return
   }

@@ -106,7 +106,11 @@ const props = defineProps({
 })
 
 // 触发父级事件
-const emit: Function = defineEmits(['handleClose', 'onPageChange', 'handleVoid'])
+const emit: Function = defineEmits([
+  'handleClose',
+  'onPageChange',
+  'handleVoid'
+])
 const listData = ref([])
 // 弹窗
 const formVisible = ref(false)

@@ -277,7 +277,9 @@ const confirmVoid = async () => {
       if (failList.length === 0) {
         MessagePlugin.success('作废成功')
       } else {
-        MessagePlugin.warning(`作废完成，${failList.length} 张未作废：${failList[0].reason}`)
+        MessagePlugin.warning(
+          `作废完成，${failList.length} 张未作废：${failList[0].reason}`
+        )
       }
       voidDialogVisible.value = false
       fetchData2(requestData2.value)

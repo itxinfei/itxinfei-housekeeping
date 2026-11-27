@@ -58,18 +58,18 @@
           @click="handleDetail(row)"
           >编辑</a
         >
-        <a class="font-bt" @click="handleClickAssign(row)"
-          >领取记录</a
-        >
+        <a class="font-bt" @click="handleClickAssign(row)">领取记录</a>
       </template>
     </template>
     <!-- 地址文字过多悬浮 -->
     <template #serveAddress="{ row }">
       <div class="description">
         <span>{{ row.serveAddress }}</span>
-        <span v-if="row.serveAddress && row.serveAddress.length > 36" class="hover">{{
-          row.serveAddress
-        }}</span>
+        <span
+          v-if="row.serveAddress && row.serveAddress.length > 36"
+          class="hover"
+          >{{ row.serveAddress }}</span
+        >
       </div>
     </template>
   </base-table-list>
@@ -124,7 +124,9 @@ const router = useRouter()
 
 // tab 0：优惠券列表；tab 1：领取记录（固定高度）
 const isAssignTab = computed(() => props.activeStatus === 1)
-const tableColumns = computed(() => (isAssignTab.value ? PERSON_COLUMNS : COLUMNS))
+const tableColumns = computed(() =>
+  isAssignTab.value ? PERSON_COLUMNS : COLUMNS
+)
 const tableData = computed(() =>
   isAssignTab.value ? props.DialogFormData : props.listData
 )

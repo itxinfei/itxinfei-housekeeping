@@ -13,38 +13,68 @@
         <div class="card">
           <div class="tagBox">
             <div class="leftBox">
-              <div class="tag"><span class="label">工单号</span><span class="item">{{ detail.ticketNo || '-' }}</span></div>
-              <div class="tag"><span class="label">订单编号</span><span class="item">{{ detail.ordersCode || '-' }}</span></div>
+              <div class="tag">
+                <span class="label">工单号</span
+                ><span class="item">{{ detail.ticketNo || '-' }}</span>
+              </div>
+              <div class="tag">
+                <span class="label">订单编号</span
+                ><span class="item">{{ detail.ordersCode || '-' }}</span>
+              </div>
               <div class="tag">
                 <span class="label">类型</span>
-                <span class="item">{{ detail.typeDesc || typeLabel(detail.type) }}</span>
+                <span class="item">{{
+                  detail.typeDesc || typeLabel(detail.type)
+                }}</span>
               </div>
               <div class="tag">
                 <span class="label">状态</span>
-                <span class="item">{{ detail.statusDesc || statusLabel(detail.status) }}</span>
+                <span class="item">{{
+                  detail.statusDesc || statusLabel(detail.status)
+                }}</span>
               </div>
               <div class="tag">
                 <span class="label">优先级</span>
                 <span class="item">{{ priorityLabel(detail.priority) }}</span>
               </div>
-              <div class="tag"><span class="label">创建时间</span><span class="item">{{ formatTime(detail.createTime) }}</span></div>
+              <div class="tag">
+                <span class="label">创建时间</span
+                ><span class="item">{{ formatTime(detail.createTime) }}</span>
+              </div>
             </div>
             <div class="rightBox">
               <div class="tag">
                 <span class="label">期望处理</span>
                 <span class="item">{{ expectLabel(detail.expectType) }}</span>
               </div>
-              <div class="tag"><span class="label">受理人</span><span class="item">{{ detail.handlerName || '-' }}</span></div>
-              <div class="tag"><span class="label">首次响应</span><span class="item">{{ formatTime(detail.firstResponseAt) }}</span></div>
+              <div class="tag">
+                <span class="label">受理人</span
+                ><span class="item">{{ detail.handlerName || '-' }}</span>
+              </div>
+              <div class="tag">
+                <span class="label">首次响应</span
+                ><span class="item">{{
+                  formatTime(detail.firstResponseAt)
+                }}</span>
+              </div>
               <div class="tag">
                 <span class="label">结案结论</span>
-                <span class="item">{{ closeResultLabel(detail.closeResult) }}</span>
+                <span class="item">{{
+                  closeResultLabel(detail.closeResult)
+                }}</span>
               </div>
               <div class="tag">
                 <span class="label">补偿金额</span>
-                <span class="item">{{ detail.compensateAmount != null ? detail.compensateAmount + ' 元' : '-' }}</span>
+                <span class="item">{{
+                  detail.compensateAmount != null
+                    ? detail.compensateAmount + ' 元'
+                    : '-'
+                }}</span>
               </div>
-              <div class="tag"><span class="label">结案时间</span><span class="item">{{ formatTime(detail.closedAt) }}</span></div>
+              <div class="tag">
+                <span class="label">结案时间</span
+                ><span class="item">{{ formatTime(detail.closedAt) }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -55,31 +85,43 @@
           <div class="sectionTitle">问题描述</div>
           <div class="contentText">{{ detail.content || '-' }}</div>
           <div class="sectionTitle">凭证图片</div>
-          <t-image-viewer v-if="imageList.length" :images="imageList" class="imgList" />
+          <t-image-viewer
+            v-if="imageList.length"
+            :images="imageList"
+            class="imgList"
+          />
           <div v-else class="contentText">-</div>
         </div>
 
-        <div class="card" v-if="detail.handlerNote">
+        <div v-if="detail.handlerNote" class="card">
           <div class="sectionTitle">受理人回复</div>
           <div class="contentText">{{ detail.handlerNote }}</div>
         </div>
 
-        <div class="card" v-if="detail.refundNo || detail.insurancePolicyNo">
+        <div v-if="detail.refundNo || detail.insurancePolicyNo" class="card">
           <div class="sectionTitle">资金 / 保障凭证</div>
           <div class="tagBox">
             <div class="leftBox">
-              <div class="tag"><span class="label">退款单号</span><span class="item">{{ detail.refundNo || '-' }}</span></div>
+              <div class="tag">
+                <span class="label">退款单号</span
+                ><span class="item">{{ detail.refundNo || '-' }}</span>
+              </div>
             </div>
             <div class="rightBox">
-              <div class="tag"><span class="label">保障单号</span><span class="item">{{ detail.insurancePolicyNo || '-' }}</span></div>
+              <div class="tag">
+                <span class="label">保障单号</span
+                ><span class="item">{{ detail.insurancePolicyNo || '-' }}</span>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- 操作区 -->
-        <div class="op" v-if="canOperate">
+        <div v-if="canOperate" class="op">
           <template v-if="mode === 'idle'">
-            <button v-if="detail.status === 0" class="bt" @click="handleAccept">受理</button>
+            <button v-if="detail.status === 0" class="bt" @click="handleAccept">
+              受理
+            </button>
             <template v-if="detail.status === 1 || detail.status === 2">
               <button class="bt-grey" @click="enterReply">回复</button>
               <button class="bt" @click="enterResolve">结案</button>
@@ -104,7 +146,9 @@
             </t-form>
             <div class="opBtns">
               <button class="bt-grey" @click="cancelForm">取消</button>
-              <button class="bt" :loading="submitting" @click="submitReply">提交回复</button>
+              <button class="bt" :loading="submitting" @click="submitReply">
+                提交回复
+              </button>
             </div>
           </div>
 
@@ -119,11 +163,26 @@
                   clearable
                 />
               </t-form-item>
-              <t-form-item v-if="resolveForm.closeResult === 2" label="退款单号：">
-                <t-input v-model="resolveForm.refundNo" placeholder="先走既有退款流程，填写退款单号" />
+              <t-form-item
+                v-if="resolveForm.closeResult === 2"
+                label="退款单号："
+              >
+                <t-input
+                  v-model="resolveForm.refundNo"
+                  placeholder="先走既有退款流程，填写退款单号"
+                />
               </t-form-item>
-              <t-form-item v-if="resolveForm.closeResult === 3" label="补偿金额：">
-                <t-input-number v-model="resolveForm.compensateAmount" :min="0" :step="0.01" class="amount-input" placeholder="补偿金额（元）" />
+              <t-form-item
+                v-if="resolveForm.closeResult === 3"
+                label="补偿金额："
+              >
+                <t-input-number
+                  v-model="resolveForm.compensateAmount"
+                  :min="0"
+                  :step="0.01"
+                  class="amount-input"
+                  placeholder="补偿金额（元）"
+                />
               </t-form-item>
               <t-form-item label="结案说明：">
                 <t-textarea
@@ -136,7 +195,9 @@
             </t-form>
             <div class="opBtns">
               <button class="bt-grey" @click="cancelForm">取消</button>
-              <button class="bt" :loading="submitting" @click="submitResolve">提交结案</button>
+              <button class="bt" :loading="submitting" @click="submitResolve">
+                提交结案
+              </button>
             </div>
           </div>
         </div>
@@ -177,17 +238,28 @@ const submitting = ref(false)
 const mode = ref<'idle' | 'reply' | 'resolve'>('idle')
 
 const replyForm = ref({ note: '', needSupplement: false })
-const resolveForm = ref({ closeResult: null, compensateAmount: null, refundNo: '', remark: '' })
+const resolveForm = ref({
+  closeResult: null,
+  compensateAmount: null,
+  refundNo: '',
+  remark: ''
+})
 
-const imageList = computed(() => (detail.value?.imageUrls || []).filter(Boolean))
+const imageList = computed(() =>
+  (detail.value?.imageUrls || []).filter(Boolean)
+)
 
 const canOperate = computed(() => {
   const s = detail.value?.status
   return s === 0 || s === 1 || s === 2
 })
 
-const CLOSE_MAP = Object.fromEntries(CLOSE_RESULT.map((i) => [i.value, i.label]))
-const EXPECT_MAP = Object.fromEntries(EXPECT_TYPE.map((i) => [i.value, i.label]))
+const CLOSE_MAP = Object.fromEntries(
+  CLOSE_RESULT.map((i) => [i.value, i.label])
+)
+const EXPECT_MAP = Object.fromEntries(
+  EXPECT_TYPE.map((i) => [i.value, i.label])
+)
 const PRIORITY_MAP = Object.fromEntries(PRIORITY.map((i) => [i.value, i.label]))
 
 function closeResultLabel(v) {
@@ -220,7 +292,12 @@ watch(
     formVisible.value = val
     mode.value = 'idle'
     replyForm.value = { note: '', needSupplement: false }
-    resolveForm.value = { closeResult: null, compensateAmount: null, refundNo: '', remark: '' }
+    resolveForm.value = {
+      closeResult: null,
+      compensateAmount: null,
+      refundNo: '',
+      remark: ''
+    }
     if (val && props.data?.id) {
       loadDetail(props.data.id)
     }
@@ -294,13 +371,17 @@ async function submitResolve() {
     MessagePlugin.error('请选择结案结论')
     return
   }
-  if (resolveForm.value.closeResult === 2 && !resolveForm.value.refundNo?.trim()) {
+  if (
+    resolveForm.value.closeResult === 2 &&
+    !resolveForm.value.refundNo?.trim()
+  ) {
     MessagePlugin.error('退款结案请填写退款单号')
     return
   }
   if (
     resolveForm.value.closeResult === 3 &&
-    (resolveForm.value.compensateAmount == null || resolveForm.value.compensateAmount <= 0)
+    (resolveForm.value.compensateAmount == null ||
+      resolveForm.value.compensateAmount <= 0)
   ) {
     MessagePlugin.error('补偿金额必须大于 0')
     return

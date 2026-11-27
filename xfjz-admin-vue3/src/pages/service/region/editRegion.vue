@@ -11,14 +11,16 @@
             class="bt newButton"
             :class="{ 'btn-disabled': selectedRows.length === 0 }"
             @click="handleBatchSale(2)"
-            >批量上架</div
           >
+            批量上架
+          </div>
           <div
             class="bt newButton"
             :class="{ 'btn-disabled': selectedRows.length === 0 }"
             @click="handleBatchSale(1)"
-            >批量下架</div
           >
+            批量下架
+          </div>
           <div class="bt newButton" @click="handleBuild">添加服务</div>
         </div>
       </div>
@@ -298,7 +300,9 @@ const handleConfirm = async () => {
           if (fail.length === 0) {
             MessagePlugin.success('操作成功')
           } else {
-            MessagePlugin.warning(`完成，${fail.length} 条未成功：${fail[0].reason}`)
+            MessagePlugin.warning(
+              `完成，${fail.length} 条未成功：${fail[0].reason}`
+            )
           }
           fetchData(requestData.value)
         } else {
@@ -359,7 +363,9 @@ const handleBatchSale = (status: number) => {
   batchSaleStatus.value = status
   editStatus.value = status === 2 ? 3 : 4
   confirmTitle.value = status === 2 ? '确认批量上架' : '确认批量下架'
-  confirmText.value = `是否确认对选中的 ${selectedRows.value.length} 条服务执行${status === 2 ? '上架' : '下架'}？`
+  confirmText.value = `是否确认对选中的 ${
+    selectedRows.value.length
+  } 条服务执行${status === 2 ? '上架' : '下架'}？`
   dialogConfirmVisible.value = true
 }
 // 获取服务项数据

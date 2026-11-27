@@ -97,7 +97,10 @@ const pagination = ref({ current: 1, pageSize: 10, total: 0 })
 
 const dialogVisible = ref(false)
 const currentRow = ref<any>({})
-const form = ref<{ action: string; remark: string }>({ action: 'hide', remark: '' })
+const form = ref<{ action: string; remark: string }>({
+  action: 'hide',
+  remark: ''
+})
 
 const searchFields = computed(() => [
   {

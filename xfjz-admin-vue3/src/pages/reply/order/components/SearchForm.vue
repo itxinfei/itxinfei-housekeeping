@@ -32,7 +32,12 @@ const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 const fields = [
   { key: 'targetId', label: '评价对象编号：', type: 'input', labelWidth: 100 },
   { key: 'scoreLevel', label: '评分等级：', type: 'select', options: Score },
-  { key: 'auditStatus', label: '审核状态：', type: 'select', options: EVAL_AUDIT_STATUS },
+  {
+    key: 'auditStatus',
+    label: '审核状态：',
+    type: 'select',
+    options: EVAL_AUDIT_STATUS
+  },
   { key: 'updateTime', label: '评价时间：', type: 'date-range' }
 ]
 

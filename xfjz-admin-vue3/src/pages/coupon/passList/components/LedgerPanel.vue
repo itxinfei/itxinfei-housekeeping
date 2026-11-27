@@ -38,7 +38,9 @@
         </t-tag>
       </template>
       <template #abnormal="{ row }">
-        <t-tag v-if="row.abnormal" theme="danger" variant="light">额度不一致</t-tag>
+        <t-tag v-if="row.abnormal" theme="danger" variant="light"
+          >额度不一致</t-tag
+        >
       </template>
       <template #op="{ row }">
         <t-link theme="primary" @click="openRecords(row)">流水</t-link>
@@ -73,10 +75,15 @@
           <span class="num-text">{{ formatAmount(row.discountAmount) }}</span>
         </template>
         <template #freeVisitFeeAmount="{ row }">
-          <span class="num-text">{{ formatAmount(row.freeVisitFeeAmount) }}</span>
+          <span class="num-text">{{
+            formatAmount(row.freeVisitFeeAmount)
+          }}</span>
         </template>
         <template #isRollback="{ row }">
-          <t-tag :theme="row.isRollback === 1 ? 'default' : 'success'" variant="light">
+          <t-tag
+            :theme="row.isRollback === 1 ? 'default' : 'success'"
+            variant="light"
+          >
             {{ row.isRollback === 1 ? '已回退' : '已核销' }}
           </t-tag>
         </template>
@@ -99,7 +106,11 @@ import BaseTableList from '@/components/baseTableList/index.vue'
 const listData = ref<any[]>([])
 const loading = ref(false)
 const templateOptions = ref<{ label: string; value: number | string }[]>([])
-const searchData = ref<{ userId: string; templateId: string; status: number | undefined }>({
+const searchData = ref<{
+  userId: string
+  templateId: string
+  status: number | undefined
+}>({
   userId: '',
   templateId: '',
   status: undefined
@@ -114,7 +125,13 @@ const STATUS_OPTIONS = [
 ]
 
 const searchFields = ref([
-  { key: 'userId', label: '用户id', type: 'input', inputType: 'number', placeholder: '按用户id筛选' },
+  {
+    key: 'userId',
+    label: '用户id',
+    type: 'input',
+    inputType: 'number',
+    placeholder: '按用户id筛选'
+  },
   {
     key: 'templateId',
     label: '模板',
@@ -122,7 +139,13 @@ const searchFields = ref([
     options: templateOptions.value,
     placeholder: '全部模板'
   },
-  { key: 'status', label: '状态', type: 'select', options: STATUS_OPTIONS, placeholder: '全部状态' }
+  {
+    key: 'status',
+    label: '状态',
+    type: 'select',
+    options: STATUS_OPTIONS,
+    placeholder: '全部状态'
+  }
 ])
 
 const columns = [
@@ -141,8 +164,18 @@ const columns = [
 
 const recordColumns = [
   { colKey: 'ordersId', title: '订单号', width: 190, cell: 'ordersId' },
-  { colKey: 'discountAmount', title: '折扣抵扣(元)', width: 120, cell: 'discountAmount' },
-  { colKey: 'freeVisitFeeAmount', title: '免上门费(元)', width: 120, cell: 'freeVisitFeeAmount' },
+  {
+    colKey: 'discountAmount',
+    title: '折扣抵扣(元)',
+    width: 120,
+    cell: 'discountAmount'
+  },
+  {
+    colKey: 'freeVisitFeeAmount',
+    title: '免上门费(元)',
+    width: 120,
+    cell: 'freeVisitFeeAmount'
+  },
   { colKey: 'isRollback', title: '类型', width: 90, cell: 'isRollback' },
   { colKey: 'createTime', title: '发生时间', width: 170, cell: 'createTime' }
 ]

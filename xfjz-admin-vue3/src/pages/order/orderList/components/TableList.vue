@@ -13,13 +13,19 @@
   >
     <template #serveStartTime="{ row }">
       <div class="updateTime">
-        <span>{{ row.serveStartTime ? formatDateTimeToDateTimeString(new Date(row.serveStartTime)) : '-' }}</span>
+        <span>{{
+          row.serveStartTime
+            ? formatDateTimeToDateTimeString(new Date(row.serveStartTime))
+            : '-'
+        }}</span>
       </div>
     </template>
     <template #op="{ row }">
       <a
         class="op-btn op-btn--danger"
-        :class="{ 'is-disabled': row.ordersStatus === 700 || row.payStatus === 2 }"
+        :class="{
+          'is-disabled': row.ordersStatus === 700 || row.payStatus === 2
+        }"
         @click="emit('handleClickRefund', row)"
         >退款</a
       >
@@ -45,7 +51,11 @@ defineProps({
   }
 })
 
-const emit = defineEmits(['handleSortChange', 'onPageChange', 'handleClickRefund'])
+const emit = defineEmits([
+  'handleSortChange',
+  'onPageChange',
+  'handleClickRefund'
+])
 
 const router = useRouter()
 

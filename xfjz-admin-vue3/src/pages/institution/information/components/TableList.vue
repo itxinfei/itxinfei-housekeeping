@@ -10,7 +10,11 @@
   >
     <template #serveTypeIcon="{ row }">
       <div class="headPortrait">
-        <img :src="row.serveItemIcon" alt="" class="tdesign-demo-image-viewer__ui-image--img" />
+        <img
+          :src="row.serveItemIcon"
+          alt=""
+          class="tdesign-demo-image-viewer__ui-image--img"
+        />
       </div>
     </template>
     <template #img="{ row }">
@@ -18,8 +22,15 @@
         <t-image-viewer :images="[row.img]">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.img" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.img"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -33,8 +44,15 @@
         <t-image-viewer :images="row.certificationImgs">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.certificationImgs[0]" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.certificationImgs[0]"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -46,7 +64,11 @@
     <template #description="{ row, rowIndex }">
       <div class="description" :class="rowIndex < 3 ? 'shortDescription' : ''">
         <span>{{ row.description }}</span>
-        <span v-if="row.description.length > 36 && row.description.length <= 200" class="hover">{{ row.description }}</span>
+        <span
+          v-if="row.description.length > 36 && row.description.length <= 200"
+          class="hover"
+          >{{ row.description }}</span
+        >
       </div>
     </template>
     <template #serveBeforeImgs="{ row }">
@@ -54,8 +76,15 @@
         <t-image-viewer :images="row.serveBeforeImgs">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.serveBeforeImgs[0]" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.serveBeforeImgs[0]"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -69,8 +98,15 @@
         <t-image-viewer :images="row.serveAfterImgs">
           <template #trigger="{ open }">
             <div class="tdesign-demo-image-viewer__ui-image">
-              <img alt="test" :src="row.serveAfterImgs[0]" class="tdesign-demo-image-viewer__ui-image--img" />
-              <div class="tdesign-demo-image-viewer__ui-image--hover" @click="open">
+              <img
+                alt="test"
+                :src="row.serveAfterImgs[0]"
+                class="tdesign-demo-image-viewer__ui-image--img"
+              />
+              <div
+                class="tdesign-demo-image-viewer__ui-image--hover"
+                @click="open"
+              >
                 <span><ZoomInIcon size="1.8em" /></span>
               </div>
             </div>
@@ -80,7 +116,9 @@
       <div v-else>-</div>
     </template>
     <template #op="{ row }">
-      <a class="font-bt" @click="handleClickFreeze(row, row.status)">{{ row.status === 0 ? '冻结' : '解冻' }}</a>
+      <a class="font-bt" @click="handleClickFreeze(row, row.status)">{{
+        row.status === 0 ? '冻结' : '解冻'
+      }}</a>
       <a
         :class="row.saleStatus === 2 ? 'text-forbidden font-bt' : 'font-bt'"
         @click="handleClickEdit(row)"

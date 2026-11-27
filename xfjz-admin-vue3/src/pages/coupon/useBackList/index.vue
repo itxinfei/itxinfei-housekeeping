@@ -77,8 +77,18 @@ const columns = [
   { colKey: 'userName', title: '用户', width: 100 },
   { colKey: 'userPhone', title: '手机号', width: 130 },
   { colKey: 'ordersId', title: '订单ID', width: 170 },
-  { colKey: 'discountAmount', title: '优惠额(元)', width: 110, cell: 'discountAmount' },
-  { colKey: 'writeOffTime', title: '核销时间', width: 170, cell: 'writeOffTime' },
+  {
+    colKey: 'discountAmount',
+    title: '优惠额(元)',
+    width: 110,
+    cell: 'discountAmount'
+  },
+  {
+    colKey: 'writeOffTime',
+    title: '核销时间',
+    width: 170,
+    cell: 'writeOffTime'
+  },
   { colKey: 'useBackTime', title: '回退时间', width: 170, cell: 'useBackTime' }
 ]
 

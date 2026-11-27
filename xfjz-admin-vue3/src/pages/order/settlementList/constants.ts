@@ -26,8 +26,12 @@ const ITEM_TYPE_MAP = {
   6: '券分摊'
 }
 
-const STATUS_MAP = Object.fromEntries(SETTLE_STATUS.map((i) => [i.value, i.label]))
-const SUBJECT_MAP = Object.fromEntries(SUBJECT_TYPE.map((i) => [i.value, i.label]))
+const STATUS_MAP = Object.fromEntries(
+  SETTLE_STATUS.map((i) => [i.value, i.label])
+)
+const SUBJECT_MAP = Object.fromEntries(
+  SUBJECT_TYPE.map((i) => [i.value, i.label])
+)
 
 export function statusLabel(status) {
   return STATUS_MAP[status] ?? '-'
@@ -109,7 +113,8 @@ export const COLUMNS = [
     width: 120,
     minWidth: '120px',
     colKey: 'netAmount',
-    cell: (h, { row }) => h('span', { class: 'net-amount' }, formatAmount(row.netAmount))
+    cell: (h, { row }) =>
+      h('span', { class: 'net-amount' }, formatAmount(row.netAmount))
   },
   {
     title: '状态',
@@ -117,7 +122,11 @@ export const COLUMNS = [
     minWidth: '110px',
     colKey: 'status',
     cell: (h, { row }) =>
-      h('span', { class: `status-dot ${statusDotClass(row.status)}` }, statusLabel(row.status))
+      h(
+        'span',
+        { class: `status-dot ${statusDotClass(row.status)}` },
+        statusLabel(row.status)
+      )
   },
   {
     title: '创建时间',

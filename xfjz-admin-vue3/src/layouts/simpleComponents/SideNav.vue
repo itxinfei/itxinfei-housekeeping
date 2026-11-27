@@ -35,7 +35,11 @@
             class="logofull"
             src="@/assets/logo-xinfei-horizontal-reverse.png"
           />
-          <img v-if="collapsed" class="logo" src="@/assets/logo-xinfei-avatar.png" />
+          <img
+            v-if="collapsed"
+            class="logo"
+            src="@/assets/logo-xinfei-avatar.png"
+          />
         </span>
       </template>
       <menu-content :nav-data="menu" />
