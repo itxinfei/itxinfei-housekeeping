@@ -162,7 +162,7 @@ const handleClose = () => {
   assignDialogVisible.value = false // 关闭指派弹窗
 }
 // 点击取消
-const handleClickCancel = (row) => {
+const handleClickCancel = () => {
   visible.value = true
   title.value = '请填写取消原因'
   label.value = '取消原因：'

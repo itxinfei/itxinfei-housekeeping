@@ -116,7 +116,7 @@ const formData = ref({
 // 生命周期
 watch(
   () => route.query,
-  (val) => {
+  () => {
     pagination.value.defaultCurrent = 1
     pagination.value.defaultPageSize = 10
     if (first.value === false) {

@@ -380,7 +380,7 @@ onMounted(() => {
 })
 watch(
   () => route.query,
-  (val) => {
+  () => {
     fetchData(id)
   }
 )
