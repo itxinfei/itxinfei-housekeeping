@@ -69,3 +69,11 @@ export function payOperationOrder(id, value: any) {
     data: value
   })
 }
+
+// 违约记录分页查询（OP-BRK-001）
+export function getBreachRecordList(value: any) {
+  return request.get({
+    url: '/orders-manager/operation/breach-record/page',
+    params: value
+  })
+}

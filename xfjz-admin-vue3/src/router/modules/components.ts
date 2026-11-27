@@ -48,6 +48,15 @@ const normalRouter = [
         }
       },
       {
+        path: 'breachList',
+        name: 'breachList',
+        component: () => import('@/pages/order/breachList/index.vue'),
+        meta: {
+          title: '违约记录',
+          singles: true
+        }
+      },
+      {
         path: 'createOrder',
         name: 'createOrder',
         component: () => import('@/pages/order/createOrder/index.vue'),
@@ -399,6 +408,15 @@ const normalRouter = [
         component: () => import('@/pages/coupon/passList/index.vue'),
         meta: {
           title: '次卡管理',
+          singles: true
+        }
+      },
+      {
+        path: 'useBackList',
+        name: 'useBackList',
+        component: () => import('@/pages/coupon/useBackList/index.vue'),
+        meta: {
+          title: '券回退记录',
           singles: true
         }
       }
