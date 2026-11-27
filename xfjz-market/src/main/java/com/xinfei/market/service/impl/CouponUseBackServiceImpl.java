@@ -1,15 +1,26 @@
 package com.xinfei.market.service.impl;
 
-import com.xinfei.common.utils.DateUtils;
-import com.xinfei.common.utils.IdUtils;
-import com.xinfei.market.model.domain.CouponUseBack;
-import com.xinfei.market.mapper.CouponUseBackMapper;
-import com.xinfei.market.service.ICouponUseBackService;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.xinfei.common.model.PageResult;
+import com.xinfei.market.mapper.CouponMapper;
+import com.xinfei.market.mapper.CouponUseBackMapper;
+import com.xinfei.market.model.domain.Coupon;
+import com.xinfei.market.model.domain.CouponUseBack;
+import com.xinfei.market.model.dto.request.CouponUseBackPageQueryReqDTO;
+import com.xinfei.market.model.dto.response.CouponUseBackResDTO;
+import com.xinfei.market.service.ICouponUseBackService;
+import com.xinfei.mysql.utils.PageUtils;
+import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -22,4 +33,57 @@ import java.time.LocalDateTime;
 @Service
 public class CouponUseBackServiceImpl extends ServiceImpl<CouponUseBackMapper, CouponUseBack> implements ICouponUseBackService {
 
+    @Resource
+    private CouponMapper couponMapper;
+
+    @Override
+    public PageResult<CouponUseBackResDTO> pageQuery(CouponUseBackPageQueryReqDTO req) {
+        Page<CouponUseBack> page = PageUtils.parsePageQuery(req, CouponUseBack.class);
+        LambdaQueryWrapper<CouponUseBack> wrapper = Wrappers.<CouponUseBack>lambdaQuery()
+                .eq(req.getCouponId() != null, CouponUseBack::getCouponId, req.getCouponId())
+                .eq(req.getUserId() != null, CouponUseBack::getUserId, req.getUserId())
+                .ge(req.getMinUseBackTime() != null && !req.getMinUseBackTime().isEmpty(),
+                        CouponUseBack::getUseBackTime, req.getMinUseBackTime())
+                .le(req.getMaxUseBackTime() != null && !req.getMaxUseBackTime().isEmpty(),
+                        CouponUseBack::getUseBackTime, req.getMaxUseBackTime())
+                .orderByDesc(CouponUseBack::getUseBackTime);
+        Page<CouponUseBack> result = page(page, wrapper);
+
+        List<CouponUseBack> records = result.getRecords();
+        if (records == null || records.isEmpty()) {
+            return PageResult.of(Collections.emptyList(), req.getPageSize().intValue(), 0L, 0L);
+        }
+
+        List<Long> couponIds = records.stream()
+                .map(CouponUseBack::getCouponId)
+                .distinct()
+                .collect(Collectors.toList());
+        Map<Long, Coupon> couponMap = couponMapper.selectBatchIds(couponIds).stream()
+                .collect(Collectors.toMap(Coupon::getId, c -> c, (a, b) -> a));
+
+        List<CouponUseBackResDTO> list = new ArrayList<>(records.size());
+        for (CouponUseBack back : records) {
+            CouponUseBackResDTO dto = new CouponUseBackResDTO();
+            dto.setId(back.getId());
+            dto.setCouponId(back.getCouponId());
+            dto.setUserId(back.getUserId());
+            dto.setWriteOffTime(back.getWriteOffTime());
+            dto.setUseBackTime(back.getUseBackTime());
+            Coupon coupon = couponMap.get(back.getCouponId());
+            if (coupon != null) {
+                dto.setUserName(coupon.getUserName());
+                dto.setUserPhone(coupon.getUserPhone());
+                dto.setOrdersId(coupon.getOrdersId());
+                dto.setActivityId(coupon.getActivityId());
+                dto.setCouponName(coupon.getName());
+                dto.setDiscountAmount(coupon.getDiscountAmount());
+            }
+            list.add(dto);
+        }
+        return PageResult.<CouponUseBackResDTO>builder()
+                .list(list)
+                .pages(result.getPages())
+                .total(result.getTotal())
+                .build();
+    }
 }
