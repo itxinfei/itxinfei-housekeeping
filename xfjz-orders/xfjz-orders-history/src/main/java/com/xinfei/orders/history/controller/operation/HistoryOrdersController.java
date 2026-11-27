@@ -34,6 +34,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.annotation.Resource;
 
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
 
 
 @Tag(name = "运营端-历史订单相关接口")
@@ -62,6 +65,13 @@ public class HistoryOrdersController {
 
     }
 
+
+
+    @GetMapping("/export")
+    @Operation(summary = "运营端导出订单明细（OP-ORD-005，单次 ≤10000 条）")
+    public void exportOrders(HistoryOrdersPageQueryReqDTO historyOrdersPageQueryReqDTO, HttpServletResponse response) throws IOException {
+        historyOrdersService.exportOrders(historyOrdersPageQueryReqDTO, response);
+    }
 
 
     @GetMapping("/{id}")
