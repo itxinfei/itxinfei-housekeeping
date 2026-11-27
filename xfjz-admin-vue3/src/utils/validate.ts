@@ -64,21 +64,6 @@ export const validatePhone = (val) => {
   }
   return false
 }
-// 验证码
-export const validateCode = (val) => {
-  const reg = /^\d{6}$/
-  if (reg.test(val)) {
-    return true
-  }
-  return false
-}
-// 限制字符1-500
-export const validateText500 = (val) => {
-  if (val && val.length >= 1 && val.length <= 500) {
-    return true
-  }
-  return false
-}
 // 限制字符5-140
 export const validateText140 = (val) => {
   if (val && val.length >= 5 && val.length <= 140) {
@@ -106,14 +91,6 @@ export const validateNumber100 = (val) => {
 export const validateNumber1440 = (val) => {
   const reg = /^([1-9][0-9]{0,3}|0)$/
   if (reg.test(val) && val <= 1440 && val > 0) {
-    return true
-  }
-  return false
-}
-// 必须是整数，且大于0小于500
-export const validateNumber500 = (val) => {
-  const reg = /^([1-9][0-9]{0,2}|0)$/
-  if (reg.test(val) && val <= 500 && val > 0) {
     return true
   }
   return false
