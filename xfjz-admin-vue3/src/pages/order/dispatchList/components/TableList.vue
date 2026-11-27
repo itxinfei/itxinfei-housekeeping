@@ -84,7 +84,6 @@ const emit = defineEmits([
 
 const router = useRouter()
 const selectedRowKeys = ref<any[]>([])
-const rowKey = 'id'
 
 const handleClickRefund = (val: any) => {
   emit('handleClickRefund', val)

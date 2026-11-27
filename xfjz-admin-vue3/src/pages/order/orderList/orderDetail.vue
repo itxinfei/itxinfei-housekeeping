@@ -653,7 +653,6 @@
 import { onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ZoomInIcon } from 'tdesign-icons-vue-next'
-import dayjs from 'dayjs'
 import { forEach } from 'lodash'
 import { getOrderById } from '@/api/order'
 import { formatDateTimeToDateTimeString } from '@/utils/date'

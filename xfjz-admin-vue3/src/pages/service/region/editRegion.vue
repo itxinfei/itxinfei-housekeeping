@@ -70,7 +70,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { ref, onMounted, watchEffect, watch } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { useRoute } from 'vue-router'
 import {
@@ -443,7 +443,7 @@ onMounted(() => {
 // 监听route.query的变化
 watch(
   () => route.query,
-  (val) => {
+  () => {
     fetchRegionData() // 获取城市数据
     fetchServiceTypeData() // 获取服务类型数据
     // 获取服务项数据

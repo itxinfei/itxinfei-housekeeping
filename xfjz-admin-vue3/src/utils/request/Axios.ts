@@ -76,7 +76,6 @@ export class VAxios {
 
     // 请求配置处理
     this.instance.interceptors.request.use((config: any) => {
-      const { headers: any } = config
       // const ignoreRepeat = ignoreRepeatRequest ?? this.options.requestOptions?.ignoreRepeatRequest;
       const ignoreRepeat = ''
       if (!ignoreRepeat) axiosCanceler.addPending(config)

@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, getCurrentInstance } from 'vue' // 从vue中引入computed
+import { computed, nextTick } from 'vue' // 从vue中引入computed
 import { useRoute, useRouter } from 'vue-router'
 // 从vue-router中引入useRoute
 const route = useRoute()

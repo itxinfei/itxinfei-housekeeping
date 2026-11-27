@@ -1,7 +1,6 @@
 import { request } from '@/utils/request'
 import type {
   serviceTypeResult,
-  serviceTypeStatus,
   serviceTypeAdd,
   serviceTypeItemList,
   serviceItemTypeAdd,
