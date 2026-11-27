@@ -37,7 +37,7 @@ import { ref, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { forEach } from 'lodash'
 import { MessagePlugin } from 'tdesign-vue-next'
-import { getOrderList, refundOrder } from '@/api/order'
+import { getOrderList, cancelOrder } from '@/api/order'
 import DialogForm from './components/DialogForm.vue' // 新增,编辑弹窗.
 import tableList from './components/TableList.vue' // 表格
 import searchFormBox from './components/SearchForm.vue' // 搜索框表单
@@ -141,7 +141,7 @@ const handleClose = () => {
 }
 // 确定提交
 const handleSubmit = async (val) => {
-  await refundOrder({
+  await cancelOrder({
     id: refundId.value,
     cancelReason: val.description
   })

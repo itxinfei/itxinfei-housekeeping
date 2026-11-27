@@ -103,7 +103,7 @@ import { MessagePlugin } from 'tdesign-vue-next'
 import {
   getExceptionOrderList,
   redispatchExceptionOrder,
-  refundOrder
+  cancelOrder
 } from '@/api/order'
 import { regionOpenList } from '@/api/service'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
@@ -301,7 +301,7 @@ async function confirmCancel() {
     return
   }
   try {
-    const res = await refundOrder({
+    const res = await cancelOrder({
       id: currentOrder.value.id,
       cancelReason: cancelForm.value.cancelReason
     })

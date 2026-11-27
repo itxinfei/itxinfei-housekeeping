@@ -13,8 +13,8 @@ export function getOrderList(value: any) {
     params: value
   })
 }
-// 订单退款
-export function refundOrder(value: any) {
+// 取消订单（已支付订单由后端策略按状态发起退款）
+export function cancelOrder(value: any) {
   return request.put({
     url: '/orders-manager/operation/orders/cancel',
     data: value

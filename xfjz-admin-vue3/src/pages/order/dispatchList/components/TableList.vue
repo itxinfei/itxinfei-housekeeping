@@ -76,7 +76,6 @@ defineProps({
 const emit = defineEmits([
   'fetchData',
   'handleBuild',
-  'handleClickCancel',
   'handleSortChange',
   'onPageChange',
   'handleClickRefund',
@@ -92,9 +91,6 @@ const handleClickRefund = (val: any) => {
 }
 const handleDetail = (val: any) => {
   router.push(`/order/orderList/orderDetail/${val.id}`)
-}
-const handleClickCancel = (row: any) => {
-  emit('handleClickCancel', row)
 }
 const handleClickAssign = (row: any) => {
   emit('handleClickAssign', row)
