@@ -1,0 +1,124 @@
+// C 端首页（服务列表）
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--surface-page);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3);
+  background-color: var(--surface-card);
+}
+.city {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-right: var(--space-3);
+}
+.city-name {
+  max-width: 6em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-14);
+  color: var(--text-title);
+  font-weight: bold;
+}
+.city-arrow {
+  width: 8rpx;
+  height: 8rpx;
+  margin-left: var(--space-1);
+  border-top: 2rpx solid var(--neutral-color-border);
+  border-right: 2rpx solid var(--neutral-color-border);
+  transform: rotate(135deg) translateY(-2rpx);
+}
+.search {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.search-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--control-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-page);
+  font-size: var(--font-size-13);
+  color: var(--text-title);
+}
+
+.list {
+  flex: 1 1 0;
+  /* column flex 里 width:0 会真把宽度打成 0（只剩 padding），必须写 100% */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3);
+}
+
+.serve-item {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.serve-icon {
+  width: 96rpx;
+  height: 96rpx;
+  margin-right: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-page);
+}
+.serve-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.serve-name {
+  font-size: var(--font-size-14);
+  color: var(--text-title);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.serve-cta {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-12);
+  color: var(--brand);
+}
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+.state-text {
+  font-size: var(--font-size-14);
+  color: var(--text-caption);
+}
+.state-btn {
+  margin-top: var(--space-4);
+}
+
+.ghost-btn {
+  height: var(--control-sm);
+  line-height: var(--control-sm);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--neutral-color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-card);
+  color: var(--text-body);
+  font-size: var(--font-size-13);
+}
+.ghost-btn::after {
+  border: none;
+}

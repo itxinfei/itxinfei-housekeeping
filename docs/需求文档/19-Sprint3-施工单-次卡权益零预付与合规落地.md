@@ -150,7 +150,8 @@ N >= t1 门槛 -> 0.95
 | 落库列 | `orders` 三库九分表 + `history_orders` 各加 `tier_rate/pass_rate/applied_rate/service_fee_after`（脚本 `sql/xfjz_order_tier_discount.sql`） |
 | 参数中心 | `sys_config` 8 个 key：`marketing.pass.tier.enabled/windowMonths/threshold.t1~t3/rate.t1~t3`；开关关闭时 `my` 返回 `enabled=false, rate=1.0000` 且不查库 |
 
-> 待产品拍板：**C 端小程序目前没有用户下单页**（`xfjz-app-uniapp` 只有师傅端页面），折扣查询接口已就绪但无前端展示入口。是否补 C 端下单页属新范围。
+> ~~待产品拍板：C 端小程序无用户下单页，折扣查询接口无前端展示入口。~~
+> **已落地（2026-11-27）**：新建独立 C 端工程 `xfjz-app-user`（uni-app + Vue3 + Vite，H5/小程序同构），与 `xfjz-app-uniapp`（师傅端）彻底分开。已联调通「登录 → 首页服务搜索 → 服务详情 → 确认订单」，下单页直接消费 `/consumer/discount/my`，真实展示「当前 10 折 / 再完成 N 单享 X 折」。金额明细含服务费、上门费（`ServeAggregationSimpleResDTO.visitFee`）、阶梯折让、实付。视觉令牌唯一真源为工程内 `src/styles/theme.scss`，规范见 `xfjz-app-user/DESIGN.md`。dev/test 环境用固定 code `__DEV_WX_CODE__` 走测试账号（见 `ILoginServiceImpl.isDevProfile`），prod 不受影响。
 
 ## 四、S3-A3 权益包认领 / 续包
 

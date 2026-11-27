@@ -1,0 +1,347 @@
+<template>
+  <view class="gsc-mask" v-if="showCalendar" @click.stop="showCalendar = false">
+    <view class="calendar" @tap.stop>
+      <view class="content" @tap.stop>
+        <view class="title">
+          <view class="sure"></view>
+          <view class="left">{{
+            timeType === 'start' ? '开始时间' : '结束时间'
+          }}</view>
+          <view class="close" @click="cancel"></view>
+        </view>
+        <picker-view
+          :indicator-style="indicatorStyle"
+          :value="selectValue"
+          @change="bindChange"
+        >
+          <picker-view-column>
+            <view
+              class="item"
+              v-for="(item, index) in years"
+              :key="index"
+              :class="selectValue[0] === index ? 'active' : ''"
+              >{{ item }}年</view
+            >
+          </picker-view-column>
+          <picker-view-column>
+            <view
+              class="item"
+              v-for="(item, index) in months"
+              :key="index"
+              :class="selectValue[1] === index ? 'active' : ''"
+              >{{ item }}</view
+            >
+          </picker-view-column>
+          <picker-view-column>
+            <view
+              class="item"
+              v-for="(item, index) in days"
+              :key="index"
+              :class="selectValue[2] === index ? 'active' : ''"
+              >{{ item }}</view
+            >
+          </picker-view-column>
+        </picker-view>
+        <view class="pageFoot">
+          <button @click="confirmFun" class="confirm">确定</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+<script setup>
+import { ref, watch } from 'vue';
+import { calendar } from './calendar';
+const showCalendar = ref(false);
+const type = ref('solar');
+const dateInfo = ref({});
+const indicatorStyle = `height: ${Math.round(
+  uni.getSystemInfoSync().screenWidth / (750 / 60)
+)}px;`;
+const years = ref([]);
+const months = ref([]);
+const days = ref([]);
+const minYear = 1900; // Define your minYear here
+const maxYear = 2100; // Define your maxYear here
+
+// Define the 'emit' function to handle custom events
+const emit = defineEmits(['confirm', 'cancel']);
+
+// Define 'defaultValue', 'defaultType', and 'isSwitch' props here
+const props = defineProps({
+  showCalendar: {
+    type: Boolean,
+    default: false,
+  },
+  defaultValue: {
+    type: Array,
+    default: () => [100, 0, 0],
+  },
+  defaultType: {
+    type: String,
+    default: () => 'solar',
+  },
+  timeType: {
+    type: String,
+  },
+  isSwitch: {
+    type: Boolean,
+    default: true,
+  },
+  minYear: {
+    type: Number,
+    default: 1900,
+  },
+  maxYear: {
+    type: Number,
+    default: 2100,
+  },
+});
+const selectValue = ref(props.defaultValue);
+watch(
+  () => props.showCalendar,
+  (newV, oldV) => {
+    showCalendar.value = newV;
+    getYear();
+    getMonth();
+    getDay();
+  }
+);
+// Define the calendar object and its methods here
+// Make sure to import the calendar object if it's in a separate file
+
+const getYear = () => {
+  years.value = [];
+  if (type.value === 'solar') {
+    for (let i = minYear; i <= maxYear; i++) {
+      years.value.push(i);
+    }
+    getMonth();
+    return years;
+  }
+
+  if (type.value === 'lunar') {
+    for (let i = minYear; i <= maxYear; i++) {
+      years.value.push(calendar.toChinaYear(i));
+    }
+    return years;
+  }
+};
+
+const getMonth = () => {
+  months.value = [];
+  if (type.value === 'solar') {
+    for (let i = 1; i <= 12; i++) {
+      months.value.push(i + '月');
+    }
+    return months;
+  }
+
+  if (type.value === 'lunar') {
+    const year = selectValue.value[0] + minYear;
+    const leap_month = calendar.leapMonth(year);
+
+    for (let i = 1; i <= 12; i++) {
+      months.value.push(calendar.toChinaMonth(i));
+      if (i == leap_month) {
+        months.value.push('闰' + calendar.toChinaMonth(i));
+      }
+    }
+    return months;
+  }
+};
+
+const getDay = () => {
+  days.value = [];
+  let year = selectValue.value[0] + minYear;
+  let month = selectValue.value[1] + 1;
+  for (let i = 1; i <= calendar.solarDays(year, month); i++) {
+    days.value.push(i + '日');
+  }
+  return days;
+};
+
+const bindChange = async (e) => {
+  let val = e.detail.value;
+  selectValue.value = await val;
+  const year = val[0] + minYear;
+  const month = val[1] + 1;
+  const day = val[2] + 1;
+  setSolarDate(year, month, day);
+};
+
+const setSolarDate = (y, m, d) => {
+  const dt = calendar.solar2lunar(y, m, d);
+  dateInfo.value = {
+    type: 'solar',
+    Animal: dt.Animal,
+    astro: dt.astro,
+    ncWeek: dt.ncWeek,
+    nWeek: dt.nWeek,
+    gzYear: dt.gzYear,
+    gzMonth: dt.gzMonth,
+    gzDay: dt.gzDay,
+    IMonthCn: dt.IMonthCn,
+    IDayCn: dt.IDayCn,
+    festival: dt.festival,
+    year: dt.cYear,
+    month: dt.cMonth,
+    day: dt.cDay,
+    solarDate: dt.date,
+    lDay: dt.lDay,
+    lMonth: dt.lMonth,
+    lYear: dt.lYear,
+    lunarDate: `${dt.gzYear}年${dt.IMonthCn}${dt.IDayCn}(${dt.date})`,
+    lunarDateNumber: dt.lunarDate,
+    Term: dt.Term,
+    isTerm: dt.isTerm,
+    isLeap: dt.isLeap,
+    isToday: dt.isToday,
+  };
+};
+
+// Watch for changes in selectValue
+watch(selectValue, (newV, oldV) => {
+  getYear();
+  getMonth();
+  getDay();
+});
+const cancel = () => {
+  emit('cancel');
+};
+
+const confirmFun = () => {
+  if (Object.keys(dateInfo.value).length === 0) {
+    setSolarDate(
+      props.defaultValue[0] + 1900,
+      props.defaultValue[1] + 1,
+      props.defaultValue[2] + 1
+    );
+  }
+  emit('confirm', dateInfo.value);
+};
+</script>
+
+<style lang="scss" scope>
+.gsc-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 750rpx;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+}
+.calendar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    // height: 100%;
+    background-color: var(--neutral-color-white);
+    border-top-left-radius: 24rpx;
+    border-top-right-radius: 24rpx;
+    .title {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      height: 86rpx;
+      border-bottom: 2rpx solid #e6e6e6;
+      width: 100%;
+      justify-content: center;
+      // border: 1rpx solid red;
+      background-color: var(--neutral-color-white);
+      border-top-left-radius: 24rpx;
+      border-top-right-radius: 24rpx;
+      /* #ifdef MP-WEIXIN */
+      margin-top: 0;
+      /* #endif */
+      .left {
+
+        font-weight: 600;
+        font-size: 32rpx;
+        color: var(--color-black-19);
+        letter-spacing: 0.36rpx;
+      }
+      .sure {
+        color: var(--brand);
+        font-size: 30rpx;
+        padding: 0 30rpx;
+      }
+      .close {
+        position: absolute;
+        right: 30rpx;
+        width: 40rpx;
+        height: 40rpx;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAqCAYAAADFw8lbAAAAAXNSR0IArs4c6QAAAt5JREFUWEftmLmKFlEQhb9xQY1EQSMfY0J3BRHBRJ1IMDIwUwNxBxdcMNBYfALBMTVQFB/ATAwEM0FwCQRFceVgFRRNd9+69/+Twb+hYWa4t/rUqeVUzRxL5JlbIjiZAZ12pGaMzhhNMLAM+GNv4vjoEaWc3rS9lhz1O/pIy9N12AEXPct+bAvwBXgR2Mje9XMOag2wFXgDvM7YKzG6HPgFXAAuA7+B08AtoDYV3NY64D6wG/gA7DHnZU/2e58xoDHET4CdwE9gBXAWuG5gB42HLzoIgXwA7Ai2Tpnj7kg1UF3wy8eB22ZcDujvYvZmgtnI5CKwHfgBrATeGQGvSuEvhV5gPa+uAWcMrBjSW2K2j8nvwCrgE3AQeJqJTAZoBHsFOJ9kdoxJ5eaCgRwNeazCTOXKIbGjwsow61GIOdnHZAqkM5UB6mcFQMVzFTg3wKyKTUUnkN2cjEz6udT3s6GPERhjVuDF+HqrbhXOREzWhj567fLXZdYL7BIwD+wL1d3M5CRAPQ26zAq4O6Ez3nM/AodqCqcvF2pD32VWv0vzxeJF+9kFQIXyFjgMPDOhEPimZxKgURA2mAxuCmAF9B5w1ECqY7QOMhPtTLFPPgS2WfvyGcDTIIpCeqzr0t7KaJ/iiDGBlzwKkCTS87mkYMV0aAE6pjgqnAPAZuu1ykmfDSS/NxKzQdNQ0r2U1W7dyyhYkcmW9pTVboVcTCr8fQrWxGw29Fkm3Zna2aDIbAZoBFmj3UMK1jfPFofvElCfgtYCakGazGu0O8tsccErAfVQ3rXG/Q1YbbuOz5OlKajE7F7gUWl4zu5Mj4Fdlkgt2t3HrPfdE8CdsPY0tSfPz/22H2ldPgk8b9DuuCxq3zoGvASOAO+nsTO5h5oxFfqvpTCNlHBMg43AZ7M5laqXkbhzj+7fxS/+O+A2IsujV0vFNDTWJfGMHqv6B0YN0GmAa7YxA9pM3cDFGaP/LaN/AcVo+ytMR6mZAAAAAElFTkSuQmCC);
+      }
+    }
+    picker-view {
+      width: 100%;
+      height: 650rpx;
+      margin-top: 20rpx;
+      :deep(.item) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #333333;
+        font-size: 32rpx;
+        font-weight: bold;
+        padding: 0;
+        margin: 0;
+      }
+      .uni-picker-view-wrapper {
+        uni-picker-view-column {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #333333;
+          font-size: 32rpx;
+          font-weight: bold;
+          .uni-picker-view-group {
+            .uni-picker-view-content {
+              text-align: center;
+              line-height: 110rpx;
+              .item {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #333333;
+                font-size: 32rpx;
+                font-weight: bold;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+.calendar .item.active {
+  color: var(--brand);
+}
+.pageFoot {
+  background: var(--neutral-color-white);
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  padding-top: 30rpx;
+  padding-bottom: 30rpx;
+}
+.confirm {
+  width: 408rpx;
+  height: 88rpx;
+  background: var(--brand);
+  border-radius: 50rpx;
+  color: var(--neutral-color-white);
+}
+</style>

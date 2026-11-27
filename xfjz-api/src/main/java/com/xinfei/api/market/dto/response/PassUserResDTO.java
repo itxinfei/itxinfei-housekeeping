@@ -33,6 +33,9 @@ public class PassUserResDTO {
     @Schema(description = "折扣率")
     private BigDecimal discountRate;
 
+    @Schema(description = "是否免上门费，1：是")
+    private Integer freeVisitFee;
+
     @Schema(description = "到期时间")
     private LocalDateTime expireTime;
 }
