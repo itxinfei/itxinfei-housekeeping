@@ -80,7 +80,7 @@ export interface CardProductType {
   name: string
 }
 
-const props = defineProps({
+defineProps({
   product: {
     type: Object as PropType<CardProductType>
   }

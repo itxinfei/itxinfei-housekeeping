@@ -26,7 +26,7 @@ import { onMounted, ref, onUnmounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { DashboardPanel } from '../constants'
 
-const props = defineProps({
+defineProps({
   topPanelData: {
     type: Object,
     default: null

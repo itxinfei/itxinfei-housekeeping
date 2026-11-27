@@ -34,7 +34,7 @@ import { COLUMNS } from '../constants'
 import { formatDateTimeToDateTimeString } from '@/utils/date'
 import BaseTableList from '@/components/baseTableList/index.vue'
 
-const props = defineProps({
+defineProps({
   listData: {
     type: Object,
     default: () => ({})

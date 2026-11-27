@@ -58,7 +58,7 @@ import { ZoomInIcon } from 'tdesign-icons-vue-next'
 import { COLUMNS } from '../constants'
 import BaseTableList from '@/components/baseTableList/index.vue'
 
-const props = defineProps({
+defineProps({
   listData: {
     type: Object,
     default: () => ({})

@@ -129,7 +129,7 @@ import { useRouter } from 'vue-router'
 import { useSettingStore, useUserStore } from '@/store'
 import type { MenuRoute } from '@/types/interface'
 
-const props = defineProps({
+defineProps({
   theme: {
     type: String,
     default: ''

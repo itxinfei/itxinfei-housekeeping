@@ -44,7 +44,7 @@ import { formatDateTimeToDateTimeString } from '@/utils/date'
 import BaseTableList from '@/components/baseTableList/index.vue'
 import switchBar from '@/components/switchBar/switchBar.vue'
 
-const props = defineProps({
+defineProps({
   listData: {
     type: Object,
     default: () => ({})
