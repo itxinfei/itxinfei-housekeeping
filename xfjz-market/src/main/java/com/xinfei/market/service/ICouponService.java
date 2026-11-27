@@ -11,8 +11,10 @@ import com.xinfei.common.model.PageResult;
 import com.xinfei.market.model.domain.Coupon;
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.xinfei.market.model.dto.request.CouponOperationPageQueryReqDTO;
+import com.xinfei.market.model.dto.request.CouponVoidReqDTO;
 import com.xinfei.market.model.dto.request.SeizeCouponReqDTO;
 import com.xinfei.market.model.dto.response.CouponInfoResDTO;
+import com.xinfei.market.model.dto.response.CouponVoidResultResDTO;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -144,4 +146,12 @@ public interface ICouponService extends IService<Coupon> {
      * @return 券分摊快照；未查到返回 null
      */
     CouponShareSnapshotDTO getShareSnapshotById(Long id);
+
+    /**
+     * 运营端手动作废优惠券（OP-CPN-003）：仅未使用券可作废，记作废原因与操作人，返回失败明细。
+     *
+     * @param req 作废入参（券id列表、原因）
+     * @return 作废结果（成功数、失败明细）
+     */
+    CouponVoidResultResDTO voidCoupons(CouponVoidReqDTO req);
 }
