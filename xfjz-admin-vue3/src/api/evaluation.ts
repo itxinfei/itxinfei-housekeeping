@@ -30,3 +30,19 @@ export function evaluationAudit(id, data) {
     data
   })
 }
+
+// 运营端评价举报分页查询（OP-EVL-002）
+export function evaluationReportPage(params) {
+  return request.get({
+    url: '/customer/operation/evaluation/report/page',
+    params
+  })
+}
+
+// 运营端处理评价举报（隐藏评价/警告用户 或 驳回举报）
+export function evaluationReportHandle(id, data) {
+  return request.post({
+    url: `/customer/operation/evaluation/report/handle/${id}`,
+    data
+  })
+}

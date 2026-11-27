@@ -176,6 +176,15 @@ const normalRouter = [
           title: '敏感词库',
           singles: true
         }
+      },
+      {
+        path: 'report',
+        name: 'replyReport',
+        component: () => import('@/pages/reply/report/index.vue'),
+        meta: {
+          title: '举报处理',
+          singles: true
+        }
       }
     ]
   },
