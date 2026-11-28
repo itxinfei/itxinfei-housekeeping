@@ -1,14 +1,12 @@
-/**
- * TDesign 主题接入品牌 token（只做"接线"，不新增设计决策）
+/* TDesign 主题接入品牌 token（只做接线，不做新设计决策）
+ * 用法：复制到项目 src/style/theme/td-bridge.less，在 theme/index.less 里 @import 它
+ * 必须在 tdesign-vue-next 的 CSS 之后引入（main.ts 里 @/style/index.less 一般已在 TDesign 样式之后）。
  *
- * 问题：业务页用 --brand(#F74346) 红，TDesign 组件读自己的 --td-brand-color(默认 #0052d9 蓝)，
- *       两边互不相通，所以表格/开关/分页/单选框永远是蓝的，页面自己画的又是红的 —— 这就是"各自为政"。
- * 做法：把 --td-* 指向 theme/default.less 里的语义 token。改品牌色只改 --brand，本文件不用动。
- * 顺序：本文件在 tdesign-vue-next 的 CSS 之后引入（main.ts 中 @/style/index.less 在 TDesign 样式之后），
- *       同权重下后者胜出。
+ * 解决的问题：业务页用 --brand 红，TDesign 组件读自己的 --td-brand-color（默认蓝），
+ * 两边不通就出现"同一页面两个调色板"。接一次，全站组件跟品牌色走。
  */
 :root {
-  /* 品牌色阶：--brand 定为第 7 级，向浅/深两侧展开，保证 TDesign 派生的 hover/禁用色协调 */
+  /* 品牌色阶：把 --brand 定为第 7 级，两侧展开，保证 hover/禁用色协调 */
   --td-brand-color-1: #ffefec;
   --td-brand-color-2: #ffdcda;
   --td-brand-color-3: #ffbfc0;
@@ -20,7 +18,6 @@
   --td-brand-color-9: #b92225;
   --td-brand-color-10: #8f1416;
 
-  /* 语义别名：TDesign 多数组件读这几个 */
   --td-brand-color: var(--brand);
   --td-brand-color-hover: var(--brand-hover);
   --td-brand-color-focus: var(--brand-tint);
@@ -32,23 +29,18 @@
   --td-text-color-brand: var(--brand);
   --td-text-color-link: var(--brand);
 
-  /* 状态色：与 DESIGN.md 唯一语义对齐（成功/警告/危险/信息） */
   --td-success-color: var(--state-success);
   --td-warning-color: var(--state-warning);
   --td-error-color: var(--state-danger);
-  --td-brand-color-focus-1: var(--state-info);
 
-  /* 中性色：让 TDesign 的正文/占位/容器底色与页面同一套 */
   --td-text-color-primary: var(--text-title);
   --td-text-color-secondary: var(--text-body);
   --td-text-color-placeholder: var(--text-caption);
-  --td-text-color-disabled: var(--text-caption);
   --td-bg-color-container: var(--surface-card);
   --td-bg-color-page: var(--surface-page);
   --td-component-stroke: var(--line);
   --td-component-border: var(--line-strong);
 
-  /* 圆角：TDesign 组件统一走 DESIGN.md 的 4/6/12 阶梯 */
   --td-radius-small: var(--radius-sm);
   --td-radius-default: var(--radius-md);
   --td-radius-medium: var(--radius-md);
