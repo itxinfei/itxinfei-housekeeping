@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE_FILE = path.join(ROOT, 'ui-style-baseline.json');
 const GLOB = 'src/**/*.{vue,less,css}';
+const GUARD_CONFIGS = ['stylelint.ui-guard.mjs', 'stylelint.ui-guard.cjs', 'stylelint.ui-guard.js'];
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', 'unpackage']);
 const UPDATE = process.argv.includes('--update-baseline') || process.argv.includes('--update');
 
@@ -41,6 +42,15 @@ function resolveStylelintBin() {
   } catch {
     return null;
   }
+}
+
+/** 守卫配置独立成文件，不改项目自己的 stylelint 配置；三种扩展名按 stylelint 版本选 */
+function resolveGuardConfig() {
+  for (const name of GUARD_CONFIGS) {
+    const p = path.join(ROOT, name);
+    if (existsSync(p)) return p;
+  }
+  return null;
 }
 
 /** 递归收集 src 下的 .vue，用于统计内联 style 与表格标签 */
@@ -101,9 +111,14 @@ function collectViolations() {
     console.error('找不到 stylelint：先在本项目执行 npm install（或 npm i -D stylelint）。');
     process.exit(2);
   }
+  const guardCfg = resolveGuardConfig();
+  if (!guardCfg) {
+    console.error(`找不到 ${GUARD_CONFIGS.join(' / ')} —— 先跑 ~/.aiglobal/ui-kit/init.ps1 生成守卫配置。`);
+    process.exit(2);
+  }
   // 走 CLI 而不是 Node API：package.json 为 type=module 时，Node API 里加载 CJS 配置会踩作用域问题
   // stylelint 16/18 把 formatter 结果写到 stderr，13 写到 stdout —— 两个流都收，谁有 JSON 用谁
-  const run = spawnSync(process.execPath, [bin, GLOB, '--formatter', 'json'], {
+  const run = spawnSync(process.execPath, [bin, GLOB, '--formatter', 'json', '--config', guardCfg], {
     cwd: ROOT,
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
