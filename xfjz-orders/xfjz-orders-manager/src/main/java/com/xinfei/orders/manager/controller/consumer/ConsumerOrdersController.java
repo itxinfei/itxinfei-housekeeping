@@ -141,6 +141,8 @@ public class ConsumerOrdersController {
 
     public OrdersPayResDTO pay(@PathVariable("id") Long id, @RequestBody OrdersPayReqDTO ordersPayReqDTO) {
 
+        // C 端是小程序内支付，显式声明 JSAPI 场景；后台运营代客支付不带此标记，走 Native 二维码
+        ordersPayReqDTO.setPayScene("JSAPI");
         return ordersCreateService.pay(id, ordersPayReqDTO);
 
     }
