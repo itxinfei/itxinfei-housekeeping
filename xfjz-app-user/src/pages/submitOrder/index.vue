@@ -22,6 +22,18 @@
               <text class="price-num">{{ money(serveDetail.price) }}</text>
               <text class="price-unit" v-if="unitLabel">/{{ unitLabel }}</text>
             </view>
+            <view class="qty-row">
+              <text class="qty-label">购买数量</text>
+              <view class="qty-stepper">
+                <button
+                  class="qty-btn"
+                  :class="{ disabled: purNum <= 1 }"
+                  @click="changePurNum(-1)"
+                >−</button>
+                <text class="qty-num">{{ purNum }}</text>
+                <button class="qty-btn" :class="{ disabled: purNum >= MAX_PUR_NUM }" @click="changePurNum(1)">+</button>
+              </view>
+            </view>
           </view>
         </view>
 
@@ -96,7 +108,7 @@
         <view class="card bill-card">
           <view class="bill-title">金额明细</view>
           <view class="bill-row">
-            <text class="bill-label">服务费</text>
+            <text class="bill-label">服务费{{ purNum > 1 ? ` × ${purNum}` : '' }}</text>
             <text class="bill-value">¥{{ money(originServiceFee) }}</text>
           </view>
           <view class="bill-row" v-if="serviceDiscount > 0">
@@ -272,7 +284,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue';
+import { ref, reactive, computed, onMounted, watch } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import gscosmosDateSelect from '@/components/gscosmosDateSelect/index.vue';
 import {
@@ -289,6 +301,17 @@ import {
 const UNIT_LABELS = { 1: '小时', 2: '天', 3: '次', 4: '台', 5: '个', 6: '㎡', 7: '米' };
 // 详情缺图时用品牌标识兜底，不用假数据图
 const defaultServeImg = '/static/logo.png';
+
+// 数量上限：与多数服务的单次可约上限一致，超出无意义
+const MAX_PUR_NUM = 99;
+// 建议上门时段（服务端只存开始时间，时段用于给用户一个可选窗口）
+const TIME_SLOTS = [
+  { label: '08:30 - 10:30', start: '08:30:00' },
+  { label: '10:30 - 12:30', start: '10:30:00' },
+  { label: '13:30 - 15:30', start: '13:30:00' },
+  { label: '15:30 - 17:30', start: '15:30:00' },
+  { label: '18:30 - 20:30', start: '18:30:00' }
+];
 
 // 加载态
 const loading = ref(true);
@@ -332,6 +355,8 @@ const newAddr = reactive({
   regionText: ''
 });
 const serveStartTime = ref(null);
+// 购买数量：金额明细、券门槛、提交参数都按它算
+const purNum = ref(1);
 
 // 优惠 / 权益
 const couponId = ref(null);
@@ -350,7 +375,7 @@ const unitLabel = computed(() =>
   serveDetail.unit ? UNIT_LABELS[Number(serveDetail.unit)] || '' : ''
 );
 const rateText = computed(() => rateToPercent(discount.rate));
-const originServiceFee = computed(() => round2(Number(serveDetail.price || 0)));
+const originServiceFee = computed(() => round2(Number(serveDetail.price || 0) * purNum.value));
 const visitFee = computed(() => Number(serveDetail.visitFee || 0));
 
 const currentPass = computed(() => passes.value.find((p) => p.id === passId.value) || null);
@@ -556,13 +581,24 @@ async function loadAddressList() {
   }
 }
 
-async function loadBenefits() {
+// 可用券按当前数量取：数量变化后重拉，避免拿旧门槛的券去提交
+let couponReqSeq = 0;
+
+async function loadCoupons() {
+  const seq = ++couponReqSeq;
   try {
-    const list = (await getAvailableCoupons({ serveId: serveId.value, purNum: 1 }))?.data;
+    const list = (await getAvailableCoupons({ serveId: serveId.value, purNum: purNum.value }))?.data;
+    // 只认最后一次请求的结果，防止连点数量时旧响应覆盖新列表
+    if (seq !== couponReqSeq) return;
     coupons.value = Array.isArray(list) ? list : [];
   } catch (e) {
+    if (seq !== couponReqSeq) return;
     coupons.value = [];
   }
+}
+
+async function loadBenefits() {
+  await loadCoupons();
   try {
     const list = (await getMyPassList())?.data;
     passes.value = Array.isArray(list) ? list : [];
@@ -570,6 +606,18 @@ async function loadBenefits() {
     passes.value = [];
   }
 }
+
+function changePurNum(delta) {
+  const next = purNum.value + delta;
+  if (next < 1 || next > MAX_PUR_NUM) return;
+  purNum.value = next;
+}
+
+// 数量变了，券门槛与可用量都会变：清掉已选并重新拉一次可用券
+watch(purNum, () => {
+  couponId.value = null;
+  loadCoupons();
+});
 
 function openTime() {
   timePickerVisible.value = true;
@@ -579,8 +627,15 @@ function onTimeConfirm(info) {
   timePickerVisible.value = false;
   const d = info?.date;
   if (!d) return;
-  // 组件给的是 yyyy-MM-dd，统一补一个默认上门时段
-  serveStartTime.value = `${String(d).slice(0, 10)} 09:00:00`;
+  // 先选日期再选时段，避免只有一个默认时间
+  const day = String(d).slice(0, 10);
+  uni.showActionSheet({
+    itemList: TIME_SLOTS.map((s) => s.label),
+    success: (res) => {
+      const slot = TIME_SLOTS[res.tapIndex];
+      if (slot) serveStartTime.value = `${day} ${slot.start}`;
+    }
+  });
 }
 
 function openCoupon() {
@@ -714,7 +769,7 @@ async function onSubmit() {
     await submitOrder({
       serveId: serveId.value,
       addressBookId: address.value.id,
-      purNum: 1,
+      purNum: purNum.value,
       serveStartTime: serveStartTime.value,
       couponId: couponId.value || null,
       passId: passId.value || null

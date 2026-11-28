@@ -7,6 +7,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 
 
 /**
@@ -86,6 +88,24 @@ public class ServeSimpleResDTO {
     @Schema(description = "服务项排序字段")
 
     private Integer serveItemSortNum;
+
+
+    /**
+     * 单价（元）
+     */
+
+    @Schema(description = "单价（元）")
+
+    private BigDecimal price;
+
+
+    /**
+     * 服务单位，1-小时、2-天、3-次、4-台、5-个、6-㎡、7-米
+     */
+
+    @Schema(description = "服务单位，1-小时、2-天、3-次、4-台、5-个、6-㎡、7-米")
+
+    private Integer unit;
 
 }
 

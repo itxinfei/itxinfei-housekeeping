@@ -1,0 +1,188 @@
+// C 端订单详情页：只用 styles/theme.scss 的设计 token
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background-color: var(--surface-page);
+}
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+.state-text {
+  font-size: var(--font-size-14);
+  color: var(--text-caption);
+}
+.state-btn {
+  margin-top: var(--space-4);
+}
+
+/* 状态头 */
+.status-head {
+  padding: var(--space-5) var(--space-3);
+  background-color: var(--surface-card);
+  border-bottom: 1px solid var(--line);
+}
+.status-main {
+  display: block;
+  font-size: var(--font-size-16);
+  font-weight: bold;
+  color: var(--brand);
+}
+.status-head.done .status-main {
+  color: var(--state-success);
+}
+.status-head.cancel .status-main {
+  color: var(--text-caption);
+}
+.status-sub {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-13);
+  color: var(--text-body);
+}
+
+.content {
+  flex: 1 1 0;
+  /* column flex 里 width:0 会真把宽度打成 0，必须写 100% */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3);
+}
+
+.card {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.card-title {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-13);
+  color: var(--text-caption);
+}
+
+/* 服务卡 */
+.serve-card {
+  display: flex;
+  align-items: center;
+}
+.serve-img {
+  width: 96rpx;
+  height: 96rpx;
+  flex: none;
+  margin-right: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-page);
+}
+.serve-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.serve-name {
+  font-size: var(--font-size-16);
+  color: var(--text-title);
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.serve-sub {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-12);
+  color: var(--text-caption);
+}
+.serve-price {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-14);
+  color: var(--state-danger);
+  font-variant-numeric: tabular-nums;
+}
+.price-unit {
+  font-size: var(--font-size-12);
+  color: var(--text-caption);
+}
+.price-num {
+  margin-left: var(--space-2);
+  font-size: var(--font-size-13);
+  color: var(--text-body);
+}
+
+/* 明细行 */
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+.label {
+  flex: none;
+  margin-right: var(--space-3);
+  font-size: var(--font-size-13);
+  color: var(--text-body);
+}
+.value {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: right;
+  font-size: var(--font-size-13);
+  color: var(--text-title);
+}
+.value.addr {
+  word-break: break-all;
+}
+.value.save {
+  color: var(--state-danger);
+}
+.row.total {
+  align-items: center;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+.total-num {
+  font-size: var(--font-size-16);
+  color: var(--state-danger);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 底部操作 */
+.footer-bar {
+  display: flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--line);
+  background-color: var(--surface-card);
+}
+.footer-btn {
+  flex: 1;
+}
+
+/* 按钮 */
+.ghost-btn {
+  width: auto;
+  height: var(--control-md);
+  line-height: var(--control-md);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--neutral-color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-card);
+  color: var(--text-body);
+  font-size: var(--font-size-14);
+}
+.ghost-btn[disabled] {
+  color: var(--text-caption);
+}
+.ghost-btn::after {
+  border: none;
+}

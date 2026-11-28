@@ -86,6 +86,47 @@
   color: var(--text-caption);
 }
 
+/* 购买数量步进器 */
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+.qty-label {
+  font-size: var(--font-size-13);
+  color: var(--text-body);
+}
+.qty-stepper {
+  display: flex;
+  align-items: center;
+}
+.qty-btn {
+  width: var(--control-sm);
+  height: var(--control-sm);
+  line-height: calc(var(--control-sm) - 2px);
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--neutral-color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-card);
+  color: var(--text-title);
+  font-size: var(--font-size-16);
+}
+.qty-btn.disabled {
+  color: var(--text-caption);
+}
+.qty-btn::after {
+  border: none;
+}
+.qty-num {
+  min-width: 3em;
+  text-align: center;
+  font-size: var(--font-size-14);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
 /* 折扣卡 */
 .discount-card {
   border: 1px solid var(--brand-tint);

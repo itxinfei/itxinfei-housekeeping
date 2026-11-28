@@ -41,7 +41,12 @@
         <image class="serve-icon" :src="item.serveItemIcon || defaultIcon" mode="aspectFill" />
         <view class="serve-info">
           <view class="serve-name">{{ item.serveItemName }}</view>
-          <view class="serve-cta">立即预约</view>
+          <view class="serve-bottom">
+            <text class="serve-price" v-if="item.price != null">
+              ¥{{ money(item.price) }}<text class="price-unit" v-if="unitLabel(item.unit)">/{{ unitLabel(item.unit) }}</text>
+            </text>
+            <text class="serve-cta">立即预约</text>
+          </view>
         </view>
       </view>
     </scroll-view>
@@ -52,8 +57,11 @@
 import { ref, reactive, onMounted } from 'vue';
 import { getActiveRegionList, getServeList } from '../api/user.js';
 
-// 服务搜索接口不返回图标字段，缺图标时用品牌标识兜底（不编造业务数据）
+// 服务搜索接口的 serveItemIcon 来自 serve_sync 同步表，个别服务未配图时为空，用品牌标识兜底
 const defaultIcon = '/static/logo.png';
+
+// 与服务端 ServeSimpleResDTO.unit 口径一致（见 foundations 侧枚举说明）
+const UNIT_LABELS = { 1: '小时', 2: '天', 3: '次', 4: '台', 5: '个', 6: '㎡', 7: '米' };
 
 const loading = ref(true);
 const loadError = ref('');
@@ -121,7 +129,16 @@ function onSearch() {
 }
 
 function toSubmitOrder(item) {
-  uni.navigateTo({ url: `/pages/submitOrder/index?id=${item.id}` });
+  // 雪花 id 必须按字符串拼接，Number 超过 2^53 会丢精度
+  uni.navigateTo({ url: `/pages/submitOrder/index?id=${String(item.id)}` });
+}
+
+function unitLabel(unit) {
+  return UNIT_LABELS[Number(unit)] || '';
+}
+
+function money(v) {
+  return String((Number(v) || 0).toFixed(2));
 }
 </script>
 
