@@ -236,7 +236,9 @@
             class="rightBox"
           >
             <div class="tag">支付渠道</div>
-            <div class="content">线上支付</div>
+            <div class="content">
+              {{ channelLabel(detailData.payInfo?.tradingChannel) }}
+            </div>
           </div>
         </div>
         <div
@@ -249,20 +251,12 @@
           <div class="leftBox">
             <div class="tag">支付方式</div>
             <div class="content">
-              {{
-                detailData.payInfo?.tradingChannel === 'WECHAT_PAY'
-                  ? '微信'
-                  : '支付宝'
-              }}
+              {{ channelLabel(detailData.payInfo?.tradingChannel) }}
             </div>
           </div>
           <div class="rightBox">
             <div class="tag">
-              {{
-                detailData.payInfo?.tradingChannel === 'WECHAT_PAY'
-                  ? '微信'
-                  : '支付宝'
-              }}支付订单号
+              {{ channelLabel(detailData.payInfo?.tradingChannel) }}支付订单号
             </div>
             <div class="content">
               {{
@@ -288,6 +282,18 @@
             <div class="tag">实付金额</div>
             <div class="content">￥{{ detailData.payInfo?.realPayAmount }}</div>
           </div>
+        </div>
+        <div v-if="canConfirmOffline" class="confirmOffline">
+          <t-button
+            theme="primary"
+            size="small"
+            :loading="confirming"
+            @click="handleConfirmOffline"
+            >确认收款</t-button
+          >
+          <span class="confirmHint"
+            >线下收款（现金/对公转账）到账后点击，实收金额需与实付一致</span
+          >
         </div>
       </div>
     </div>
@@ -540,11 +546,7 @@
           <div class="rightBox">
             <div class="tag">退款方式</div>
             <div class="content">
-              {{
-                detailData.refundInfo?.tradingChannel === 'WECHAT_PAY'
-                  ? '微信'
-                  : '支付宝'
-              }}
+              {{ channelLabel(detailData.refundInfo?.tradingChannel) }}
             </div>
           </div>
         </div>
@@ -554,11 +556,7 @@
         >
           <div class="leftBox">
             <div class="tag">
-              {{
-                detailData.refundInfo?.tradingChannel === 'WECHAT_PAY'
-                  ? '微信'
-                  : '支付宝'
-              }}支付退款单号
+              {{ channelLabel(detailData.refundInfo?.tradingChannel) }}支付退款单号
             </div>
             <div class="content">
               {{
@@ -650,11 +648,12 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { MessagePlugin } from 'tdesign-vue-next'
 import { ZoomInIcon } from 'tdesign-icons-vue-next'
 import { forEach } from 'lodash'
-import { getOrderById } from '@/api/order'
+import { confirmOfflinePay, getOrderById } from '@/api/order'
 import { formatDateTimeToDateTimeString } from '@/utils/date'
 import { formatNumber } from '@/utils/index'
 import { UNIT } from '@/constants'
@@ -665,6 +664,46 @@ const detailData = ref<any>({})
 // 步骤条步骤
 const stepsData = ref([])
 const activeStep = ref()
+
+// 支付渠道中文名（未知渠道原样展示，避免显示成"支付宝"误导）
+const CHANNEL_LABEL: Record<string, string> = {
+  ALI_PAY: '支付宝',
+  WECHAT_PAY: '微信',
+  OFFLINE: '线下收款',
+  SANDBOX: '沙箱测试'
+}
+const channelLabel = (channel?: string) =>
+  channel ? CHANNEL_LABEL[channel] || channel : '-'
+
+// 线下收款待确认：渠道为 OFFLINE 且订单仍未支付
+const canConfirmOffline = computed(
+  () =>
+    detailData.value?.payInfo?.tradingChannel === 'OFFLINE' &&
+    detailData.value?.payInfo?.payStatus === 2
+)
+const confirming = ref(false)
+const handleConfirmOffline = async () => {
+  const payInfo = detailData.value?.payInfo
+  confirming.value = true
+  try {
+    const res: any = await confirmOfflinePay({
+      orderId,
+      actualAmount: payInfo?.realPayAmount,
+      memo: '线下收款确认',
+      operator: 'operation'
+    })
+    if (Number(res?.code) === 200) {
+      MessagePlugin.success('确认收款成功')
+      getDetailData()
+    } else {
+      MessagePlugin.error(res?.msg || res?.data?.msg || '确认收款失败')
+    }
+  } catch (e: any) {
+    MessagePlugin.error(e?.message || '确认收款失败')
+  } finally {
+    confirming.value = false
+  }
+}
 // 获取详情数据
 const getDetailData = async () => {
   await getOrderById(orderId).then((res) => {
@@ -773,6 +812,16 @@ watch(
       font-size: var(--font-lg);
       color: var(--text-title);
       padding-bottom: var(--space-2);
+    }
+    .confirmOffline {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      .confirmHint {
+        color: var(--color-bk3);
+        font-size: var(--font-xs);
+      }
     }
     .bodyBox {
       .serviceSplit {

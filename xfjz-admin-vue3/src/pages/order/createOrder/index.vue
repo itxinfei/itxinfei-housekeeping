@@ -5,7 +5,7 @@
       <div class="panel-head">
         <h2 class="panel-title">代客下单</h2>
         <p class="panel-desc">
-          运营代客户录入订单。测试模式（pay.realEnabled=false）下点“模拟支付”只会把订单置为已付款，不会产生真实扣款。
+          运营代客户录入订单。测试模式（pay.realEnabled=false）下微信/支付宝点“模拟支付”只会把订单置为已付款，不会产生真实扣款；选“线下收款”则生成真实现金/对公转账交易单，到账后在订单详情确认收款。
         </p>
       </div>
 
@@ -113,8 +113,13 @@
       </div>
 
       <t-space size="8px" class="result-actions">
+        <t-radio-group v-model="payChannel" variant="default-filled" size="small">
+          <t-radio-button value="WECHAT_PAY">微信</t-radio-button>
+          <t-radio-button value="ALI_PAY">支付宝</t-radio-button>
+          <t-radio-button value="OFFLINE">线下收款</t-radio-button>
+        </t-radio-group>
         <t-button
-          v-if="result.payStatus !== 4"
+          v-if="result.payStatus !== 4 && !offlineSubmitted"
           theme="primary"
           :loading="paying"
           @click="handlePay"
@@ -130,12 +135,15 @@
       <p v-if="result.payStatus === 4" class="result-tip">
         已进入派单中，可在“派单管理”查看进度；师傅抢单后会自动生成服务单。
       </p>
+      <p v-else-if="offlineSubmitted" class="result-tip">
+        线下收款单已创建，客户付款到账后在订单详情点“确认收款”。
+      </p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { getCustomList, getAddressByUser } from '@/api/custom'
@@ -147,6 +155,8 @@ const router = useRouter()
 const formRef = ref()
 const submitting = ref(false)
 const paying = ref(false)
+// 代客支付的渠道：微信/支付宝走线上（测试模式下为沙箱直通），线下收款走现金/对公转账链路
+const payChannel = ref<'WECHAT_PAY' | 'ALI_PAY' | 'OFFLINE'>('WECHAT_PAY')
 const serveLoading = ref(false)
 const addressLoading = ref(false)
 
@@ -180,7 +190,10 @@ const result = reactive({
   payChannel: '',
   customerName: ''
 })
-
+// 线下收款单已提交：订单仍是待支付，但没有二维码可扫，按钮不应再点
+const offlineSubmitted = computed(
+  () => payChannel.value === 'OFFLINE' && result.payChannel === 'OFFLINE'
+)
 const customerLabel = (item: any) => {
   const name = item.nickname || item.name || '未命名客户'
   const phone = item.phone ? ` · ${item.phone}` : ''
@@ -328,13 +341,19 @@ const handlePay = async () => {
   paying.value = true
   try {
     const res: any = unwrap(
-      await payOperationOrder(result.orderId, { tradingChannel: 'WECHAT_PAY' })
+      await payOperationOrder(result.orderId, {
+        tradingChannel: payChannel.value
+      })
     )
     if (Number(res?.code) !== 200) throw new Error(res?.msg || '支付失败')
     const data = res?.data || {}
     result.payStatus = data?.payStatus ?? 4
     result.payChannel = data?.tradingChannel || ''
-    MessagePlugin.success('模拟支付成功，订单已进入派单')
+    if (payChannel.value === 'OFFLINE') {
+      MessagePlugin.success('线下收款单已创建，到账后在订单详情点“确认收款”')
+    } else {
+      MessagePlugin.success('模拟支付成功，订单已进入派单')
+    }
   } catch (e: any) {
     MessagePlugin.error(e?.message || '支付失败，请稍后重试')
   } finally {
