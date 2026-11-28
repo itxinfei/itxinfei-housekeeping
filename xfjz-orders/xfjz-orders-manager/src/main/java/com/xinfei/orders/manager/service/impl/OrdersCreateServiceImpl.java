@@ -714,8 +714,17 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
             return offlineResDTO;
         }
 
-        // GAP-PAY-001/GAP-PAY-006 支付开关：真实收款关闭时不发起真实支付，统一走沙箱直通
-        if (!realPayEnabled(orders.getCityCode())) {
+        // 模拟支付：自建收银台，不调三方，不受 pay.realEnabled 限制；二维码指向本服务收银台页面
+        if (ObjectUtil.equal(PayChannelEnum.MOCK, channel)) {
+            NativePayResDTO mockTrading = generatQrCode(orders, channel);
+            OrdersPayResDTO mockResDTO = BeanUtil.toBean(mockTrading, OrdersPayResDTO.class);
+            mockResDTO.setProductOrderNo(orders.getId());
+            mockResDTO.setPayStatus(OrderPayStatusEnum.NO_PAY.getStatus());
+            return mockResDTO;
+        }
+
+        // GAP-PAY-001/GAP-PAY-006 支付开关：总开关关闭或该渠道未开放真实收款时，不发起真实支付
+        if (!realPayEnabled(orders.getCityCode()) || !realChannelAllowed(orders.getCityCode(), channel)) {
             String whitelist = sandboxWhitelist(orders.getCityCode());
             // 白名单留空视为测试环境全放行：否则每新增一个测试账号都得先配进 pay.sandboxUserIds 才能下单付款
             if (ObjectUtil.isEmpty(whitelist)) {
@@ -730,7 +739,7 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         }
 
         // 微信小程序/公众号场景走 JSAPI 预创建，返回调起支付参数；其余（含支付宝、扫码）走 Native 二维码
-        if (ObjectUtil.equal(PayChannelEnum.WECHAT_PAY, channel) && isJsapiScene()) {
+        if (ObjectUtil.equal(PayChannelEnum.WECHAT_PAY, channel) && isJsapiScene(ordersPayReqDTO)) {
             return createJsapiPay(orders, channel, ordersPayReqDTO.getOpenId());
         }
         //生成二维码
@@ -769,6 +778,26 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
      */
     private boolean realPayEnabled(String cityCode) {
         return configReader.getBool("pay.realEnabled", cityCode, false);
+    }
+
+    /**
+     * 该渠道是否允许真实收款（参数中心 `pay.realChannel`）。
+     * <p>
+     * 留空或 ALL 时保持原行为（只由 pay.realEnabled 控制）；配置成 ALI_PAY 之类时，
+     * 未列出的渠道即使在真实模式下也走测试通道，用于单渠道联调不误触发另一个渠道下单。
+     */
+    private boolean realChannelAllowed(String cityCode, PayChannelEnum channel) {
+        String allowed = sysConfigApi.get("pay.realChannel", cityCode);
+        if (ObjectUtil.isEmpty(allowed) || "ALL".equalsIgnoreCase(allowed.trim())) {
+            return true;
+        }
+        for (String item : allowed.split(",")) {
+            if (item.trim().equalsIgnoreCase(channel.name())) {
+                return true;
+            }
+        }
+        log.info("渠道 {} 未开放真实收款（pay.realChannel={}），订单走测试通道", channel, allowed);
+        return false;
     }
 
     /**
@@ -817,10 +846,16 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
 
     /**
      * 是否 JSAPI 支付场景：小程序/公众号（微信内）。
-     * 预留按来源端判断；当前统一按微信渠道走 JSAPI，Native 二维码用于 PC/H5 扫码兜底。
+     * <p>
+     * 优先用请求里声明的 {@code payScene}（C 端显式声明 JSAPI），否则按是否带 openId 判断——
+     * 后台运营在 PC 上代客支付不带 openId，走 Native 二维码；小程序端不带 openId 也能被识别为 JSAPI，
+     * 不会再把 PC 端误判成小程序而调起不存在的支付参数。
      */
-    private boolean isJsapiScene() {
-        return true;
+    private boolean isJsapiScene(OrdersPayReqDTO ordersPayReqDTO) {
+        if (ObjectUtil.isNotEmpty(ordersPayReqDTO.getPayScene())) {
+            return "JSAPI".equalsIgnoreCase(ordersPayReqDTO.getPayScene().trim());
+        }
+        return ObjectUtil.isNotEmpty(ordersPayReqDTO.getOpenId());
     }
 
     /**
@@ -882,6 +917,9 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         }
         if (ObjectUtil.equal(PayChannelEnum.OFFLINE, tradingChannel)) {
             return tradeProperties.getOfflineEnterpriseId();
+        }
+        if (ObjectUtil.equal(PayChannelEnum.MOCK, tradingChannel)) {
+            return tradeProperties.getMockEnterpriseId();
         }
         return tradeProperties.getWechatEnterpriseId();
     }

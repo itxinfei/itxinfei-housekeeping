@@ -43,5 +43,9 @@ public class OrdersPayReqDTO {
 
     private String openId;
 
+    @Schema(description = "支付场景：JSAPI=小程序内调起；NATIVE 或留空=扫码。留空时按是否带 openId 推断")
+
+    private String payScene;
+
 }
 

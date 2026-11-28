@@ -131,3 +131,5 @@ xinfei:
     - /customer/agency/serve-provider/institution/resetPassword
     - /trade/open/notify/wx/**
     - /trade/open/notify/alipay/**
+    - /trade/open/notify/mock/**
+    - /trade/open/mock-pay/**

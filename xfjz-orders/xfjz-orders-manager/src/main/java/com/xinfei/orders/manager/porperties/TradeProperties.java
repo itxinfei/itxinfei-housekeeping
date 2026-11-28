@@ -27,4 +27,10 @@ public class TradeProperties {
      * 交易域按 enterpriseId 查 pay_channel 配置，线下渠道没有真实商户号，用一个平台内部固定值占位。
      */
     private Long offlineEnterpriseId = 1000001L;
+
+    /**
+     * 模拟支付（MOCK）内部商户标识，与 pay_channel 的 MOCK 行对齐。
+     * 仅测试环境使用，不产生真实扣款。
+     */
+    private Long mockEnterpriseId = 1000002L;
 }
