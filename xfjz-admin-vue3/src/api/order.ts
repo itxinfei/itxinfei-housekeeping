@@ -78,6 +78,14 @@ export function payOperationOrder(id, value: any) {
   })
 }
 
+// 线下收款确认（现金/对公转账到账后由运营确认；实收须与订单实付一致）
+export function confirmOfflinePay(value: any) {
+  return request.post({
+    url: '/orders-manager/operation/orders/confirm-offline',
+    data: value
+  })
+}
+
 // 违约记录分页查询（OP-BRK-001）
 export function getBreachRecordList(value: any) {
   return request.get({
