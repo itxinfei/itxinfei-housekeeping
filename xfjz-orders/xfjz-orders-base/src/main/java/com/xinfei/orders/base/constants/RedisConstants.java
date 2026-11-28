@@ -148,6 +148,11 @@ public class RedisConstants {
 
         public static final String ORDERS_SHARD_KEY_ID_GENERATOR = "ORDERS:SHARD_KEY:GENERATOR";
 
+        /**
+         * 订单号（对外可读编码）序列：与订单 id 分开，避免共用自增序列互相影响
+         */
+        public static final String ORDERS_CODE_SEQ = "ORDERS:CODE:SEQ";
+
     }
     public static class Ttl {
         /**

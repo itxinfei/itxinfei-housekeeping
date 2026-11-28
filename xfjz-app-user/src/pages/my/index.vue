@@ -47,7 +47,7 @@
         </view>
         <view class="order-foot">
           <text class="order-pay">实付 ¥{{ money(item.realPayAmount) }}</text>
-          <text class="order-code">{{ item.ordersCode }}</text>
+          <text class="order-code" v-if="item.ordersCode">{{ item.ordersCode }}</text>
         </view>
       </view>
 

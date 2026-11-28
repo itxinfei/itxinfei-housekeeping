@@ -56,6 +56,16 @@ public class OrderSnapshotDTO extends StateMachineSnapshot {
 
     /**
 
+     * 订单号（对外可读编码，与 orders.orders_code 一致）
+
+     */
+
+    private String ordersCode;
+
+
+
+    /**
+
      * 订单所属人
 
      */
