@@ -88,8 +88,24 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.serve-cta {
+.serve-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-top: var(--space-2);
+}
+.serve-price {
+  font-size: var(--font-size-14);
+  color: var(--brand);
+  font-weight: bold;
+  /* 金额对齐，避免与右侧按钮错位 */
+  font-variant-numeric: tabular-nums;
+}
+.price-unit {
+  font-size: var(--font-size-12);
+  color: var(--text-caption);
+}
+.serve-cta {
   font-size: var(--font-size-12);
   color: var(--brand);
 }

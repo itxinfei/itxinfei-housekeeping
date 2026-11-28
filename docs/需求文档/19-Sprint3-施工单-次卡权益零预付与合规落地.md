@@ -151,7 +151,7 @@ N >= t1 门槛 -> 0.95
 | 参数中心 | `sys_config` 8 个 key：`marketing.pass.tier.enabled/windowMonths/threshold.t1~t3/rate.t1~t3`；开关关闭时 `my` 返回 `enabled=false, rate=1.0000` 且不查库 |
 
 > ~~待产品拍板：C 端小程序无用户下单页，折扣查询接口无前端展示入口。~~
-> **已落地（2026-11-27）**：新建独立 C 端工程 `xfjz-app-user`（uni-app + Vue3 + Vite，H5/小程序同构），与 `xfjz-app-uniapp`（师傅端）彻底分开。已联调通「登录 → 首页服务搜索 → 服务详情 → 确认订单」，下单页直接消费 `/consumer/discount/my`，真实展示「当前 10 折 / 再完成 N 单享 X 折」。金额明细含服务费、上门费（`ServeAggregationSimpleResDTO.visitFee`）、阶梯折让、实付。视觉令牌唯一真源为工程内 `src/styles/theme.scss`，规范见 `xfjz-app-user/DESIGN.md`。dev/test 环境用固定 code `__DEV_WX_CODE__` 走测试账号（见 `ILoginServiceImpl.isDevProfile`），prod 不受影响。
+> **已落地（2026-11-27）**：新建独立 C 端工程 `xfjz-app-user`（uni-app + Vue3 + Vite，H5/小程序同构），与 `xfjz-app-uniapp`（师傅端）彻底分开。已联调通「登录 → 首页服务搜索 → 服务详情 → 确认订单」，下单页直接消费 `/consumer/discount/my`，真实展示「当前 10 折 / 再完成 N 单享 X 折」。金额明细含服务费、上门费（`ServeAggregationSimpleResDTO.visitFee`）、阶梯折让、实付。视觉令牌唯一真源为工程内 `src/styles/theme.scss`，规范见 `xfjz-app-user/DESIGN.md`。dev/test 环境用固定 code `__DEV_WX_CODE__` 走测试账号（见 `ILoginServiceImpl.isDevProfile`），prod 不受影响。同批补齐订单侧闭环：我的订单改滚动分页（后端只认 `sortBy` 游标，传 `pageNum/pageSize` 无效）+ 上拉加载更多；新增订单详情页（金额明细、服务/订单信息、待支付与待服务可取消）；下单页加购买数量步进（金额、券门槛同步重算）与预约时段选择（日期 + 建议上门窗口）。
 
 ## 四、S3-A3 权益包认领 / 续包
 

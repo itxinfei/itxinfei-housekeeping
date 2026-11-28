@@ -18,10 +18,21 @@ export const getActiveRegionList = () =>
 export const getServeList = (params) =>
   request({ url: '/foundations/customer/serve/search', method: 'get', params });
 
-/** 我的订单列表 */
+/**
+ * 我的订单列表（滚动分页：sortBy 传上一页最后一条的排序值，不传则从头开始）
+ * 后端不认 pageNum/pageSize，传了无效
+ */
 export const getMyOrders = (params) =>
   request({
     url: '/orders-manager/consumer/orders/consumerQueryList',
     method: 'get',
     params
   });
+
+/** 订单详情 */
+export const getOrderDetail = (id) =>
+  request({ url: `/orders-manager/consumer/orders/${id}`, method: 'get' });
+
+/** 取消订单（cancelReason 可空） */
+export const cancelOrder = (data) =>
+  request({ url: '/orders-manager/consumer/orders/cancel', method: 'put', data });
