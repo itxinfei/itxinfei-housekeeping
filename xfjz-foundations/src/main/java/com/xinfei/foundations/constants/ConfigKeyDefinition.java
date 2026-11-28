@@ -22,6 +22,8 @@ public enum ConfigKeyDefinition {
             "真实收款开关", "false=测试/沙箱模式不发起真实支付；true=走微信/支付宝真实下单。上线收款前置 true"),
     PAY_SANDBOX_USER_IDS("pay.sandboxUserIds", "STRING", "", null, null, null,
             "沙箱直通白名单用户ID", "真实收款关闭时，白名单内用户免支付直通置已付款；逗号分隔；留空=测试环境全放行（日志会打 warn）。上线收款前必须先把 pay.realEnabled 置 true"),
+    PAY_REAL_CHANNEL("pay.realChannel", "STRING", "ALL", null, null, null,
+            "允许真实收款的渠道", "ALL 或逗号分隔枚举名（ALI_PAY,WECHAT_PAY）；用于只联调一个渠道时避免另一个渠道误触发真实下单。留空/ALL=由 pay.realEnabled 统一控制"),
     ORDER_PAY_SCAN_BATCH_SIZE("order.pay.scanBatchSize", "INT", "100", "10", "500", "条",
             "超时支付订单扫描批量", "定时任务每轮扫描条数"),
     ORDER_CANCEL_PROVIDER_DEADLINE_MINUTES("order.cancel.providerDeadlineMinutes", "INT", "120", "30", "1440", "分钟",

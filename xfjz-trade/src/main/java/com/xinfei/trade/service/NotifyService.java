@@ -45,4 +45,18 @@ public interface NotifyService {
      * @throws CommonException 校验失败或状态不允许时抛出
      */
     void confirmOfflinePay(Long productOrderNo, BigDecimal actualAmount, String operator, String memo) throws CommonException;
+
+    /**
+     * 模拟支付回调（MOCK 渠道）。
+     * <p>
+     * 与三方回调走同一段落库逻辑：先验签（HMAC-SHA256），再校验金额与状态，最后 CAS 置已付款并发 MQ。
+     *
+     * @param tradingOrderNo 交易单号
+     * @param amount         支付金额（元，两位小数字符串）
+     * @param enterpriseId   商户标识
+     * @param timestamp      下单时生成的时间戳（秒）
+     * @param sign           签名
+     * @throws CommonException 验签失败、超时、金额不符或状态不允许时抛出
+     */
+    void mockPayNotify(Long tradingOrderNo, String amount, Long enterpriseId, Long timestamp, String sign) throws CommonException;
 }
