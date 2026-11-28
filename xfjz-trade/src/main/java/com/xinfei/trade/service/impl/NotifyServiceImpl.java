@@ -11,6 +11,7 @@ import com.xinfei.common.constants.ErrorInfo;
 import com.xinfei.common.constants.MqConstants;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.common.model.msg.TradeStatusMsg;
+import com.xinfei.api.trade.enums.PayChannelEnum;
 import com.xinfei.rabbitmq.client.RabbitClient;
 import com.xinfei.trade.constant.TradingCacheConstant;
 import com.xinfei.trade.constant.TradingConstant;
@@ -36,6 +37,7 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -126,6 +128,68 @@ public class NotifyServiceImpl implements NotifyService {
     }
 
     /**
+     * 交易状态解析：兼容枚举名（YJS）与中文名（已付款）两种写法。
+     * <p>
+     * 回调分支里传的是 {@link TradingStateEnum#getValue()}（中文），历史实现直接 valueOf 会抛
+     * IllegalArgumentException 导致回调全部失败；这里统一收敛，避免线上回调被误判为"处理业务失败"。
+     *
+     * @param raw 状态标识
+     * @return 状态枚举
+     */
+    private TradingStateEnum parseState(String raw) {
+        for (TradingStateEnum state : TradingStateEnum.values()) {
+            if (StrUtil.equals(state.name(), raw) || StrUtil.equals(state.getValue(), raw)) {
+                return state;
+            }
+        }
+        throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "未知的交易状态：" + raw);
+    }
+
+    @Override
+    public void confirmOfflinePay(Long productOrderNo, BigDecimal actualAmount, String operator, String memo) throws CommonException {
+        if (ObjectUtil.isNull(productOrderNo) || ObjectUtil.isNull(actualAmount)) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "订单号或实收金额为空");
+        }
+        List<Trading> tradingList = this.tradingService.queryByProductOrder(TradingConstant.PRODUCT_APP_ID_ORDERS, productOrderNo);
+        Trading offlineTrading = tradingList.stream()
+                .filter(v -> ObjectUtil.equal(PayChannelEnum.OFFLINE.name(), v.getTradingChannel()))
+                .findFirst()
+                .orElse(null);
+        if (ObjectUtil.isNull(offlineTrading)) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "该订单没有线下收款交易单");
+        }
+        // 幂等：已确认过收款直接返回，重复点击不重复发 MQ
+        if (ObjectUtil.equal(TradingStateEnum.YJS, offlineTrading.getTradingState())) {
+            log.info("线下收款交易单 {} 已是已付款，忽略重复确认", offlineTrading.getTradingOrderNo());
+            return;
+        }
+        if (ObjectUtil.notEqual(TradingStateEnum.FKZ, offlineTrading.getTradingState())) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "交易单当前状态不允许确认收款");
+        }
+        // 整单全额：实收与应收不一致时不置成功，避免"少收当全收"，差额应走改价/退款流程
+        if (actualAmount.compareTo(offlineTrading.getTradingAmount()) != 0) {
+            log.error("线下收款金额不符：订单号={}, 应收={}, 实收={}", productOrderNo,
+                    offlineTrading.getTradingAmount(), actualAmount);
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED,
+                    StrUtil.format("实收金额 {} 与应收金额 {} 不一致", actualAmount, offlineTrading.getTradingAmount()));
+        }
+        Map<String, Object> confirmData = new HashMap<>(8);
+        confirmData.put("channel", PayChannelEnum.OFFLINE.name());
+        confirmData.put("productOrderNo", productOrderNo);
+        confirmData.put("actualAmount", actualAmount);
+        confirmData.put("operator", operator);
+        confirmData.put("memo", memo);
+        log.info("线下收款确认：订单号={}, 交易单号={}, 实收={}, 操作人={}", productOrderNo,
+                offlineTrading.getTradingOrderNo(), actualAmount, operator);
+        this.updateTrading(offlineTrading.getTradingOrderNo(),
+                "offline-" + offlineTrading.getTradingOrderNo(),
+                TradingStateEnum.YJS.getValue(),
+                StrUtil.blankToDefault(memo, "线下收款确认"),
+                JSONUtil.toJsonStr(confirmData),
+                actualAmount);
+    }
+
+    /**
      * 更新交易单并下发交易状态消息。
      * <p>
      * GAP-PAY-002 加固：
@@ -154,7 +218,7 @@ public class NotifyServiceImpl implements NotifyService {
                 throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "交易单不存在");
             }
 
-            TradingStateEnum targetState = TradingStateEnum.valueOf(tradeStatus);
+            TradingStateEnum targetState = this.parseState(tradeStatus);
             TradingStateEnum currentState = trading.getTradingState();
 
             // 终态幂等：已是已付款，重复成功回调直接忽略，不重复处理

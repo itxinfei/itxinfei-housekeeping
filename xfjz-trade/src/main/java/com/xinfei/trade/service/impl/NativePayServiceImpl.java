@@ -104,10 +104,12 @@ public class NativePayServiceImpl implements NativePayService {
                 NativePayHandler nativePayHandler = HandlerFactory.get(payChannel, NativePayHandler.class);
                 nativePayHandler.createDownLineTrading(tradingEntity);
 
-                //生成统一收款二维码
-                String placeOrderMsg = tradingEntity.getPlaceOrderMsg();
-                String qrCode = this.qrCodeService.generate(placeOrderMsg, payChannel);
-                tradingEntity.setQrCode(qrCode);
+                //生成统一收款二维码；线下收款没有二维码，qrCode 留空由运营在后台确认到账
+                if (ObjectUtil.notEqual(PayChannelEnum.OFFLINE, payChannel)) {
+                    String placeOrderMsg = tradingEntity.getPlaceOrderMsg();
+                    String qrCode = this.qrCodeService.generate(placeOrderMsg, payChannel);
+                    tradingEntity.setQrCode(qrCode);
+                }
                 //指定交易状态为付款中
                 tradingEntity.setTradingState(TradingStateEnum.FKZ);
                 //新增交易数据

@@ -16,6 +16,8 @@ import com.xinfei.trade.model.dto.TradingDTO;
 
 import com.xinfei.trade.service.BasicPayService;
 
+import com.xinfei.trade.service.NotifyService;
+
 import com.xinfei.trade.service.TradingService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -28,6 +30,8 @@ import io.swagger.v3.oas.annotations.Operation;
 
 import org.springframework.web.bind.annotation.GetMapping;
 
+import org.springframework.web.bind.annotation.PostMapping;
+
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import org.springframework.web.bind.annotation.RequestParam;
@@ -37,6 +41,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 
 import jakarta.annotation.Resource;
+
+import java.math.BigDecimal;
 
 import java.util.List;
 
@@ -67,6 +73,10 @@ public class TradingController implements TradingApi {
     @Resource
 
     private BasicPayService basicPayService;
+
+    @Resource
+
+    private NotifyService notifyService;
 
 
 
@@ -152,6 +162,17 @@ public class TradingController implements TradingApi {
 
         return tradingResDTO;
 
+    }
+
+    @Override
+    @PostMapping("/confirm-offline")
+    @Operation(summary = "线下收款确认", description = "现金/对公转账到账后由运营确认，交易单置为已付款并通知订单侧")
+    public Boolean confirmOfflinePay(@RequestParam("productOrderNo") Long productOrderNo,
+                                     @RequestParam("actualAmount") BigDecimal actualAmount,
+                                     @RequestParam(value = "operator", required = false) String operator,
+                                     @RequestParam(value = "memo", required = false) String memo) {
+        notifyService.confirmOfflinePay(productOrderNo, actualAmount, operator, memo);
+        return true;
     }
 
 
