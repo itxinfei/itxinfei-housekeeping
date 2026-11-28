@@ -491,6 +491,14 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
     private OrderSnapshotDTO canalIfPayOvertime(OrderSnapshotDTO orderSnapshotDTO) {
         //创建订单未支付15分钟后自动取消
         if (orderSnapshotDTO.getCreateTime().plusMinutes(15).isBefore(LocalDateTime.now())) {
+            //只看库表当前状态：已取消/已支付的单不再重复走超时取消
+            //（取消策略只注册了待支付等可取消状态，对终态取不到策略会抛「不被许可的操作」，
+            //  而快照状态在极端时序下可能与库不一致，故以库为准）
+            Orders currentOrders = baseMapper.selectById(orderSnapshotDTO.getId());
+            if (ObjectUtil.isNotNull(currentOrders)
+                    && ObjectUtil.notEqual(currentOrders.getOrdersStatus(), OrderStatusEnum.NO_PAY.getStatus())) {
+                return orderSnapshotDTO;
+            }
             //查询支付结果，如果支付最新状态仍是未支付进行取消订单
             int payResultFromTradServer = ordersCreateService.getPayResultFromTradServer(orderSnapshotDTO.getId());
             //trade 不可用时无法区分「未支付」与「回调丢失」，本次不自动取消，避免误杀已付订单
