@@ -4,6 +4,7 @@ import com.xinfei.common.expcetions.CommonException;
 import com.wechat.pay.contrib.apache.httpclient.notification.NotificationRequest;
 
 import jakarta.servlet.http.HttpServletRequest;
+import java.math.BigDecimal;
 
 /**
  * 支付通知
@@ -31,4 +32,17 @@ public interface NotifyService {
      * @throws CommonException 抛出异常，通过异常决定是否响应200
      */
     void aliPayNotify(HttpServletRequest request, Long enterpriseId) throws CommonException;
+
+    /**
+     * 线下收款确认（现金/对公转账），由运营在后台确认到账后调用。
+     * <p>
+     * 与三方回调走同一段落库逻辑：金额校验、状态幂等、MQ 通知订单侧，保证线下单与线上单的下游行为一致。
+     *
+     * @param productOrderNo 业务订单号（orders.id）
+     * @param actualAmount   实收金额，必须与交易单应收金额一致
+     * @param operator       确认人（运营账号标识），落 result_json 备查
+     * @param memo           备注（如"现金收款""对公转账到账"）
+     * @throws CommonException 校验失败或状态不允许时抛出
+     */
+    void confirmOfflinePay(Long productOrderNo, BigDecimal actualAmount, String operator, String memo) throws CommonException;
 }

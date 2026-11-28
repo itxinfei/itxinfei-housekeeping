@@ -1,7 +1,5 @@
 package com.xinfei.api.trade.enums;
 
-import cn.hutool.core.util.ObjectUtil;
-
 /**
  * 支付渠道枚举
  *
@@ -10,12 +8,17 @@ import cn.hutool.core.util.ObjectUtil;
  */
 public enum PayChannelEnum {
 
-    ALI_PAY( "支付宝"),
-    WECHAT_PAY( "微信支付");
+    ALI_PAY("支付宝"),
+    WECHAT_PAY("微信支付"),
+    /**
+     * 线下收款：现金、对公转账、上门当面收款。
+     * 不调用任何第三方接口，仍生成交易单，由运营确认收款后置为已付款。
+     */
+    OFFLINE("线下收款");
 
     private final String value;
 
-    PayChannelEnum( String value) {
+    PayChannelEnum(String value) {
         this.value = value;
     }
 
