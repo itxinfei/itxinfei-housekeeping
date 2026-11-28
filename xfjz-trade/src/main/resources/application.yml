@@ -58,6 +58,10 @@ xinfei:
     error-correction-level: ${qrcode.error-correction-level} #纠错级别，可选参数：L、M、Q、H，默认：M
     width: ${qrcode.width} #宽
     height: ${qrcode.height} #高
+  mock: #模拟支付（MOCK 渠道）收银台，仅测试环境
+    pay-base-url: ${mock.pay-base-url:http://192.168.20.88:11505} #扫码设备能访问到的地址
+    secret: ${mock.secret:xfjz-mock-secret} #回调签名密钥，测试用固定值
+    expire-seconds: ${mock.expire-seconds:600} #支付链接有效期
 
 
 

@@ -12,6 +12,8 @@ import com.xinfei.common.constants.MqConstants;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.common.model.msg.TradeStatusMsg;
 import com.xinfei.api.trade.enums.PayChannelEnum;
+import com.xinfei.trade.config.MockPayProperties;
+import com.xinfei.trade.util.MockSign;
 import com.xinfei.rabbitmq.client.RabbitClient;
 import com.xinfei.trade.constant.TradingCacheConstant;
 import com.xinfei.trade.constant.TradingConstant;
@@ -35,6 +37,7 @@ import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -52,6 +55,8 @@ public class NotifyServiceImpl implements NotifyService {
 
     @Resource
     private TradingService tradingService;
+    @Resource
+    private MockPayProperties mockPayProperties;
     @Resource
     private RedissonClient redissonClient;
     //    @Resource
@@ -125,6 +130,55 @@ public class NotifyServiceImpl implements NotifyService {
         //更新交易单
         this.updateTrading(tradingOrderNo, jsonData.getStr("transaction_id"), tradeStatus,
                 jsonData.getStr("trade_state_desc"), jsonData.toString(), payAmount);
+    }
+
+    @Override
+    public void mockPayNotify(Long tradingOrderNo, String amount, Long enterpriseId, Long timestamp, String sign) throws CommonException {
+        if (ObjectUtil.isNull(tradingOrderNo) || StrUtil.isBlank(amount) || ObjectUtil.isNull(enterpriseId)
+                || ObjectUtil.isNull(timestamp) || StrUtil.isBlank(sign)) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "模拟支付回调参数不完整");
+        }
+        Trading trading = this.tradingService.findTradByTradingOrderNo(tradingOrderNo);
+        if (ObjectUtil.isNull(trading)) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "交易单不存在");
+        }
+        if (ObjectUtil.notEqual(PayChannelEnum.MOCK.name(), trading.getTradingChannel())) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "非模拟支付交易单，拒绝回调");
+        }
+        // 验签：与三方 SDK 验签等价的分支，签名错直接拒绝
+        if (!MockSign.verify(tradingOrderNo, amount, enterpriseId, timestamp,
+                this.mockPayProperties.getSecret(), sign)) {
+            log.error("模拟支付回调验签失败：tradingOrderNo={}, amount={}, enterpriseId={}", tradingOrderNo, amount, enterpriseId);
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "签名校验失败");
+        }
+        // 有效期：收银台链接过期后不再受理
+        long now = Instant.now().getEpochSecond();
+        if (Math.abs(now - timestamp) > this.mockPayProperties.getExpireSeconds()) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "支付链接已过期");
+        }
+        BigDecimal payAmount;
+        try {
+            payAmount = new BigDecimal(amount);
+        } catch (NumberFormatException e) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "支付金额格式错误");
+        }
+        // 幂等：已付款重复回调直接忽略
+        if (ObjectUtil.equal(TradingStateEnum.YJS, trading.getTradingState())) {
+            log.info("模拟支付交易单 {} 已是已付款，忽略重复回调", tradingOrderNo);
+            return;
+        }
+        if (ObjectUtil.notEqual(TradingStateEnum.FKZ, trading.getTradingState())) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "交易单当前状态不允许支付");
+        }
+        if (payAmount.compareTo(trading.getTradingAmount()) != 0) {
+            log.error("模拟支付金额不符：交易单 {} 应收={}, 实收={}", tradingOrderNo, trading.getTradingAmount(), payAmount);
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED,
+                    StrUtil.format("支付金额 {} 与应收金额 {} 不一致", payAmount, trading.getTradingAmount()));
+        }
+        log.info("模拟支付回调成功：tradingOrderNo={}, amount={}", tradingOrderNo, payAmount);
+        this.updateTrading(tradingOrderNo, "mock-" + tradingOrderNo, TradingStateEnum.YJS.getValue(),
+                "模拟支付成功", StrUtil.format("{\"channel\":\"MOCK\",\"amount\":{}}", payAmount.toPlainString()),
+                payAmount);
     }
 
     /**
