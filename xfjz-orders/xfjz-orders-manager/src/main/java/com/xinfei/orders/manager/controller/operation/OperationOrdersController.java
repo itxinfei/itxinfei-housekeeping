@@ -28,6 +28,8 @@ import com.xinfei.orders.manager.model.dto.response.OrdersPayResDTO;
 
 import com.xinfei.orders.manager.model.dto.request.OrderAssignReqDTO;
 
+import com.xinfei.orders.manager.model.dto.request.OfflineConfirmReqDTO;
+
 import com.xinfei.orders.manager.model.dto.request.ExceptionOrderPageReqDTO;
 
 import com.xinfei.orders.manager.model.dto.OrderCancelDTO;
@@ -55,6 +57,8 @@ import org.springframework.web.bind.annotation.*;
 
 
 import jakarta.annotation.Resource;
+
+import java.math.BigDecimal;
 
 
 
@@ -105,6 +109,23 @@ public class OperationOrdersController {
     public OrdersPayResDTO pay(@PathVariable("id") Long id, @RequestBody OrdersPayReqDTO reqDTO) {
 
         return ordersCreateService.pay(id, reqDTO);
+
+    }
+
+    @PostMapping("/confirm-offline")
+
+    @Operation(summary = "线下收款确认（现金/对公转账到账，运营确认）")
+
+    public Boolean confirmOffline(@RequestBody OfflineConfirmReqDTO reqDTO) {
+
+        if (reqDTO.getOrderId() == null) {
+
+            throw new BadRequestException("确认收款必须指定订单 id");
+
+        }
+
+        return ordersCreateService.confirmOfflinePay(reqDTO.getOrderId(), reqDTO.getActualAmount(),
+                reqDTO.getMemo(), reqDTO.getOperator());
 
     }
 

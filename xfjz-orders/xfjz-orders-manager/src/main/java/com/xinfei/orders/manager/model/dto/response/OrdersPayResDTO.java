@@ -59,8 +59,7 @@ public class OrdersPayResDTO {
 
     private String tradingChannel;
 
-    @Schema(description = "支付状态 待支付或支付成功")
-
+    @Schema(description = "支付状态：2 待支付 / 4 支付成功 / -1 查询失败（trade 不可用，需稍后重试）")
     private int payStatus;
 
 }

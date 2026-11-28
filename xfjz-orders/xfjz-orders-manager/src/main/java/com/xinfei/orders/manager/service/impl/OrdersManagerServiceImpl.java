@@ -493,6 +493,11 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
         if (orderSnapshotDTO.getCreateTime().plusMinutes(15).isBefore(LocalDateTime.now())) {
             //查询支付结果，如果支付最新状态仍是未支付进行取消订单
             int payResultFromTradServer = ordersCreateService.getPayResultFromTradServer(orderSnapshotDTO.getId());
+            //trade 不可用时无法区分「未支付」与「回调丢失」，本次不自动取消，避免误杀已付订单
+            if (ObjectUtil.equals(payResultFromTradServer, IOrdersCreateService.PAY_QUERY_FAILED)) {
+                log.warn("订单 {} 支付结果查询失败（trade 不可用），本次跳过超时自动取消", orderSnapshotDTO.getId());
+                return orderSnapshotDTO;
+            }
             if (payResultFromTradServer != 4) {
                 //取消订单
                 OrderCancelDTO orderCancelDTO = BeanUtil.toBean(orderSnapshotDTO, OrderCancelDTO.class);

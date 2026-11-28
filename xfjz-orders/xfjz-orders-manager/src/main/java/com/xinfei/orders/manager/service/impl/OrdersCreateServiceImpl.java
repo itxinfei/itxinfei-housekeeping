@@ -50,6 +50,7 @@ import com.xinfei.common.model.PageResult;
 import com.xinfei.common.model.msg.TradeStatusMsg;
 import com.xinfei.common.utils.*;
 import com.xinfei.mvc.utils.UserContext;
+import com.xinfei.orders.manager.service.IOrdersCreateService;
 import com.xinfei.mysql.utils.PageUtils;
 import com.xinfei.orders.base.config.OrderStateMachine;
 import com.xinfei.orders.base.config.OrdersBaseConfigReader;
@@ -653,8 +654,14 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         //未支付且已存在支付服务的交易单号此时远程调用支付服务查询支付结果
         if (OrderPayStatusEnum.NO_PAY.getStatus() == payStatus
                 && ObjectUtil.isNotEmpty(orders.getTradingOrderNo())) {
-            //远程调用支付服务查询支付结果
-            TradingResDTO tradingResDTO = tradingApi.findTradResultByTradingOrderNo(orders.getTradingOrderNo());
+            //远程调用支付服务查询支付结果：trade 未启动/网络异常时不能拖垮订单详情与列表
+            TradingResDTO tradingResDTO;
+            try {
+                tradingResDTO = tradingApi.findTradResultByTradingOrderNo(orders.getTradingOrderNo());
+            } catch (Exception e) {
+                log.warn("订单 {} 支付结果查询失败（trade 不可用），本次按未知处理，不自动取消", id, e);
+                return IOrdersCreateService.PAY_QUERY_FAILED;
+            }
             //如果支付成功这里更新订单状态
             if (ObjectUtil.isNotNull(tradingResDTO)
                     && ObjectUtil.equals(tradingResDTO.getTradingState(), TradingStateEnum.YJS)) {
@@ -697,6 +704,16 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
 
         PayChannelEnum channel = ordersPayReqDTO.getTradingChannel();
 
+        // 线下收款（现金/对公转账）：不调用第三方，也不受 pay.realEnabled 限制。
+        // 直接生成线下交易单（付款中），等运营在后台确认到账后置为已付款。
+        if (ObjectUtil.equal(PayChannelEnum.OFFLINE, channel)) {
+            NativePayResDTO offlineTrading = generatQrCode(orders, channel);
+            OrdersPayResDTO offlineResDTO = BeanUtil.toBean(offlineTrading, OrdersPayResDTO.class);
+            offlineResDTO.setProductOrderNo(orders.getId());
+            offlineResDTO.setPayStatus(OrderPayStatusEnum.NO_PAY.getStatus());
+            return offlineResDTO;
+        }
+
         // GAP-PAY-001/GAP-PAY-006 支付开关：真实收款关闭时不发起真实支付，统一走沙箱直通
         if (!realPayEnabled(orders.getCityCode())) {
             String whitelist = sandboxWhitelist(orders.getCityCode());
@@ -719,6 +736,32 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         //生成二维码
         NativePayResDTO nativePayResDTO = generatQrCode(orders, channel);
         return BeanUtil.toBean(nativePayResDTO, OrdersPayResDTO.class);
+    }
+
+    @Override
+    public Boolean confirmOfflinePay(Long id, BigDecimal actualAmount, String memo, String operator) {
+        Orders orders = baseMapper.selectById(id);
+        if (ObjectUtil.isNull(orders)) {
+            throw new CommonException(TRADE_FAILED, "订单不存在");
+        }
+        if (!ObjectUtil.equal(PayChannelEnum.OFFLINE.name(), orders.getTradingChannel())) {
+            throw new CommonException(TRADE_FAILED, "该订单不是线下收款订单");
+        }
+        // 已支付直接返回，避免重复确认
+        if (ObjectUtil.equal(OrderPayStatusEnum.PAY_SUCCESS.getStatus(), orders.getPayStatus())) {
+            return true;
+        }
+        // 整单全额：实收必须等于订单实付，差额需走改价流程，不允许"少收当全收"
+        if (ObjectUtil.isNull(actualAmount) || ObjectUtil.isNull(orders.getRealPayAmount())
+                || actualAmount.compareTo(orders.getRealPayAmount()) != 0) {
+            throw new CommonException(TRADE_FAILED, "实收金额与订单实付金额不一致");
+        }
+        Boolean result = tradingApi.confirmOfflinePay(id, actualAmount, operator, memo);
+        // 交易域已确认但 MQ 丢失时兜底：主动查一次交易结果推进订单
+        if (Boolean.TRUE.equals(result)) {
+            this.getPayResultFromTradServer(id);
+        }
+        return result;
     }
 
     /**
@@ -830,12 +873,24 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
     }
 
 
+    /**
+     * 按支付渠道取商户标识：支付宝走阿里商户号，线下收款走平台内部占位商户号，其余按微信。
+     */
+    private Long enterpriseIdOf(PayChannelEnum tradingChannel) {
+        if (ObjectUtil.equal(PayChannelEnum.ALI_PAY, tradingChannel)) {
+            return tradeProperties.getAliEnterpriseId();
+        }
+        if (ObjectUtil.equal(PayChannelEnum.OFFLINE, tradingChannel)) {
+            return tradeProperties.getOfflineEnterpriseId();
+        }
+        return tradeProperties.getWechatEnterpriseId();
+    }
+
     //生成二维码
     private NativePayResDTO generatQrCode(Orders orders, PayChannelEnum tradingChannel) {
 
-        //判断支付渠道
-        Long enterpriseId = ObjectUtil.equal(PayChannelEnum.ALI_PAY, tradingChannel) ?
-                tradeProperties.getAliEnterpriseId() : tradeProperties.getWechatEnterpriseId();
+        //判断支付渠道：支付宝 / 线下收款 / 微信各取各的商户标识
+        Long enterpriseId = enterpriseIdOf(tradingChannel);
 
         //构建支付请求参数
         NativePayReqDTO nativePayReqDTO = new NativePayReqDTO();
