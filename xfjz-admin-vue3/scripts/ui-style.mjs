@@ -26,6 +26,17 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE_FILE = path.join(ROOT, 'ui-style-baseline.json');
 const GLOB = 'src/**/*.{vue,less,css}';
 const GUARD_CONFIGS = ['stylelint.ui-guard.mjs', 'stylelint.ui-guard.cjs', 'stylelint.ui-guard.js'];
+const PROJECT_CONFIGS = [
+  'stylelint.config.mjs',
+  'stylelint.config.cjs',
+  'stylelint.config.js',
+  '.stylelintrc.mjs',
+  '.stylelintrc.cjs',
+  '.stylelintrc.js',
+  '.stylelintrc.json',
+  '.stylelintrc.yaml',
+  '.stylelintrc.yml',
+];
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', 'unpackage']);
 const UPDATE = process.argv.includes('--update-baseline') || process.argv.includes('--update');
 
@@ -47,6 +58,18 @@ function resolveStylelintBin() {
 /** 守卫配置独立成文件，不改项目自己的 stylelint 配置；三种扩展名按 stylelint 版本选 */
 function resolveGuardConfig() {
   for (const name of GUARD_CONFIGS) {
+    const p = path.join(ROOT, name);
+    if (existsSync(p)) return p;
+  }
+  return null;
+}
+
+/**
+ * 项目已经自带 token 守卫时不再生成第二份配置，直接复用它。
+ * 只认项目根的标准配置位置；命中即返回，交给 stylelint 自己解析。
+ */
+function resolveProjectConfig() {
+  for (const name of PROJECT_CONFIGS) {
     const p = path.join(ROOT, name);
     if (existsSync(p)) return p;
   }
@@ -111,9 +134,12 @@ function collectViolations() {
     console.error('找不到 stylelint：先在本项目执行 npm install（或 npm i -D stylelint）。');
     process.exit(2);
   }
-  const guardCfg = resolveGuardConfig();
+  const guardCfg = resolveGuardConfig() || resolveProjectConfig();
   if (!guardCfg) {
-    console.error(`找不到 ${GUARD_CONFIGS.join(' / ')} —— 先跑 ~/.aiglobal/ui-kit/init.ps1 生成守卫配置。`);
+    console.error(
+      `找不到守卫配置：既没有 ${GUARD_CONFIGS.join(' / ')}，项目根也没有 stylelint.config.* / .stylelintrc.*。\n` +
+        '先跑 ~/.aiglobal/ui-kit/init.ps1 生成守卫配置。'
+    );
     process.exit(2);
   }
   // 走 CLI 而不是 Node API：package.json 为 type=module 时，Node API 里加载 CJS 配置会踩作用域问题
