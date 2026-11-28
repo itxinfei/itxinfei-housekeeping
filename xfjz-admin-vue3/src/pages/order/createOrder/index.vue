@@ -116,10 +116,11 @@
         <t-radio-group v-model="payChannel" variant="default-filled" size="small">
           <t-radio-button value="WECHAT_PAY">微信</t-radio-button>
           <t-radio-button value="ALI_PAY">支付宝</t-radio-button>
+          <t-radio-button value="MOCK">模拟</t-radio-button>
           <t-radio-button value="OFFLINE">线下收款</t-radio-button>
         </t-radio-group>
         <t-button
-          v-if="result.payStatus !== 4 && !offlineSubmitted"
+          v-if="result.payStatus !== 4 && !localSubmitted"
           theme="primary"
           :loading="paying"
           @click="handlePay"
@@ -135,8 +136,12 @@
       <p v-if="result.payStatus === 4" class="result-tip">
         已进入派单中，可在“派单管理”查看进度；师傅抢单后会自动生成服务单。
       </p>
-      <p v-else-if="offlineSubmitted" class="result-tip">
-        线下收款单已创建，客户付款到账后在订单详情点“确认收款”。
+      <p v-else-if="localSubmitted" class="result-tip">
+        {{
+          payChannel === 'MOCK'
+            ? '模拟支付单已创建，用手机扫码后在收银台点“确认支付”。'
+            : '线下收款单已创建，客户付款到账后在订单详情点“确认收款”。'
+        }}
       </p>
     </div>
   </div>
@@ -156,7 +161,7 @@ const formRef = ref()
 const submitting = ref(false)
 const paying = ref(false)
 // 代客支付的渠道：微信/支付宝走线上（测试模式下为沙箱直通），线下收款走现金/对公转账链路
-const payChannel = ref<'WECHAT_PAY' | 'ALI_PAY' | 'OFFLINE'>('WECHAT_PAY')
+const payChannel = ref<'WECHAT_PAY' | 'ALI_PAY' | 'MOCK' | 'OFFLINE'>('WECHAT_PAY')
 const serveLoading = ref(false)
 const addressLoading = ref(false)
 
@@ -188,11 +193,14 @@ const result = reactive({
   orderId: '' as any,
   payStatus: 0,
   payChannel: '',
+  tradingOrderNo: '' as any,
   customerName: ''
 })
-// 线下收款单已提交：订单仍是待支付，但没有二维码可扫，按钮不应再点
-const offlineSubmitted = computed(
-  () => payChannel.value === 'OFFLINE' && result.payChannel === 'OFFLINE'
+// 线下收款/模拟支付提交后会生成交易单但订单仍待支付：没有可调的线上支付动作，按钮不应再点
+const localSubmitted = computed(
+  () =>
+    (payChannel.value === 'OFFLINE' || payChannel.value === 'MOCK') &&
+    !!result.tradingOrderNo
 )
 const customerLabel = (item: any) => {
   const name = item.nickname || item.name || '未命名客户'
@@ -349,8 +357,11 @@ const handlePay = async () => {
     const data = res?.data || {}
     result.payStatus = data?.payStatus ?? 4
     result.payChannel = data?.tradingChannel || ''
+    result.tradingOrderNo = data?.tradingOrderNo || ''
     if (payChannel.value === 'OFFLINE') {
       MessagePlugin.success('线下收款单已创建，到账后在订单详情点“确认收款”')
+    } else if (payChannel.value === 'MOCK') {
+      MessagePlugin.success('模拟支付单已创建，请扫码完成模拟支付')
     } else {
       MessagePlugin.success('模拟支付成功，订单已进入派单')
     }

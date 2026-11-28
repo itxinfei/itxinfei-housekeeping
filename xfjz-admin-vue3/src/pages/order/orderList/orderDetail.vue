@@ -670,6 +670,7 @@ const CHANNEL_LABEL: Record<string, string> = {
   ALI_PAY: '支付宝',
   WECHAT_PAY: '微信',
   OFFLINE: '线下收款',
+  MOCK: '模拟支付',
   SANDBOX: '沙箱测试'
 }
 const channelLabel = (channel?: string) =>
