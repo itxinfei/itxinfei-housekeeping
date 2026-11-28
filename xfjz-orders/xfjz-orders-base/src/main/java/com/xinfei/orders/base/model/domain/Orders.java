@@ -227,6 +227,11 @@ public class Orders implements Serializable {
     private LocalDateTime updateTime;
 
     /**
+     * 订单号（对外可读编码，落库时生成；历史数据可能为空）
+     */
+    private String ordersCode;
+
+    /**
      * 支付服务交易单号
      */
     private Long tradingOrderNo;

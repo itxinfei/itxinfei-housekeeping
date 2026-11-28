@@ -279,7 +279,14 @@
       </view>
     </uni-popup>
 
-    <gscosmosDateSelect :showCalendar="timePickerVisible" @confirm="onTimeConfirm" />
+    <gscosmosDateSelect
+      :showCalendar="timePickerVisible"
+      :defaultValue="defaultDateValue"
+      :minYear="pickMinYear"
+      :maxYear="pickMaxYear"
+      timeType="start"
+      @confirm="onTimeConfirm"
+    />
   </view>
 </template>
 
@@ -304,6 +311,9 @@ const defaultServeImg = '/static/logo.png';
 
 // 数量上限：与多数服务的单次可约上限一致，超出无意义
 const MAX_PUR_NUM = 99;
+// 日期选择器年份窗口：收敛到近 3 年，避免组件默认 1900-2100 共 201 项还要从 2000 年开始滚
+const pickMinYear = new Date().getFullYear();
+const pickMaxYear = pickMinYear + 2;
 // 建议上门时段（服务端只存开始时间，时段用于给用户一个可选窗口）
 const TIME_SLOTS = [
   { label: '08:30 - 10:30', start: '08:30:00' },
@@ -619,13 +629,20 @@ watch(purNum, () => {
   loadCoupons();
 });
 
+// 默认定位到今天（picker-view 的 value 是下标：年按 minYear 起算，日从 1 日起算故减 1）
+const defaultDateValue = computed(() => {
+  const t = new Date();
+  return [t.getFullYear() - pickMinYear, t.getMonth(), t.getDate() - 1];
+});
+
 function openTime() {
   timePickerVisible.value = true;
 }
 
 function onTimeConfirm(info) {
   timePickerVisible.value = false;
-  const d = info?.date;
+  // 日历组件回传的是 solarDate（yyyy-MM-dd），兼容旧字段 date
+  const d = info?.solarDate || info?.date;
   if (!d) return;
   // 先选日期再选时段，避免只有一个默认时间
   const day = String(d).slice(0, 10);

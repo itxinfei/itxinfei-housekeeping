@@ -99,6 +99,7 @@ import java.util.stream.Collectors;
 import static com.xinfei.common.constants.ErrorInfo.Code.TRADE_FAILED;
 import static com.xinfei.orders.base.constants.FieldConstants.SORT_BY;
 import static com.xinfei.orders.base.constants.OrderConstants.PRODUCT_APP_ID;
+import static com.xinfei.orders.base.constants.RedisConstants.Lock.ORDERS_CODE_SEQ;
 import static com.xinfei.orders.base.constants.RedisConstants.Lock.ORDERS_SHARD_KEY_ID_GENERATOR;
 import static com.xinfei.orders.base.constants.RedisConstants.RedisKey.ORDERS;
 import static com.xinfei.orders.base.constants.RedisConstants.Ttl.ORDERS_PAGE_TTL;
@@ -222,6 +223,16 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         return generatorOrderId();
     }
 
+    /**
+     * 生成订单号：yyyyMMddHHmmss + 6 位零填充序列。
+     * 独立于订单 id 的自增序列，两者互不影响；规则只用于对外展示与客服检索。
+     */
+    private String generatorOrdersCode() {
+        Long seq = redisTemplate.opsForValue().increment(ORDERS_CODE_SEQ, 1);
+        return DateUtils.getFormatDate(LocalDateTime.now(), "yyyyMMddHHmmss")
+                + String.format("%06d", seq % 1_000_000);
+    }
+
     @Override
     public List<AvailableCouponsResDTO> getAvailableCoupons(Long serveId, Integer purNum) {
         // 1.获取服务
@@ -275,6 +286,8 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         Orders orders = new Orders();
         // id 订单id
         orders.setId(generatorOrderId());
+        // 订单号（对外展示用，此前一直为空）
+        orders.setOrdersCode(generatorOrdersCode());
         // userId
         orders.setUserId(userId);
         // 订单状态

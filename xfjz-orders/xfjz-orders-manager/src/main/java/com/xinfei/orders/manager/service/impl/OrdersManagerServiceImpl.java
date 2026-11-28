@@ -443,6 +443,8 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
         if (orderSnapshotDTO.getPayStatus() == OrderPayStatusEnum.NO_PAY.getStatus()) {
             orderSnapshotDTO = canalIfPayOvertime(orderSnapshotDTO);
         }
+        //快照生成早于订单号字段时会缺失，回源主表补齐，保证列表与详情口径一致
+        fillOrdersCodeIfAbsent(orderSnapshotDTO, id);
         OrderResDTO orderResDTO = BeanUtil.toBean(orderSnapshotDTO, OrderResDTO.class);
 
         //封装服务人员id、姓名、开始服务时间、结束服务时间
@@ -463,6 +465,22 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
         }
 
         return orderResDTO;
+    }
+
+    /**
+     * 快照缺少订单号时回源主表补齐（订单号是后加字段，历史快照不会带）
+     *
+     * @param snapshot 快照对象
+     * @param id       订单id
+     */
+    private void fillOrdersCodeIfAbsent(OrderSnapshotDTO snapshot, Long id) {
+        if (snapshot == null || ObjectUtil.isNotEmpty(snapshot.getOrdersCode())) {
+            return;
+        }
+        Orders orders = baseMapper.selectById(id);
+        if (ObjectUtil.isNotNull(orders)) {
+            snapshot.setOrdersCode(orders.getOrdersCode());
+        }
     }
 
     /**
@@ -504,6 +522,8 @@ public class OrdersManagerServiceImpl extends ServiceImpl<OrdersMapper, Orders> 
         //1.订单信息
         String jsonResult = orderStateMachine.getCurrentSnapshotCache(String.valueOf(id));
         OrderSnapshotDTO orderSnapshotDTO = JSONUtil.toBean(jsonResult, OrderSnapshotDTO.class);
+        //快照缺订单号时回源主表补齐（同 getDetail）
+        fillOrdersCodeIfAbsent(orderSnapshotDTO, id);
         Orders orders = BeanUtil.toBean(orderSnapshotDTO, Orders.class);
 
         //订单信息

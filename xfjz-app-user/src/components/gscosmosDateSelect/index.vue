@@ -61,8 +61,6 @@ const indicatorStyle = `height: ${Math.round(
 const years = ref([]);
 const months = ref([]);
 const days = ref([]);
-const minYear = 1900; // Define your minYear here
-const maxYear = 2100; // Define your maxYear here
 
 // Define the 'emit' function to handle custom events
 const emit = defineEmits(['confirm', 'cancel']);
@@ -113,7 +111,7 @@ watch(
 const getYear = () => {
   years.value = [];
   if (type.value === 'solar') {
-    for (let i = minYear; i <= maxYear; i++) {
+    for (let i = props.minYear; i <= props.maxYear; i++) {
       years.value.push(i);
     }
     getMonth();
@@ -121,7 +119,7 @@ const getYear = () => {
   }
 
   if (type.value === 'lunar') {
-    for (let i = minYear; i <= maxYear; i++) {
+    for (let i = props.minYear; i <= props.maxYear; i++) {
       years.value.push(calendar.toChinaYear(i));
     }
     return years;
@@ -138,7 +136,7 @@ const getMonth = () => {
   }
 
   if (type.value === 'lunar') {
-    const year = selectValue.value[0] + minYear;
+    const year = selectValue.value[0] + props.minYear;
     const leap_month = calendar.leapMonth(year);
 
     for (let i = 1; i <= 12; i++) {
@@ -153,7 +151,7 @@ const getMonth = () => {
 
 const getDay = () => {
   days.value = [];
-  let year = selectValue.value[0] + minYear;
+  let year = selectValue.value[0] + props.minYear;
   let month = selectValue.value[1] + 1;
   for (let i = 1; i <= calendar.solarDays(year, month); i++) {
     days.value.push(i + '日');
@@ -213,7 +211,7 @@ const cancel = () => {
 const confirmFun = () => {
   if (Object.keys(dateInfo.value).length === 0) {
     setSolarDate(
-      props.defaultValue[0] + 1900,
+      props.defaultValue[0] + props.minYear,
       props.defaultValue[1] + 1,
       props.defaultValue[2] + 1
     );

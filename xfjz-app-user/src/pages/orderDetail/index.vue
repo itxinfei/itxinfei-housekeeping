@@ -74,7 +74,7 @@
         <!-- 订单信息 -->
         <view class="card">
           <view class="card-title">订单信息</view>
-          <view class="row">
+          <view class="row" v-if="detail.ordersCode">
             <text class="label">订单编号</text>
             <text class="value">{{ detail.ordersCode }}</text>
           </view>
