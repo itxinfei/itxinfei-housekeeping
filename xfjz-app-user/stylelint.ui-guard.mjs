@@ -1,4 +1,4 @@
-/**
+﻿/**
  * UI 守卫层 —— 由 ~/.aiglobal/ui-kit/init.ps1 生成
  * 让 DESIGN.md 里的 token 变成"写了就报错"。
  *
@@ -7,15 +7,13 @@
  *       按「文件+规则+声明文本」生成指纹，基线内放行、新增即失败。
  *       清掉一页才下调一次基线，不要用它洗新违规。
  * 放行：src/style(s) 是 token 定义处，允许字面量。
- */
-module.exports = {
-  defaultSeverity: "error",
-  // 守卫只扫 vue/less/css（见 scripts/ui-style.mjs 的 GLOB），统一用 postcss-html 解析 .vue，
-  // 否则每个 .vue 都会报 CssSyntaxError 假违规
-  customSyntax: "postcss-html",
-  // 本工程样式统一用 scss（无 .less 文件），故不引 stylelint-less，避免为用不上的语法树多挂依赖
+ */export default {
   plugins: ["stylelint-declaration-strict-value"],
-  rules: {
+  overrides: [
+    { files: ["**/*.vue"], customSyntax: "postcss-html" },
+    { files: ["**/*.less"], customSyntax: "postcss-less" },
+    { files: ["**/*.scss"], customSyntax: "postcss-scss" }
+  ],  rules: {
     "scale-unlimited/declaration-strict-value": [
       [
         "/color$/", "background", "fill", "stroke", "box-shadow", "border-radius", "font-size",
@@ -34,5 +32,4 @@ module.exports = {
       message: "不要用 !important：优先 var(--td-*) / var(--el-*) 覆盖或换用组件插槽"
     }]
   },
-  ignoreFiles: ["src/style/**", "src/styles/**", "node_modules/**", "dist/**", "unpackage/**", "**/*.min.css"]
-};
+  ignoreFiles: ["src/style/**", "src/styles/**", "src/uni_modules/**", "node_modules/**", "dist/**", "unpackage/**", "**/*.min.css"]};

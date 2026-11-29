@@ -7,8 +7,7 @@
  *       按「文件+规则+声明文本」生成指纹，基线内放行、新增即失败。
  *       清掉一页才下调一次基线，不要用它洗新违规。
  * 放行：src/style(s) 是 token 定义处，允许字面量。
- */
-module.exports = {
+ */module.exports = {
   defaultSeverity: "error",
   plugins: ["stylelint-less", "stylelint-declaration-strict-value"],
   rules: {
@@ -30,5 +29,4 @@ module.exports = {
       message: "不要用 !important：优先 var(--td-*) / var(--el-*) 覆盖或换用组件插槽"
     }]
   },
-  ignoreFiles: ["src/style/**", "src/styles/**", "node_modules/**", "dist/**", "unpackage/**", "**/*.min.css"]
-};
+  ignoreFiles: ["src/style/**", "src/styles/**", "src/uni_modules/**", "node_modules/**", "dist/**", "unpackage/**", "**/*.min.css"]};
