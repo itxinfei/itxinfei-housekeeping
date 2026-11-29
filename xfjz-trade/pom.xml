@@ -72,10 +72,18 @@
             <artifactId>alipay-sdk-java</artifactId>
             <version>4.40.1097.ALL</version>
         </dependency>
+        <!--微信支付 SDK：WxJava（github.com/binarywang/weixin-java-tools），V3 接口。
+             不用 wx-java-pay-spring-boot-starter：它绑定 Spring Boot 2/3 的自动配置，本项目 SB 4.1 下改为手动构建 WxPayService-->
         <dependency>
-            <groupId>com.github.wechatpay-apiv3</groupId>
-            <artifactId>wechatpay-apache-httpclient</artifactId>
-            <version>0.4.7</version>
+            <groupId>com.github.binarywang</groupId>
+            <artifactId>weixin-java-pay</artifactId>
+            <version>4.8.0</version>
+        </dependency>
+        <!--WxJava 的 httpclient5 是 provided 依赖，必须自己引入，否则 WxPayServiceApacheHttpImpl 起不来-->
+        <dependency>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5</artifactId>
+            <version>5.5</version>
         </dependency>
         <!--Antom（蚂蚁国际）跨境收单 SDK，沙箱网关 open-sea-global.alipay.com-->
         <dependency>

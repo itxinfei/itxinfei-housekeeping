@@ -1,7 +1,7 @@
 package com.xinfei.trade.service;
 
 import com.xinfei.common.expcetions.CommonException;
-import com.wechat.pay.contrib.apache.httpclient.notification.NotificationRequest;
+import com.github.binarywang.wxpay.bean.notify.SignatureHeader;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.math.BigDecimal;
@@ -18,11 +18,12 @@ public interface NotifyService {
     /**
      * 微信支付通知，官方文档：https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter3_4_5.shtml
      *
-     * @param request      微信请求对象
+     * @param body         微信回调原始报文（验签 + 解密由 WxJava 完成）
+     * @param header       微信签名头（Wechatpay-Serial/Nonce/Timestamp/Signature）
      * @param enterpriseId 商户id
      * @throws CommonException 抛出异常，通过异常决定是否响应200
      */
-    void wxPayNotify(NotificationRequest request, Long enterpriseId) throws CommonException;
+    void wxPayNotify(String body, SignatureHeader header, Long enterpriseId) throws CommonException;
 
     /**
      * 支付宝支付通知，官方文档：https://opendocs.alipay.com/open/194/103296?ref=api

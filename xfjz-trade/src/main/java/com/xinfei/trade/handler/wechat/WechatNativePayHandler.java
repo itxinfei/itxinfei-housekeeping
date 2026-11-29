@@ -1,67 +1,68 @@
 package com.xinfei.trade.handler.wechat;
 
 import cn.hutool.core.convert.Convert;
-import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.NumberUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
-import com.xinfei.common.constants.ErrorInfo;
+import com.github.binarywang.wxpay.bean.request.WxPayUnifiedOrderV3Request;
+import com.github.binarywang.wxpay.bean.result.WxPayUnifiedOrderV3Result;
+import com.github.binarywang.wxpay.bean.result.enums.TradeTypeEnum;
+import com.github.binarywang.wxpay.exception.WxPayException;
+import com.github.binarywang.wxpay.service.WxPayService;
+import com.xinfei.api.trade.enums.PayChannelEnum;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.trade.annotation.PayChannel;
-import com.xinfei.api.trade.enums.PayChannelEnum;
+import com.xinfei.trade.config.WechatPayServiceFactory;
 import com.xinfei.trade.enums.TradingEnum;
-import com.xinfei.trade.enums.TradingStateEnum;
 import com.xinfei.trade.handler.NativePayHandler;
-import com.xinfei.trade.handler.wechat.response.WeChatResponse;
 import com.xinfei.trade.model.domain.Trading;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
+import jakarta.annotation.Resource;
 
 /**
- * 微信二维码支付
+ * 微信二维码支付（Native），基于 WxJava 的 V3 下单接口。
  *
  * @author zzj
  * @version 1.0
  */
 @Component("wechatNativePayHandler")
 @PayChannel(type = PayChannelEnum.WECHAT_PAY)
+@Slf4j
 public class WechatNativePayHandler implements NativePayHandler {
+
+    @Resource
+    private WechatPayServiceFactory wechatPayServiceFactory;
 
     @Override
     public void createDownLineTrading(Trading tradingEntity) throws CommonException {
-        // 查询配置
-        WechatPayHttpClient client = WechatPayHttpClient.get(tradingEntity.getEnterpriseId());
-        //请求地址
-        String apiPath = "/v3/pay/transactions/native";
+        WxPayService wxPayService = this.wechatPayServiceFactory.get(tradingEntity.getEnterpriseId());
 
-        //请求参数
-        Map<String, Object> params = MapUtil.<String, Object>builder()
-                .put("mchid", client.getMchId())
-                .put("appid", client.getAppId())
-                .put("description", tradingEntity.getMemo())
-                .put("notify_url", client.getNotifyUrl())
-                .put("out_trade_no", Convert.toStr(tradingEntity.getTradingOrderNo()))
-                .put("amount", MapUtil.<String, Object>builder()
-                        .put("total", Convert.toInt(NumberUtil.mul(tradingEntity.getTradingAmount(), 100))) //金额，单位：分
-                        .put("currency", "CNY") //人民币
-                        .build())
-                .build();
+        WxPayUnifiedOrderV3Request request = new WxPayUnifiedOrderV3Request();
+        request.setAppid(wxPayService.getConfig().getAppId());
+        request.setMchid(wxPayService.getConfig().getMchId());
+        request.setDescription(StrUtil.blankToDefault(tradingEntity.getMemo(), "家政服务订单"));
+        request.setOutTradeNo(Convert.toStr(tradingEntity.getTradingOrderNo()));
+        request.setNotifyUrl(wxPayService.getConfig().getNotifyUrl());
+        WxPayUnifiedOrderV3Request.Amount amount = new WxPayUnifiedOrderV3Request.Amount();
+        // 金额单位：分
+        amount.setTotal(Convert.toInt(NumberUtil.mul(tradingEntity.getTradingAmount(), 100)));
+        amount.setCurrency("CNY");
+        request.setAmount(amount);
 
         try {
-            WeChatResponse response = client.doPost(apiPath, params);
-            if (!response.isOk()) {
-                //下单失败
-                throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_PAY_FAIL.getValue());
-            }
-            //指定统一下单code
-            tradingEntity.setPlaceOrderCode(Convert.toStr(response.getStatus()));
-            //二维码需要展现的信息
-            tradingEntity.setPlaceOrderMsg(JSONUtil.parseObj(response.getBody()).getStr("code_url"));
-            //指定统一下单json字符串
-            tradingEntity.setPlaceOrderJson(JSONUtil.toJsonStr(response));
-
-        } catch (Exception e) {
-            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_PAY_FAIL.getValue());
+            WxPayUnifiedOrderV3Result result = wxPayService.createOrderV3(TradeTypeEnum.NATIVE, request);
+            // 指定统一下单 code
+            tradingEntity.setPlaceOrderCode("200");
+            // 二维码需要展现的信息（weixin://wxpay/bizpayurl?...）
+            tradingEntity.setPlaceOrderMsg(result.getCodeUrl());
+            // 指定统一下单 json 字符串
+            tradingEntity.setPlaceOrderJson(JSONUtil.toJsonStr(result));
+        } catch (WxPayException e) {
+            log.error("微信 Native 下单失败：tradingOrderNo={}", tradingEntity.getTradingOrderNo(), e);
+            throw WechatPayServiceFactory.toBizException("微信 Native 下单", e,
+                    TradingEnum.NATIVE_PAY_FAIL.getValue());
         }
     }
 }

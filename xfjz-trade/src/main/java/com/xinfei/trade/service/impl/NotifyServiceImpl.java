@@ -18,16 +18,16 @@ import com.xinfei.trade.constant.TradingCacheConstant;
 import com.xinfei.trade.constant.TradingConstant;
 import com.xinfei.trade.enums.TradingStateEnum;
 import com.xinfei.trade.handler.alipay.AlipayConfig;
-import com.xinfei.trade.handler.wechat.WechatPayHttpClient;
 import com.xinfei.trade.model.domain.PayChannel;
 import com.xinfei.trade.model.domain.Trading;
 import com.xinfei.trade.service.IOrderInsuranceService;
 import com.xinfei.trade.service.NotifyService;
-import com.xinfei.trade.service.TradingService;import com.wechat.pay.contrib.apache.httpclient.auth.Verifier;
-import com.wechat.pay.contrib.apache.httpclient.cert.CertificatesManager;
-import com.wechat.pay.contrib.apache.httpclient.notification.Notification;
-import com.wechat.pay.contrib.apache.httpclient.notification.NotificationHandler;
-import com.wechat.pay.contrib.apache.httpclient.notification.NotificationRequest;
+import com.xinfei.trade.service.TradingService;
+import com.github.binarywang.wxpay.bean.notify.SignatureHeader;
+import com.github.binarywang.wxpay.bean.notify.WxPayNotifyV3Result;
+import com.github.binarywang.wxpay.exception.WxPayException;
+import com.github.binarywang.wxpay.service.WxPayService;
+import com.xinfei.trade.config.WechatPayServiceFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
@@ -67,37 +67,34 @@ public class NotifyServiceImpl implements NotifyService {
     @Resource
     private IOrderInsuranceService orderInsuranceService;
 
+    @Resource
+    private WechatPayServiceFactory wechatPayServiceFactory;
+
     @Override
-    public void wxPayNotify(NotificationRequest request, Long enterpriseId) throws CommonException {
-        // 查询配置
-        WechatPayHttpClient client = WechatPayHttpClient.get(enterpriseId);
+    public void wxPayNotify(String body, SignatureHeader header, Long enterpriseId) throws CommonException {
+        WxPayService wxPayService = this.wechatPayServiceFactory.get(enterpriseId);
 
-        JSONObject jsonData;
-
-        //验证签名，确保请求来自微信
+        WxPayNotifyV3Result notifyResult;
         try {
-            //确保在管理器中存在自动更新的商户证书
-            client.createHttpClient();
-
-            CertificatesManager certificatesManager = CertificatesManager.getInstance();
-            Verifier verifier = certificatesManager.getVerifier(client.getMchId());
-
-            //验签和解析请求数据
-            NotificationHandler notificationHandler = new NotificationHandler(verifier, client.getApiV3Key().getBytes(StandardCharsets.UTF_8));
-            Notification notification = notificationHandler.parse(request);
-            //通知的类型，支付成功通知的类型为TRANSACTION.SUCCESS，只处理此类通知
-            if (!StrUtil.equals("TRANSACTION.SUCCESS", notification.getEventType())) {
-                return;
-            }
-
-            //获取解密后的数据
-            jsonData = JSONUtil.parseObj(notification.getDecryptData());
-        } catch (Exception e) {
+            // WxJava 负责验签 + 解密，签名不对或报文被改会抛 WxPayException
+            notifyResult = wxPayService.parseOrderNotifyV3Result(body, header);
+        } catch (WxPayException e) {
+            log.error("微信支付回调验签失败：enterpriseId={}", enterpriseId, e);
             throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "验签失败");
         }
 
-        //交易状态
-        String tradeStateFromWX = jsonData.getStr("trade_state");
+        // 只处理支付成功通知
+        if (ObjectUtil.isNull(notifyResult.getRawData())
+                || !StrUtil.equals("TRANSACTION.SUCCESS", notifyResult.getRawData().getEventType())) {
+            return;
+        }
+        WxPayNotifyV3Result.DecryptNotifyResult data = notifyResult.getResult();
+        if (ObjectUtil.isNull(data)) {
+            return;
+        }
+
+        // 交易状态
+        String tradeStateFromWX = data.getTradeState();
         /**
          交易状态，枚举值：
          SUCCESS：支付成功
@@ -111,25 +108,24 @@ public class NotifyServiceImpl implements NotifyService {
         String tradeStatus = TradingStateEnum.FKZ.getValue();
         if (StrUtil.equalsAny(tradeStateFromWX, TradingConstant.WECHAT_TRADE_CLOSED, TradingConstant.WECHAT_TRADE_REVOKED)) {
             tradeStatus = TradingStateEnum.QXDD.getValue();
-            //支付成功或转入退款的更新为已付款
+            // 支付成功或转入退款的更新为已付款
         } else if (StrUtil.equalsAny(tradeStateFromWX, TradingConstant.WECHAT_TRADE_SUCCESS, TradingConstant.WECHAT_TRADE_REFUND)) {
             tradeStatus = TradingStateEnum.YJS.getValue();
         } else if (StrUtil.equalsAny(tradeStateFromWX, TradingConstant.WECHAT_TRADE_PAYERROR)) {
             tradeStatus = TradingStateEnum.FKSB.getValue();
         }
 
-        //交易单号
-        Long tradingOrderNo = jsonData.getLong("out_trade_no");
-        //微信回调金额单位为分，amount.total 为本次支付金额（GAP-PAY-002：金额校验用，换算为元比对）
-        Long payAmountFen = jsonData.getJSONObject("amount") == null ? null
-                : jsonData.getJSONObject("amount").getLong("total");
+        // 交易单号
+        Long tradingOrderNo = Convert.toLong(data.getOutTradeNo());
+        // 微信回调金额单位为分，amount.total 为本次支付金额（GAP-PAY-002：金额校验用，换算为元比对）
+        Long payAmountFen = data.getAmount() == null ? null : Convert.toLong(data.getAmount().getTotal());
         BigDecimal payAmount = payAmountFen == null ? null
                 : Convert.toBigDecimal(payAmountFen).divide(BigDecimal.valueOf(100), 2, BigDecimal.ROUND_HALF_UP);
-        log.info("微信支付通知：tradingOrderNo = {}, payAmount = {}, data = {}", tradingOrderNo, payAmount, jsonData);
+        log.info("微信支付通知：tradingOrderNo = {}, payAmount = {}, data = {}", tradingOrderNo, payAmount, data);
 
-        //更新交易单
-        this.updateTrading(tradingOrderNo, jsonData.getStr("transaction_id"), tradeStatus,
-                jsonData.getStr("trade_state_desc"), jsonData.toString(), payAmount);
+        // 更新交易单
+        this.updateTrading(tradingOrderNo, data.getTransactionId(), tradeStatus,
+                data.getTradeStateDesc(), JSONUtil.toJsonStr(notifyResult.getRawData()), payAmount);
     }
 
     @Override
