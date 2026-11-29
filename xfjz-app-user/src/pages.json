@@ -13,6 +13,12 @@
 			}
 		},
 		{
+			"path": "pages/serveDetail/index",
+			"style": {
+				"navigationBarTitleText": "服务详情"
+			}
+		},
+		{
 			"path": "pages/login/index",
 			"style": {
 				"navigationStyle": "custom",

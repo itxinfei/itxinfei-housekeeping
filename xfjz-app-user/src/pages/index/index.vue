@@ -36,7 +36,7 @@
         v-for="item in list"
         :key="item.id"
         class="serve-item"
-        @click="toSubmitOrder(item)"
+        @click="toServeDetail(item)"
       >
         <image class="serve-icon" :src="item.serveItemIcon || defaultIcon" mode="aspectFill" />
         <view class="serve-info">
@@ -128,9 +128,10 @@ function onSearch() {
   loadServeList();
 }
 
-function toSubmitOrder(item) {
+// 先看清服务内容与价格，再进确认订单页
+function toServeDetail(item) {
   // 雪花 id 必须按字符串拼接，Number 超过 2^53 会丢精度
-  uni.navigateTo({ url: `/pages/submitOrder/index?id=${String(item.id)}` });
+  uni.navigateTo({ url: `/pages/serveDetail/index?id=${String(item.id)}` });
 }
 
 function unitLabel(unit) {

@@ -18,6 +18,10 @@ export const getActiveRegionList = () =>
 export const getServeList = (params) =>
   request({ url: '/foundations/customer/serve/search', method: 'get', params });
 
+/** 服务详情（foundations，含价格、单位、上门费与服务详图） */
+export const getServeDetail = (id) =>
+  request({ url: `/foundations/customer/serve/${id}`, method: 'get' });
+
 /**
  * 我的订单列表（滚动分页：sortBy 传上一页最后一条的排序值，不传则从头开始）
  * 后端不认 pageNum/pageSize，传了无效
