@@ -668,5 +668,46 @@ export default [
         }))
       }
     })
+  },
+  // 运营看板首页汇总（OP-DASH-001）：前端 overviewCards 读这 8 个字段，缺 mock 会整排显示「—」
+  {
+    url: `${BaseTag}/orders-manager/operation/orders/dashboard-summary`,
+    method: 'get',
+    response: () => ({
+      code: 200,
+      msg: 'ok',
+      data: {
+        todayOrderCount: 128,
+        todayGmv: 15680.5,
+        pendingAcceptCount: 7,
+        overTimeCount: { total: 3, noPay: 1, noServe: 2 },
+        pendingCertCount: 5,
+        refundFailCount: 2,
+        activeProviderCount: 64,
+        badReviewPendingCount: 4
+      }
+    })
+  },
+  // 兜底（必须放在最后，已定义的接口优先命中）：
+  // 未实现的查询返回空数据，避免整页报错；写操作一律拒绝，
+  // 防止本地演示时穿透 vite proxy 打到 localhost:11500 真实网关产生真实变更
+  {
+    url: /^\/api\/.*/,
+    method: 'post',
+    response: () => ({ code: 501, msg: '演示环境不执行写操作', data: null })
+  },
+  {
+    url: /^\/api\/.*/,
+    method: 'put',
+    response: () => ({ code: 501, msg: '演示环境不执行写操作', data: null })
+  },
+  {
+    url: /^\/api\/.*/,
+    method: 'delete',
+    response: () => ({ code: 501, msg: '演示环境不执行写操作', data: null })
+  },
+  {
+    url: /^\/api\/.*/,
+    response: () => ({ code: 200, msg: 'ok', data: null })
   }
 ] as MockMethod[]
