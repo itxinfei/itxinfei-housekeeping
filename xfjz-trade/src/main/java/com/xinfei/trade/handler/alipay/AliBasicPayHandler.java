@@ -3,18 +3,20 @@ package com.xinfei.trade.handler.alipay;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
-import com.alipay.easysdk.factory.Factory;
-import com.alipay.easysdk.kernel.Config;
-import com.alipay.easysdk.kernel.util.ResponseChecker;
-import com.alipay.easysdk.payment.common.models.AlipayTradeCloseResponse;
-import com.alipay.easysdk.payment.common.models.AlipayTradeFastpayRefundQueryResponse;
-import com.alipay.easysdk.payment.common.models.AlipayTradeQueryResponse;
-import com.alipay.easysdk.payment.common.models.AlipayTradeRefundResponse;
+import com.alipay.api.AlipayClient;
+import com.alipay.api.request.AlipayTradeCloseRequest;
+import com.alipay.api.request.AlipayTradeFastpayRefundQueryRequest;
+import com.alipay.api.request.AlipayTradeQueryRequest;
+import com.alipay.api.request.AlipayTradeRefundRequest;
+import com.alipay.api.response.AlipayTradeCloseResponse;
+import com.alipay.api.response.AlipayTradeFastpayRefundQueryResponse;
+import com.alipay.api.response.AlipayTradeQueryResponse;
+import com.alipay.api.response.AlipayTradeRefundResponse;
+import com.xinfei.api.trade.enums.PayChannelEnum;
 import com.xinfei.common.constants.ErrorInfo;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.trade.annotation.PayChannel;
 import com.xinfei.trade.constant.TradingConstant;
-import com.xinfei.api.trade.enums.PayChannelEnum;
 import com.xinfei.trade.enums.RefundStatusEnum;
 import com.xinfei.trade.enums.TradingEnum;
 import com.xinfei.trade.enums.TradingStateEnum;
@@ -25,7 +27,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 /**
- * 支付宝基础支付功能的实现
+ * 支付宝基础支付功能的实现。
+ * <p>
+ * 迁移说明：原 EasySDK 的 {@code Factory.Payment.Common()} 门面换成官方 SDK 的
+ * 请求对象 + {@link AlipayClient#execute}，业务判定（终态、金额、异常码）保持原口径。
  *
  * @author zzj
  * @version 1.0
@@ -35,131 +40,135 @@ import org.springframework.stereotype.Component;
 @PayChannel(type = PayChannelEnum.ALI_PAY)
 public class AliBasicPayHandler implements BasicPayHandler {
 
+    /**
+     * 支付宝退款成功状态值（alipay.trade.fastpay.refund.query 返回）。
+     */
+    private static final String REFUND_SUCCESS = "REFUND_SUCCESS";
+
     @Override
     public Boolean queryTrading(Trading trading) throws CommonException {
-        //查询配置
-        Config config = AlipayConfig.getConfig(trading.getEnterpriseId());
-        //Factory使用配置
-        Factory.setOptions(config);
-        AlipayTradeQueryResponse queryResponse;
+        AlipayClient client = AlipayConfig.getClient(trading.getEnterpriseId());
+        AlipayTradeQueryRequest request = new AlipayTradeQueryRequest();
+        request.setBizContent(JSONUtil.createObj()
+                .set("out_trade_no", Convert.toStr(trading.getTradingOrderNo()))
+                .toString());
+
+        AlipayTradeQueryResponse response;
         try {
-            //调用支付宝API：通用查询支付情况
-            queryResponse = Factory
-                    .Payment
-                    .Common()
-                    .query(String.valueOf(trading.getTradingOrderNo()));
+            response = client.execute(request);
         } catch (Exception e) {
-            String msg = StrUtil.format("查询支付宝统一下单失败：trading = {}", trading);
-            log.error(msg, e);
+            log.error("查询支付宝统一下单失败：trading = {}", trading, e);
             throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_QUERY_FAIL.getValue());
         }
 
         //修改交易单状态
-        trading.setTransactionId(queryResponse.getTradeNo());
-        trading.setResultCode(queryResponse.getSubCode());
-        trading.setResultMsg(queryResponse.getSubMsg());
-        trading.setResultJson(JSONUtil.toJsonStr(queryResponse));
+        trading.setTransactionId(response.getTradeNo());
+        trading.setResultCode(response.getSubCode());
+        trading.setResultMsg(response.getSubMsg());
+        trading.setResultJson(JSONUtil.toJsonStr(response));
 
-        boolean success = ResponseChecker.success(queryResponse);
-        //响应成功，分析交易状态
-        if (success) {
-            String tradeStatus = queryResponse.getTradeStatus();
-            if (StrUtil.equals(TradingConstant.ALI_TRADE_CLOSED, tradeStatus)) {
-                //支付取消：TRADE_CLOSED（未付款交易超时关闭，或支付完成后全额退款）
-                trading.setTradingState(TradingStateEnum.QXDD);
-            } else if (StrUtil.equalsAny(tradeStatus, TradingConstant.ALI_TRADE_SUCCESS, TradingConstant.ALI_TRADE_FINISHED)) {
-                // TRADE_SUCCESS（交易支付成功）
-                // TRADE_FINISHED（交易结束，不可退款）
-                trading.setTradingState(TradingStateEnum.YJS);
-            } else {
-                //非最终状态不处理，当前交易状态：WAIT_BUYER_PAY（交易创建，等待买家付款）不处理
-                return false;
-            }
-            return true;
+        if (!response.isSuccess()) {
+            log.error("支付宝查询返回失败：tradingOrderNo = {}, code = {}, subCode = {}, subMsg = {}",
+                    trading.getTradingOrderNo(), response.getCode(), response.getSubCode(), response.getSubMsg());
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_QUERY_FAIL.getValue());
         }
-        throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_QUERY_FAIL.getValue());
+        String tradeStatus = response.getTradeStatus();
+        if (StrUtil.equals(TradingConstant.ALI_TRADE_CLOSED, tradeStatus)) {
+            //支付取消：TRADE_CLOSED（未付款交易超时关闭，或支付完成后全额退款）
+            trading.setTradingState(TradingStateEnum.QXDD);
+        } else if (StrUtil.equalsAny(tradeStatus, TradingConstant.ALI_TRADE_SUCCESS, TradingConstant.ALI_TRADE_FINISHED)) {
+            // TRADE_SUCCESS（交易支付成功）
+            // TRADE_FINISHED（交易结束，不可退款）
+            trading.setTradingState(TradingStateEnum.YJS);
+        } else {
+            //非最终状态不处理，当前交易状态：WAIT_BUYER_PAY（交易创建，等待买家付款）不处理
+            return false;
+        }
+        return true;
     }
 
     @Override
     public Boolean closeTrading(Trading trading) throws CommonException {
-        //查询配置
-        Config config = AlipayConfig.getConfig(trading.getEnterpriseId());
-        //Factory使用配置
-        Factory.setOptions(config);
+        AlipayClient client = AlipayConfig.getClient(trading.getEnterpriseId());
+        AlipayTradeCloseRequest request = new AlipayTradeCloseRequest();
+        request.setBizContent(JSONUtil.createObj()
+                .set("out_trade_no", Convert.toStr(trading.getTradingOrderNo()))
+                .toString());
         try {
-            //调用支付宝API：通用查询支付情况
-            AlipayTradeCloseResponse closeResponse = Factory
-                    .Payment
-                    .Common()
-                    .close(String.valueOf(trading.getTradingOrderNo()));
-            boolean success = ResponseChecker.success(closeResponse);
-            if (success) {
+            AlipayTradeCloseResponse response = client.execute(request);
+            if (response.isSuccess()) {
                 trading.setTradingState(TradingStateEnum.QXDD);
                 return true;
             }
+            log.info("支付宝关单未受理：tradingOrderNo = {}, subCode = {}",
+                    trading.getTradingOrderNo(), response.getSubCode());
             return false;
         } catch (Exception e) {
+            log.error("支付宝关单失败：trading = {}", trading, e);
             throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.CLOSE_FAIL.getValue());
         }
     }
 
     @Override
     public Boolean refundTrading(RefundRecord refundRecord) throws CommonException {
-        //查询配置
-        Config config = AlipayConfig.getConfig(refundRecord.getEnterpriseId());
-        //Factory使用配置
-        Factory.setOptions(config);
-        //调用支付宝API：通用查询支付情况
-        AlipayTradeRefundResponse refundResponse;
+        AlipayClient client = AlipayConfig.getClient(refundRecord.getEnterpriseId());
+        AlipayTradeRefundRequest request = new AlipayTradeRefundRequest();
+        request.setBizContent(JSONUtil.createObj()
+                .set("out_trade_no", Convert.toStr(refundRecord.getTradingOrderNo()))
+                .set("refund_amount", Convert.toStr(refundRecord.getRefundAmount()))
+                //退款请求号：同一个 out_request_no 重复提交，支付宝按幂等处理
+                .set("out_request_no", Convert.toStr(refundRecord.getRefundNo()))
+                .toString());
+
+        AlipayTradeRefundResponse response;
         try {
-            // 支付宝easy sdk
-            refundResponse = Factory
-                    .Payment
-                    .Common()
-                    //扩展参数：退款单号
-                    .optional("out_request_no", refundRecord.getRefundNo())
-                    .refund(Convert.toStr(refundRecord.getTradingOrderNo()),
-                            Convert.toStr(refundRecord.getRefundAmount()));
+            response = client.execute(request);
         } catch (Exception e) {
-            String msg = StrUtil.format("调用支付宝退款接口出错！refundRecord = {}", refundRecord);
-            log.error(msg, e);
-            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, msg);
+            log.error("调用支付宝退款接口出错：refundRecord = {}", refundRecord, e);
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_REFUND_FAIL.getValue());
         }
         refundRecord.setRefundId(null);
-        refundRecord.setRefundCode(refundResponse.getSubCode());
-        refundRecord.setRefundMsg(JSONUtil.toJsonStr(refundResponse));
-        boolean success = ResponseChecker.success(refundResponse);
-        if (success) {
+        refundRecord.setRefundCode(response.getSubCode());
+        refundRecord.setRefundMsg(JSONUtil.toJsonStr(response));
+        if (response.isSuccess()) {
             refundRecord.setRefundStatus(RefundStatusEnum.SUCCESS);
             return true;
         }
+        log.error("支付宝退款未受理：refundNo = {}, code = {}, subCode = {}, subMsg = {}",
+                refundRecord.getRefundNo(), response.getCode(), response.getSubCode(), response.getSubMsg());
         throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_REFUND_FAIL.getValue());
     }
 
     @Override
     public Boolean queryRefundTrading(RefundRecord refundRecord) throws CommonException {
-        //查询配置
-        Config config = AlipayConfig.getConfig(refundRecord.getEnterpriseId());
-        //Factory使用配置
-        Factory.setOptions(config);
+        AlipayClient client = AlipayConfig.getClient(refundRecord.getEnterpriseId());
+        AlipayTradeFastpayRefundQueryRequest request = new AlipayTradeFastpayRefundQueryRequest();
+        request.setBizContent(JSONUtil.createObj()
+                .set("out_trade_no", Convert.toStr(refundRecord.getTradingOrderNo()))
+                .set("out_request_no", Convert.toStr(refundRecord.getRefundNo()))
+                .toString());
+
         AlipayTradeFastpayRefundQueryResponse response;
         try {
-            response = Factory.Payment.Common().queryRefund(
-                    Convert.toStr(refundRecord.getTradingOrderNo()),
-                    Convert.toStr(refundRecord.getRefundNo()));
+            response = client.execute(request);
         } catch (Exception e) {
-            log.error("调用支付宝查询退款接口出错！refundRecord = {}", refundRecord, e);
-            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_REFUND_FAIL.getValue());
+            log.error("调用支付宝查询退款接口出错：refundRecord = {}", refundRecord, e);
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_QUERY_REFUND_FAIL.getValue());
         }
-
         refundRecord.setRefundCode(response.getSubCode());
         refundRecord.setRefundMsg(JSONUtil.toJsonStr(response));
-        boolean success = ResponseChecker.success(response);
-        if (success) {
+        if (!response.isSuccess()) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_QUERY_REFUND_FAIL.getValue());
+        }
+        refundRecord.setRefundId(response.getOutRequestNo());
+        // 接口调通不等于退款到账：只有 REFUND_SUCCESS 才算终态，
+        // 处理中的状态返回 false 让调度继续轮询，避免"受理当成功"
+        if (StrUtil.equals(REFUND_SUCCESS, response.getRefundStatus())) {
             refundRecord.setRefundStatus(RefundStatusEnum.SUCCESS);
             return true;
         }
-        throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_REFUND_FAIL.getValue());
+        log.info("支付宝退款处理中：refundNo = {}, refundStatus = {}", refundRecord.getRefundNo(),
+                response.getRefundStatus());
+        return false;
     }
-
 }

@@ -1,8 +1,10 @@
 package com.xinfei.trade.handler.alipay;
 
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;
-import com.alipay.easysdk.kernel.Config;
+import com.alipay.api.AlipayClient;
+import com.alipay.api.DefaultAlipayClient;
 import com.xinfei.common.constants.ErrorInfo;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.trade.constant.TradingConstant;
@@ -11,40 +13,73 @@ import com.xinfei.trade.model.domain.PayChannel;
 import com.xinfei.trade.service.PayChannelService;
 
 /**
+ * 支付宝支付渠道配置。
+ * <p>
+ * 2026-11 起由已停更的 alipay-easysdk 2.2.2 迁到官方 alipay-sdk-java（4.40.1097.ALL），
+ * 这里负责把 pay_channel 里的一行配置转成官方 SDK 的 {@link AlipayClient}。
+ * 每次调用按 enterpriseId 现查库、现建客户端：渠道配置改了不用重启。
+ *
  * @author zzj
  * @version 1.0
  */
 public class AlipayConfig {
 
+    private static final String FORMAT = "json";
+
+    private static final String CHARSET = "UTF-8";
+
+    private static final String SIGN_TYPE = "RSA2";
+
     /**
-     * 将支付渠道配置转化为支付宝的配置
+     * 网关后缀：serverUrl = https://{domain}/gateway.do
+     * 沙箱域名为 openapi-sandbox.dl.alipaydev.com，正式为 openapi.alipay.com，都走同一规则。
+     */
+    private static final String GATEWAY_SUFFIX = "/gateway.do";
+
+    /**
+     * 构建支付宝客户端。
      *
      * @param enterpriseId 商户ID
-     * @return 支付宝的配置
+     * @return 官方 SDK 客户端
      */
-    public static Config getConfig(Long enterpriseId) {
-        // 查询配置
+    public static AlipayClient getClient(Long enterpriseId) {
+        PayChannel payChannel = getPayChannel(enterpriseId);
+        if (StrUtil.hasBlank(payChannel.getAppId(), payChannel.getMerchantPrivateKey(), payChannel.getPublicKey())) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.CONFIG_ERROR.getValue());
+        }
+        return new DefaultAlipayClient(getServerUrl(payChannel.getDomain()), payChannel.getAppId(),
+                payChannel.getMerchantPrivateKey(), FORMAT, CHARSET, payChannel.getPublicKey(), SIGN_TYPE);
+    }
+
+    /**
+     * 取支付宝渠道配置（appId、私钥、支付宝公钥、回调地址都在这上面）。
+     *
+     * @param enterpriseId 商户ID
+     * @return 渠道配置
+     */
+    public static PayChannel getPayChannel(Long enterpriseId) {
         PayChannelService payChannelService = SpringUtil.getBean(PayChannelService.class);
         PayChannel payChannel = payChannelService.findByEnterpriseId(enterpriseId, TradingConstant.TRADING_CHANNEL_ALI_PAY);
-
         if (ObjectUtil.isEmpty(payChannel)) {
             throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.CONFIG_EMPTY.getValue());
         }
-
-        Config config = new Config();
-        config.protocol = "https";
-        config.gatewayHost = payChannel.getDomain();
-        config.signType = "RSA2";
-        config.appId = payChannel.getAppId();
-        //配置应用私钥
-        config.merchantPrivateKey = payChannel.getMerchantPrivateKey();
-        //配置支付宝公钥
-        config.alipayPublicKey = payChannel.getPublicKey();
-        //可设置异步通知接收服务地址（可选）
-        config.notifyUrl = payChannel.getNotifyUrl();
-        //设置AES密钥，调用AES加解密相关接口时需要（可选）
-        config.encryptKey = payChannel.getEncryptKey();
-        return config;
+        return payChannel;
     }
 
+    /**
+     * 由域名拼接网关地址，兼容渠道表里只存域名（不带协议、不带 /gateway.do）的口径。
+     *
+     * @param domain 渠道域名
+     * @return 完整网关地址
+     */
+    public static String getServerUrl(String domain) {
+        String host = StrUtil.trim(domain);
+        if (StrUtil.startWithAnyIgnoreCase(host, "http://", "https://")) {
+            host = StrUtil.subAfter(host, "://", false);
+        }
+        if (StrUtil.endWith(host, GATEWAY_SUFFIX)) {
+            host = StrUtil.subBefore(host, GATEWAY_SUFFIX, false);
+        }
+        return "https://" + host + GATEWAY_SUFFIX;
+    }
 }

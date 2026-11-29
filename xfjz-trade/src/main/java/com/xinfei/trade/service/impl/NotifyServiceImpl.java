@@ -5,8 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
-import com.alipay.easysdk.factory.Factory;
-import com.alipay.easysdk.kernel.Config;
+import com.alipay.api.internal.util.AlipaySignature;
 import com.xinfei.common.constants.ErrorInfo;
 import com.xinfei.common.constants.MqConstants;
 import com.xinfei.common.expcetions.CommonException;
@@ -20,6 +19,7 @@ import com.xinfei.trade.constant.TradingConstant;
 import com.xinfei.trade.enums.TradingStateEnum;
 import com.xinfei.trade.handler.alipay.AlipayConfig;
 import com.xinfei.trade.handler.wechat.WechatPayHttpClient;
+import com.xinfei.trade.model.domain.PayChannel;
 import com.xinfei.trade.model.domain.Trading;
 import com.xinfei.trade.service.IOrderInsuranceService;
 import com.xinfei.trade.service.NotifyService;
@@ -391,17 +391,19 @@ public class NotifyServiceImpl implements NotifyService {
             tradeStatus = TradingStateEnum.YJS.getValue();
         }
 
-        //查询配置
-        Config config = AlipayConfig.getConfig(enterpriseId);
-        Factory.setOptions(config);
+        //验签：用渠道配置里的支付宝公钥校验回调。rsaCheckV2 会剔除 sign、sign_type 后按参数排序校验，
+        //与支付宝异步通知的签名口径一致（迁移前 EasySDK 的 verifyNotify 内部也是这套）。
+        PayChannel payChannel = AlipayConfig.getPayChannel(enterpriseId);
+        boolean verifyResult;
         try {
-            Boolean result = Factory
-                    .Payment
-                    .Common().verifyNotify(param);
-            if (!result) {
-                throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "验签失败");
-            }
+            verifyResult = AlipaySignature.rsaCheckV2(param, payChannel.getPublicKey(), "UTF-8", "RSA2");
         } catch (Exception e) {
+            log.error("支付宝回调验签异常：enterpriseId = {}", enterpriseId, e);
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "验签失败");
+        }
+        if (!verifyResult) {
+            log.error("支付宝回调验签未通过：enterpriseId = {}, out_trade_no = {}",
+                    enterpriseId, param.get("out_trade_no"));
             throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "验签失败");
         }
 
