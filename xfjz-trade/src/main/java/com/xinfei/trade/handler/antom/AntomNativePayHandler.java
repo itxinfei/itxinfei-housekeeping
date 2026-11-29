@@ -68,6 +68,10 @@ public class AntomNativePayHandler implements NativePayHandler {
         if (StrUtil.isBlank(this.antomPayProperties.getNotifyUrl())) {
             throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "ANTOM 渠道未配置异步通知地址 xinfei.antom.notify-url");
         }
+        // Antom 的 createPaymentSession 把 paymentRedirectUrl 当必填参数，缺了直接 PARAM_ILLEGAL
+        if (StrUtil.isBlank(this.antomPayProperties.getRedirectUrl())) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "ANTOM 渠道未配置同步跳转地址 xinfei.antom.redirect-url");
+        }
         AlipayPaymentSessionRequest request = this.buildRequest(tradingEntity);
         this.antomApiLogger.request("createPaymentSession", JSONUtil.toJsonStr(request));
         AlipayPaymentSessionResponse response;
@@ -85,8 +89,12 @@ public class AntomNativePayHandler implements NativePayHandler {
         // resultStatus=S 只表示会话创建成功，不等于买家已付款
         if (ResultStatusType.S == result.getResultStatus() && StrUtil.isNotBlank(response.getNormalUrl())) {
             tradingEntity.setPlaceOrderCode(result.getResultCode());
-            tradingEntity.setPlaceOrderMsg(response.getNormalUrl());
+            // normalUrl 带 sessionData，长度 1.5k 左右，place_order_msg 只有 varchar(255)，只存摘要
+            tradingEntity.setPlaceOrderMsg("Antom 收银台会话已创建");
+            // 完整响应（含 normalUrl）落 place_order_json，跳转地址直接放 qr_code：CKP 是托管收银台，
+            // 买家需要的是可打开的 URL 而不是扫码图，前端拿到 qrCode 直接跳转即可
             tradingEntity.setPlaceOrderJson(JSONUtil.toJsonStr(response));
+            tradingEntity.setQrCode(response.getNormalUrl());
             tradingEntity.setTradingState(TradingStateEnum.FKZ);
             return;
         }
@@ -117,10 +125,9 @@ public class AntomNativePayHandler implements NativePayHandler {
         order.setBuyer(buyer);
         request.setOrder(order);
         request.setPaymentNotifyUrl(this.antomPayProperties.getNotifyUrl());
-        if (StrUtil.isNotBlank(this.antomPayProperties.getRedirectUrl())) {
-            request.setPaymentRedirectUrl(this.antomPayProperties.getRedirectUrl()
-                    + "?tradingOrderNo=" + tradingEntity.getTradingOrderNo());
-        }
+        // 必填，参数里追加交易单号，方便跳回页展示状态
+        request.setPaymentRedirectUrl(this.antomPayProperties.getRedirectUrl()
+                + "?tradingOrderNo=" + tradingEntity.getTradingOrderNo());
         return request;
     }
 

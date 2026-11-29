@@ -105,7 +105,9 @@ public class NativePayServiceImpl implements NativePayService {
                 nativePayHandler.createDownLineTrading(tradingEntity);
 
                 //生成统一收款二维码；线下收款没有二维码，qrCode 留空由运营在后台确认到账
-                if (ObjectUtil.notEqual(PayChannelEnum.OFFLINE, payChannel)) {
+                //Antom 托管收银台(CKP)返回的是收款台 URL，由 handler 直接写进 qrCode，这里不再生成二维码图
+                if (ObjectUtil.notEqual(PayChannelEnum.OFFLINE, payChannel)
+                        && ObjectUtil.notEqual(PayChannelEnum.ANTOM, payChannel)) {
                     String placeOrderMsg = tradingEntity.getPlaceOrderMsg();
                     String qrCode = this.qrCodeService.generate(placeOrderMsg, payChannel);
                     tradingEntity.setQrCode(qrCode);
