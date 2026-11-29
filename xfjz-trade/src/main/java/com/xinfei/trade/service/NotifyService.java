@@ -26,6 +26,19 @@ public interface NotifyService {
     void wxPayNotify(String body, SignatureHeader header, Long enterpriseId) throws CommonException;
 
     /**
+     * 微信退款结果通知（event_type = REFUND.SUCCESS / REFUND.ABNORMAL / REFUND.CLOSED）。
+     * <p>
+     * 微信 V3 退款回调的 resource 结构与支付回调不同，必须用 parseRefundNotifyV3Result 解密，
+     * 这里按 out_refund_no 幂等更新退款单状态。
+     *
+     * @param body         微信回调原始报文
+     * @param header       微信签名头
+     * @param enterpriseId 商户id
+     * @throws CommonException 验签失败或退款单不存在时抛出
+     */
+    void wxRefundNotify(String body, SignatureHeader header, Long enterpriseId) throws CommonException;
+
+    /**
      * 支付宝支付通知，官方文档：https://opendocs.alipay.com/open/194/103296?ref=api
      *
      * @param request      请求对象

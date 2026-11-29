@@ -25,9 +25,12 @@ import com.xinfei.trade.service.NotifyService;
 import com.xinfei.trade.service.TradingService;
 import com.github.binarywang.wxpay.bean.notify.SignatureHeader;
 import com.github.binarywang.wxpay.bean.notify.WxPayNotifyV3Result;
+import com.github.binarywang.wxpay.bean.notify.WxPayRefundNotifyV3Result;
 import com.github.binarywang.wxpay.exception.WxPayException;
 import com.github.binarywang.wxpay.service.WxPayService;
 import com.xinfei.trade.config.WechatPayServiceFactory;
+import com.xinfei.trade.enums.RefundStatusEnum;
+import com.xinfei.trade.service.RefundRecordService;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
@@ -36,6 +39,7 @@ import org.springframework.stereotype.Service;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Collections;
@@ -69,6 +73,9 @@ public class NotifyServiceImpl implements NotifyService {
 
     @Resource
     private WechatPayServiceFactory wechatPayServiceFactory;
+
+    @Resource
+    private RefundRecordService refundRecordService;
 
     @Override
     public void wxPayNotify(String body, SignatureHeader header, Long enterpriseId) throws CommonException {
@@ -126,6 +133,47 @@ public class NotifyServiceImpl implements NotifyService {
         // 更新交易单
         this.updateTrading(tradingOrderNo, data.getTransactionId(), tradeStatus,
                 data.getTradeStateDesc(), JSONUtil.toJsonStr(notifyResult.getRawData()), payAmount);
+    }
+
+    @Override
+    public void wxRefundNotify(String body, SignatureHeader header, Long enterpriseId) throws CommonException {
+        WxPayService wxPayService = this.wechatPayServiceFactory.get(enterpriseId);
+
+        WxPayRefundNotifyV3Result notifyResult;
+        try {
+            // 退款回调的 resource 结构与支付回调不同，必须用退款专用解析
+            notifyResult = wxPayService.parseRefundNotifyV3Result(body, header);
+        } catch (WxPayException e) {
+            log.error("微信退款回调验签失败：enterpriseId={}", enterpriseId, e);
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "退款验签失败");
+        }
+
+        WxPayRefundNotifyV3Result.DecryptNotifyResult data = notifyResult.getResult();
+        if (ObjectUtil.isNull(data)) {
+            return;
+        }
+        Long refundNo = Convert.toLong(data.getOutRefundNo());
+        String refundStatus = data.getRefundStatus();
+        // SUCCESS 终态成功；ABNORMAL / CLOSED 视为失败；其余保持处理中
+        RefundStatusEnum targetStatus = RefundStatusEnum.SENDING;
+        if (StrUtil.equals("SUCCESS", refundStatus)) {
+            targetStatus = RefundStatusEnum.SUCCESS;
+        } else if (StrUtil.equalsAny(refundStatus, "ABNORMAL", "CLOSED")) {
+            targetStatus = RefundStatusEnum.FAIL;
+        }
+        BigDecimal refundAmount = data.getAmount() == null || data.getAmount().getRefund() == null ? null
+                : Convert.toBigDecimal(data.getAmount().getRefund())
+                .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+        log.info("微信退款回调：refundNo={}, refundId={}, status={}, refundAmount={}",
+                refundNo, data.getRefundId(), refundStatus, refundAmount);
+
+        boolean handled = this.refundRecordService.updateRefundStatusByNotify(refundNo, targetStatus,
+                data.getRefundId(), JSONUtil.toJsonStr(data));
+        if (!handled) {
+            // 退款单不存在：多半是本地还没落库，抛异常让微信重试，避免漏单
+            log.error("微信退款回调未找到退款单：refundNo={}, refundStatus={}", refundNo, refundStatus);
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "退款单不存在");
+        }
     }
 
     @Override

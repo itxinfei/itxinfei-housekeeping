@@ -1,6 +1,8 @@
 package com.xinfei.trade.controller.open;
 
 import cn.hutool.core.map.MapUtil;
+import cn.hutool.core.util.StrUtil;
+import cn.hutool.json.JSONUtil;
 import com.github.binarywang.wxpay.bean.notify.SignatureHeader;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.trade.service.NotifyService;
@@ -49,7 +51,14 @@ public class NotifyController {
             header.setSignature(headers.getFirst("Wechatpay-Signature")); //签名字符串
 
             //微信通知的业务处理：验签 + 解密由 WxJava 完成
-            this.notifyService.wxPayNotify(httpEntity.getBody(), header, enterpriseId);
+            String body = httpEntity.getBody();
+            String eventType = StrUtil.blankToDefault(JSONUtil.parseObj(body).getStr("event_type"), "");
+            if (StrUtil.startWith(eventType, "REFUND.")) {
+                // 退款结果通知：结构不同，走退款专用解析
+                this.notifyService.wxRefundNotify(body, header, enterpriseId);
+            } else {
+                this.notifyService.wxPayNotify(body, header, enterpriseId);
+            }
         } catch (CommonException e) {
             Map<String, Object> result = MapUtil.<String, Object>builder()
                     .put("code", "FAIL")
