@@ -66,10 +66,11 @@
             <groupId>com.xinfei</groupId>
             <artifactId>xfjz-redis</artifactId>
         </dependency>
+        <!--支付宝官方 SDK（.ALL 版本自带全部依赖，替代已停更的 alipay-easysdk 2.2.2）-->
         <dependency>
             <groupId>com.alipay.sdk</groupId>
-            <artifactId>alipay-easysdk</artifactId>
-            <version>2.2.2</version>
+            <artifactId>alipay-sdk-java</artifactId>
+            <version>4.40.1097.ALL</version>
         </dependency>
         <dependency>
             <groupId>com.github.wechatpay-apiv3</groupId>
