@@ -145,3 +145,9 @@ pd_auth.sql
 pd_goods_info.sql
 # 业务/用户上传素材
 uploads/
+
+### 支付密钥/商户证书（禁止入库，支付宝应用私钥、微信 apiclient_key.pem 等） ###
+secrets/
+*.pem
+*.p12
+*.pfx
