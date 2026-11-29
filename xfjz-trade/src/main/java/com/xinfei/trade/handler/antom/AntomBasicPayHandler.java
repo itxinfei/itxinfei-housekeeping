@@ -153,15 +153,27 @@ public class AntomBasicPayHandler implements BasicPayHandler {
         }
         this.antomApiLogger.response("refund", JSONUtil.toJsonStr(response));
         refundRecord.setRefundMsg(JSONUtil.toJsonStr(response));
-        if (response != null && response.getResult() != null
-                && ResultStatusType.S == response.getResult().getResultStatus()) {
+        if (response == null || response.getResult() == null) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_REFUND_FAIL.getValue());
+        }
+        Result result = response.getResult();
+        if (ResultStatusType.S == result.getResultStatus()) {
             refundRecord.setRefundId(response.getRefundId());
             // 受理成功即推进到成功，终态以 queryRefundTrading 校准
             refundRecord.setRefundStatus(RefundStatusEnum.SUCCESS);
             return true;
         }
-        refundRecord.setRefundCode(null == response || null == response.getResult() ? null
-                : response.getResult().getResultCode());
+        // Antom 退款是异步受理：首次返回 REFUND_IN_PROCESS（resultStatus=U）并带 refundId，
+        // 这属于"已提交"而不是失败，必须落 refundId 并置退款中，交给 refundJob 轮询终态；
+        // 早期实现直接抛异常会把已受理的退款单当成失败，而且事务回滚连 refundId 都存不下来
+        if ("REFUND_IN_PROCESS".equals(result.getResultCode())
+                || "PROCESSING".equals(result.getResultCode())
+                || ResultStatusType.U == result.getResultStatus()) {
+            refundRecord.setRefundId(response.getRefundId());
+            refundRecord.setRefundStatus(RefundStatusEnum.SENDING);
+            return true;
+        }
+        refundRecord.setRefundCode(result.getResultCode());
         throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_REFUND_FAIL.getValue());
     }
 

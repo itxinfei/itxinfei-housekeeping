@@ -59,7 +59,7 @@ xinfei:
     width: ${qrcode.width} #宽
     height: ${qrcode.height} #高
   mock: #模拟支付（MOCK 渠道）收银台，仅测试环境
-    pay-base-url: ${mock.pay-base-url:http://192.168.20.88:11505} #扫码设备能访问到的地址
+    pay-base-url: ${mock.pay-base-url:http://192.168.10.151:11505} #扫码设备能访问到的地址
     secret: ${mock.secret:xfjz-mock-secret} #回调签名密钥，测试用固定值
     expire-seconds: ${mock.expire-seconds:600} #支付链接有效期
   antom: #Antom 跨境收单（CKP Hosted 托管收银台），凭据只走环境变量/Nacos，禁止进仓库
@@ -68,8 +68,8 @@ xinfei:
     merchant-private-key: ${ANTOM_MERCHANT_PRIVATE_KEY:} #商户私钥，仅服务端签名
     antom-public-key: ${ANTOM_PUBLIC_KEY:} #Antom 公钥，用于异步通知验签
     gateway-url: ${antom.gateway-url:https://open-sea-global.alipay.com} #Asia 沙箱网关
-    notify-url: ${antom.notify-url:http://192.168.20.88:11505/trade/open/notify/antom/1000003} #需公网可达
-    redirect-url: ${antom.redirect-url:} #支付完成后跳回的商户页
+    notify-url: ${antom.notify-url:http://192.168.10.151:11505/trade/open/notify/antom/1000003} #需公网可达
+    redirect-url: ${antom.redirect-url:http://192.168.10.151:11505/trade/open/antom/return} #支付完成同步跳回页（Antom 必填）
     currency: ${antom.currency:USD} #结算币种，联调按元→最小单位直接乘 100
     debug-log: ${antom.debug-log:true} #请求/响应/通知落 antom_debug.log，上线前关
     debug-log-path: ${antom.debug-log-path:antom_debug.log}
