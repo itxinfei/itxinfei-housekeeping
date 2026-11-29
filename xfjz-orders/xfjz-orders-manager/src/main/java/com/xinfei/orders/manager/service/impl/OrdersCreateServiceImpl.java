@@ -921,6 +921,9 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         if (ObjectUtil.equal(PayChannelEnum.MOCK, tradingChannel)) {
             return tradeProperties.getMockEnterpriseId();
         }
+        if (ObjectUtil.equal(PayChannelEnum.ANTOM, tradingChannel)) {
+            return tradeProperties.getAntomEnterpriseId();
+        }
         return tradeProperties.getWechatEnterpriseId();
     }
 

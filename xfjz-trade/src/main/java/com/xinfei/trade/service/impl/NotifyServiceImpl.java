@@ -181,6 +181,33 @@ public class NotifyServiceImpl implements NotifyService {
                 payAmount);
     }
 
+    @Override
+    public void antomPayNotify(String paymentRequestId, String paymentId, BigDecimal payAmount,
+                               String resultJson, Long enterpriseId) throws CommonException {
+        if (StrUtil.isBlank(paymentRequestId) || StrUtil.isBlank(paymentId)) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "Antom 通知缺少 paymentRequestId 或 paymentId");
+        }
+        Long tradingOrderNo;
+        try {
+            tradingOrderNo = Long.parseLong(paymentRequestId);
+        } catch (NumberFormatException e) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "Antom paymentRequestId 不是本项目交易单号");
+        }
+        Trading trading = this.tradingService.findTradByTradingOrderNo(tradingOrderNo);
+        if (ObjectUtil.isNull(trading)) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "交易单不存在");
+        }
+        if (ObjectUtil.notEqual(PayChannelEnum.ANTOM.name(), trading.getTradingChannel())) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "非 Antom 交易单，拒绝通知");
+        }
+        if (ObjectUtil.isNotNull(enterpriseId) && ObjectUtil.notEqual(enterpriseId, trading.getEnterpriseId())) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, "Antom 通知商户标识与交易单不一致");
+        }
+        log.info("Antom 支付通知：tradingOrderNo = {}, paymentId = {}, amount = {}", tradingOrderNo, paymentId, payAmount);
+        this.updateTrading(tradingOrderNo, paymentId, TradingStateEnum.YJS.getValue(),
+                "Antom 支付成功", resultJson, payAmount);
+    }
+
     /**
      * 交易状态解析：兼容枚举名（YJS）与中文名（已付款）两种写法。
      * <p>

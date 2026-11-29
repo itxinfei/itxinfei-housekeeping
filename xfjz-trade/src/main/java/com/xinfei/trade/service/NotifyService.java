@@ -59,4 +59,19 @@ public interface NotifyService {
      * @throws CommonException 验签失败、超时、金额不符或状态不允许时抛出
      */
     void mockPayNotify(Long tradingOrderNo, String amount, Long enterpriseId, Long timestamp, String sign) throws CommonException;
+
+    /**
+     * Antom 支付异步通知（CKP Hosted，notifyPayment）。
+     * <p>
+     * 签名校验在 {@code AntomNotifyController} 用 antomPublicKey 完成，这里只负责落库：
+     * 按 paymentRequestId（等于交易单号）定位交易单、校验渠道、金额校验、终态幂等。
+     *
+     * @param paymentRequestId 支付请求号（下单时写入的交易单号）
+     * @param paymentId        Antom 支付号，落 transactionId，退款与查询都靠它
+     * @param payAmount        实付金额（元）
+     * @param resultJson       通知原始报文
+     * @param enterpriseId     商户标识
+     * @throws CommonException 参数缺失、交易单不存在、渠道不符或状态不允许时抛出
+     */
+    void antomPayNotify(String paymentRequestId, String paymentId, BigDecimal payAmount, String resultJson, Long enterpriseId) throws CommonException;
 }
