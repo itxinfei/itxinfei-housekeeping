@@ -38,6 +38,26 @@
 			}
 		}
 	],
+	"tabBar": {
+		"color": "#999999",
+		"selectedColor": "#F74346",
+		"backgroundColor": "#FFFFFF",
+		"borderStyle": "white",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"text": "首页",
+				"iconPath": "static/home.png",
+				"selectedIconPath": "static/homeActive.png"
+			},
+			{
+				"pagePath": "pages/my/index",
+				"text": "我的订单",
+				"iconPath": "static/user.png",
+				"selectedIconPath": "static/userActive.png"
+			}
+		]
+	},
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "心飞家政",
