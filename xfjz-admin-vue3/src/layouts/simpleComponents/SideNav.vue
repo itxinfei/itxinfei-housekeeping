@@ -7,6 +7,7 @@
       :value="active"
       :collapsed="collapsed"
       :default-expanded="defaultExpanded"
+      :width="menuWidth"
     >
       <template #logo>
         <span
@@ -106,6 +107,10 @@ const props = defineProps({
 })
 // collapsed是侧边栏是否收起
 const collapsed = computed(() => useSettingStore().isSidebarCompact)
+// t-menu 的 width prop 默认值是 "232px"，会写成内联样式盖掉外层 CSS：
+// 布局占位 .t-layout__sider 只有 208px，导致菜单始终遮住内容左缘 24px。
+// 这里显式传值——组件对字符串取值时会自动配折叠宽度 64px，无需自己切换。
+const menuWidth = '208px'
 // 是否选中
 const active = computed(() => {
   // if (getActive() === '/reply/index') return
