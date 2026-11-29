@@ -7,6 +7,7 @@ import com.github.binarywang.wxpay.bean.notify.SignatureHeader;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.trade.service.NotifyService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -26,6 +27,7 @@ import java.util.Map;
 @RestController("openNotifyController")
 @Tag(name = "白名单接口 - 支付通知")
 @RequestMapping("/open/notify")
+@Slf4j
 public class NotifyController {
 
     @Resource
@@ -59,10 +61,12 @@ public class NotifyController {
             } else {
                 this.notifyService.wxPayNotify(body, header, enterpriseId);
             }
-        } catch (CommonException e) {
+        } catch (Exception e) {
+            // 回调任何异常都要以非 200 返回，否则微信收到 200 会认为通知成功、不再重试，导致漏单
+            log.error("微信支付回调处理失败：enterpriseId={}", enterpriseId, e);
             Map<String, Object> result = MapUtil.<String, Object>builder()
                     .put("code", "FAIL")
-                    .put("message", e.getMessage())
+                    .put("message", StrUtil.blankToDefault(e.getMessage(), "处理失败"))
                     .build();
             //响应500，让微信重试
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(result);
