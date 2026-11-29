@@ -10,7 +10,7 @@
 <a href="https://gitee.com/itxinfei/xfjz/members"><img src="https://gitee.com/itxinfei/xfjz/badge/fork.svg?theme=gvp" alt="fork"></a>
 <img src="https://img.shields.io/badge/release-v1.0.0-2563eb.svg" alt="release">
 <img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
-<img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
+<img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
 <img src="https://img.shields.io/badge/status-%E5%AD%A6%E4%B9%A0%E5%BD%92%E6%A1%A3-lightgrey.svg" alt="status">
 <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
 
@@ -27,7 +27,7 @@
 | 区域服务怎么隔离 | 运营按区域上架服务，用户按定位取本区域服务，机构/服务人员设服务范围和技能 |
 | 用户、机构、平台怎么协同 | 用户下单进池 → 机构抢单或系统派单 → 上门完成 → 结算 → 平台按比例抽成 |
 | 一套后端怎么撑多端 | 运营后台 / 机构端 Vue 3，用户端 uni-app 出 H5 / 小程序 / App，共用接口 |
-| 老框架升级怎么落地 | 课程版 Spring Boot 2.7 / JDK 11 升到 4.1.3 / JDK 25，踩坑和修法都留了记录 |
+| 老框架升级怎么落地 | 课程版 Spring Boot 2.7 / JDK 11 升到 4.0.10 / JDK 25，踩坑和修法都留了记录 |
 
 ## 三条主线
 
@@ -58,7 +58,7 @@
 | 状态机驱动 | 订单每一跳由 `spring-statemachine` 约束，状态推进可查、可回放 |
 | 数据层完整 | ShardingSphere 分库分表、Seata 分布式事务、Canal + RabbitMQ 异构同步、Elasticsearch 检索与地理定位 |
 | 四端一体 | 运营后台 / 机构端 / 用户端共用一套接口，用户端一套代码出 H5 / 小程序 / App |
-| 版本升到新基线 | Spring Boot 4.1.3 + JDK 25；javax→jakarta、ES 客户端重写、Boot 4 starter 替换都有记录 |
+| 版本升到新基线 | Spring Boot 4.0.10 + JDK 25；javax→jakarta、ES 客户端重写、Boot 4 starter 替换都有记录 |
 | 发版可复现 | `build.ps1` → `package.ps1` → `release.ps1`，产物固定为 `release/xfjz-1.0.0.zip` |
 
 ## 界面
@@ -121,7 +121,7 @@
 
 | 层 | 选型 |
 | --- | --- |
-| 后端 | JDK 25 · Spring Boot 4.1.3 · Spring Cloud 2025.1.4 · Spring Cloud Alibaba 2025.1.0.0 |
+| 后端 | JDK 25 · Spring Boot 4.0.10 · Spring Cloud 2025.1.1 · Spring Cloud Alibaba 2025.1.0.0 |
 | 注册配置 | Nacos 3.3.0 |
 | 数据 | MySQL 8.4.13 · MyBatis-Plus · ShardingSphere 5.5.3 · Seata 2.6.0 |
 | 缓存与检索 | Redis 8.10.3 · Redisson · Elasticsearch（检索 + 地理定位） |
