@@ -3,6 +3,7 @@ package com.xinfei.trade.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.exceptions.ExceptionUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.xinfei.api.trade.dto.response.NativePayResDTO;
 import com.xinfei.api.trade.enums.PayChannelEnum;
 import com.xinfei.common.constants.ErrorInfo;
@@ -19,6 +20,7 @@ import com.xinfei.trade.handler.NativePayHandler;
 import com.xinfei.trade.model.domain.Trading;
 import com.xinfei.trade.service.BasicPayService;
 import com.xinfei.trade.service.NativePayService;
+import com.xinfei.trade.service.PayChannelService;
 import com.xinfei.trade.service.QRCodeService;
 import com.xinfei.trade.service.TradingService;
 import lombok.extern.slf4j.Slf4j;
@@ -49,6 +51,8 @@ public class NativePayServiceImpl implements NativePayService {
     private QRCodeService qrCodeService;
     @Resource
     private BasicPayService basicPayService;
+    @Resource
+    private PayChannelService payChannelService;
     /**
      * 切换支付渠道自动关单
      * @param tradingChannel 要切换的目标支付渠道
@@ -82,6 +86,14 @@ public class NativePayServiceImpl implements NativePayService {
         //付款中的记录直接返回无需生成二维码
         if (ObjectUtil.isNotNull(trading)){
             return trading;
+        }
+        // 渠道必须处于启用状态：pay_channel 只是渠道台账，不加这道校验的话，
+        // 前端把某渠道下掉之后，任何直连接口换个 tradingChannel 就能继续用它下单
+        if (this.payChannelService.findByEnterpriseId(tradingEntity.getEnterpriseId(),
+                tradingEntity.getTradingChannel()) == null) {
+            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, StrUtil.format(
+                    "支付渠道未启用：{}（企业 {}），请先在 pay_channel 配置并置 enable_flag=YES",
+                    tradingEntity.getTradingChannel(), tradingEntity.getEnterpriseId()));
         }
         //交易前置处理：检测交易单参数
         beforePayHandler.checkCreateTrading(tradingEntity);
