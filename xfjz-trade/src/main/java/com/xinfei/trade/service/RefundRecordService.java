@@ -67,4 +67,18 @@ public interface RefundRecordService extends IService<RefundRecord> {
      * @return 退款记录分页
      */
     PageResult<RefundRecordResDTO> pageOperation(RefundRecordPageReqDTO req);
+
+    /**
+     * 三方退款异步回调落库：按退款单号幂等更新退款状态。
+     * <p>
+     * 已是终态（SUCCESS）的记录直接返回 true，避免三方重复通知把状态打回 SENDING；
+     * 退款单不存在返回 false，由调用方决定是否响应失败让三方重试。
+     *
+     * @param refundNo     退款单号（out_refund_no）
+     * @param refundStatus 目标状态
+     * @param refundId     三方退款单号（微信 refund_id / 支付宝 refund_fee 流水）
+     * @param refundMsg    原始报文或摘要，落库备查
+     * @return 是否处理成功（记录不存在或状态冲突时 false）
+     */
+    boolean updateRefundStatusByNotify(Long refundNo, RefundStatusEnum refundStatus, String refundId, String refundMsg);
 }

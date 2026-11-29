@@ -115,4 +115,25 @@ public class RefundRecordServiceImpl extends ServiceImpl<RefundRecordMapper, Ref
         dto.setUpdateTime(record.getUpdateTime());
         return dto;
     }
+
+    @Override
+    public boolean updateRefundStatusByNotify(Long refundNo, RefundStatusEnum refundStatus, String refundId,
+                                              String refundMsg) {
+        RefundRecord record = this.findByRefundNo(refundNo);
+        if (record == null) {
+            return false;
+        }
+        // 幂等：退款成功是终态，重复通知不再改动
+        if (RefundStatusEnum.SUCCESS == record.getRefundStatus()) {
+            return true;
+        }
+        record.setRefundStatus(refundStatus);
+        if (StrUtil.isNotBlank(refundId)) {
+            record.setRefundId(refundId);
+        }
+        if (StrUtil.isNotBlank(refundMsg)) {
+            record.setRefundMsg(refundMsg);
+        }
+        return super.saveOrUpdate(record);
+    }
 }
