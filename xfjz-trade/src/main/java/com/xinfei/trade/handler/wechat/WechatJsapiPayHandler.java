@@ -1,117 +1,82 @@
 package com.xinfei.trade.handler.wechat;
 
 import cn.hutool.core.convert.Convert;
-import cn.hutool.core.map.MapUtil;
-import cn.hutool.core.util.CharsetUtil;
-import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
-import com.xinfei.common.constants.ErrorInfo;
+import com.github.binarywang.wxpay.bean.request.WxPayUnifiedOrderV3Request;
+import com.github.binarywang.wxpay.bean.result.WxPayUnifiedOrderV3Result;
+import com.github.binarywang.wxpay.bean.result.enums.TradeTypeEnum;
+import com.github.binarywang.wxpay.exception.WxPayException;
+import com.github.binarywang.wxpay.service.WxPayService;
+import com.xinfei.api.trade.enums.PayChannelEnum;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.trade.annotation.PayChannel;
-import com.xinfei.api.trade.enums.PayChannelEnum;
+import com.xinfei.trade.config.WechatPayServiceFactory;
 import com.xinfei.trade.enums.TradingEnum;
 import com.xinfei.trade.enums.TradingStateEnum;
 import com.xinfei.trade.handler.JsapiPayHandler;
 import com.xinfei.trade.handler.wechat.bean.JsapiPayParam;
-import com.xinfei.trade.handler.wechat.response.WeChatResponse;
 import com.xinfei.trade.model.domain.Trading;
-import com.wechat.pay.contrib.apache.httpclient.util.PemUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import java.io.ByteArrayInputStream;
-import java.security.PrivateKey;
-import java.security.Signature;
-import java.util.Base64;
-import java.util.Map;
+import jakarta.annotation.Resource;
 
 /**
- * 微信jsapi的实现
+ * 微信 JSAPI 支付的实现，基于 WxJava 的 V3 下单接口。
+ * <p>
+ * JSAPI 的前端签名（paySign）由 WxJava 的 JsapiResult 直接给出，不再手工拼 SHA256withRSA。
  *
  * @author zzj
  * @version 1.0
  */
 @Component("wechatJsapiPayHandler")
 @PayChannel(type = PayChannelEnum.WECHAT_PAY)
+@Slf4j
 public class WechatJsapiPayHandler implements JsapiPayHandler {
 
-    @Override
-    public void createJsapiTrading(Trading tradingEntity) {
-        // 查询配置
-        WechatPayHttpClient client = WechatPayHttpClient.get(tradingEntity.getEnterpriseId());
-        //请求地址
-        String apiPath = "/v3/pay/transactions/jsapi";
-        //请求参数
-        Map<String, Object> params = MapUtil.<String, Object>builder()
-                .put("mchid", client.getMchId())
-                .put("appid", client.getAppId())
-                .put("description", tradingEntity.getMemo())
-                .put("notify_url", client.getNotifyUrl())
-                .put("out_trade_no", Convert.toStr(tradingEntity.getTradingOrderNo()))
-                .put("amount", MapUtil.<String, Object>builder()
-                        .put("total", Convert.toInt(NumberUtil.mul(tradingEntity.getTradingAmount(), 100))) //金额，单位：分
-                        .put("currency", "CNY") //人民币
-                        .build())
-                .put("payer", MapUtil.<String, Object>builder()
-                        .put("openid", tradingEntity.getOpenId()) //用户识别标识
-                        .build())
-                .build();
-        try {
-            WeChatResponse response = client.doPost(apiPath, params);
-            if (!response.isOk()) {
-                //下单失败
-                throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_PAY_FAIL.getValue());
-            }
-            //指定统一下单code
-            tradingEntity.setPlaceOrderCode(Convert.toStr(response.getStatus()));
-            //jsapi发起支付需要的预支付id
-            tradingEntity.setPlaceOrderMsg(JSONUtil.parseObj(response.getBody()).getStr("prepay_id"));
+    @Resource
+    private WechatPayServiceFactory wechatPayServiceFactory;
 
-            //指定交易状态
+    @Override
+    public void createJsapiTrading(Trading tradingEntity) throws CommonException {
+        WxPayService wxPayService = this.wechatPayServiceFactory.get(tradingEntity.getEnterpriseId());
+
+        WxPayUnifiedOrderV3Request request = new WxPayUnifiedOrderV3Request();
+        request.setAppid(wxPayService.getConfig().getAppId());
+        request.setMchid(wxPayService.getConfig().getMchId());
+        request.setDescription(StrUtil.blankToDefault(tradingEntity.getMemo(), "家政服务订单"));
+        request.setOutTradeNo(Convert.toStr(tradingEntity.getTradingOrderNo()));
+        request.setNotifyUrl(wxPayService.getConfig().getNotifyUrl());
+        WxPayUnifiedOrderV3Request.Amount amount = new WxPayUnifiedOrderV3Request.Amount();
+        amount.setTotal(Convert.toInt(NumberUtil.mul(tradingEntity.getTradingAmount(), 100)));
+        amount.setCurrency("CNY");
+        request.setAmount(amount);
+        WxPayUnifiedOrderV3Request.Payer payer = new WxPayUnifiedOrderV3Request.Payer();
+        payer.setOpenid(tradingEntity.getOpenId());
+        request.setPayer(payer);
+
+        try {
+            WxPayUnifiedOrderV3Result.JsapiResult result = wxPayService.createOrderV3(TradeTypeEnum.JSAPI, request);
+            tradingEntity.setPlaceOrderCode("200");
+            // jsapi 发起支付需要的预支付 id
+            tradingEntity.setPlaceOrderMsg(result.getPrepayId());
             tradingEntity.setTradingState(TradingStateEnum.FKZ);
 
-            //封装JSAPI调起支付的参数（给前端使用）
-            Long timeStamp = System.currentTimeMillis() / 1000;
-            String nonceStr = IdUtil.simpleUUID();
-            String packages = "prepay_id=" + tradingEntity.getPlaceOrderMsg();
+            // 封装 JSAPI 调起支付的参数（给前端使用），签名由微信 SDK 生成
             JsapiPayParam jsapiPayParam = JsapiPayParam.builder()
-                    .timeStamp(timeStamp)
-                    .appId(client.getAppId())
-                    .nonceStr(nonceStr)
-                    .packages(packages)
-                    .paySign(this.createPaySign(client, timeStamp, nonceStr, packages))
+                    .appId(result.getAppId())
+                    .timeStamp(Convert.toLong(result.getTimeStamp()))
+                    .nonceStr(result.getNonceStr())
+                    .packages(result.getPackageValue())
+                    .paySign(result.getPaySign())
                     .build();
-
-            //设置jsapi调起支付的参数
             tradingEntity.setPlaceOrderJson(JSONUtil.toJsonStr(jsapiPayParam));
-        } catch (Exception e) {
-            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_PAY_FAIL.getValue());
+        } catch (WxPayException e) {
+            log.error("微信 JSAPI 下单失败：tradingOrderNo={}", tradingEntity.getTradingOrderNo(), e);
+            throw WechatPayServiceFactory.toBizException("微信 JSAPI 下单", e,
+                    TradingEnum.NATIVE_PAY_FAIL.getValue());
         }
-    }
-
-    /**
-     * 生成
-     *
-     * @param client    微信client对象
-     * @param timeStamp 时间戳
-     * @param nonceStr  随机数
-     * @param packages  预支付字符串
-     * @return 签名字符串
-     * @throws Exception 不处理异常，全部抛出
-     */
-    private String createPaySign(WechatPayHttpClient client, Long timeStamp, String nonceStr, String packages) throws Exception {
-        Signature sign = Signature.getInstance("SHA256withRSA");
-        // 加载商户私钥
-        PrivateKey privateKey = PemUtil
-                .loadPrivateKey(new ByteArrayInputStream(client.getPrivateKey().getBytes(CharsetUtil.CHARSET_UTF_8)));
-        sign.initSign(privateKey);
-        String message = StrUtil.format("{}\n{}\n{}\n{}\n",
-                client.getAppId(),
-                timeStamp,
-                nonceStr,
-                packages);
-        sign.update(message.getBytes());
-        return Base64.getEncoder().encodeToString(sign.sign());
     }
 }

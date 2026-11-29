@@ -1,34 +1,33 @@
 package com.xinfei.trade.handler.wechat;
 
 import cn.hutool.core.convert.Convert;
-import cn.hutool.core.date.LocalDateTimeUtil;
-import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
-import com.xinfei.common.constants.ErrorInfo;
+import com.github.binarywang.wxpay.bean.request.WxPayRefundV3Request;
+import com.github.binarywang.wxpay.bean.result.WxPayOrderQueryV3Result;
+import com.github.binarywang.wxpay.bean.result.WxPayRefundQueryV3Result;
+import com.github.binarywang.wxpay.bean.result.WxPayRefundV3Result;
+import com.github.binarywang.wxpay.exception.WxPayException;
+import com.github.binarywang.wxpay.service.WxPayService;
+import com.xinfei.api.trade.enums.PayChannelEnum;
 import com.xinfei.common.expcetions.CommonException;
 import com.xinfei.trade.annotation.PayChannel;
+import com.xinfei.trade.config.WechatPayServiceFactory;
 import com.xinfei.trade.constant.TradingConstant;
-import com.xinfei.api.trade.enums.PayChannelEnum;
 import com.xinfei.trade.enums.RefundStatusEnum;
 import com.xinfei.trade.enums.TradingEnum;
 import com.xinfei.trade.enums.TradingStateEnum;
 import com.xinfei.trade.handler.BasicPayHandler;
-import com.xinfei.trade.handler.wechat.response.WeChatResponse;
 import com.xinfei.trade.model.domain.RefundRecord;
 import com.xinfei.trade.model.domain.Trading;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import java.time.temporal.ChronoUnit;
-import java.util.Map;
-
-import static com.xinfei.trade.enums.TradingEnum.NATIVE_REFUND_FAIL;
+import jakarta.annotation.Resource;
 
 /**
- * 微信基础支付功能的实现
+ * 微信基础支付功能的实现，基于 WxJava 的 V3 查单 / 关单 / 退款 / 退款查询接口。
  *
  * @author zzj
  * @version 1.0
@@ -38,161 +37,119 @@ import static com.xinfei.trade.enums.TradingEnum.NATIVE_REFUND_FAIL;
 @PayChannel(type = PayChannelEnum.WECHAT_PAY)
 public class WeChatBasicPayHandler implements BasicPayHandler {
 
+    @Resource
+    private WechatPayServiceFactory wechatPayServiceFactory;
+
     @Override
     public Boolean queryTrading(Trading trading) throws CommonException {
-        // 获取微信支付的client对象
-        WechatPayHttpClient client = WechatPayHttpClient.get(trading.getEnterpriseId());
+        WxPayService wxPayService = this.wechatPayServiceFactory.get(trading.getEnterpriseId());
 
-        //请求地址
-        String apiPath = StrUtil.format("/v3/pay/transactions/out-trade-no/{}", trading.getTradingOrderNo());
-
-        //请求参数
-        Map<String, Object> params = MapUtil.<String, Object>builder()
-                .put("mchid", client.getMchId())
-                .build();
-
-        WeChatResponse response;
+        WxPayOrderQueryV3Result result;
         try {
-            response = client.doGet(apiPath, params);
-        } catch (Exception e) {
-            log.error("调用微信接口出错！apiPath = {}, params = {}", apiPath, JSONUtil.toJsonStr(params), e);
-            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, NATIVE_REFUND_FAIL.getValue());
+            // transaction_id 置空，按商户订单号（out_trade_no = 交易单号）查
+            result = wxPayService.queryOrderV3(null, Convert.toStr(trading.getTradingOrderNo()));
+        } catch (WxPayException e) {
+            log.error("微信查单失败：tradingOrderNo={}", trading.getTradingOrderNo(), e);
+            throw WechatPayServiceFactory.toBizException("微信查单", e,
+                    TradingEnum.NATIVE_QUERY_FAIL.getValue());
         }
-        if (response.isOk()) {
-            JSONObject jsonObject = JSONUtil.parseObj(response.getBody());
-            // 交易状态，枚举值：
-            // SUCCESS：支付成功
-            // REFUND：转入退款
-            // NOTPAY：未支付
-            // CLOSED：已关闭
-            // REVOKED：已撤销（仅付款码支付会返回）
-            // USERPAYING：用户支付中（仅付款码支付会返回）
-            // PAYERROR：支付失败（仅付款码支付会返回）
-            String tradeStatus = jsonObject.getStr("trade_state");
-            //已关闭或已撤单的更新状态为取消订单
-            if (StrUtil.equalsAny(tradeStatus, TradingConstant.WECHAT_TRADE_CLOSED, TradingConstant.WECHAT_TRADE_REVOKED)) {
-                trading.setTradingState(TradingStateEnum.QXDD);
-            //支付成功或转入退款的更新为已付款
-            } else if (StrUtil.equalsAny(tradeStatus, TradingConstant.WECHAT_TRADE_SUCCESS, TradingConstant.WECHAT_TRADE_REFUND)) {
-                trading.setTradingState(TradingStateEnum.YJS);
-            } else if (StrUtil.equalsAny(tradeStatus, TradingConstant.WECHAT_TRADE_PAYERROR)) {
-                trading.setTradingState(TradingStateEnum.FKSB);
-            } else {
-                //非最终状态不处理
-                return false;
-            }
-            //修改交易单状态
-            trading.setTransactionId(jsonObject.getStr("transaction_id"));
-            trading.setResultCode(tradeStatus);
-            trading.setResultMsg(jsonObject.getStr("trade_state_desc"));
-            trading.setResultJson(response.getBody());
-            return true;
+
+        String tradeState = result.getTradeState();
+        // 已关闭或已撤单的更新状态为取消订单
+        if (StrUtil.equalsAny(tradeState, TradingConstant.WECHAT_TRADE_CLOSED, TradingConstant.WECHAT_TRADE_REVOKED)) {
+            trading.setTradingState(TradingStateEnum.QXDD);
+            // 支付成功或转入退款的更新为已付款
+        } else if (StrUtil.equalsAny(tradeState, TradingConstant.WECHAT_TRADE_SUCCESS, TradingConstant.WECHAT_TRADE_REFUND)) {
+            trading.setTradingState(TradingStateEnum.YJS);
+        } else if (StrUtil.equalsAny(tradeState, TradingConstant.WECHAT_TRADE_PAYERROR)) {
+            trading.setTradingState(TradingStateEnum.FKSB);
+        } else {
+            // 非最终状态不处理
+            return false;
         }
-        throw new CommonException(ErrorInfo.Code.TRADE_FAILED, NATIVE_REFUND_FAIL.getValue());
+        trading.setTransactionId(result.getTransactionId());
+        trading.setResultCode(tradeState);
+        trading.setResultMsg(result.getTradeStateDesc());
+        trading.setResultJson(JSONUtil.toJsonStr(result));
+        return true;
     }
 
     @Override
     public Boolean closeTrading(Trading trading) throws CommonException {
-        // 获取微信支付的client对象
-        WechatPayHttpClient client = WechatPayHttpClient.get(trading.getEnterpriseId());
-        //请求地址
-        String apiPath = StrUtil.format("/v3/pay/transactions/out-trade-no/{}/close", trading.getTradingOrderNo());
-        //请求参数
-        Map<String, Object> params = MapUtil.<String, Object>builder()
-                .put("mchid", client.getMchId())
-                .build();
+        WxPayService wxPayService = this.wechatPayServiceFactory.get(trading.getEnterpriseId());
         try {
-            WeChatResponse response = client.doPost(apiPath, params);
-            if (response.getStatus() == 204) {
-                trading.setTradingState(TradingStateEnum.QXDD);
-                return true;
-            }
-            return false;
-        } catch (Exception e) {
-            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.CLOSE_FAIL.getValue());
+            // V3 关单成功返回 204，无响应体；失败抛 WxPayException
+            wxPayService.closeOrderV3(Convert.toStr(trading.getTradingOrderNo()));
+            trading.setTradingState(TradingStateEnum.QXDD);
+            return true;
+        } catch (WxPayException e) {
+            log.error("微信关单失败：tradingOrderNo={}", trading.getTradingOrderNo(), e);
+            throw WechatPayServiceFactory.toBizException("微信关单", e, TradingEnum.CLOSE_FAIL.getValue());
         }
     }
 
     @Override
     public Boolean refundTrading(RefundRecord refundRecord) throws CommonException {
-        // 获取微信支付的client对象
-        WechatPayHttpClient client = WechatPayHttpClient.get(refundRecord.getEnterpriseId());
-        //请求地址
-        String apiPath = "/v3/refund/domestic/refunds";
-        //请求参数
-        Map<String, Object> params = MapUtil.<String, Object>builder()
-                .put("out_refund_no", Convert.toStr(refundRecord.getRefundNo()))
-                .put("out_trade_no", Convert.toStr(refundRecord.getTradingOrderNo()))
-                .put("amount", MapUtil.<String, Object>builder()
-                        .put("refund", NumberUtil.mul(refundRecord.getRefundAmount(), 100)) //本次退款金额
-                        .put("total", NumberUtil.mul(refundRecord.getTotal(), 100)) //原订单金额
-                        .put("currency", "CNY") //币种
-                        .build())
-                .build();
-        WeChatResponse response;
+        WxPayService wxPayService = this.wechatPayServiceFactory.get(refundRecord.getEnterpriseId());
+
+        WxPayRefundV3Request request = new WxPayRefundV3Request();
+        request.setOutRefundNo(Convert.toStr(refundRecord.getRefundNo()));
+        request.setOutTradeNo(Convert.toStr(refundRecord.getTradingOrderNo()));
+        request.setReason("家政服务退款");
+        WxPayRefundV3Request.Amount amount = new WxPayRefundV3Request.Amount();
+        // 金额单位：分
+        amount.setRefund(Convert.toInt(NumberUtil.mul(refundRecord.getRefundAmount(), 100)));
+        amount.setTotal(Convert.toInt(NumberUtil.mul(refundRecord.getTotal(), 100)));
+        amount.setCurrency("CNY");
+        request.setAmount(amount);
+
+        WxPayRefundV3Result result;
         try {
-            response = client.doPost(apiPath, params);
-        } catch (Exception e) {
-            log.error("调用微信接口出错！apiPath = {}, params = {}", apiPath, JSONUtil.toJsonStr(params), e);
-            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, NATIVE_REFUND_FAIL.getValue());
+            result = wxPayService.refundV3(request);
+        } catch (WxPayException e) {
+            log.error("微信退款失败：refundNo={}, tradingOrderNo={}",
+                    refundRecord.getRefundNo(), refundRecord.getTradingOrderNo(), e);
+            throw WechatPayServiceFactory.toBizException("微信退款", e,
+                    TradingEnum.NATIVE_REFUND_FAIL.getValue());
         }
-        refundRecord.setRefundCode(Convert.toStr(response.getStatus()));
-        refundRecord.setRefundMsg(response.getBody());
-        if (response.isOk()) {
-            JSONObject jsonObject = JSONUtil.parseObj(response.getBody());
-            refundRecord.setRefundId(jsonObject.getStr("refund_id"));
-            // SUCCESS：退款成功
-            // CLOSED：退款关闭
-            // PROCESSING：退款处理中
-            // ABNORMAL：退款异常
-            String status = jsonObject.getStr("status");
-            if (StrUtil.equals(status, TradingConstant.WECHAT_REFUND_PROCESSING)) {
-                refundRecord.setRefundStatus(RefundStatusEnum.SENDING);
-            } else if (StrUtil.equals(status, TradingConstant.WECHAT_REFUND_SUCCESS)) {
-                refundRecord.setRefundStatus(RefundStatusEnum.SUCCESS);
-            } else {
-                refundRecord.setRefundStatus(RefundStatusEnum.FAIL);
-            }
-            return true;
-        }
-        throw new CommonException(ErrorInfo.Code.TRADE_FAILED, NATIVE_REFUND_FAIL.getValue());
+
+        refundRecord.setRefundCode(Convert.toStr(result.getStatus()));
+        refundRecord.setRefundMsg(JSONUtil.toJsonStr(result));
+        refundRecord.setRefundId(result.getRefundId());
+        this.fillRefundStatus(refundRecord, result.getStatus());
+        return true;
     }
 
     @Override
     public Boolean queryRefundTrading(RefundRecord refundRecord) throws CommonException {
-        // 获取微信支付的client对象
-        WechatPayHttpClient client = WechatPayHttpClient.get(refundRecord.getEnterpriseId());
+        WxPayService wxPayService = this.wechatPayServiceFactory.get(refundRecord.getEnterpriseId());
 
-        //请求地址
-        String apiPath = StrUtil.format("/v3/refund/domestic/refunds/{}", refundRecord.getRefundNo());
-
-        WeChatResponse response;
+        WxPayRefundQueryV3Result result;
         try {
-            response = client.doGet(apiPath);
-        } catch (Exception e) {
-            log.error("调用微信接口出错！apiPath = {}", apiPath, e);
-            throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_QUERY_REFUND_FAIL.getValue());
+            result = wxPayService.refundQueryV3(Convert.toStr(refundRecord.getRefundNo()));
+        } catch (WxPayException e) {
+            log.error("微信退款查询失败：refundNo={}", refundRecord.getRefundNo(), e);
+            throw WechatPayServiceFactory.toBizException("微信退款查询", e,
+                    TradingEnum.NATIVE_QUERY_REFUND_FAIL.getValue());
         }
 
-        refundRecord.setRefundCode(Convert.toStr(response.getStatus()));
-        refundRecord.setRefundMsg(response.getBody());
-        if (response.isOk()) {
-            JSONObject jsonObject = JSONUtil.parseObj(response.getBody());
-            refundRecord.setRefundId(jsonObject.getStr("refund_id"));
-            // SUCCESS：退款成功
-            // CLOSED：退款关闭
-            // PROCESSING：退款处理中
-            // ABNORMAL：退款异常
-            String status = jsonObject.getStr("status");
-            if (StrUtil.equals(status, TradingConstant.WECHAT_REFUND_PROCESSING)) {
-                refundRecord.setRefundStatus(RefundStatusEnum.SENDING);
-            } else if (StrUtil.equals(status, TradingConstant.WECHAT_REFUND_SUCCESS)) {
-                refundRecord.setRefundStatus(RefundStatusEnum.SUCCESS);
-            } else {
-                refundRecord.setRefundStatus(RefundStatusEnum.FAIL);
-            }
-            return true;
+        refundRecord.setRefundCode(Convert.toStr(result.getStatus()));
+        refundRecord.setRefundMsg(JSONUtil.toJsonStr(result));
+        refundRecord.setRefundId(result.getRefundId());
+        this.fillRefundStatus(refundRecord, result.getStatus());
+        return true;
+    }
+
+    /**
+     * 微信退款状态映射：PROCESSING 视为已发起，SUCCESS 终态成功，其余（CLOSED/ABNORMAL）判失败。
+     */
+    private void fillRefundStatus(RefundRecord refundRecord, String status) {
+        if (StrUtil.equals(status, TradingConstant.WECHAT_REFUND_PROCESSING)) {
+            refundRecord.setRefundStatus(RefundStatusEnum.SENDING);
+        } else if (StrUtil.equals(status, TradingConstant.WECHAT_REFUND_SUCCESS)) {
+            refundRecord.setRefundStatus(RefundStatusEnum.SUCCESS);
+        } else {
+            refundRecord.setRefundStatus(RefundStatusEnum.FAIL);
         }
-        throw new CommonException(ErrorInfo.Code.TRADE_FAILED, TradingEnum.NATIVE_QUERY_REFUND_FAIL.getValue());
     }
 }
