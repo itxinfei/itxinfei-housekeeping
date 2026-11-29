@@ -19,7 +19,12 @@ public enum PayChannelEnum {
      * 模拟支付：自建收银台，不调用任何第三方。
      * 用于微信无沙箱时的全链路回归（下单、回调验签、金额校验、幂等、退款），以及离线/CI 环境。
      */
-    MOCK("模拟支付");
+    MOCK("模拟支付"),
+    /**
+     * Antom（蚂蚁国际）跨境收单，CKP Hosted 托管收银台。
+     * 沙箱 clientId 形如 SANDBOX_xxxx，存在 pay_channel.app_id；企业标识仍用内部数字。
+     */
+    ANTOM("Antom跨境收单");
 
     private final String value;
 
