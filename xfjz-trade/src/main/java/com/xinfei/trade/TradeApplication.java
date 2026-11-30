@@ -6,6 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * @author itxinfei
@@ -13,6 +14,7 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 @Slf4j
 @MapperScan("com.xinfei.trade.mapper")
 @SpringBootApplication
+@EnableScheduling
 public class TradeApplication {
     public static void main(String[] args) {
         new SpringApplicationBuilder(TradeApplication.class)

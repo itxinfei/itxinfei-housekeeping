@@ -147,6 +147,7 @@
 - 业务回调失败进 `pay_notify_task` 重试；回调线程不做重业务
 - 本地统一 MOCK 联调；`pay.realEnabled=false` 时不碰真实资金
 - 不得新增第二种支付技术栈。变更先改 ADR，再改代码，再同步 `~/.aiglobal` 第 8 节并跑 `sync-rules.ps1`
+- 回调重试有两条入口：xxl 的 `payNotifyJob` 与 trade 内部 `@Scheduled`（默认 60s，`xinfei.trade.notify.dispatch-delay-ms`），共用同一把 Redisson 锁 `LOCK:xfjz:trade:pay-notify:dispatch`；xxl 注册失败时内部调度照常工作，不阻塞支付回调闭环
 
 ## 技术栈版本基线（2026-11-30 现场实测，禁止凭记忆改）
 

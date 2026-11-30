@@ -12,10 +12,13 @@ import com.xinfei.trade.model.domain.PayNotifyTask;
 import com.xinfei.trade.model.domain.Trading;
 import com.xinfei.trade.service.PayAppService;
 import com.xinfei.trade.service.PayNotifyTaskService;
+import com.xinfei.redis.helper.LockHelper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.redisson.api.RLock;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.net.URI;
@@ -28,6 +31,7 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 业务回调重试实现。
@@ -53,6 +57,9 @@ public class PayNotifyTaskServiceImpl extends ServiceImpl<PayNotifyTaskMapper, P
 
     @Resource
     private PayAppService payAppService;
+
+    @Resource
+    private LockHelper lockHelper;
 
     private final HttpClient httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5))
@@ -101,20 +108,46 @@ public class PayNotifyTaskServiceImpl extends ServiceImpl<PayNotifyTaskMapper, P
 
     @Override
     public int dispatchPending() {
-        LambdaQueryWrapper<PayNotifyTask> wrapper = new LambdaQueryWrapper<>();
-        wrapper.in(PayNotifyTask::getStatus, PayNotifyTask.STATUS_PENDING, PayNotifyTask.STATUS_RETRY)
-                .and(q -> q.isNull(PayNotifyTask::getNextRetryTime)
-                        .or().le(PayNotifyTask::getNextRetryTime, LocalDateTime.now()))
-                .orderByAsc(PayNotifyTask::getId)
-                .last("LIMIT " + Math.max(1, batchSize));
-        List<PayNotifyTask> tasks = super.list(wrapper);
-        int success = 0;
-        for (PayNotifyTask task : tasks) {
-            if (dispatch(task)) {
-                success++;
-            }
+        // 内部调度与 xxl-job 是两条入口，统一用同一把分布式锁，多实例也不会重复派发
+        RLock lock = lockHelper.trylock("xfjz:trade:pay-notify:dispatch", 0, 30000, TimeUnit.MILLISECONDS);
+        if (lock == null) {
+            return 0;
         }
-        return success;
+        try {
+            LambdaQueryWrapper<PayNotifyTask> wrapper = new LambdaQueryWrapper<>();
+            wrapper.in(PayNotifyTask::getStatus, PayNotifyTask.STATUS_PENDING, PayNotifyTask.STATUS_RETRY)
+                    .and(q -> q.isNull(PayNotifyTask::getNextRetryTime)
+                            .or().le(PayNotifyTask::getNextRetryTime, LocalDateTime.now()))
+                    .orderByAsc(PayNotifyTask::getId)
+                    .last("LIMIT " + Math.max(1, batchSize));
+            List<PayNotifyTask> tasks = super.list(wrapper);
+            int success = 0;
+            for (PayNotifyTask task : tasks) {
+                if (dispatch(task)) {
+                    success++;
+                }
+            }
+            return success;
+        } finally {
+            lockHelper.unlock(lock);
+        }
+    }
+
+    /**
+     * 内部兜底调度：不依赖 xxl-job 是否注册成功，到点自己派发。
+     * 与 xxl 的 payNotifyJob 共用 dispatchPending 的锁，两条入口并存也安全。
+     */
+    @Scheduled(fixedDelayString = "${xinfei.trade.notify.dispatch-delay-ms:60000}",
+            initialDelayString = "${xinfei.trade.notify.dispatch-initial-delay-ms:20000}")
+    public void dispatchPendingScheduled() {
+        try {
+            int sent = dispatchPending();
+            if (sent > 0) {
+                log.info("内部调度派发业务回调成功 {} 条", sent);
+            }
+        } catch (Exception e) {
+            log.warn("内部调度派发业务回调异常", e);
+        }
     }
 
     private boolean dispatch(PayNotifyTask task) {
