@@ -147,3 +147,33 @@
 - 业务回调失败进 `pay_notify_task` 重试；回调线程不做重业务
 - 本地统一 MOCK 联调；`pay.realEnabled=false` 时不碰真实资金
 - 不得新增第二种支付技术栈。变更先改 ADR，再改代码，再同步 `~/.aiglobal` 第 8 节并跑 `sync-rules.ps1`
+
+## 技术栈版本基线（2026-11-30 现场实测，禁止凭记忆改）
+
+所有版本均逐台取证。改版本必须走：改 pom → 打包 → 解压 fat jar 验 `BOOT-INF/lib` 内真实版本 → 改本节。
+
+| 组件 | 定版 | 取证方式 |
+| --- | --- | --- |
+| JDK | 25.0.5.1 LTS | `java -version` |
+| Spring Boot | 4.0.10 | pom parent + jar 内 `spring-boot-4.0.10.jar` |
+| Spring Cloud | 2025.1.5（解析 5.0.5 / openfeign 5.0.4） | BOM + jar |
+| Spring Cloud Alibaba | 2025.1.0.0 | BOM + jar |
+| Nacos 服务端 | 3.3.1 | `:8080/v3/console/server/state` 返回 `"version":"3.3.1"` |
+| Nacos 客户端 | 3.3.1（pom 显式钉版，覆盖 SCA BOM 默认的 3.1.1） | jar 内 `nacos-client-3.3.1.jar` |
+| MyBatis-Plus | 3.5.18.1 | jar |
+| MySQL | 8.4.13 | `select version()` |
+| MySQL 驱动 | mysql-connector-j 26.10.0 | jar |
+| Redis | 8.10.3 | `INFO server` |
+| RabbitMQ | 4.4.1 / Erlang 29.1.3 | 15672 `/api/overview` |
+| Elasticsearch | 9.5.7（服务端与客户端同版） | `:9200` + jar |
+| xxl-job | 3.5.0（core 与 admin 同版；官方无 3.7.3，中央 latest=3.5.0） | jar + admin 页面 `admin_version` |
+| ShardingSphere | 5.5.3 | 本地仓库 |
+| Seata | 2.6.0 | 仓库 + `8091` 可连 |
+| Redisson | 4.8.0 | jar |
+| Sa-Token | 1.46.0（starter 与插件统一，禁止残留 1.45.0） | 本地仓库 |
+| Knife4j | 4.5.0 | jar |
+| 微信 SDK | WxJava `weixin-java-pay` 4.8.0 | jar |
+| 支付宝 SDK | `alipay-sdk-java` 4.40.1097.ALL（xfwm 已由 4.40.1044 对齐） | jar |
+
+- Maven 3.9.16；本地仓库 `D:\devops\repository`；dev/test 共用 `192.168.20.88` 一套中间件
+- 禁止：把 Spring Boot 升到 4.1.x/4.2.0（中央已有但定版 4.0.10）、把 nacos-client 退回 3.1.1、把 xxl-job 换成不存在的 3.7.3

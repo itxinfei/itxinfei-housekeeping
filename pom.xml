@@ -55,6 +55,8 @@
         <spring-boot.version>4.0.10</spring-boot.version>
         <spring-cloud.version>2025.1.5</spring-cloud.version>
         <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
+        <!-- Nacos 客户端：与服务端 3.3.1 同版本。SCA 2025.1.0.0 BOM 默认 3.1.1，必须显式钉住 -->
+        <nacos-client.version>3.3.1</nacos-client.version>
         <!-- 数据访问 -->
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
         <shardingsphere-jdbc.version>5.5.3</shardingsphere-jdbc.version>
@@ -105,6 +107,12 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <!-- Nacos 客户端显式钉版：覆盖 SCA BOM 的 3.1.1，与服务端 3.3.1 对齐（2026-11-30 定版） -->
+            <dependency>
+                <groupId>com.alibaba.nacos</groupId>
+                <artifactId>nacos-client</artifactId>
+                <version>${nacos-client.version}</version>
+            </dependency>
             <!-- SS 5.5 起聚合坐标改为 shardingsphere-jdbc（含 standalone 与 SPI 装配） -->
             <dependency>
                 <groupId>org.apache.shardingsphere</groupId>
@@ -148,7 +156,7 @@
                 <artifactId>mybatis-plus-spring</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
-            <!-- 网关：SC 2025.1.2 更名为 server-webmvc/webflux -->
+            <!-- 网关：SC 2025.1.5 更名为 server-webmvc/webflux -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
@@ -185,7 +193,7 @@
                 <version>${aspectj.version}</version>
             </dependency>
             <!-- Hibernate Validator（SB4 BOM 管理，保留覆盖） -->
-            <!-- hibernate-validator 版本由 Spring Boot 4.1.3 BOM 管理，不写死 -->
+            <!-- hibernate-validator 版本由 Spring Boot 4.0.10 BOM 管理，不写死 -->
             <!-- Hutool -->
             <dependency>
                 <groupId>cn.hutool</groupId>
@@ -254,12 +262,12 @@
             <dependency>
                 <groupId>cn.dev33</groupId>
                 <artifactId>sa-token-spring-boot4-starter</artifactId>
-                <version>1.45.0</version>
+                <version>${sa-token.version}</version>
             </dependency>
             <dependency>
                 <groupId>cn.dev33</groupId>
                 <artifactId>sa-token-reactor-spring-boot4-starter</artifactId>
-                <version>1.45.0</version>
+                <version>${sa-token.version}</version>
             </dependency>
             <dependency>
                 <groupId>cn.dev33</groupId>
