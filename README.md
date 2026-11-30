@@ -24,6 +24,13 @@
   <a href="https://itxinfei.github.io/xfjz/">项目官网</a>
 </p>
 
+<p align="center">
+项目官网（两个站内容一致，按自己的网络选一个打得开的）<br>
+<a href="https://itxinfei.github.io/xfjz/"><b>itxinfei.github.io/xfjz</b></a>（GitHub Pages · 海外更稳）　·　Cloudflare Pages · 项目名 <code>xfjz</code>（域名部署后回填）
+<br>
+<sub>API 文档 <a href="https://itxinfei.github.io/xfjz/api.html">api.html</a>、文档站 <a href="https://itxinfei.github.io/xfjz/doc.html">doc.html</a> 两个站同路径都有</sub>
+</p>
+
 **是什么：** 一套覆盖用户下单、机构抢单/派单、上门服务、结算抽成的家政 O2O 服务端；运营后台、机构端、用户端共用一套订单模型。
 
 ## 60 秒看懂
@@ -231,5 +238,5 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 ---
 
 仓库：[gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz)<br>
-项目官网（GitHub Pages · 海外稳）：[itxinfei.github.io/xfjz](https://itxinfei.github.io/xfjz/)<br>
+项目官网（两个站内容一致，按自己的网络选一个打得开的）：[itxinfei.github.io/xfjz](https://itxinfei.github.io/xfjz/)（GitHub Pages · 海外稳） · Cloudflare Pages · 项目名 <code>xfjz</code>（域名部署后回填）<br>
 GitHub 镜像：[github.com/itxinfei/xfjz](https://github.com/itxinfei/xfjz)
