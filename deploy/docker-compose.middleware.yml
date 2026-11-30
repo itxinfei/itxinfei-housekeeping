@@ -56,7 +56,8 @@ services:
       retries: 12
 
   nacos:
-    image: nacos/nacos-server:v3.3.0
+    # v3.3.1（2026-11-27 发布）；与 88 运行态 .compose-88.yml 一致，禁止回退 v3.3.0
+    image: nacos/nacos-server:v3.3.1
     container_name: nacos-v3
     restart: unless-stopped
     depends_on:

@@ -1,7 +1,7 @@
 # 心飞家政（xfjz）补充中间件：XXL-Job / Seata
-# 版本口径：《部署手册-中间件与数据》§2 —— XXL-Job 3.3.2、Seata 2.6.0
+# 版本口径：《部署手册-中间件与数据》§2 —— XXL-Job 3.5.0（admin 页面 admin_version 实测）、Seata 2.6.0
 # 端口口径：§3 —— XXL-Job 8086、Seata 8091/7091
-# MySQL / Redis / Nacos / RabbitMQ / MinIO / ES 由同目录 docker-compose.yml 提供，此处不重复
+# MySQL / Redis / Nacos / RabbitMQ / MinIO / ES 由同目录 docker-compose.middleware.yml 提供，此处不重复
 name: middleware-addon
 
 services:

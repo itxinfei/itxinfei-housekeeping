@@ -40,8 +40,8 @@ python3 nacos_import.py --publish  # 发布到命名空间 xfjz
 
 ## 版本核对出来的事实（2026-11-24）
 
-- `xuxueli/xxl-job-admin:3.3.2`、`apache/seata-server:2.6.0`、`nacos/nacos-server:v3.3.0`、`library/redis:8.10.3` 四个 tag 都存在。
+- `xuxueli/xxl-job-admin:3.5.0`、`apache/seata-server:2.6.0`、`nacos/nacos-server:v3.3.1`、`library/redis:8.10.3` 四个 tag 都存在。
 - `library/rabbitmq` **没有 4.4.0**，4.4 线当前是 `4.4.1`；按"只能更优"用 `4.4.1-management`。
 - `elasticsearch:9.5.7` 只在 `docker.elastic.co` 有，国内镜像站还停在 9.5.5，必须直连拉。
-- XXL-Job 3.x 的表结构与 2.4.1 不同（8 张表，含 `xxl_job_registry`），升级前要重建 `xxl_job` 库；本机已按 3.3.2 的 `tables_xxl_job.sql` 重建。
+- XXL-Job 3.x 的表结构与 2.4.1 不同（8 张表，含 `xxl_job_registry`），升级前要重建 `xxl_job` 库；本机已按 3.5.0 的 `tables_xxl_job.sql` 重建。
 - Seata 2.6.0 控制台回到 7091（`server.port: 7091`），事务端口走 `seata.server.service-port: 8091`；注册到 Nacos 的命名空间必须与客户端一致（`xfjz`）。
