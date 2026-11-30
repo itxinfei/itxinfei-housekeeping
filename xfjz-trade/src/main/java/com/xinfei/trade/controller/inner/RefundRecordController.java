@@ -12,6 +12,8 @@ import com.xinfei.trade.model.domain.RefundRecord;
 
 import com.xinfei.trade.service.BasicPayService;
 
+import com.xinfei.trade.service.RefundRecordService;
+
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import io.swagger.v3.oas.annotations.Parameter;
@@ -21,6 +23,8 @@ import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.Operation;
 
 import org.springframework.web.bind.annotation.PostMapping;
+
+import org.springframework.web.bind.annotation.GetMapping;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -60,6 +64,10 @@ public class RefundRecordController implements RefundRecordApi {
 
     private BasicPayService basicPayService;
 
+    @Resource
+
+    private RefundRecordService refundRecordService;
+
 
 
     /***
@@ -94,6 +102,20 @@ public class RefundRecordController implements RefundRecordApi {
 
         return BeanUtil.toBean(refundRecord,ExecutionResultResDTO.class);
 
+    }
+
+    /***
+     * 按退款单号查询退款结果
+     * 业务侧发起退款后拿 refundNo 轮询，refundStatus：1-退款中 2-退款成功 3-退款失败
+     *
+     * @param refundNo 退款单号
+     * @return 退款单；不存在返回 null
+     */
+    @GetMapping("findByRefundNo")
+    @Operation(summary = "按退款单号查询退款结果", description = "refundStatus：1-退款中 2-退款成功 3-退款失败")
+    @Parameters({@Parameter(name = "refundNo", description = "退款单号", required = true)})
+    public RefundRecord findByRefundNo(@RequestParam("refundNo") Long refundNo) {
+        return this.refundRecordService.findByRefundNo(refundNo);
     }
 
 }

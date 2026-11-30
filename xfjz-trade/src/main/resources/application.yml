@@ -73,6 +73,11 @@ xinfei:
     currency: ${antom.currency:USD} #结算币种，联调按元→最小单位直接乘 100
     debug-log: ${antom.debug-log:true} #请求/响应/通知落 antom_debug.log，上线前关
     debug-log-path: ${antom.debug-log-path:antom_debug.log}
+  trade: #支付中心向业务方推送支付结果（pay_notify_task 重试队列）
+    notify:
+      token: xfjz-trade-notify-2026 #业务方验签密钥，请求头 X-Pay-Sign=HMAC-SHA256(token,body)；生产改强随机
+      timeout-seconds: 10 #单次回调超时
+      batch-size: 20 #每轮最多捞取待重试任务数
 
 
 
