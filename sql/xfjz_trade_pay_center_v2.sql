@@ -41,43 +41,8 @@ CREATE TABLE IF NOT EXISTS `pay_notify_task` (
   KEY `idx_status_retry` (`status`, `next_retry_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='业务回调重试任务';
 
--- 3. 渠道对账单：每天每个渠道一行，存原始账单与解析结果
-CREATE TABLE IF NOT EXISTS `settle_bill` (
-  `id` bigint NOT NULL AUTO_INCREMENT,
-  `bill_date` date NOT NULL COMMENT '账单日期',
-  `channel_code` varchar(16) NOT NULL COMMENT '渠道编码',
-  `enterprise_id` bigint NOT NULL COMMENT '商户号',
-  `total_count` int NOT NULL DEFAULT 0 COMMENT '账单笔数',
-  `total_amount` bigint NOT NULL DEFAULT 0 COMMENT '账单总额，分',
-  `local_count` int NOT NULL DEFAULT 0 COMMENT '本地笔数',
-  `local_amount` bigint NOT NULL DEFAULT 0 COMMENT '本地总额，分',
-  `diff_count` int NOT NULL DEFAULT 0 COMMENT '差异笔数',
-  `status` tinyint NOT NULL DEFAULT 0 COMMENT '0-未对账，1-已对账，2-有差异待处理',
-  `created` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_date_channel_mch` (`bill_date`, `channel_code`, `enterprise_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='渠道对账单';
-
--- 4. 对账差异明细：人工或自动处理的工单
-CREATE TABLE IF NOT EXISTS `settle_detail` (
-  `id` bigint NOT NULL AUTO_INCREMENT,
-  `bill_id` bigint NOT NULL COMMENT '对账单ID',
-  `bill_date` date NOT NULL,
-  `channel_code` varchar(16) NOT NULL,
-  `trading_order_no` bigint DEFAULT NULL COMMENT '平台交易单号',
-  `channel_trade_no` varchar(64) DEFAULT NULL COMMENT '渠道流水号',
-  `diff_type` varchar(32) NOT NULL COMMENT 'LOCAL_ONLY-本地有渠道无；CHANNEL_ONLY-渠道有本地无；AMOUNT_DIFF-金额不一致；STATE_DIFF-状态不一致',
-  `local_amount` bigint DEFAULT NULL,
-  `channel_amount` bigint DEFAULT NULL,
-  `handle_status` tinyint NOT NULL DEFAULT 0 COMMENT '0-待处理，1-已处理，2-忽略',
-  `handle_memo` varchar(500) DEFAULT NULL,
-  `created` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  KEY `idx_bill` (`bill_id`),
-  KEY `idx_handle` (`handle_status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='对账差异明细';
+-- 3. 对账不新建表：已有 reconciliation_diff + ReconciliationService.reconcile()（GAP-PAY-003），
+--    以逐单渠道复核为准、差异落 reconciliation_diff。再建一套对账单会造成口径分裂，故不建。
 
 -- 5. pay_channel 增加 pay_app_id（一个应用可挂多渠道）
 -- 注意：pay_channel 已有 app_id（varchar，存微信 AppID），新列必须命名 pay_app_id，不能复用 app_id

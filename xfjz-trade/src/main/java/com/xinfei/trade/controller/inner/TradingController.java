@@ -175,6 +175,14 @@ public class TradingController implements TradingApi {
         return true;
     }
 
+    @PostMapping("/close")
+    @Operation(summary = "关闭交易单",
+            description = "业务侧取消订单时调用：内部对渠道发起关单（支付宝/微信真实关单，MOCK/OFFLINE 直接置取消），清空二维码，交易单置 QXDD。已付款或已取消的重复调用按幂等处理")
+    @Parameters({@Parameter(name = "tradingOrderNo", description = "交易单号", required = true)})
+    public Boolean closeTrading(@RequestParam("tradingOrderNo") Long tradingOrderNo) {
+        return basicPayService.closeTrading(tradingOrderNo);
+    }
+
 
 
 
