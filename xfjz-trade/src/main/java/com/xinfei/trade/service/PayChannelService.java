@@ -31,6 +31,16 @@ public interface PayChannelService extends IService<PayChannel> {
     PayChannel findByEnterpriseId(Long enterpriseId, String channelLabel);
 
     /**
+     * 按支付应用 + 通道标识查询启用中的渠道配置。
+     * 多应用接入后，同一通道在不同应用下可以是不同商户号，必须按 payAppId 隔离。
+     *
+     * @param payAppId     支付应用ID（pay_app.id）
+     * @param channelLabel 通道唯一标记
+     * @return 启用的渠道配置，不存在返回 null
+     */
+    PayChannel findByPayAppId(Long payAppId, String channelLabel);
+
+    /**
      * @param payChannelDTO 对象信息
      * @return PayChannelEntity 交易渠道对象
      * @Description 创建支付通道

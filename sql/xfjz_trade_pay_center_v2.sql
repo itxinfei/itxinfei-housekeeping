@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS `pay_app` (
 -- 2. 业务回调重试队列：渠道回调只管收钱，业务通知靠它送达
 CREATE TABLE IF NOT EXISTS `pay_notify_task` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `app_id` bigint NOT NULL COMMENT '支付应用ID',
+  `pay_app_id` bigint NOT NULL COMMENT '支付应用ID',
   `app_key` varchar(64) NOT NULL COMMENT '应用标识（冗余，便于定位）',
   `trading_order_no` bigint NOT NULL COMMENT '交易单号',
   `product_order_no` bigint DEFAULT NULL COMMENT '业务订单号',
@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS `pay_notify_task` (
   `created` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_app_trading_type` (`app_id`, `trading_order_no`, `notify_type`),
+  UNIQUE KEY `uk_app_trading_type` (`pay_app_id`, `trading_order_no`, `notify_type`),
   KEY `idx_status_retry` (`status`, `next_retry_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='业务回调重试任务';
 
@@ -79,12 +79,13 @@ CREATE TABLE IF NOT EXISTS `settle_detail` (
   KEY `idx_handle` (`handle_status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='对账差异明细';
 
--- 5. pay_channel 增加 app_id（一个应用可挂多渠道）
+-- 5. pay_channel 增加 pay_app_id（一个应用可挂多渠道）
+-- 注意：pay_channel 已有 app_id（varchar，存微信 AppID），新列必须命名 pay_app_id，不能复用 app_id
 SET @has_app_id := (SELECT COUNT(*) FROM information_schema.columns
-                    WHERE table_schema = 'xfjz_trade' AND table_name = 'pay_channel' AND column_name = 'app_id');
+                    WHERE table_schema = 'xfjz_trade' AND table_name = 'pay_channel' AND column_name = 'pay_app_id');
 SET @ddl := IF(@has_app_id = 0,
-  'ALTER TABLE `pay_channel` ADD COLUMN `app_id` bigint DEFAULT NULL COMMENT ''所属支付应用ID，NULL 表示历史数据待回填'' AFTER `id`, ADD INDEX `idx_app_id` (`app_id`)',
-  'SELECT ''pay_channel.app_id 已存在，跳过'' AS skipped');
+  'ALTER TABLE `pay_channel` ADD COLUMN `pay_app_id` bigint DEFAULT NULL COMMENT ''所属支付应用ID，NULL 表示历史数据待回填'' AFTER `id`, ADD INDEX `idx_pay_app_id` (`pay_app_id`)',
+  'SELECT ''pay_channel.pay_app_id 已存在，跳过'' AS skipped');
 PREPARE stmt FROM @ddl;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;

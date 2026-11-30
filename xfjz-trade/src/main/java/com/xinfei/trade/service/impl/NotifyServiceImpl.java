@@ -22,6 +22,7 @@ import com.xinfei.trade.model.domain.PayChannel;
 import com.xinfei.trade.model.domain.Trading;
 import com.xinfei.trade.service.IOrderInsuranceService;
 import com.xinfei.trade.service.NotifyService;
+import com.xinfei.trade.service.PayNotifyTaskService;
 import com.xinfei.trade.service.TradingService;
 import com.github.binarywang.wxpay.bean.notify.SignatureHeader;
 import com.github.binarywang.wxpay.bean.notify.WxPayNotifyV3Result;
@@ -76,6 +77,9 @@ public class NotifyServiceImpl implements NotifyService {
 
     @Resource
     private RefundRecordService refundRecordService;
+
+    @Resource
+    private PayNotifyTaskService payNotifyTaskService;
 
     @Override
     public void wxPayNotify(String body, SignatureHeader header, Long enterpriseId) throws CommonException {
@@ -403,6 +407,15 @@ public class NotifyServiceImpl implements NotifyService {
 
             String msg = JSONUtil.toJsonStr(Collections.singletonList(tradeStatusMsg));
             rabbitClient.sendMsg(MqConstants.Exchanges.TRADE, MqConstants.RoutingKeys.TRADE_UPDATE_STATUS, msg);
+
+            // 外部项目（不在 MQ 体系内）走 HTTP 回调，登记 pay_notify_task 由任务重试
+            if (ObjectUtil.equal(targetState, TradingStateEnum.YJS)) {
+                try {
+                    this.payNotifyTaskService.createPaySuccessTask(trading);
+                } catch (Exception e) {
+                    log.error("创建业务回调任务失败：tradingOrderNo={}", tradingOrderNo, e);
+                }
+            }
         } catch (CommonException e) {
             throw e;
         } catch (Exception e) {
