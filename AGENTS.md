@@ -171,6 +171,12 @@
 | xxl-job | 3.5.0（core 与 admin 同版；官方无 3.7.3，中央 latest=3.5.0） | jar + admin 页面 `admin_version` |
 | ShardingSphere | 5.5.3 | 本地仓库 |
 | Seata | 2.6.0 | 仓库 + `8091` 可连 |
+| Seata Namingserver | 2.7.0（官方镜像只发 latest，digest 固定；Console 7091→8081） | 7091 Console + TC 注册 healthy |
+| Spring Boot Admin | 4.0.4（SBA 首位必须跟 Boot 小版本，4.1.x 在 Boot 4.0.10 下报 NoClassDefFoundError: InetAddressFilter） | xfhj-admin pom |
+| MongoDB | 8.2.12 | 27017 + 88 实况 |
+| Kafka | 4.4.0（KRaft，无 ZK） | 9092 |
+| Kibana | 9.5.7（必须与 ES 同版） | 5601 |
+| Neo4j | 2026.10.2 | 7474/7687 |
 | Redisson | 4.8.0 | jar |
 | Sa-Token | 1.46.0（starter 与插件统一，禁止残留 1.45.0） | 本地仓库 |
 | Knife4j | 4.5.0 | jar |
