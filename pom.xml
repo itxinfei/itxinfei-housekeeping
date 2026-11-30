@@ -156,11 +156,12 @@
                 <artifactId>mybatis-plus-spring</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
-            <!-- 网关：SC 2025.1.5 更名为 server-webmvc/webflux -->
+            <!-- 网关：SC 2025.1.5 起更名 server-webflux。该 starter 坐标不在 spring-cloud-gateway-dependencies 的托管范围（删版本会报 missing），
+                 故显式钉 5.0.5，与 BOM 内 spring-cloud-gateway 5.0.5 对齐；禁止再写 5.0.3 -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
-                <version>5.0.3</version>
+                <version>5.0.5</version>
             </dependency>
             <!-- ES Java API Client（9.x） -->
             <dependency>
