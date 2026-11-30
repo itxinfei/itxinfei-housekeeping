@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/logo.png" width="360" alt="心飞家政">
+<img src="docs/brand/banner.png" width="100%" alt="心飞家政 · XINFEI HOUSEWORK">
 
 **用户下单、机构接单、平台抽成，一条链路跑完。**
 
