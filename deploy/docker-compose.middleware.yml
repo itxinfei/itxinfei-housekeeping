@@ -75,7 +75,7 @@ services:
       MYSQL_SERVICE_USER: root
       MYSQL_SERVICE_PASSWORD: "123456"
       MYSQL_SERVICE_DB_PARAM: "characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true&useUnicode=true&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true"
-      NACOS_AUTH_ENABLE: "true"
+      NACOS_AUTH_ENABLE: "false"   # 2026-11-30 裁决：88 内网机不折腾鉴权，与运行态 .compose-88.yml 保持一致；改 true 前先确认客户端已全部带 token
       NACOS_AUTH_TOKEN: "osfCLV7vzmEiOfd7vWokknRD4nQCoYhQ10pg5MXWyZc="
       NACOS_AUTH_IDENTITY_KEY: serverIdentity
       NACOS_AUTH_IDENTITY_VALUE: nacos
