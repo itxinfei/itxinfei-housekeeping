@@ -148,6 +148,7 @@
 - 本地统一 MOCK 联调；`pay.realEnabled=false` 时不碰真实资金
 - 不得新增第二种支付技术栈。变更先改 ADR，再改代码，再同步 `~/.aiglobal` 第 8 节并跑 `sync-rules.ps1`
 - 回调重试有两条入口：xxl 的 `payNotifyJob` 与 trade 内部 `@Scheduled`（默认 60s，`xinfei.trade.notify.dispatch-delay-ms`），共用同一把 Redisson 锁 `LOCK:xfjz:trade:pay-notify:dispatch`；xxl 注册失败时内部调度照常工作，不阻塞支付回调闭环
+- xxl 执行器注册校验的是 admin 侧 `xxl.job.accessToken`。部署真源在 `deploy/addon/docker-compose.addon.yml`（`--xxl.job.accessToken=ab4139...cefd`），但**改该文件不会影响已在运行的容器**：必须 `docker inspect xxl-job` 看实际 Cmd，或 `docker compose up -d --force-recreate xxl-job` 重建，否则执行器永远报 `invalid request, accessToken or appname invalid.`
 
 ## 技术栈版本基线（2026-11-30 现场实测，禁止凭记忆改）
 
