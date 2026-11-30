@@ -130,7 +130,7 @@
 | 层 | 选型 |
 | --- | --- |
 | 后端 | JDK 25 · Spring Boot 4.0.10 · Spring Cloud 2025.1.1 · Spring Cloud Alibaba 2025.1.0.0 |
-| 注册配置 | Nacos 3.3.0 |
+| 注册配置 | Nacos 3.3.1 |
 | 数据 | MySQL 8.4.13 · MyBatis-Plus · ShardingSphere 5.5.3 · Seata 2.6.0 |
 | 缓存与检索 | Redis 8.10.3 · Redisson · Elasticsearch（检索 + 地理定位） |
 | 消息与同步 | RabbitMQ · Canal 异构数据同步 |
