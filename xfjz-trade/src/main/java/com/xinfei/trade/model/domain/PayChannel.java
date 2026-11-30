@@ -25,6 +25,13 @@ public class PayChannel implements Serializable {
     private Long id;
 
     /**
+     * 所属支付应用ID（关联 pay_app.id），NULL 表示历史数据待回填
+     * <p>
+     * 注意：下面的 appId 是微信 AppID（varchar），两者不是一回事
+     */
+    private Long payAppId;
+
+    /**
      * 通道名称
      */
     private String channelName;

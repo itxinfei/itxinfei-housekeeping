@@ -47,6 +47,18 @@ public class PayChannelServiceImpl extends ServiceImpl<PayChannelMapper, PayChan
     }
 
     @Override
+    public PayChannel findByPayAppId(Long payAppId, String channelLabel) {
+        if (payAppId == null) {
+            return null;
+        }
+        LambdaQueryWrapper<PayChannel> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(PayChannel::getPayAppId, payAppId)
+                .eq(PayChannel::getChannelLabel, channelLabel)
+                .eq(PayChannel::getEnableFlag, Constants.YES);
+        return super.getOne(queryWrapper);
+    }
+
+    @Override
     public PayChannel createPayChannel(PayChannelDTO payChannelDTO) {
         PayChannel payChannel = BeanUtil.toBean(payChannelDTO, PayChannel.class);
         boolean flag = super.save(payChannel);

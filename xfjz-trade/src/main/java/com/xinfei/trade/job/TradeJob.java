@@ -18,6 +18,7 @@ import com.xinfei.trade.model.dto.RefundRecordDTO;
 import com.xinfei.trade.model.dto.TradingDTO;
 import com.xinfei.trade.service.BasicPayService;
 import com.xinfei.trade.service.IOrderInsuranceService;
+import com.xinfei.trade.service.PayNotifyTaskService;
 import com.xinfei.trade.service.ReconciliationService;
 import com.xinfei.trade.service.RefundRecordService;
 import com.xinfei.trade.service.SettlementService;
@@ -61,6 +62,8 @@ public class TradeJob {
     private SettlementService settlementService;
     @Resource
     private IOrderInsuranceService orderInsuranceService;
+    @Resource
+    private PayNotifyTaskService payNotifyTaskService;
 
     /**
      * 分片广播方式查询支付状态
@@ -205,5 +208,15 @@ public class TradeJob {
     public void insuranceJob() {
         int count = this.orderInsuranceService.retryPending(200);
         XxlJobHelper.log("保障出单重试完成，处理 {} 条", count);
+    }
+
+    /**
+     * 业务回调投递（pay_notify_task）：扫到期任务投 HTTP 回调，失败按 1/2/4/8/16 分钟退避，6 次后转人工。
+     * 调度建议 1 分钟一次；只影响外部项目（xfyl/xfjy 等），xfjz 内部走 MQ 不受影响。
+     */
+    @XxlJob("payNotifyJob")
+    public void payNotifyJob() {
+        int count = this.payNotifyTaskService.dispatchPending();
+        XxlJobHelper.log("业务回调投递完成，本轮成功 {} 条", count);
     }
 }
