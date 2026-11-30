@@ -13,7 +13,8 @@
 | 运维与改造记录 | `环境与部署手册.md`、`改造与升级记录.md`、`工程质量与规范建设.md`（仓库本地维护，未随仓库公开） |
 | 方案设计与需求基线 | `docs/方案设计/`、`docs/需求文档/`（仓库本地维护，未随仓库公开） |
 | 源码 | <https://gitee.com/itxinfei/xfjz> |
-| 发行版 | <https://gitee.com/itxinfei/xfjz/releases> |
+| 发行版 | <https://gitee.com/itxinfei/xfjz/releases>（当前 v3.0.0） |
+| 项目官网 | <https://itxinfei.github.io/xfjz/>（GitHub Pages；Cloudflare 上线后并列） |
 
 ## 适用读者
 

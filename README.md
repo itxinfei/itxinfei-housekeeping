@@ -227,3 +227,9 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，漏洞报告见 [SECURITY.md](SECURITY.md)。
 
 维护者 [itxinfei](https://gitee.com/itxinfei) ｜ [gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz) ｜ itxinfei@163.com
+
+---
+
+仓库：[gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz)<br>
+项目官网（GitHub Pages · 海外稳）：[itxinfei.github.io/xfjz](https://itxinfei.github.io/xfjz/)<br>
+GitHub 镜像：[github.com/itxinfei/xfjz](https://github.com/itxinfei/xfjz)
