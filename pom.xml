@@ -53,7 +53,7 @@
         <aspectj.version>1.9.22.1</aspectj.version>
         <!-- Spring 全家桶 -->
         <spring-boot.version>4.0.10</spring-boot.version>
-        <spring-cloud.version>2025.1.1</spring-cloud.version>
+        <spring-cloud.version>2025.1.5</spring-cloud.version>
         <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
         <!-- 数据访问 -->
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
