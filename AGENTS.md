@@ -134,3 +134,16 @@
 - 同时统计模板内联 `style=` 与直写 `<el-table>` 的文件数/处数，只降不升；能复用列表组件就走组件，不在页面里各拼一套工具栏和表格。
 - 基线是债务清单，不是许可证：清一页下调一次；禁止用 `--update-baseline` / `ui:baseline` 把新违规洗成存量。
 - 交付前同时跑布局门禁与样式守卫：任一 FAIL 都不算完成。没有现成脚本时，用 `~/.aiglobal/ui-kit/init.ps1` 生成配置，再补基线比较。
+
+## 八、支付技术栈（已定版，2026-11-30）
+
+完整决策记录见 `docs/方案设计/10-支付技术栈定版-ADR.md`，本节只写结论。
+
+- 渠道 SDK 只有两个：微信 **WxJava**（`wx-java-pay-spring-boot-starter` 4.8.0）、支付宝 **`alipay-sdk-java-all`**
+- 所有心飞项目（xfjz/xfyl/xfjy/xfwm/xfjr）一律只调 `xfjz-trade` 的 `/trade/inner/*`；业务项目禁止引渠道 SDK、禁止持有私钥证书、禁止自写验签
+- 渠道编码：`ALI_PAY` / `WECHAT_PAY` / `MOCK` / `OFFLINE`；`ANTOM` 停用
+- 金额：库内与 Java 用 `long` 分；跨系统 DTO 用 `BigDecimal` 元两位小数
+- 支付成功只认 `tradingState=4` + `transactionId` 非空 + 金额一致
+- 业务回调失败进 `pay_notify_task` 重试；回调线程不做重业务
+- 本地统一 MOCK 联调；`pay.realEnabled=false` 时不碰真实资金
+- 不得新增第二种支付技术栈。变更先改 ADR，再改代码，再同步 `~/.aiglobal` 第 8 节并跑 `sync-rules.ps1`
