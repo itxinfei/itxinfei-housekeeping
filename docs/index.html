@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>心飞家政 · XINFEI HOUSEWORK — 用户下单、机构接单、平台抽成的家政 O2O 服务端</title>
+<meta name="description" content="心飞家政（xfjz）：四端一体的家政 O2O 服务端，三种角色共用一套订单与结算模型，B2B2C / C2B2C 两种模式。JDK 25 + Spring Boot 4.0.10 微服务，10 个可部署服务、14 个框架组件，Apache-2.0。">
+<style>
+:root{
+  --brand:#2E9E7E;
+  --brand-deep:#1F7A60;
+  --brand-ink:#14574555;
+  --bg:#FAF7F2;
+  --surface:#FFFFFF;
+  --surface-warm:#F3EEE5;
+  --ink:#1D2622;
+  --muted:#5F6D66;
+  --line:#E5DDD0;
+  --line-strong:#CFC5B4;
+  --code-bg:#16211D;
+  --code-ink:#E8F2ED;
+  --radius-lg:12px;
+  --radius-md:6px;
+  --radius-sm:4px;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;
+}
+img{max-width:100%;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+code,pre,.mono{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace}
+.container{width:100%;max-width:1120px;margin:0 auto;padding-left:var(--space-4);padding-right:var(--space-4)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* ---------- 顶部导航 ---------- */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:var(--space-4);min-height:64px;flex-wrap:wrap;padding-top:var(--space-2);padding-bottom:var(--space-2)}
+.brand{display:flex;align-items:center;gap:var(--space-2);font-weight:700;font-size:18px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand svg{flex:0 0 auto}
+.brand-sub{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--brand-deep);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:0 var(--space-2)}
+.nav-links{display:flex;gap:var(--space-4);margin-left:auto;flex-wrap:wrap}
+.nav-links a{color:var(--muted);font-size:15px}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.nav-actions{display:flex;gap:var(--space-2)}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);
+  font-size:15px;font-weight:600;line-height:1.4;border:1px solid transparent;cursor:pointer}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--brand);color:#FFFFFF}
+.btn-primary:hover{background:var(--brand-deep)}
+.btn-outline{background:transparent;color:var(--brand-deep);border-color:var(--brand)}
+.btn-outline:hover{background:#EAF4EF}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{background:var(--surface-warm)}
+.btn-sm{padding:var(--space-1) var(--space-3);font-size:14px}
+
+/* ---------- Hero ---------- */
+.hero{border-bottom:1px solid var(--line);background:
+  linear-gradient(180deg,#FFFFFF 0%,var(--bg) 100%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--space-12);align-items:center;
+  padding-top:var(--space-16);padding-bottom:var(--space-16)}
+.eyebrow{margin:0 0 var(--space-3);font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--brand-deep)}
+h1{margin:0 0 var(--space-4);font-size:40px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.lead{margin:0 0 var(--space-6);font-size:17px;color:var(--muted);max-width:56ch}
+.badges{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-6)}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1);
+  font-size:13px;font-weight:600;color:var(--ink);
+  background:var(--surface-warm);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:var(--space-1) var(--space-3)}
+.tag-accent{background:#E7F3EE;border-color:#BCDDD1;color:var(--brand-deep)}
+.cta-row{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-bottom:var(--space-8)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);
+  border-top:1px solid var(--line);padding-top:var(--space-6)}
+.stat-num{font-size:32px;font-weight:800;line-height:1.1;color:var(--brand-deep)}
+.stat-lab{font-size:13px;color:var(--muted);margin-top:var(--space-1)}
+.hero-fig{margin:0}
+.hero-fig figcaption{margin-top:var(--space-3);font-size:13px;color:var(--muted);text-align:center}
+.house-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-6)}
+.house-card svg{width:100%;height:auto;display:block}
+
+/* ---------- 通用区块 ---------- */
+.section{padding-top:var(--space-16);padding-bottom:var(--space-16);border-bottom:1px solid var(--line)}
+.section:last-of-type{border-bottom:0}
+.sec-head{max-width:720px;margin-bottom:var(--space-12)}
+.sec-head h2{margin:0 0 var(--space-3);font-size:28px;line-height:1.3;font-weight:800}
+.sec-head p{margin:0;color:var(--muted);font-size:16px}
+.sec-eyebrow{margin:0 0 var(--space-2);font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--brand-deep)}
+
+/* ---------- 业务链路 ---------- */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-4);counter-reset:step}
+.flow li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:var(--space-4)}
+.flow li::before{counter-increment:step;content:counter(step);
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;background:var(--brand);color:#FFFFFF;
+  font-size:14px;font-weight:700;margin-bottom:var(--space-3)}
+.flow h3{margin:0 0 var(--space-2);font-size:15px;font-weight:700}
+.flow p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ---------- 卡片 ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-6)}
+.card h3{margin:0 0 var(--space-2);font-size:17px;font-weight:700;display:flex;align-items:center;gap:var(--space-2)}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.card-ico{flex:0 0 auto;width:20px;height:20px;color:var(--brand)}
+
+/* ---------- 服务清单 ---------- */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.svc-item{display:flex;gap:var(--space-3);align-items:flex-start;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4)}
+.svc-name{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:14px;font-weight:700;color:var(--brand-deep);word-break:break-all}
+.svc-port{flex:0 0 auto;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:12px;
+  color:var(--muted);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--space-1) var(--space-2);margin-left:auto}
+.svc-desc{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+
+/* ---------- 技术栈徽章 ---------- */
+.stack{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.stack-flat{margin:0}
+.stack-group{width:100%;margin-top:var(--space-4)}
+.stack-group:first-child{margin-top:0}
+.stack-label{width:100%;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-bottom:var(--space-2)}
+
+/* ---------- 代码块 ---------- */
+.codeblock{position:relative;background:var(--code-bg);border:1px solid #0E1713;border-radius:var(--radius-lg);
+  margin-bottom:var(--space-4)}
+.codeblock:last-child{margin-bottom:0}
+.codeblock-bar{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);
+  border-bottom:1px solid #26332D}
+.codeblock-title{font-size:12px;font-weight:700;letter-spacing:.12em;color:#8FB3A6}
+.copy-btn{margin-left:auto;background:#223129;color:#CFE6DD;border:1px solid #35473E;
+  border-radius:var(--radius-sm);padding:var(--space-1) var(--space-3);font-size:13px;font-weight:600;cursor:pointer}
+.copy-btn:hover{background:#2C4036}
+.copy-btn.is-copied{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
+.codeblock pre{margin:0;padding:var(--space-4);overflow-x:auto}
+.codeblock code{font-size:13px;line-height:1.75;color:var(--code-ink);white-space:pre}
+.tok-c{color:#7FA99A}
+.tok-k{color:#8FD3B8}
+
+/* ---------- 提示条 ---------- */
+.note{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--radius-md);
+  background:var(--surface);padding:var(--space-4);font-size:14px;color:var(--muted)}
+.note strong{color:var(--ink)}
+.note-tight{margin-top:var(--space-6)}
+.note-warn{border-left-color:#C9922E;background:#FBF4E4}
+
+/* ---------- 页脚 ---------- */
+.footer{padding-top:var(--space-12);padding-bottom:var(--space-12);background:var(--surface-warm)}
+.footer-grid{display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:space-between;align-items:flex-start}
+.footer h4{margin:0 0 var(--space-3);font-size:14px;font-weight:700}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-2);font-size:14px}
+.footer a{color:var(--muted)}
+.footer a:hover{color:var(--brand-deep)}
+.footer-meta{margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1280px){
+  .hero-grid{gap:var(--space-8)}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  .nav-inner{min-height:auto}
+  .nav-links{margin-left:0;width:100%;order:3}
+  .nav-actions{margin-left:auto}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-8);padding-top:var(--space-12);padding-bottom:var(--space-12)}
+  h1{font-size:30px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card-grid{grid-template-columns:minmax(0,1fr)}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .section{padding-top:var(--space-12);padding-bottom:var(--space-12)}
+  .sec-head{margin-bottom:var(--space-8)}
+  .footer-grid{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="心飞家政 首页">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 11.5 12 4l9 7.5" stroke="#2E9E7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.5 10.5V20h13v-9.5" stroke="#2E9E7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="10.5" y="14" width="3" height="6" fill="#2E9E7E"/>
+      </svg>
+      心飞家政<span class="brand-sub">XFJZ</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#chain">业务链路</a>
+      <a href="#services">服务拆分</a>
+      <a href="#stack">技术栈</a>
+      <a href="#start">快速开始</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/itxinfei/xfjz" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="https://xfjz.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">XINFEI HOUSEWORK · 家政 O2O 服务端</p>
+        <h1>用户下单、机构接单<br>平台按比例抽成</h1>
+        <p class="lead">运营方按区域上架服务定价，用户按定位下单支付，服务人员或机构抢单 / 接派单上门完成，一条链路跑完结算。B2B2C 与 C2B2C 的唯一区别是「服务由谁上架」，订单与结算模型完全一致。</p>
+        <div class="badges">
+          <span class="tag tag-accent">Spring Boot 4.0.10</span>
+          <span class="tag tag-accent">JDK 25</span>
+          <span class="tag">10 个可部署服务</span>
+          <span class="tag">14 个框架组件</span>
+          <span class="tag">Vue 3 管理端 + uni-app 用户端</span>
+          <span class="tag">Apache-2.0</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://xfjz.pages.dev/" target="_blank" rel="noopener">打开 Cloudflare Pages 站点</a>
+          <a class="btn btn-outline" href="https://github.com/itxinfei/xfjz" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a class="btn btn-ghost" href="https://itxinfei.github.io/xfjz/">GitHub Pages 本站</a>
+        </div>
+        <div class="stats">
+          <div><div class="stat-num">10</div><div class="stat-lab">可部署服务</div></div>
+          <div><div class="stat-num">14</div><div class="stat-lab">框架组件</div></div>
+          <div><div class="stat-num">4</div><div class="stat-lab">端形态</div></div>
+          <div><div class="stat-num">2</div><div class="stat-lab">业务模式</div></div>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <div class="house-card">
+          <svg viewBox="0 0 480 360" role="img" aria-label="房屋切面与服务时段示意：屋顶下分出四个功能间，右侧为服务时段刻度">
+            <!-- 屋顶 -->
+            <path d="M40 130 L240 40 L440 130" fill="none" stroke="#2E9E7E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 房体 -->
+            <rect x="60" y="130" width="360" height="180" rx="4" fill="#FFFFFF" stroke="#2E9E7E" stroke-width="4"/>
+            <!-- 隔墙：切成四间 -->
+            <line x1="180" y1="130" x2="180" y2="310" stroke="#2E9E7E" stroke-width="3"/>
+            <line x1="300" y1="130" x2="300" y2="310" stroke="#2E9E7E" stroke-width="3"/>
+            <line x1="60" y1="220" x2="420" y2="220" stroke="#E5DDD0" stroke-width="3"/>
+            <!-- 门（左下） -->
+            <rect x="96" y="246" width="48" height="64" rx="3" fill="#2E9E7E"/>
+            <circle cx="134" cy="278" r="3" fill="#FFFFFF"/>
+            <!-- 窗（左上） -->
+            <rect x="96" y="156" width="48" height="40" rx="3" fill="#E7F3EE" stroke="#2E9E7E" stroke-width="3"/>
+            <line x1="120" y1="156" x2="120" y2="196" stroke="#2E9E7E" stroke-width="2"/>
+            <line x1="96" y1="176" x2="144" y2="176" stroke="#2E9E7E" stroke-width="2"/>
+            <!-- 房间标签：右上 服务时段 -->
+            <circle cx="360" cy="176" r="24" fill="#FFFFFF" stroke="#B5713C" stroke-width="3"/>
+            <line x1="360" y1="176" x2="360" y2="160" stroke="#B5713C" stroke-width="3" stroke-linecap="round"/>
+            <line x1="360" y1="176" x2="372" y2="182" stroke="#B5713C" stroke-width="3" stroke-linecap="round"/>
+            <!-- 右下：阶梯折扣条 -->
+            <rect x="316" y="246" width="24" height="64" fill="#B5713C" opacity=".85"/>
+            <rect x="348" y="264" width="24" height="46" fill="#B5713C" opacity=".65"/>
+            <rect x="380" y="282" width="24" height="28" fill="#B5713C" opacity=".45"/>
+            <!-- 地基 -->
+            <line x1="32" y1="326" x2="448" y2="326" stroke="#CFC5B4" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <figcaption>房屋切面 × 服务时段：一套订单模型覆盖从下单到结算的各功能间</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. 核心能力 -->
+  <section class="section" id="cap">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">CAPABILITIES</p>
+        <h2>核心能力</h2>
+        <p>三句话讲不完的部分放在这里：订单怎么分层、状态怎么约束、多端怎么共用一套接口。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3><svg class="card-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" stroke="currentColor" stroke-width="2"/><line x1="2" y1="8" x2="18" y2="8" stroke="currentColor" stroke-width="2"/></svg>订单按压力分层</h3>
+          <p>manager 管生命周期、seize 管抢单、dispatch 管派单、history 管历史归档，秒级并发和低频事务互不拖死。</p>
+        </article>
+        <article class="card">
+          <h3><svg class="card-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 18 6v8l-8 4-8-4V6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>状态机驱动</h3>
+          <p>订单每一跳由 spring-statemachine 约束，不靠散落的 if-else，状态推进可查、可回放。</p>
+        </article>
+        <article class="card">
+          <h3><svg class="card-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><ellipse cx="10" cy="5" rx="7" ry="3" stroke="currentColor" stroke-width="2"/><path d="M3 5v10c0 1.7 3.1 3 7 3s7-1.3 7-3V5" stroke="currentColor" stroke-width="2"/></svg>数据层完整</h3>
+          <p>ShardingSphere 分库分表、Seata 分布式事务、Canal 异构同步到 Elasticsearch，检索与地理定位同库可用。</p>
+        </article>
+        <article class="card">
+          <h3><svg class="card-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="3" width="10" height="14" rx="2" stroke="currentColor" stroke-width="2"/><rect x="14" y="6" width="4" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>四端一体</h3>
+          <p>运营后台 / 机构端 Vue 3，用户端 uni-app 一套代码出 H5、小程序、App，共用同一套接口。</p>
+        </article>
+        <article class="card">
+          <h3><svg class="card-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 18s6-5.3 6-9.5A6 6 0 0 0 4 8.5C4 12.7 10 18 10 18z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="8.5" r="2.2" stroke="currentColor" stroke-width="2"/></svg>区域化服务</h3>
+          <p>运营按区域上架服务，用户按定位取本区域服务，机构与服务人员各自设定服务范围与技能。</p>
+        </article>
+        <article class="card">
+          <h3><svg class="card-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 7h14v10H3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 7l2-4h10l2 4M10 7v10" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>发版可复现</h3>
+          <p>build.ps1 → package.ps1 → release.ps1，产物固定为 release/xfjz-1.0.0.zip，含 JAR、外置配置与建库脚本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 业务链路 -->
+  <section class="section" id="chain">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">FLOW</p>
+        <h2>业务链路：从区域上架到平台抽成</h2>
+        <p>README 的三条主线共用一套订单与结算模型，这里按真实发生顺序排成六步。</p>
+      </div>
+      <ol class="flow">
+        <li><h3>区域上架</h3><p>运营在某区域上架服务并定价，区域内可见。</p></li>
+        <li><h3>定位下单</h3><p>用户按定位取到本区域服务，下单并支付。</p></li>
+        <li><h3>订单进池</h3><p>支付完成订单进入抢单池，等待被接。</p></li>
+        <li><h3>抢单 / 派单</h3><p>服务人员或机构抢单，或由系统派单。</p></li>
+        <li><h3>上门履约</h3><p>按约定时段上门完成服务，用户确认。</p></li>
+        <li><h3>结算抽成</h3><p>订单结算，平台按比例抽成，机构对账。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 服务拆分 -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">SERVICES</p>
+        <h2>服务拆分：10 个可部署单元</h2>
+        <p>端口以仓库内各服务配置为准，下表按 README 的服务拆分表列出职责。</p>
+      </div>
+      <div class="svc">
+        <div class="svc-item"><span class="svc-name">xfjz-gateway</span><span class="svc-port">11500</span><p class="svc-desc">网关：过滤、负载、路由。</p></div>
+        <div class="svc-item"><span class="svc-name">xfjz-customer</span><span class="svc-port">11502</span><p class="svc-desc">用户、服务人员、机构管理。</p></div>
+        <div class="svc-item"><span class="svc-name">xfjz-publics</span><span class="svc-port">11503</span><p class="svc-desc">上传、定位等通用能力。</p></div>
+        <div class="svc-item"><span class="svc-name">xfjz-foundations</span><span class="svc-port">11509</span><p class="svc-desc">服务管理、区域管理。</p></div>
+        <div class="svc-item"><span class="svc-name">xfjz-orders-manager</span><span class="svc-port">11504</span><p class="svc-desc">订单域：生命周期管理。</p></div>
+        <div class="svc-item"><span class="svc-name">xfjz-orders-seize</span><span class="svc-port">11506</span><p class="svc-desc">订单域：抢单（高并发）。</p></div>
+        <div class="svc-item"><span class="svc-name">xfjz-orders-dispatch</span><span class="svc-port">11507</span><p class="svc-desc">订单域：派单。</p></div>
+        <div class="svc-item"><span class="svc-name">xfjz-orders-history</span><span class="svc-port">11508</span><p class="svc-desc">订单域：历史归档。</p></div>
+        <div class="svc-item"><span class="svc-name">xfjz-trade</span><span class="svc-port">11505</span><p class="svc-desc">小程序支付、退款；渠道统一接入点 <code>/trade/inner/*</code>。</p></div>
+        <div class="svc-item"><span class="svc-name">xfjz-market</span><span class="svc-port">11510</span><p class="svc-desc">优惠券、活动。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 技术栈 -->
+  <section class="section" id="stack">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">STACK</p>
+        <h2>技术栈</h2>
+        <p>版本号取自 README 与仓库根 pom.xml，逐项核对过，没有凭记忆填写。</p>
+      </div>
+      <div class="stack">
+        <div class="stack-group">
+          <div class="stack-label">后端基线</div>
+          <div class="stack stack-flat">
+            <span class="tag tag-accent">JDK 25</span>
+            <span class="tag tag-accent">Spring Boot 4.0.10</span>
+            <span class="tag tag-accent">Spring Cloud 2025.1.5</span>
+            <span class="tag tag-accent">Spring Cloud Alibaba 2025.1.0.0</span>
+            <span class="tag">Nacos 3.3.1</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-label">数据 / 缓存 / 检索 / 消息</div>
+          <div class="stack stack-flat">
+            <span class="tag">MySQL 8.4.13</span>
+            <span class="tag">MyBatis-Plus</span>
+            <span class="tag">ShardingSphere 5.5.3</span>
+            <span class="tag">Seata 2.6.0</span>
+            <span class="tag">Redis 8.10.3</span>
+            <span class="tag">Redisson</span>
+            <span class="tag">Elasticsearch</span>
+            <span class="tag">RabbitMQ</span>
+            <span class="tag">Canal</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-label">治理 / 调度 / 文档</div>
+          <div class="stack stack-flat">
+            <span class="tag">XXL-JOB</span>
+            <span class="tag">Sentinel</span>
+            <span class="tag">sa-token</span>
+            <span class="tag">spring-statemachine</span>
+            <span class="tag">Knife4j</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-label">前端两套工程</div>
+          <div class="stack stack-flat">
+            <span class="tag">Vue 3 + TypeScript + TDesign</span>
+            <span class="tag">Vite + Pinia</span>
+            <span class="tag">uni-app（Vue 3）+ Vite + uni-ui</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 快速开始 -->
+  <section class="section" id="start">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">GET STARTED</p>
+        <h2>快速开始</h2>
+        <p>环境：JDK 25、Maven 3.9+，以及 MySQL、Redis、Nacos、RabbitMQ、Elasticsearch、Canal、XXL-JOB。中间件清单与部署步骤见仓库《环境与部署手册》。</p>
+      </div>
+      <div class="codeblock">
+        <div class="codeblock-bar">
+          <span class="codeblock-title">克隆与构建</span>
+          <button type="button" class="copy-btn" data-copy="#xfjz-code-1">复制</button>
+        </div>
+        <pre><code id="xfjz-code-1"><span class="tok-c"># 拉源码并全量构建</span>
+git clone git@gitee.com:itxinfei/xfjz.git
+cd xfjz
+mvn clean install
+
+<span class="tok-c"># 建库脚本在 sql/ 目录；启动顺序（每行一个终端）：</span>
+<span class="tok-c">#   gateway → customer → publics → foundations</span>
+<span class="tok-c">#   → orders(manager/seize/dispatch/history) → trade → market</span>
+mvn -f xfjz-gateway/pom.xml spring-boot:run</code></pre>
+      </div>
+      <div class="codeblock">
+        <div class="codeblock-bar">
+          <span class="codeblock-title">跑前端（机构端 / 平台后台）</span>
+          <button type="button" class="copy-btn" data-copy="#xfjz-code-2">复制</button>
+        </div>
+        <pre><code id="xfjz-code-2">cd xfjz-admin-vue3
+npm install
+npm run dev       <span class="tok-c"># mock 模式，不依赖后端</span>
+npm run dev:pro   <span class="tok-c"># 连真实网关（本机 11500 端口）</span></code></pre>
+      </div>
+      <p class="note note-warn note-tight">支付保持<strong>测试模式</strong>（<code>pay.realEnabled=false</code>），沙箱直通、不产生真实扣款；真实商户号与密钥上线前再填。当前<strong>没有公共演示环境</strong>，只能本地部署。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>仓库</h4>
+        <ul>
+          <li><a href="https://gitee.com/itxinfei/xfjz" target="_blank" rel="noopener">Gitee · gitee.com/itxinfei/xfjz</a></li>
+          <li><a href="https://github.com/itxinfei/xfjz" target="_blank" rel="noopener">GitHub · github.com/itxinfei/xfjz</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>本站两个地址</h4>
+        <ul>
+          <li><a href="https://itxinfei.github.io/xfjz/" target="_blank" rel="noopener">GitHub Pages · itxinfei.github.io/xfjz</a></li>
+          <li><a href="https://xfjz.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages · xfjz.pages.dev</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>许可</h4>
+        <ul>
+          <li>改造与新增部分 Apache-2.0</li>
+          <li>原始课程代码著作权归原机构</li>
+          <li>学习归档项目，未做生产压测</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>当前版本 v1.0.0 ｜ 版本号唯一真源为根 pom.xml</span>
+      <span>状态徽章：学习归档</span>
+      <span>作者：心飞为你飞（itxinfei）</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function fallbackCopy(el, btn) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try { document.execCommand('copy'); markDone(btn); } catch (e) {}
+    finally { sel.removeAllRanges(); }
+  }
+  function markDone(btn) {
+    var old = btn.textContent;
+    btn.classList.add('is-copied');
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.classList.remove('is-copied'); btn.textContent = old; }, 1600);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.innerText;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { markDone(btn); }, function () { fallbackCopy(el, btn); });
+      } else {
+        fallbackCopy(el, btn);
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
