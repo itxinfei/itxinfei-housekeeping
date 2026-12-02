@@ -78,7 +78,7 @@
 import { useRoute, useRouter } from 'vue-router'
 import { ref, reactive, watchEffect } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
-import moment from 'moment'
+import dayjs from 'dayjs'
 import {
   evaluationPage,
   evaluationReply,
@@ -209,16 +209,16 @@ const getThreeMonth = () => {
   const nowTime = date.getTime()
   const threeMonthDate = new Date(threeMonthTime)
   const nowDate = new Date(nowTime)
-  // 将时间转换为字符串 年-月-日 时:分:秒，使用moment.js
-  let threeMonthStr = moment(threeMonthDate).format('YYYY-MM-DD HH:mm:ss')
+  // 将时间转换为字符串 年-月-日 时:分:秒
+  let threeMonthStr = dayjs(threeMonthDate).format('YYYY-MM-DD HH:mm:ss')
   // 将threeMonthStr的值转化为前一天的00：00：00
-  threeMonthStr = `${moment(threeMonthStr)
+  threeMonthStr = `${dayjs(threeMonthStr)
     .add(1, 'days')
     .format('YYYY-MM-DD HH:mm:ss')
     .substring(0, 10)} 00:00:00`
-  let nowStr = moment(nowDate).format('YYYY-MM-DD HH:mm:ss')
+  let nowStr = dayjs(nowDate).format('YYYY-MM-DD HH:mm:ss')
   // 将nowStr的值转化为第二天的00：00：00
-  nowStr = `${moment(nowStr)
+  nowStr = `${dayjs(nowStr)
     .add(1, 'days')
     .format('YYYY-MM-DD HH:mm:ss')
     .substring(0, 10)} 00:00:00`

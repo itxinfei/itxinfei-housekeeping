@@ -26,11 +26,6 @@ export function formatRequestDate(params: Recordable) {
   }
 
   for (const key in params) {
-    // moment 对象的内部标记属性
-    // eslint-disable-next-line no-underscore-dangle
-    if (params[key] && params[key]._isAMomentObject) {
-      params[key] = params[key].format(DATE_TIME_FORMAT)
-    }
     if (isString(key)) {
       const value = params[key]
       if (value) {
