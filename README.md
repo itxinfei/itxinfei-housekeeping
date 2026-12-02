@@ -19,6 +19,14 @@
 </div>
 
 <p align="center">
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjz/"><b>🌐 官网</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b> <a href="https://itxinfei-xfjz.pages.dev/xfjz/"><b>🌐 官网</b></a>
+</p>
+
+<p align="center">
   <a href="https://gitee.com/itxinfei/xfjz/releases">版本发布</a> ·
   <a href="https://github.com/itxinfei/xfjz">GitHub 镜像</a> ·
   <a href="https://itxinfei.github.io/xfjz/">项目官网</a>
