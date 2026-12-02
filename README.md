@@ -34,7 +34,7 @@
 
 <p align="center">
 项目官网（两个站内容一致，按自己的网络选一个打得开的）<br>
-<a href="https://itxinfei.github.io/xfjz/"><b>itxinfei.github.io/xfjz</b></a>（GitHub Pages · 海外更稳）　·　Cloudflare Pages · 项目名 <code>xfjz</code>（域名部署后回填）
+<a href="https://itxinfei.github.io/xfjz/"><b>itxinfei.github.io/xfjz</b></a>（GitHub Pages · 海外更稳）　·　<a href="https://itxinfei-xfjz.pages.dev/xfjz/"><b>itxinfei-xfjz.pages.dev/xfjz</b></a>（Cloudflare Pages · 国内更快）
 <br>
 <sub>API 文档 <a href="https://itxinfei.github.io/xfjz/api.html">api.html</a>、文档站 <a href="https://itxinfei.github.io/xfjz/doc.html">doc.html</a> 两个站同路径都有</sub>
 </p>
@@ -246,5 +246,5 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 ---
 
 仓库：[gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz)<br>
-项目官网（两个站内容一致，按自己的网络选一个打得开的）：[itxinfei.github.io/xfjz](https://itxinfei.github.io/xfjz/)（GitHub Pages · 海外稳） · Cloudflare Pages · 项目名 <code>xfjz</code>（域名部署后回填）<br>
+项目官网（两个站内容一致，按自己的网络选一个打得开的）：[itxinfei.github.io/xfjz](https://itxinfei.github.io/xfjz/)（GitHub Pages · 海外稳） · [itxinfei-xfjz.pages.dev/xfjz](https://itxinfei-xfjz.pages.dev/xfjz/)（Cloudflare Pages · 国内快）<br>
 GitHub 镜像：[github.com/itxinfei/xfjz](https://github.com/itxinfei/xfjz)
