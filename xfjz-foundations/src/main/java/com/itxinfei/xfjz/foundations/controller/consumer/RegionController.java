@@ -1,0 +1,80 @@
+package com.itxinfei.xfjz.foundations.controller.consumer;
+
+
+
+
+
+import com.itxinfei.xfjz.api.foundations.dto.response.RegionSimpleResDTO;
+
+import com.itxinfei.xfjz.foundations.model.dto.response.RegionDisplayResDTO;
+
+import com.itxinfei.xfjz.foundations.service.HomeService;
+
+import com.itxinfei.xfjz.foundations.service.IRegionService;
+
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import io.swagger.v3.oas.annotations.Operation;
+
+import org.springframework.web.bind.annotation.GetMapping;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import org.springframework.web.bind.annotation.RestController;
+
+
+
+import jakarta.annotation.Resource;
+
+import java.util.List;
+
+
+
+/**
+
+ * <p>
+
+ * 区域表 前端控制器
+
+ * </p>
+
+ *
+
+ * @author itxinfei
+
+ * @since 2023-07-03
+
+ */
+
+@RestController("consumerRegionController")
+
+@RequestMapping("/consumer/region")
+
+@Tag(name = "用户端 - 区域相关接口")
+
+public class RegionController {
+
+    @Resource
+
+    private HomeService homeService;
+
+    @Resource
+
+    private IRegionService regionService;
+
+
+
+    @GetMapping("/activeRegionList")
+
+    @Operation(summary = "已开通服务区域列表")
+
+    public List<RegionSimpleResDTO> activeRegionList() {
+
+        return homeService.queryActiveRegionListCache();
+
+    }
+
+
+
+}
+

@@ -1,0 +1,15 @@
+package com.itxinfei.xfjz.statemachine.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.itxinfei.xfjz.statemachine.model.StatePersister;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * 状态持久化数据层
+ *
+ * @author itxinfei
+ * @create 2023/8/5 15:36
+ **/
+@Mapper
+public interface StateMachineMapper extends BaseMapper<StatePersister> {
+}

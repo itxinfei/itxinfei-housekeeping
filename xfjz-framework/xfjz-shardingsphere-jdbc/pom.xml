@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>xfjz-parent</artifactId>
-        <groupId>com.xinfei</groupId>
-        <version>1.0.1-SNAPSHOT</version>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.1</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -49,7 +49,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-common</artifactId>
         </dependency>
         <!-- JAXB 2.3 运行时实现（提供 com.sun.xml.bind.v2.ContextFactory） -->

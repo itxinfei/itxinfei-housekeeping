@@ -49,10 +49,10 @@ mysql:
   db-name: xfjz_orders_history
 mybatis:
   mapper-locations: mapper/*.xml
-  type-aliases-package: com.xinfei.orders.history.mapper
+  type-aliases-package: com.itxinfei.xfjz.orders.history.mapper
 swagger:
   enable: true
-  package-path: com.xinfei.orders.history.controller
+  package-path: com.itxinfei.xfjz.orders.history.controller
   title: 家政服务历史订单接口文档
   description: 用于管理历史订单的迁移和查询
   contact-name: 心飞
@@ -69,7 +69,7 @@ seata:
 #################     日志配置     #################
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
     io.seata: debug
     # 屏蔽 mapper 接口方法与 XML 同名语句重复注册的良性 ERROR（GAP 噪音降级，功能正常）
     com.baomidou.mybatis.core.MybatisConfiguration: warn

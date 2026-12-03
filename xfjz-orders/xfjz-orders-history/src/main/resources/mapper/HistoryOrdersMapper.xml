@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinfei.orders.history.mapper.HistoryOrdersMapper">
+<mapper namespace="com.itxinfei.xfjz.orders.history.mapper.HistoryOrdersMapper">
 
     <!-- 归档迁移：history_orders_sync 昨日数据分批写入 history_orders，已存在的（hos.id 非空）跳过；
          evaluation_time/evaluation_score/display 源表无对应列，不迁移，走表默认值 -->

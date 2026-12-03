@@ -1,0 +1,16 @@
+package com.itxinfei.xfjz.customer.mapper;
+
+import com.itxinfei.xfjz.customer.model.domain.ServeSkill;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+
+/**
+ * <p>
+ * 服务技能表 Mapper 接口
+ * </p>
+ *
+ * @author itxinfei
+ * @since 2023-07-18
+ */
+public interface ServeSkillMapper extends BaseMapper<ServeSkill> {
+
+}

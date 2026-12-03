@@ -1,0 +1,25 @@
+package com.itxinfei.xfjz.trade;
+
+import lombok.extern.slf4j.Slf4j;
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import org.springframework.scheduling.annotation.EnableScheduling;
+
+/**
+ * @author itxinfei
+ */
+@Slf4j
+@MapperScan("com.itxinfei.xfjz.trade.mapper")
+@SpringBootApplication
+@EnableScheduling
+public class TradeApplication {
+    public static void main(String[] args) {
+        new SpringApplicationBuilder(TradeApplication.class)
+                .build(args)
+                .run(args);
+        log.info("家政服务-支付服务启动");
+    }
+}
