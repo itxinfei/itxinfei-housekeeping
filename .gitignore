@@ -219,3 +219,4 @@ tmp-verify/
 !/docs/demo/**
 # Maven flatten 生成物（父 POM 的 flatten 插件产出）
 .flattened-pom.xml
+.site-publish/

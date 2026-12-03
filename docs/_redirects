@@ -1,0 +1,23 @@
+# 心飞家政 · 站点重定向表（Cloudflare Pages / GitHub Pages 共用一份产物）
+#
+# 白名单外的需求、方案与运维资料一律 302 回官网首页：链接失效，正文取不到。
+# 发布脚本只把白名单内容打进产物，正常路径下这些文件根本不会上线；
+# 本表用于兜住误改白名单、旧缓存等异常情况。
+
+# ---- 内部资料（不对外发布）----
+/环境与部署手册.md        /index.html   302
+/改造与升级记录.md        /index.html   302
+/工程质量与规范建设.md    /index.html   302
+/发版与发行流程.md        /index.html   302
+
+# ---- 内部目录 ----
+/方案设计/*               /index.html   302
+/需求文档/*               /index.html   302
+/培训讲义/*               /index.html   302
+/design/*                 /index.html   302
+/nacos-backup/*           /index.html   302
+/releases/*               /index.html   302
+
+# ---- 旧站点路径 ----
+/site                     /index.html   302
+/doc                      /doc.html     302
