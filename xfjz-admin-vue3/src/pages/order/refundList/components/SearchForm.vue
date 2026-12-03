@@ -19,10 +19,11 @@ import { ref } from 'vue'
 import dayjs from 'dayjs'
 import { ORDER_STATUS } from '@/constants'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
-const fields = [
+const fields: SearchField[] = [
   {
     key: 'ordersCode',
     label: '订单编号：',

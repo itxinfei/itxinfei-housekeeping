@@ -44,10 +44,10 @@ const crumbs = computed(() => {
       to: breadcrumbArray[idx - 1]
         ? `/${breadcrumbArray[idx - 1].path}/${path}`
         : `/${path}`,
-      title: route.matched[idx]?.meta?.title ?? path
+      title: (route.matched[idx]?.meta?.title ?? path) as string
     })
     return breadcrumbArray
-  }, [])
+  }, [] as { path: string; to: string; title: string }[])
   return breadcrumbs
 })
 const handleRefresh = () => {

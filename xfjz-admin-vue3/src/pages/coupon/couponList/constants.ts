@@ -1,6 +1,6 @@
 import dayjs from 'dayjs'
 
-export const COLUMNS = [
+export const COLUMNS: any[] = [
   {
     title: '活动编号',
     align: 'left',

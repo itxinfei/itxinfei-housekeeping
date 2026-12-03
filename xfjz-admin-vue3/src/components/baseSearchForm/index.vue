@@ -72,20 +72,20 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
-interface SearchField {
+export interface SearchField {
   key: string
   label: string
-  type?: 'input' | 'select' | 'date-range' | 'switch' | 'radio'
+  type?: string
   inputType?: string
   placeholder?: string
   options?: any[]
-  labelWidth?: number
+  labelWidth?: string | number
 }
 
 interface Props {
   fields?: SearchField[]
   initial?: Record<string, any>
-  labelWidth?: number
+  labelWidth?: string | number
   // 父级带入的初值（如路由跳转携带的条件）
   inject?: Record<string, any>
   // 重置后是否立即触发搜索（少数页面只清空）

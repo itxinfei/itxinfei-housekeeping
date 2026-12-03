@@ -6,10 +6,11 @@
 <script setup lang="ts">
 import { COUPON_TYPE, GRANT_STATUS } from '@/constants'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 const emit: Function = defineEmits(['handleSearch'])
 
-const fields = [
+const fields: SearchField[] = [
   { key: 'id', label: '活动编号：', type: 'input', inputType: 'search' },
   { key: 'name', label: '活动名称：', type: 'input', inputType: 'search' },
   {

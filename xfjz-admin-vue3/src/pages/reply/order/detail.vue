@@ -367,8 +367,8 @@ const rules = {
     {
       required: true,
       message: '请输入回复内容',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ]
 }

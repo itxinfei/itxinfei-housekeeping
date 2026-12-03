@@ -153,50 +153,50 @@ const rules = {
     {
       required: true,
       message: '请输入名称',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     },
     {
       validator: validateText5,
       message: '分类名称输入不符，请输入2-5个字符',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ],
   sortNum: [
     {
       required: true,
       message: '请输入序号',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     },
     {
       validator: validateNum,
       message: '请输入正确格式的序号，0-999',
-      type: 'error',
-      trigger: 'change'
+      type: 'error' as const,
+      trigger: 'change' as const
     },
     {
       validator: validateNum,
       message: '请输入正确格式的序号，0-999',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ],
   img: [
     {
       required: true,
       message: '请上传图片',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ],
   serveTypeIcon: [
     {
       required: true,
       message: '请上传图片',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ]
 }

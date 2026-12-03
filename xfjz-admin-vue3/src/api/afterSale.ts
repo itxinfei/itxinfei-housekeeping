@@ -9,21 +9,21 @@ export function getAfterSaleTicketList(value: any) {
 }
 
 // 工单详情
-export function getAfterSaleTicketDetail(id) {
+export function getAfterSaleTicketDetail(id: any) {
   return request.get({
     url: `/orders-manager/operation/after-sale/tickets/${id}`
   })
 }
 
 // 受理工单（写受理人并启动首响 SLA）
-export function acceptAfterSaleTicket(id) {
+export function acceptAfterSaleTicket(id: any) {
   return request.post({
     url: `/orders-manager/operation/after-sale/tickets/${id}/accept`
   })
 }
 
 // 回复或索要材料
-export function replyAfterSaleTicket(id, value: any) {
+export function replyAfterSaleTicket(id: any, value: any) {
   return request.post({
     url: `/orders-manager/operation/after-sale/tickets/${id}/reply`,
     data: value
@@ -31,7 +31,7 @@ export function replyAfterSaleTicket(id, value: any) {
 }
 
 // 结案（重做/退款/补偿/驳回/无责/走保险）
-export function resolveAfterSaleTicket(id, value: any) {
+export function resolveAfterSaleTicket(id: any, value: any) {
   return request.post({
     url: `/orders-manager/operation/after-sale/tickets/${id}/resolve`,
     data: value

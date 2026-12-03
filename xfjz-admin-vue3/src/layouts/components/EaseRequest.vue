@@ -89,7 +89,7 @@
                   <td>
                     <t-input
                       :value="
-                        String(currentValueList[deafultReqSetting][index2])
+                        String((currentValueList[deafultReqSetting][index2] as any))
                       "
                       @change="changeValue($event, index2)"
                     />
@@ -107,7 +107,7 @@
         <label>Response</label>
         <div
           v-html="
-            formatJson(responseData.value, (err) => {
+            formatJson(responseData.value, (err: any) => {
               MessagePlugin.error(err)
             })
           "
@@ -157,7 +157,7 @@ const currentValueList = reactive({
   params: [''],
   headers: [''],
   body: ['']
-})
+} as any)
 const isShowResponseData = ref(false)
 // 监听接口配置tabs时触发（重置currentKeyList和currentValueList）和接口tab时触发
 watch(
@@ -166,16 +166,16 @@ watch(
     if (!defaultValue.value) return
     // 当前接口的配置信息
     const obj = requestData.list.filter(
-      (item) => item.uuid === defaultValue.value
+      (item: any) => item.uuid === defaultValue.value
     )[0]
     currentReqObj.value = obj
     // 拿到接口配置项对应具体的对象值
     const flag = requestData.list.filter(
-      (item) => item.uuid === defaultValue.value
+      (item: any) => item.uuid === defaultValue.value
     )[0] as any
     const keyList = Object.keys(currentKeyList)
     // 给接口下的params和headers以及body赋值
-    keyList.forEach((item) => {
+    keyList.forEach((item: string) => {
       currentKeyList[item] =
         JSON.stringify(flag[item]) === '{}'
           ? ['']
@@ -278,7 +278,7 @@ const reqSettingList = reactive([
   }
 ])
 
-const changeUrl = (e) => {
+const changeUrl = (e: any) => {
   currentReqObj.value.url = e
   const obj = getUrlParams(e)
   // 改变地址栏删除完所有的链接参数后还要确保params下留一行
@@ -290,7 +290,7 @@ const changeUrl = (e) => {
 const InputchangeUrl = () => {
   if (deafultReqSetting.value === 'params') {
     currentReqObj.value.params = {}
-    currentKeyList.params.forEach((item, index1) => {
+    currentKeyList.params.forEach((item: string, index1: number) => {
       if (!item) return
       currentReqObj.value.params = {
         ...currentReqObj.value.params,
@@ -307,7 +307,7 @@ const InputchangeUrl = () => {
 }
 
 // 改变value值
-const changeValue = (e, index) => {
+const changeValue = (e: any, index: number | string) => {
   currentValueList[deafultReqSetting.value][index] = e
   // 输入的值不为空并且当前这一行key和value都有值，并且最后一项key和value都不空的情况下才在最后新加一行
   if (
@@ -328,7 +328,7 @@ const changeValue = (e, index) => {
   InputchangeUrl()
 }
 // 改变key值
-const changeKey = (e, index) => {
+const changeKey = (e: any, index: number | string) => {
   currentKeyList[deafultReqSetting.value][index] = e
   if (
     e &&
@@ -350,7 +350,7 @@ const changeKey = (e, index) => {
 // 将currentKeyList和currentValueList的值并入currentReqObj中
 const updateCurrentReqObj = () => {
   currentReqObj.value[deafultReqSetting.value] = {}
-  currentKeyList[deafultReqSetting.value].forEach((item, index1) => {
+  currentKeyList[deafultReqSetting.value].forEach((item: string, index1: number) => {
     if (!item) return
     currentReqObj.value[deafultReqSetting.value] = {
       ...currentReqObj.value[deafultReqSetting.value],
@@ -383,12 +383,12 @@ const sendRequest = () => {
     })
 }
 // 改变接口tabs
-const changeReq = (value) => {
+const changeReq = (value: any) => {
   defaultValue.value = value
   isShowResponseData.value = false
 }
 // 改变接口配置tabs
-const changeReqSetting = (value) => {
+const changeReqSetting = (value: any) => {
   deafultReqSetting.value = value
 }
 // 打开弹出框

@@ -32,10 +32,11 @@
 
 ## 三、升级进度
 
-- [ ] 批 1：vite 2→8 构建链（exitCode/vite.config 重写，plugin-vue 2.3→6，TS 4.8→6 配置迁移）
-- [ ] 批 2：vue 3.2→3.5、pinia 2.0→4.1（store 用法核对）、vue-router 4.1→5
-- [ ] 批 3：eslint 7→10 配置、stylelint 13→18 配置、sass 校准
-- [ ] 验收：`vite build` + `vue-tsc --noEmit` 通过
+- [x] 批 1 构建链（2026-12-03 完成，用户拍板口径）：vite ^2.7.1→^8.4.1、@vitejs/plugin-vue ^2.3.1→^6.1.1、plugin-vue-jsx ^1→^5.1.7、typescript ~4.8.4→6.0.3、vue-tsc ^1.0.8→^3.3.14、@vue/compiler-sfc ^3.0.5→3.5.46（须与 vue 同版）；vite.config.ts 重写为 `import.meta.url`（vite 8 ESM 加载配置，__dirname 失效）；tsconfig.moduleResolution node→bundler（解析 d.mts）+ `ignoreDeprecations: 6.0`；globals.d.ts 的 ImportMeta.glob 声明从单参数占位改为 `(url, options?) => Record<string, any>`（router/index.ts globEager→glob+{ eager: true }）。**类型口径拍板**：vue-tsc 3.3.14（TS 6 时代）缺省启用 noImplicitAny，本项目为 2021 年 TS 4.8 时代代码（644 个机械类型错），tsconfig 显式声明 `"strict": false, "noImplicitAny": false, "noImplicitThis": false` 保持项目时代口径；已顺手修净 30 个真实语义错（rules trigger/type as const、labelWidth 放宽、api 参数标注、reduce 初始值、EaseRequest/Axios 类型等）；`npm run build` exit=0、0 error。严格化改造为独立专项，不阻塞基线升级。
+- [x] 批 1 附带 stylelint 链：stylelint ~13.13.1→^18.2.0、stylelint-less ^1.0.6→^5.0.0、stylelint-order ~4.1.0→^9.0.0（4.1 peer 封顶 stylelint 13）、补 postcss-html/less/scss 三个解析器（stylelint 18 需显式 customSyntax）；移除停更的 stylelint-config-prettier（peer 封顶 <15 与 18 冲突）；stylelint.ui-guard.cjs→stylelint.config.cjs（配置 .js 在 type:module 下不可 CJS）、config 补 overrides customSyntax；`npm run stylelint` exit=0（282 warning 为配置声明的存量分级，基线门禁口径）
+- [ ] 批 2：vue 3.2→3.5、pinia 2.0→4.1（store 用法核对）、TDesign 0.25→1.20.11（跨大版本，风险最高，专项验证）
+- [ ] 批 3：eslint 7→10 配置（.eslintrc 是 eslintrc 格式，flat config 需重写）、sass 校准
+- [ ] 验收：`vite build` + `vue-tsc --noEmit` 通过（build 脚本即该组合）
 
 ## 四、升级铁律
 

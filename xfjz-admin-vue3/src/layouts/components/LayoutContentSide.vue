@@ -22,7 +22,7 @@
             :min-column-width="128"
             :popup-props="{
               overlayClassName: 'route-tabs-dropdown',
-              onVisibleChange: (visible, ctx) =>
+              onVisibleChange: (visible: boolean, ctx: any) =>
                 handleTabMenuClick(visible, ctx, routeItem.path),
               visible: activeTabPath === routeItem.path
             }"
@@ -97,16 +97,16 @@ const tabsRouterStore = useTabsRouterStore()
 const tabRouters = computed(() =>
   tabsRouterStore.tabRouters.filter((route) => route.isAlive || route.isHome)
 )
-const activeTabPath = ref('')
+const activeTabPath = ref<string | null>('')
 // 生命周期
 onMounted(() => {
   // 监听页面滚动事件
   document
-    .querySelector('.yldj-layout')
+    .querySelector('.yldj-layout')!
     .addEventListener('scroll', scrolling, true)
 })
 // 页面滚动，根据滚动距离显示隐藏tab
-const scrolling = (e) => {
+const scrolling = (e: any) => {
   const setDom = document.querySelector('.set') as HTMLImageElement
   if (!setDom) return
   if (e.target.scrollTop > 0) {
@@ -119,10 +119,10 @@ const scrolling = (e) => {
 const handleChangeCurrentTab = (path: string) => {
   const { tabRouters } = tabsRouterStore
   const route = tabRouters.find((i) => i.path === path)
-  router.push({ path, query: route.query })
+  router.push({ path, query: route?.query ?? {} })
 }
 // handleRemove是关闭tab的回调
-const handleRemove = ({ value: path, index }) => {
+const handleRemove = ({ value: path, index }: any) => {
   const { tabRouters } = tabsRouterStore
   const nextRouter = tabRouters[index + 1] || tabRouters[index - 1]
 

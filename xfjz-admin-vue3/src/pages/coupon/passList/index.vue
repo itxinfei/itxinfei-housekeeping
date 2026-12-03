@@ -278,7 +278,7 @@ async function fetchUsers() {
       pageSize: 10,
       nickname: userQuery.value.nickname || undefined,
       phone: userQuery.value.phone || undefined
-    })
+    } as any)
     if (res.code === 200) {
       userList.value = res.data?.list || []
     } else {

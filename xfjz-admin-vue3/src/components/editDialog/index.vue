@@ -123,13 +123,13 @@ const rules = {
     {
       required: true,
       message: '请输入回复内容',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ]
 }
 // 点击传递文字至输入框
-const transferText = (text) => {
+const transferText = (text: any) => {
   formData.value.description = text
 }
 // 暴露onClickCloseBtn方法给父组件

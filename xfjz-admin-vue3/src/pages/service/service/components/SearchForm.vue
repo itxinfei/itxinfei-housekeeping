@@ -13,6 +13,7 @@
 import { computed } from 'vue'
 import { SERVICE_STATUS } from '@/constants'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 const props = defineProps({
   initSearch: {

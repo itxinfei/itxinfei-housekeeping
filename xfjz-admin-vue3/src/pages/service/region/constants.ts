@@ -1,4 +1,4 @@
-export const COLUMNS = [
+export const COLUMNS: any[] = [
   {
     title: '区域编号',
     align: 'left',

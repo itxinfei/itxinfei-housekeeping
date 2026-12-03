@@ -378,24 +378,24 @@ const rules = ref({
     {
       required: true,
       message: '请输入服务名称',
-      trigger: 'blur'
+      trigger: 'blur' as const
     },
     {
       validator: validateText5,
       message: '服务名称格式错误，请输入2-5个汉字，请重新输入服务名称',
-      trigger: 'blur'
+      trigger: 'blur' as const
     }
   ],
   referencePrice: [
     {
       required: true,
       message: '请输入价格',
-      trigger: 'blur'
+      trigger: 'blur' as const
     },
     {
       pattern: /^[0-9]+([.]{1}[0-9]{1,2})?$/,
       message: '请输入数字,最多保留两位小数',
-      trigger: 'blur'
+      trigger: 'blur' as const
     },
     {
       validator: (val) => {
@@ -404,7 +404,7 @@ const rules = ref({
           return {
             result: false,
             message: '参考服务单价最大不超过10000',
-            type: 'error'
+            type: 'error' as const
           }
         }
         return true
@@ -415,12 +415,12 @@ const rules = ref({
     {
       required: true,
       message: '请输入排序',
-      trigger: 'blur'
+      trigger: 'blur' as const
     },
     {
       pattern: /^[0-9]*$/,
       message: '请输入数字',
-      trigger: 'blur'
+      trigger: 'blur' as const
     },
     {
       validator: (val) => {
@@ -428,7 +428,7 @@ const rules = ref({
           return {
             result: false,
             message: '排序最大不超过999',
-            type: 'error'
+            type: 'error' as const
           }
         }
         return true
@@ -439,35 +439,35 @@ const rules = ref({
     {
       required: true,
       message: '请上传图片',
-      trigger: 'blur'
+      trigger: 'blur' as const
     }
   ],
   serveItemIcon: [
     {
       required: true,
       message: '请上传图片',
-      trigger: 'blur'
+      trigger: 'blur' as const
     }
   ],
   serveTypeId: [
     {
       required: true,
       message: '请选择服务类型',
-      trigger: 'blur'
+      trigger: 'blur' as const
     }
   ],
   unit: [
     {
       required: true,
       message: '请选择单位',
-      trigger: 'blur'
+      trigger: 'blur' as const
     }
   ],
   detailImg: [
     {
       required: true,
       message: '请上传图片',
-      trigger: 'blur'
+      trigger: 'blur' as const
     }
   ]
 })

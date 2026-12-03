@@ -114,7 +114,7 @@ export class VAxios {
 
   // 支持Form Data
   supportFormData(config: AxiosRequestConfig) {
-    const headers = config.headers || this.options.headers
+    const headers = (config.headers || this.options.headers) as any
     const contentType = headers?.['Content-Type'] || headers?.['content-type']
 
     if (
@@ -176,7 +176,7 @@ export class VAxios {
     const url = this.options.requestOptions.urlPrefix
       ? window.location.origin +
         this.options.requestOptions.urlPrefix +
-        config.url
+        (config.url ?? '')
       : window.location.origin + config.url
     // console.log(this.options, config, config.url.indexOf('?'), '----')
     // 组装所需接口数据
@@ -188,7 +188,9 @@ export class VAxios {
       body: config.data ? { ...toRaw(config.data) } : {},
       params: getUrlParams(url),
       label:
-        config.url.indexOf('?') !== -1 ? config.url.split('?')[0] : config.url
+        (config.url ?? '').indexOf('?') !== -1
+          ? (config.url ?? '').split('?')[0]
+          : (config.url ?? '')
     })
     let conf: CreateAxiosOptions = cloneDeep(config)
     const transform = this.getTransform()
@@ -212,7 +214,7 @@ export class VAxios {
         .then((res: AxiosResponse<Result>) => {
           if (transformRequestHook && isFunction(transformRequestHook)) {
             // 将对应接口的返回信息拼装到接口队列中
-            settingStore.requestList.forEach((item, index) => {
+            settingStore.requestList.forEach((item: any, index: number) => {
               if (
                 item.type.toLowerCase() === res.config.method &&
                 res.request.responseURL.includes(item.url)

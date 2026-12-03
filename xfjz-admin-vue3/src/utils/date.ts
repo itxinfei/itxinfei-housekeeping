@@ -1,5 +1,5 @@
 // 将时间转化为时分格式
-export const formatDateTimeToDateTimeString = (dateTime) => {
+export const formatDateTimeToDateTimeString = (dateTime: any) => {
   // 检查参数是否是有效的日期格式
   if (!(dateTime instanceof Date)) {
     throw new Error('Invalid date format.')

@@ -1,6 +1,6 @@
 import { formatDateTimeToDateTimeString } from '@/utils/date'
 
-export const COLUMNS = [
+export const COLUMNS: any[] = [
   {
     title: '服务类型编号',
     align: 'left',

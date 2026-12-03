@@ -17,13 +17,13 @@ export function getServiceTypeList(value: serviceTypeResult) {
   })
 }
 // 服务类型启用
-export function serviceTypeActiveStatus(id) {
+export function serviceTypeActiveStatus(id: any) {
   return request.put({
     url: `/foundations/operation/serve-type/activate/${id}`
   })
 }
 // 服务类型禁用
-export function serviceTypeInactiveStatus(id) {
+export function serviceTypeInactiveStatus(id: any) {
   return request.put({
     url: `/foundations/operation/serve-type/deactivate/${id}`
   })
@@ -49,7 +49,7 @@ export function serviceTypeDelete(id: string) {
   })
 }
 // 服务类型简略列表，用于下拉框
-export function serviceTypeSimpleList(val?) {
+export function serviceTypeSimpleList(val?: any) {
   return request.get({
     url: '/foundations/operation/serve-type/queryServeTypeListByActiveStatus',
     params: val
@@ -63,13 +63,13 @@ export function serviceItemList(value: serviceTypeItemList) {
   })
 }
 // 服务项启用
-export function serviceItemActivateStatus(id) {
+export function serviceItemActivateStatus(id: any) {
   return request.put({
     url: `/foundations/operation/serve-item/activate/${id}`
   })
 }
 // 服务项禁用
-export function serviceItemDeactivateStatus(id) {
+export function serviceItemDeactivateStatus(id: any) {
   return request.put({
     url: `/foundations/operation/serve-item/deactivate/${id}`
   })
@@ -95,7 +95,7 @@ export function serviceItemById(id: string) {
   })
 }
 // 服务项编辑
-export function serviceItemEdit(value: serviceItemTypeAdd, id) {
+export function serviceItemEdit(value: serviceItemTypeAdd, id: any) {
   return request.put({
     url: `/foundations/operation/serve-item/${id}`,
     data: value
@@ -132,7 +132,7 @@ export function regionDelete(id: string) {
   })
 }
 // 根据id查询区域
-export function regionById(id) {
+export function regionById(id: any) {
   return request.get({
     url: `/foundations/operation/region/${id}`
   })
@@ -145,110 +145,110 @@ export function serviceList(value: serviceListType) {
   })
 }
 // 服务批量新增
-export function serviceAdd(value) {
+export function serviceAdd(value: any) {
   return request.post({
     url: '/foundations/operation/serve/batch',
     data: value
   })
 }
 // 服务编辑（只有价格）
-export function serviceEdit(value) {
+export function serviceEdit(value: any) {
   return request.put({
     url: `/foundations/operation/serve/${value.id}?price=${value.price}`
   })
 }
 // 区域服务设置热门
-export function serviceOnHot(id) {
+export function serviceOnHot(id: any) {
   return request.put({
     url: `/foundations/operation/serve/onHot/${id}`
   })
 }
 // 区域服务取消热门
-export function serviceOffHot(id) {
+export function serviceOffHot(id: any) {
   return request.put({
     url: `/foundations/operation/serve/offHot/${id}`
   })
 }
 // 服务启用
-export function serviceActiveStatus(id) {
+export function serviceActiveStatus(id: any) {
   return request.put({
     url: `/foundations/operation/serve/onSale/${id}`
   })
 }
 // 服务禁用
-export function serviceInactiveStatus(id) {
+export function serviceInactiveStatus(id: any) {
   return request.put({
     url: `/foundations/operation/serve/offSale/${id}`
   })
 }
 // 区域服务批量上下架（OP-SRV-008）
-export function serviceBatchSale(data) {
+export function serviceBatchSale(data: any) {
   return request.put({
     url: '/foundations/operation/serve/batch-sale',
     data
   })
 }
 // 服务删除
-export function serviceDelete(id) {
+export function serviceDelete(id: any) {
   return request.delete({
     url: `/foundations/operation/serve/${id}`
   })
 }
 // 接口名称：机构分页查询
-export function serviceInstitutionList(value) {
+export function serviceInstitutionList(value: any) {
   return request.get({
     url: '/customer/operation/serve-provider/pageQueryAgency',
     params: value
   })
 }
 // 服务人员分页查询
-export function servicePersonList(value) {
+export function servicePersonList(value: any) {
   return request.get({
     url: '/customer/operation/serve-provider/pageQueryWorker',
     params: value
   })
 }
 // 服务人员、机构详情
-export function servicePersonDetail(id) {
+export function servicePersonDetail(id: any) {
   return request.get({
     url: `/customer/operation/serve-provider/basicInformation/${id}`
   })
 }
 // 服务人员、机构冻结/解冻
-export function servicePersonStatus(value) {
+export function servicePersonStatus(value: any) {
   return request.put({
     url: '/customer/operation/serve-provider/updateStatus',
     data: value
   })
 }
 // 机构下属服务人员相关接口分页查询
-export function servicePersonItemList(value) {
+export function servicePersonItemList(value: any) {
   return request.get({
     url: '/customer/operation/institution-staff/page',
     params: value
   })
 }
 // 根据id查询调度配置
-export function servicePersonItemById(id) {
+export function servicePersonItemById(id: any) {
   return request.get({
     url: `/foundations/operation/config-region/${id}`
   })
 }
 // 更新调度配置
-export function servicePersonItemEdit(value) {
+export function servicePersonItemEdit(value: any) {
   return request.put({
     url: `/foundations/operation/config-region/${value.id}`,
     data: value
   })
 }
 // 区域启用
-export function regionActiveStatus(id) {
+export function regionActiveStatus(id: any) {
   return request.put({
     url: `/foundations/operation/region/activate/${id}`
   })
 }
 // 区域禁用
-export function regionInactiveStatus(id) {
+export function regionInactiveStatus(id: any) {
   return request.put({
     url: `/foundations/operation/region/deactivate/${id}`
   })
@@ -260,27 +260,27 @@ export function regionOpenList() {
   })
 }
 // 刷新区域相关缓存
-export function regionRefreshCache(id) {
+export function regionRefreshCache(id: any) {
   return request.put({
     url: `/foundations/operation/region/refreshRegionRelateCaches/${id}`
   })
 }
 // 机构认真审核信息分页查询
-export function serviceInstitutionAuditList(value) {
+export function serviceInstitutionAuditList(value: any) {
   return request.get({
     url: '/customer/operation/agency-certification-audit/page',
     params: value
   })
 }
 // 服务人员认证审核信息分页查询
-export function servicePersonAuditList(value) {
+export function servicePersonAuditList(value: any) {
   return request.get({
     url: '/customer/operation/worker-certification-audit/page',
     params: value
   })
 }
 // 审核机构认证信息
-export function serviceInstitutionAudit(value, id) {
+export function serviceInstitutionAudit(value: any, id: any) {
   return request.put({
     url:
       `/customer/operation/agency-certification-audit/audit/${id}?` +
@@ -290,7 +290,7 @@ export function serviceInstitutionAudit(value, id) {
   })
 }
 // 审核服务人员认证信息
-export function servicePersonAudit(value, id) {
+export function servicePersonAudit(value: any, id: any) {
   return request.put({
     url:
       `/customer/operation/worker-certification-audit/audit/${id}?` +
@@ -300,19 +300,19 @@ export function servicePersonAudit(value, id) {
   })
 }
 // 根据机构id查询认证信息
-export function serviceInstitutionAuditDetail(id) {
+export function serviceInstitutionAuditDetail(id: any) {
   return request.get({
     url: `/customer/operation/agency-certification/${id}`
   })
 }
 // 根据服务人员id查询认证信息
-export function servicePersonAuditDetail(id) {
+export function servicePersonAuditDetail(id: any) {
   return request.get({
     url: `/customer/operation/worker-certification/${id}`
   })
 }
 // 根据服务人员/机构id查询银行账户信息
-export function servicePersonBankDetail(id) {
+export function servicePersonBankDetail(id: any) {
   return request.get({
     url: `/customer/operation/bank-account/${id}`
   })
@@ -324,7 +324,7 @@ export function serviceToken() {
   })
 }
 // 查询服务人员/机构服务数据
-export function servicePersonData(value) {
+export function servicePersonData(value: any) {
   return request.get({
     url: '/orders-manager/operation/ordersServe/pageQueryByServeProvider',
     params: value

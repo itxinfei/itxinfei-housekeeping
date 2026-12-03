@@ -215,33 +215,33 @@ const updateData = async (val) => {
     })
 }
 const rules = {
-  name: [{ required: true, message: '请输入活动名称', trigger: 'blur' }],
+  name: [{ required: true, message: '请输入活动名称', trigger: 'blur' as const }],
   amountCondition: [
-    { required: true, message: '请输入满额限制', trigger: 'blur' }
+    { required: true, message: '请输入满额限制', trigger: 'blur' as const }
   ],
   discountAmount: [
-    { required: true, message: '请输入抵扣金额', trigger: 'blur' }
+    { required: true, message: '请输入抵扣金额', trigger: 'blur' as const }
   ],
   discountRate: [
-    { required: true, message: '请输入折扣率', trigger: 'blur' },
+    { required: true, message: '请输入折扣率', trigger: 'blur' as const },
     {
       validator: validateNumber100,
-      trigger: 'blur',
+      trigger: 'blur' as const,
       message: '请输入1-100之间整数'
     }
   ],
   distributeTime: [
-    { required: true, message: '请选择发放时间', trigger: 'change' }
+    { required: true, message: '请选择发放时间', trigger: 'change' as const }
   ],
   validityDays: [
-    { required: true, message: '请输入使用期限', trigger: 'blur' },
+    { required: true, message: '请输入使用期限', trigger: 'blur' as const },
     {
       validator: validateNumber1440,
-      trigger: 'blur',
+      trigger: 'blur' as const,
       message: '请输入1-1440之间整数'
     }
   ],
-  totalNum: [{ required: true, message: '请输入发放数量', trigger: 'blur' }]
+  totalNum: [{ required: true, message: '请输入发放数量', trigger: 'blur' as const }]
 }
 
 // 返回上一级

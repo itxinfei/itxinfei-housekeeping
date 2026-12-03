@@ -109,13 +109,13 @@ const INITIAL_DATA = {
 }
 
 const FORM_RULES = {
-  phone: [{ required: true, message: '手机号必填', type: 'error' }],
+  phone: [{ required: true, message: '手机号必填', type: 'error' as const }],
   email: [
-    { required: true, message: '邮箱必填', type: 'error' },
+    { required: true, message: '邮箱必填', type: 'error' as const },
     { email: true, message: '请输入正确的邮箱', type: 'warning' }
   ],
-  password: [{ required: true, message: '密码必填', type: 'error' }],
-  verifyCode: [{ required: true, message: '验证码必填', type: 'error' }]
+  password: [{ required: true, message: '密码必填', type: 'error' as const }],
+  verifyCode: [{ required: true, message: '验证码必填', type: 'error' as const }]
 }
 
 const type = ref('phone')

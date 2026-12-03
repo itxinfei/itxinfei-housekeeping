@@ -5,6 +5,7 @@
 
 <script setup lang="ts">
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 defineProps({
   initSearch: {
@@ -19,7 +20,7 @@ defineProps({
 
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
-const fields = [
+const fields: SearchField[] = [
   { key: 'name', label: '企业名称：', type: 'input', inputType: 'search' },
   {
     key: 'legalPersonName',
