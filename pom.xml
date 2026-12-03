@@ -61,7 +61,7 @@
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
         <shardingsphere-jdbc.version>5.5.3</shardingsphere-jdbc.version>
         <seata.version>2.6.0</seata.version>
-        <pagehelper.version>6.1.0</pagehelper.version>
+        <pagehelper.version>6.1.1</pagehelper.version>
         <!-- 缓存 / 消息 / 调度 -->
         <redisson.version>4.8.0</redisson.version>
         <xxl-job.version>3.5.0</xxl-job.version>
