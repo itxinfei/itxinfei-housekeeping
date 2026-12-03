@@ -50,10 +50,10 @@ mysql:
   db-name: xfjz_market
 mybatis:
   mapper-locations: mapper/*.xml
-  type-aliases-package: com.xinfei.market.mapper
+  type-aliases-package: com.itxinfei.xfjz.market.mapper
 swagger:
   enable: true
-  package-path: com.xinfei.market.controller
+  package-path: com.itxinfei.xfjz.market.controller
   title: 家政服务-促销中心接口文档
   description: 用于活动优惠券的管理和使用
   contact-name: 心飞
@@ -65,7 +65,7 @@ swagger:
 #################     日志配置     #################
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
     org.mongodb.driver: info
 feign:
   enable: true

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinfei.foundations.mapper.ServeMapper">
+<mapper namespace="com.itxinfei.xfjz.foundations.mapper.ServeMapper">
 
-    <select id="queryServeListByRegionId" resultType="com.xinfei.foundations.model.dto.response.ServeResDTO">
+    <select id="queryServeListByRegionId" resultType="com.itxinfei.xfjz.foundations.model.dto.response.ServeResDTO">
         SELECT
             serve.id,
             serve.sale_status,
@@ -26,7 +26,7 @@
             AND type.active_status = 2
     </select>
 
-    <select id="findHotServeListByRegionId" resultType="com.xinfei.foundations.model.dto.response.ServeAggregationSimpleResDTO">
+    <select id="findHotServeListByRegionId" resultType="com.itxinfei.xfjz.foundations.model.dto.response.ServeAggregationSimpleResDTO">
         SELECT
             serve.id,
             serve.serve_item_id,
@@ -47,7 +47,7 @@
         ORDER BY serve.update_time DESC
     </select>
 
-    <select id="findServeTypeListByRegionId" resultType="com.xinfei.foundations.model.dto.response.ServeAggregationTypeSimpleResDTO">
+    <select id="findServeTypeListByRegionId" resultType="com.itxinfei.xfjz.foundations.model.dto.response.ServeAggregationTypeSimpleResDTO">
         SELECT
             type.id as serve_type_id,
             type.name as serve_type_name,
@@ -96,7 +96,7 @@
     </select>
 
     <!--手动的映射-->
-    <resultMap id="ServeCategoryMap" type="com.xinfei.foundations.model.dto.response.ServeCategoryResDTO">
+    <resultMap id="ServeCategoryMap" type="com.itxinfei.xfjz.foundations.model.dto.response.ServeCategoryResDTO">
         <!--id映射主键字段-->
         <id column="serve_type_id" property="serveTypeId"></id>
         <!--result映射普通字段-->
@@ -107,7 +107,7 @@
         <!--column 数据库中的字段名-->
         <!--property 实体类中对应的属性 该关键字可以省略... -->
         <!--ofType 是javaType中的单个对象类型-->
-        <collection property="serveResDTOList" ofType="com.xinfei.foundations.model.dto.response.ServeSimpleResDTO">
+        <collection property="serveResDTOList" ofType="com.itxinfei.xfjz.foundations.model.dto.response.ServeSimpleResDTO">
             <id column="serve_id" property="id"></id>
             <result column="serve_item_id" property="serveItemId"></result>
             <result column="serve_item_name" property="serveItemName"></result>
@@ -117,7 +117,7 @@
     </resultMap>
 
 
-    <select id="findServeDetailById" resultType="com.xinfei.api.foundations.dto.response.ServeAggregationResDTO">
+    <select id="findServeDetailById" resultType="com.itxinfei.xfjz.api.foundations.dto.response.ServeAggregationResDTO">
         SELECT
             serve.id,
             serve.city_code,

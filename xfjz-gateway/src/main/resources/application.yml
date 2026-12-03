@@ -101,7 +101,7 @@ spring:
 
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
 
 #################     sa-token配置     #################
 sa-token:

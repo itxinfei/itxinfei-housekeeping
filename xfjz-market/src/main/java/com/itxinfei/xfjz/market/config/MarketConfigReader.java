@@ -1,0 +1,37 @@
+package com.itxinfei.xfjz.market.config;
+
+import com.itxinfei.xfjz.api.foundations.SysConfigApi;
+import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+
+/**
+ * 参数中心读取辅助（GAP-CFG-001）：业务代码统一经此读配置，未命中/异常走显式兜底值。
+ *
+ * @author itxinfei
+ */
+@Slf4j
+@Component
+public class MarketConfigReader {
+
+    @Resource
+    private SysConfigApi sysConfigApi;
+
+    /**
+     * 读取整型配置
+     *
+     * @param key      配置键
+     * @param cityCode 城市码，可为空
+     * @param fallback 兜底值
+     * @return 配置值或兜底值
+     */
+    public int getInt(String key, String cityCode, int fallback) {
+        try {
+            String value = sysConfigApi.get(key, cityCode);
+            return value == null ? fallback : Integer.parseInt(value.trim());
+        } catch (Exception e) {
+            log.warn("读取配置失败，使用兜底值：key={}, fallback={}", key, fallback, e);
+            return fallback;
+        }
+    }
+}
