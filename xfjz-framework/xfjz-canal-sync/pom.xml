@@ -4,9 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.xinfei</groupId>
+        <groupId>com.itxinfei</groupId>
         <artifactId>xfjz-parent</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
+        <version>1.0.1</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
@@ -20,7 +20,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-common</artifactId>
         </dependency>
         <dependency>
@@ -32,11 +32,11 @@
             <artifactId>canal.protocol</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-rabbitmq</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-redis</artifactId>
         </dependency>
         <!--单元测试-->

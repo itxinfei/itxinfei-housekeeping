@@ -1,0 +1,33 @@
+package com.itxinfei.xfjz.orders.seize.service;
+
+import com.itxinfei.xfjz.redis.constants.RedisSyncQueueConstants;
+import com.itxinfei.xfjz.redis.sync.SyncManager;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.redis.core.RedisTemplate;
+
+import jakarta.annotation.Resource;
+
+import static com.itxinfei.xfjz.orders.base.constants.RedisConstants.RedisKey.ORERS_SEIZE_SYNC_QUEUE_NAME;
+
+@SpringBootTest
+@Slf4j
+public class SeizeSyncTest {
+
+    @Resource
+    private SyncManager syncManager;
+
+    @Resource
+    private RedisTemplate redisTemplate;
+
+    @Test
+    public void testSync() {
+        try {
+            syncManager.start(ORERS_SEIZE_SYNC_QUEUE_NAME, RedisSyncQueueConstants.STORAGE_TYPE_HASH, RedisSyncQueueConstants.MODE_SINGLE);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
+}

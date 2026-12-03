@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinfei.orders.history.mapper.HistoryOrdersSyncMapper">
+<mapper namespace="com.itxinfei.xfjz.orders.history.mapper.HistoryOrdersSyncMapper">
 
 
 
-    <select id="statForHour" parameterType="java.util.Map" resultType="com.xinfei.orders.history.model.domain.StatHour">
+    <select id="statForHour" parameterType="java.util.Map" resultType="com.itxinfei.xfjz.orders.history.model.domain.StatHour">
         select hour as id,
         hour as statTime,
         sum(if(orders_status=500,1,0)) as effectiveOrderNum,

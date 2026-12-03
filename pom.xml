@@ -4,9 +4,9 @@
     <modelVersion>4.0.0</modelVersion>
     <packaging>pom</packaging>
 
-    <groupId>com.xinfei</groupId>
+    <groupId>com.itxinfei</groupId>
     <artifactId>xfjz-parent</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.0.1</version>
     <name>xfjz-parent</name>
     <description>家政o2o父项目，用于管理依赖版本</description>
 
@@ -45,7 +45,7 @@
         <skip.tests>true</skip.tests>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
-        <xinfei.version>1.0.1-SNAPSHOT</xinfei.version>
+        <xinfei.version>1.0.1</xinfei.version>
         <!-- 工具库 -->
         <lombok.version>1.18.48</lombok.version>
         <hutool.version>5.8.48</hutool.version>
@@ -76,9 +76,10 @@
     </properties>
 
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.10</version>
+        <groupId>com.itxinfei</groupId>
+        <artifactId>xinfei-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath/>
     </parent>
 
     <dependencies>
@@ -272,82 +273,82 @@
             </dependency>
             <!-- 内部模块 -->
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-api</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-common</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-knife4j-web</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-es</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-mvc</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-mysql</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-rabbitmq</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-redis</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-shardingsphere-jdbc</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-thirdparty</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-xxl-job</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-canal-sync</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-statemachine</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-seata</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-orders-base</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xinfei</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjz-sentinel</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>

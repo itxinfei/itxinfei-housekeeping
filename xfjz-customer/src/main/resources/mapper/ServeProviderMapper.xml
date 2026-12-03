@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinfei.customer.mapper.ServeProviderMapper">
+<mapper namespace="com.itxinfei.xfjz.customer.mapper.ServeProviderMapper">
 
 
-<select id="queryWorkerList" resultType="com.xinfei.customer.model.dto.response.ServeProviderListResDTO">
+<select id="queryWorkerList" resultType="com.itxinfei.xfjz.customer.model.dto.response.ServeProviderListResDTO">
 SELECT
 provider.id,
 provider.`name`,
@@ -36,7 +36,7 @@ AND setting.can_pick_up = #{q.canPickUp}
 ORDER BY certification.certification_time desc
 </select>
 
-<select id="queryAgencyList" resultType="com.xinfei.customer.model.dto.response.ServeProviderListResDTO">
+<select id="queryAgencyList" resultType="com.itxinfei.xfjz.customer.model.dto.response.ServeProviderListResDTO">
 SELECT
 provider.id,
 provider.`name`,
@@ -91,7 +91,7 @@ AND provider.status = #{q.status}
     </select>
 
     <!--手动的映射-->
-    <resultMap id="ServeProviderBasicInformationMap" type="com.xinfei.customer.model.dto.response.ServeProviderBasicInformationResDTO">
+    <resultMap id="ServeProviderBasicInformationMap" type="com.itxinfei.xfjz.customer.model.dto.response.ServeProviderBasicInformationResDTO">
         <!--id映射主键字段-->
         <id column="id" property="id"></id>
         <!--result映射普通字段-->
@@ -107,7 +107,7 @@ AND provider.status = #{q.status}
         <!--column 数据库中的字段名-->
         <!--property 实体类中对应的属性 该关键字可以省略... -->
         <!--ofType 是javaType中的单个对象类型-->
-        <collection property="serveSkillSimpleList" ofType="com.xinfei.customer.model.dto.ServeSkillSimpleDTO">
+        <collection property="serveSkillSimpleList" ofType="com.itxinfei.xfjz.customer.model.dto.ServeSkillSimpleDTO">
             <id column="serve_type_name" property="serveTypeName"></id>
             <id column="serve_item_name" property="serveItemName"></id>
         </collection>

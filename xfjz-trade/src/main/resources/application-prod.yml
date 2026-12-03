@@ -11,6 +11,6 @@ spring:
         namespace: ${NACOS_NAMESPACE}
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
 server:
   port: 11505

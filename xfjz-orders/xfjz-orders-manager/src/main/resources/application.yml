@@ -46,10 +46,10 @@ spring:
         namespace: ${NACOS_NAMESPACE}
 mybatis:
   mapper-locations: mapper/*.xml
-  type-aliases-package: com.xinfei.orders.base.mapper
+  type-aliases-package: com.itxinfei.xfjz.orders.base.mapper
 swagger:
   enable: true
-  package-path: com.xinfei.orders.manager.controller
+  package-path: com.itxinfei.xfjz.orders.manager.controller
   title: 家政服务-订单管理模块接口文档
   description: 管理订单的生命周期、订单状态、订单信息
   contact-name: 心飞
@@ -66,7 +66,7 @@ seata:
 #################     日志配置     #################
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
     io.seata: debug
     org.apache.shardingsphere: debug
 

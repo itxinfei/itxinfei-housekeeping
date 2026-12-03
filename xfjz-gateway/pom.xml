@@ -6,12 +6,12 @@
 
     <parent>
         <artifactId>xfjz-parent</artifactId>
-        <groupId>com.xinfei</groupId>
-        <version>1.0.1-SNAPSHOT</version>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.1</version>
     </parent>
-    <groupId>com.xinfei</groupId>
+    <groupId>com.itxinfei</groupId>
     <artifactId>xfjz-gateway</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.0.1</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
@@ -20,7 +20,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-common</artifactId>
         </dependency>
         <!--网关-->
@@ -83,7 +83,7 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <mainClass>com.xinfei.gateway.GatewayApplication</mainClass>
+                    <mainClass>com.itxinfei.xfjz.gateway.GatewayApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>

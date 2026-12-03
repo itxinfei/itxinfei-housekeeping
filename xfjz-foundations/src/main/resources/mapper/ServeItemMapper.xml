@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinfei.foundations.mapper.ServeItemMapper">
+<mapper namespace="com.itxinfei.xfjz.foundations.mapper.ServeItemMapper">
 
-    <select id="queryList" resultType="com.xinfei.api.foundations.dto.response.ServeItemResDTO">
+    <select id="queryList" resultType="com.itxinfei.xfjz.api.foundations.dto.response.ServeItemResDTO">
         SELECT
         item.id,
         item.code,
@@ -36,7 +36,7 @@
     </select>
 
 
-    <select id="queryServeItemAndTypeById" resultType="com.xinfei.api.foundations.dto.response.ServeItemResDTO">
+    <select id="queryServeItemAndTypeById" resultType="com.itxinfei.xfjz.api.foundations.dto.response.ServeItemResDTO">
         SELECT
             item.id,
             item.code,
@@ -79,7 +79,7 @@
     </select>
 
     <!--手动的映射-->
-    <resultMap id="ServeItemCategoryMap" type="com.xinfei.api.foundations.dto.response.ServeTypeCategoryResDTO">
+    <resultMap id="ServeItemCategoryMap" type="com.itxinfei.xfjz.api.foundations.dto.response.ServeTypeCategoryResDTO">
         <!--id映射主键字段-->
         <id column="serve_type_id" property="serveTypeId"></id>
         <!--result映射普通字段-->
@@ -88,7 +88,7 @@
         <!--column 数据库中的字段名-->
         <!--property 实体类中对应的属性 该关键字可以省略... -->
         <!--ofType 是javaType中的单个对象类型-->
-        <collection property="serveItemList" ofType="com.xinfei.api.foundations.dto.ServeItemSimpleDTO">
+        <collection property="serveItemList" ofType="com.itxinfei.xfjz.api.foundations.dto.ServeItemSimpleDTO">
             <id column="serve_item_id" property="serveItemId"></id>
             <result column="serve_item_name" property="serveItemName"></result>
         </collection>
