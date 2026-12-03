@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>xfjz-parent</artifactId>
-        <groupId>com.xinfei</groupId>
-        <version>1.0.1-SNAPSHOT</version>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.1</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -32,7 +32,7 @@
             <artifactId>redisson</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-common</artifactId>
         </dependency>
         <dependency>

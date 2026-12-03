@@ -43,7 +43,7 @@ spring:
         namespace: ${NACOS_NAMESPACE}
 swagger:
   enable: true
-  package-path: com.xinfei.publics.controller
+  package-path: com.itxinfei.xfjz.publics.controller
   title: 家政服务-通用服务接口文档
   description: 用于通用服务进行管理
   contact-name: 心飞
@@ -55,7 +55,7 @@ swagger:
 #################     日志配置     #################
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
     org.apache.http: info #es请求日志
 feign:
   enable: true

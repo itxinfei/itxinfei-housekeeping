@@ -4,14 +4,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.xinfei</groupId>
+    <groupId>com.itxinfei</groupId>
     <artifactId>xfjz-trade</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.0.1</version>
 
     <parent>
         <artifactId>xfjz-parent</artifactId>
-        <groupId>com.xinfei</groupId>
-        <version>1.0.1-SNAPSHOT</version>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.1</version>
     </parent>
 
     <properties>
@@ -33,11 +33,11 @@
             <artifactId>spring-cloud-starter-bootstrap</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-mvc</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-knife4j-web</artifactId>
         </dependency>
         <!--单元测试-->
@@ -47,23 +47,23 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-api</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-mysql</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-xxl-job</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-rabbitmq</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-redis</artifactId>
         </dependency>
         <!--支付宝官方 SDK（.ALL 版本自带全部依赖，替代已停更的 alipay-easysdk 2.2.2）-->
@@ -114,7 +114,7 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <mainClass>com.xinfei.trade.TradeApplication</mainClass>
+                    <mainClass>com.itxinfei.xfjz.trade.TradeApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>

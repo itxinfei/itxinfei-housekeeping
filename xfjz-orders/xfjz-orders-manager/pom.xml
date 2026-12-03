@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>xfjz-orders</artifactId>
-        <groupId>com.xinfei</groupId>
-        <version>1.0.1-SNAPSHOT</version>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.1</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -30,15 +30,15 @@
             <artifactId>spring-cloud-starter-bootstrap</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-mvc</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-knife4j-web</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-mysql</artifactId>
         </dependency>
         <!--单元测试-->
@@ -48,19 +48,19 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-api</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-redis</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-sentinel</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-orders-base</artifactId>
         </dependency>
         <dependency>
@@ -73,11 +73,11 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-xxl-job</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xinfei</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjz-es</artifactId>
         </dependency>
     </dependencies>
@@ -96,7 +96,7 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <mainClass>com.xinfei.orders.manager.OrdersManagerApplication</mainClass>
+                    <mainClass>com.itxinfei.xfjz.orders.manager.OrdersManagerApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>

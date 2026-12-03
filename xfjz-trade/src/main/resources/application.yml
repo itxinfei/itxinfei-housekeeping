@@ -86,10 +86,10 @@ mysql:
   db-name: xfjz_trade
 mybatis:
   mapper-locations: mapper/*.xml
-  type-aliases-package: com.xinfei.trade.mapper
+  type-aliases-package: com.itxinfei.xfjz.trade.mapper
 swagger:
   enable: true
-  package-path: com.xinfei.trade.controller
+  package-path: com.itxinfei.xfjz.trade.controller
   title: 家政服务-支付服务接口文档
   description: 该微服务完记录交易、对接支付宝微信支付平台。
   contact-name: 心飞
@@ -100,7 +100,7 @@ swagger:
 #################     日志配置     #################
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
     org.apache.http: info #es请求日志
 feign:
   enable: true

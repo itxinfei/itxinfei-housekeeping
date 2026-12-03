@@ -53,10 +53,10 @@ mysql:
   db-name: xfjz_customer
 mybatis:
   mapper-locations: mapper/*.xml
-  type-aliases-package: com.xinfei.customer.mapper
+  type-aliases-package: com.itxinfei.xfjz.customer.mapper
 swagger:
   enable: true
-  package-path: com.xinfei.customer.controller
+  package-path: com.itxinfei.xfjz.customer.controller
   title: 家政服务-客户中心接口文档
   description: 用于客户信息管理
   contact-name: 心飞
@@ -67,7 +67,7 @@ swagger:
 #################     日志配置     #################
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
     org.mongodb.driver: info
 feign:
   enable: true

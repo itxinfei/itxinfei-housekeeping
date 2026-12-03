@@ -1,0 +1,14 @@
+package com.itxinfei.xfjz.trade.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.itxinfei.xfjz.trade.model.domain.PayNotifyTask;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * 业务回调重试任务 Mapper
+ *
+ * @author itxinfei
+ */
+@Mapper
+public interface PayNotifyTaskMapper extends BaseMapper<PayNotifyTask> {
+}

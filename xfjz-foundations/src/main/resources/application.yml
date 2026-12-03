@@ -49,10 +49,10 @@ mysql:
   db-name: xfjz_foundations
 mybatis:
   mapper-locations: mapper/*.xml
-  type-aliases-package: com.xinfei.foundations.mapper
+  type-aliases-package: com.itxinfei.xfjz.foundations.mapper
 swagger:
   enable: true
-  package-path: com.xinfei.foundations.controller
+  package-path: com.itxinfei.xfjz.foundations.controller
   title: 家政服务-运营基础服务接口文档
   description: 用于服务、区域进行管理
   contact-name: 心飞
@@ -64,7 +64,7 @@ swagger:
 #################     日志配置     #################
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
     org.apache.http: info #es请求日志
 feign:
   enable: true

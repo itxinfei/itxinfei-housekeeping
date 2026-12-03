@@ -47,10 +47,10 @@ spring:
         namespace: ${NACOS_NAMESPACE}
 mybatis:
   mapper-locations: mapper/*.xml
-  type-aliases-package: com.xinfei.orders.base.mapper
+  type-aliases-package: com.itxinfei.xfjz.orders.base.mapper
 swagger:
   enable: true
-  package-path: com.xinfei.orders.dispatch.controller
+  package-path: com.itxinfei.xfjz.orders.dispatch.controller
   title: 家政服务派单模块接口文档
   description: 用于管理派单策略，派单以及派单管理
   contact-name: 心飞
@@ -67,6 +67,6 @@ seata:
 #################     日志配置     #################
 logging:
   level:
-    com.xinfei: debug
+    com.itxinfei.xfjz: debug
     io.seata: debug
 
