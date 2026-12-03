@@ -124,7 +124,7 @@ const STATUS_OPTIONS = [
   { label: '已作废', value: 3 }
 ]
 
-const searchFields = ref([
+const searchFields = ref<any[]>([
   {
     key: 'userId',
     label: '用户id',

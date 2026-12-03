@@ -84,7 +84,7 @@ const rules = {
     {
       required: true,
       message: '请选择驳回原因',
-      trigger: 'change'
+      trigger: 'change' as const
     }
   ]
 }

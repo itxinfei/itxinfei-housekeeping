@@ -29,7 +29,7 @@ export const validateTextLength = (value, maxLimitStr) => {
 }
 
 // 将接口URL中的参数以对象的形式展示出来
-export function getUrlParams(url) {
+export function getUrlParams(url: any) {
   const urlStr = url.split('?')[1]
   const urlSearchParams = new URLSearchParams(urlStr)
   const result = Object.fromEntries(urlSearchParams.entries())
@@ -126,7 +126,7 @@ export const formatJson = (jsonObj, callback) => {
   jsonString = jsonString.replace(/\r\n,/g, ',')
   // 特殊处理双引号中的内容
   jsonArray = jsonString.split('\r\n')
-  jsonArray.forEach((node) => {
+  jsonArray.forEach((node, index) => {
     // 获取当前字符串段中"的数量
     const num = node.match(/"/g) ? node.match(/"/g).length : 0
     // 判断num是否为奇数来确定是否需要特殊处理
@@ -192,7 +192,7 @@ export const formatJson = (jsonObj, callback) => {
   return formatted.trim().replace(new RegExp('^(<br />)+|(<br />)+$', 'g'), '')
 }
 // 服务费用保留两位小数
-export function formatNumber(number) {
+export function formatNumber(number: any) {
   if (number >= 0.1) {
     // 数字大于等于0时，保留两位小数
     return number.toFixed(2)

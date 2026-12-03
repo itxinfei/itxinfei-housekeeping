@@ -1,12 +1,12 @@
 import { ConfigEnv, UserConfig, loadEnv } from 'vite'
+import { fileURLToPath, URL } from 'node:url'
 import { viteMockServe } from 'vite-plugin-mock'
 import createVuePlugin from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import svgLoader from 'vite-svg-loader'
 
-import path from 'path'
-
-const CWD = process.cwd()
+// vite 8 以 ESM 加载配置，vite 2 时代的 __dirname 失效，改用 fileURLToPath
+const CWD = fileURLToPath(new URL('.', import.meta.url))
 
 // https://vitejs.dev/config/
 export default ({ mode }: ConfigEnv): UserConfig => {
@@ -16,7 +16,7 @@ export default ({ mode }: ConfigEnv): UserConfig => {
     define: {},
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src')
+        '@': fileURLToPath(new URL('./src', import.meta.url))
       }
     },
 
@@ -24,9 +24,7 @@ export default ({ mode }: ConfigEnv): UserConfig => {
       preprocessorOptions: {
         less: {
           modifyVars: {
-            hack: `true; @import (reference) "${path.resolve(
-              'src/style/variables.less'
-            )}";`
+            hack: `true; @import (reference) "${fileURLToPath(new URL('./src/style/variables.less', import.meta.url))}";`
           },
           math: 'strict',
           javascriptEnabled: true
@@ -62,11 +60,6 @@ export default ({ mode }: ConfigEnv): UserConfig => {
           target: 'http://localhost:11500',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, '')
-          // bypass(req,res,options){
-          //   const proxyUrl = new URL (req.url , (options.target)as string)?.href
-          //   req.headers['refererss'] = proxyUrl
-          //   res.setHeader('refererss', proxyUrl)
-          // }
         }
       }
     }

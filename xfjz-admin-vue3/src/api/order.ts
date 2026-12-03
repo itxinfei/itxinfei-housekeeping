@@ -1,7 +1,7 @@
 import { request } from '@/utils/request'
 
 // 根据订单id查询
-export function getOrderById(id) {
+export function getOrderById(id: any) {
   return request.get({
     url: `/orders-manager/operation/orders/aggregation/${id}`
   })
@@ -28,13 +28,13 @@ export function getHistoryOrderList(value: any) {
   })
 }
 // 查询历史订单详情
-export function getHistoryOrderById(id) {
+export function getHistoryOrderById(id: any) {
   return request.get({
     url: `/orders-history/operation/orders/${id}`
   })
 }
 // 历史订单明细导出（OP-ORD-005，单次 ≤10000 条）
-export function exportHistoryOrders(params) {
+export function exportHistoryOrders(params: any) {
   return request.get({
     url: '/orders-history/operation/orders/export',
     params,
@@ -49,7 +49,7 @@ export function getExceptionOrderList(value: any) {
   })
 }
 // 异常池重新派单
-export function redispatchExceptionOrder(id) {
+export function redispatchExceptionOrder(id: any) {
   return request.put({
     url: `/orders-manager/operation/orders/redispatch/${id}`
   })
@@ -71,7 +71,7 @@ export function placeOperationOrder(value: any) {
 }
 
 // 运营代客支付（pay.realEnabled=false 时走沙箱直通，不产生真实扣款）
-export function payOperationOrder(id, value: any) {
+export function payOperationOrder(id: any, value: any) {
   return request.put({
     url: `/orders-manager/operation/orders/pay/${id}`,
     data: value

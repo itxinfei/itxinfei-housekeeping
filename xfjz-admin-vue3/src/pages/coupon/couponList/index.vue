@@ -97,7 +97,7 @@ const initSearch = ref() // 条转过来的携带数据
 const typeSelect = ref([]) // 服务类型下拉框数据
 const refundId = ref('') // 退款id
 const voidDialogVisible = ref(false) // 作废券弹窗
-const voidRow = ref({}) // 当前作废券
+const voidRow = ref<any>({}) // 当前作废券
 const voidReason = ref('') // 作废原因
 const cityList = ref([]) // 城市下拉框数据
 // 列表的分页

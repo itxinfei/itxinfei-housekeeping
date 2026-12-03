@@ -72,8 +72,8 @@ const INITIAL_DATA = {
 }
 
 const FORM_RULES: Record<string, FormRule[]> = {
-  username: [{ required: true, message: '账号必填', type: 'error' }],
-  password: [{ required: true, message: '密码必填', type: 'error' }]
+  username: [{ required: true, message: '账号必填', type: 'error' as const }],
+  password: [{ required: true, message: '密码必填', type: 'error' as const }]
 }
 
 const type = ref(2)

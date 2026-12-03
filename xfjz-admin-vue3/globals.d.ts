@@ -6,7 +6,10 @@ declare interface ImportMeta {
     MODE: 'mock' | 'development' | 'test' | 'release'
   }
   // eslint-disable-next-line no-unused-vars
-  glob: (url: string) => { url }
+  glob: (
+    url: string,
+    options?: { eager?: boolean; [key: string]: any }
+  ) => Record<string, any>
 }
 
 declare module '*.svg' {

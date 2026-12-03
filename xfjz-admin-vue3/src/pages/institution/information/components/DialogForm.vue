@@ -71,20 +71,20 @@ const rules = {
     {
       required: true,
       message: '请输入详细原因',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     },
     {
       validator: validateText140,
       message: '请输入至少5个字符,至多140个字符',
-      type: 'error',
-      trigger: 'change'
+      type: 'error' as const,
+      trigger: 'change' as const
     },
     {
       validator: validateText140,
       message: '请输入至少5个字符,至多140个字符',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ]
 }

@@ -319,50 +319,50 @@ const updateData = async (val) => {
 }
 const rules = {
   staffReceiveOrderMax: [
-    { required: true, message: '请输入【个体】接单量限制值', trigger: 'blur' },
+    { required: true, message: '请输入【个体】接单量限制值', trigger: 'blur' as const },
     {
       validator: validateNumber100,
-      trigger: 'blur',
+      trigger: 'blur' as const,
       message: '请输入1-100之间整数'
     }
   ],
   staffServeRadius: [
-    { required: true, message: '请输入【个体】服务范围半径', trigger: 'blur' },
+    { required: true, message: '请输入【个体】服务范围半径', trigger: 'blur' as const },
     {
       validator: validateNumber100s,
-      trigger: 'blur',
+      trigger: 'blur' as const,
       message: '请输入0-100之间整数'
     }
   ],
   institutionReceiveOrderMax: [
-    { required: true, message: '请输入【企业】接单量限制值', trigger: 'blur' },
+    { required: true, message: '请输入【企业】接单量限制值', trigger: 'blur' as const },
     {
       validator: validateNumber1000,
-      trigger: 'blur',
+      trigger: 'blur' as const,
       message: '请输入1-1000之间整数'
     }
   ],
   institutionServeRadius: [
-    { required: true, message: '请输入【企业】服务范围半径', trigger: 'blur' },
+    { required: true, message: '请输入【企业】服务范围半径', trigger: 'blur' as const },
     {
       validator: validateNumber1000,
-      trigger: 'blur',
+      trigger: 'blur' as const,
       message: '请输入1-1000之间整数'
     }
   ],
   seizeTimeoutInterval: [
-    { required: true, message: '请输入抢单超时时间', trigger: 'blur' },
+    { required: true, message: '请输入抢单超时时间', trigger: 'blur' as const },
     {
       validator: validateNumber1440,
-      trigger: 'blur',
+      trigger: 'blur' as const,
       message: '请输入1-1440之间整数'
     }
   ],
   dispatchPerRoundInterval: [
-    { required: true, message: '请输入轮询等待时间', trigger: 'blur' },
+    { required: true, message: '请输入轮询等待时间', trigger: 'blur' as const },
     {
       validator: validateNumber20000,
-      trigger: 'blur',
+      trigger: 'blur' as const,
       message: '请输入1-20000之间整数'
     }
   ]

@@ -6,6 +6,7 @@
 <script setup lang="ts">
 import { ORDER_STATUS, TRADE_STATUS, REFUND_STATUS } from '@/constants'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 defineProps({
   initSearch: {
@@ -19,7 +20,7 @@ defineProps({
 })
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
-const fields = [
+const fields: SearchField[] = [
   { key: 'id', label: '订单编号：', type: 'input', inputType: 'search' },
   {
     key: 'contactsPhone',

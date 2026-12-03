@@ -49,21 +49,21 @@ const STATUS_MAP = Object.fromEntries(
 )
 const TYPE_MAP = Object.fromEntries(TICKET_TYPE.map((i) => [i.value, i.label]))
 
-export function statusLabel(status) {
+export function statusLabel(status: any) {
   return STATUS_MAP[status] ?? '-'
 }
-export function typeLabel(type) {
+export function typeLabel(type: any) {
   return TYPE_MAP[type] ?? '-'
 }
 
 // 状态标签档位：0/1 进行中，2 待补充，3/4 终结
-function statusDotClass(status) {
+function statusDotClass(status: any) {
   if (status === 3 || status === 4) return 'status-dot-2'
   if (status === 2) return 'status-dot-1'
   return 'status-dot-0'
 }
 
-export const COLUMNS = [
+export const COLUMNS: any[] = [
   {
     title: '工单号',
     align: 'left',

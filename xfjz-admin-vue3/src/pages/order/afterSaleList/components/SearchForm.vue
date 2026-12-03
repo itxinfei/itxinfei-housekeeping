@@ -6,10 +6,11 @@
 <script setup lang="ts">
 import { TICKET_STATUS, TICKET_TYPE } from '../constants'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
-const fields = [
+const fields: SearchField[] = [
   {
     key: 'status',
     label: '工单状态：',

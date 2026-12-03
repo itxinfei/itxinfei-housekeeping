@@ -181,12 +181,12 @@ const formData = reactive({
 
 const rules = {
   consumerUserId: [
-    { required: true, message: '请选择下单客户', type: 'error' }
+    { required: true, message: '请选择下单客户', type: 'error' as const }
   ],
-  regionId: [{ required: true, message: '请选择服务区域', type: 'error' }],
-  serveId: [{ required: true, message: '请选择服务', type: 'error' }],
-  addressBookId: [{ required: true, message: '请选择服务地址', type: 'error' }],
-  serveStartTime: [{ required: true, message: '请选择预约时间', type: 'error' }]
+  regionId: [{ required: true, message: '请选择服务区域', type: 'error' as const }],
+  serveId: [{ required: true, message: '请选择服务', type: 'error' as const }],
+  addressBookId: [{ required: true, message: '请选择服务地址', type: 'error' as const }],
+  serveStartTime: [{ required: true, message: '请选择预约时间', type: 'error' as const }]
 }
 
 const result = reactive({
@@ -233,7 +233,7 @@ const unwrap = (raw: any) => {
 // 客户一次性拉取（运营代客下单量级小，本地过滤即可；客户量大时改远程搜索）
 const loadCustomers = async () => {
   try {
-    const res: any = await getCustomList({ pageNo: 1, pageSize: 100 })
+    const res: any = await getCustomList({ pageNo: 1, pageSize: 100 } as any)
     const list = res?.list || res?.data?.list || []
     customerOptions.value = list.map((item: any) => ({
       label: customerLabel(item),
@@ -264,7 +264,7 @@ const loadServes = async (regionId: string) => {
   }
   serveLoading.value = true
   try {
-    const res: any = await serviceList({ regionId, pageNo: 1, pageSize: 100 })
+    const res: any = await serviceList({ regionId, pageNo: 1, pageSize: 100 } as any)
     const list = res?.list || res?.data?.list || []
     serveOptions.value = list
       .filter((item: any) => Number(item.saleStatus) === 2)

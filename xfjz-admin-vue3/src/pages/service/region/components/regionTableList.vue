@@ -129,7 +129,7 @@ const regionCOLUMN = computed(() => [
               return {
                 result: false,
                 message: '参考服务单价最大不超过10000,最小不小于0',
-                type: 'error'
+                type: 'error' as const
               }
             }
             return true

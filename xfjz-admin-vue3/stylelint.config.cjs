@@ -29,4 +29,9 @@
       message: "不要用 !important：优先 var(--td-*) / var(--el-*) 覆盖或换用组件插槽"
     }]
   },
+  overrides: [
+    { files: ["**/*.vue"], customSyntax: "postcss-html" },
+    { files: ["**/*.less"], customSyntax: "postcss-less" },
+    { files: ["**/*.scss"], customSyntax: "postcss-scss" }
+  ],
   ignoreFiles: ["src/style/**", "src/styles/**", "src/uni_modules/**", "node_modules/**", "dist/**", "unpackage/**", "**/*.min.css"]};

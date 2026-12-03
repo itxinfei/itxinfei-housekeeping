@@ -33,18 +33,18 @@ const SUBJECT_MAP = Object.fromEntries(
   SUBJECT_TYPE.map((i) => [i.value, i.label])
 )
 
-export function statusLabel(status) {
+export function statusLabel(status: any) {
   return STATUS_MAP[status] ?? '-'
 }
-export function subjectLabel(type) {
+export function subjectLabel(type: any) {
   return SUBJECT_MAP[type] ?? '-'
 }
-export function itemTypeLabel(type) {
+export function itemTypeLabel(type: any) {
   return ITEM_TYPE_MAP[type] ?? '-'
 }
 
 // 状态标签档位：5 归档终结，6 异议警示，其余进行中
-function statusDotClass(status) {
+function statusDotClass(status: any) {
   if (status === 5) return 'status-dot-2'
   if (status === 6) return 'status-dot-1'
   return 'status-dot-0'
@@ -59,7 +59,7 @@ export function formatDate(time?: string) {
   return time ? formatDateTimeToDateTimeString(new Date(time)) : '-'
 }
 
-export const COLUMNS = [
+export const COLUMNS: any[] = [
   {
     title: '结算单号',
     align: 'left',

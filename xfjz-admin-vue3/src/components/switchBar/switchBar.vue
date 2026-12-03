@@ -32,7 +32,7 @@ const emit: Function = defineEmits(['changeId'])
 // 当前选中id
 const currentId = ref(props.currentId ? props.currentId : props.data[0].id)
 // 点击切换
-const changeId = (id) => {
+const changeId = (id: any) => {
   currentId.value = id
   emit('changeId', id)
 }

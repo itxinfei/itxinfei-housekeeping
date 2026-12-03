@@ -15,6 +15,7 @@
 import { computed } from 'vue'
 import { Score, EVAL_AUDIT_STATUS } from '@/constants'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 const props = defineProps({
   replyType: {
@@ -29,7 +30,7 @@ const props = defineProps({
 
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
-const fields = [
+const fields: SearchField[] = [
   { key: 'targetId', label: '评价对象编号：', type: 'input', labelWidth: 100 },
   { key: 'scoreLevel', label: '评分等级：', type: 'select', options: Score },
   {

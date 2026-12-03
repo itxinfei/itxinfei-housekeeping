@@ -12,10 +12,11 @@
 <script setup lang="ts">
 import { STATUS } from '@/constants'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
-const fields = [
+const fields: SearchField[] = [
   { key: 'index', label: '规则编号：', type: 'input', inputType: 'search' },
   {
     key: 'status',

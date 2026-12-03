@@ -94,42 +94,42 @@ const rules = {
     {
       required: true,
       message: '请选择区域',
-      type: 'error',
-      trigger: 'change'
+      type: 'error' as const,
+      trigger: 'change' as const
     }
   ],
   managerPhone: [
     {
       required: true,
       message: '请输入手机号',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     },
     {
       validator: validatePhone,
       message: '请输入正确格式的手机号',
-      type: 'error',
-      trigger: 'change'
+      type: 'error' as const,
+      trigger: 'change' as const
     },
     {
       validator: validatePhone,
       message: '请输入正确格式的手机号',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ],
   managerName: [
     {
       required: true,
       message: '请输入姓名',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     },
     {
       validator: validateText10,
       message: '请输入至少2个字符,至多10个字符',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ]
 }

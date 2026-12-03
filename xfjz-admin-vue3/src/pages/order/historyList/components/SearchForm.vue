@@ -26,6 +26,7 @@ import { MessagePlugin } from 'tdesign-vue-next'
 import dayjs from 'dayjs'
 import { TRADE_STATUS } from '@/constants'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 const props = defineProps({
   initSearch: {
@@ -36,7 +37,7 @@ const props = defineProps({
 
 const emit: Function = defineEmits(['handleSearch', 'handleReset'])
 
-const fields = [
+const fields: SearchField[] = [
   { key: 'id', label: '订单编号：', type: 'input', inputType: 'search' },
   {
     key: 'serveProviderStaffPhone',

@@ -11,6 +11,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 const props = defineProps({
   typeSelect: {
@@ -45,7 +46,7 @@ const fields = computed(() => [
     key: 'cityCode',
     label: '城市：',
     type: 'select',
-    options: props.cityList.map((item: any) => ({
+    options: (props.cityList as any[]).map((item: any) => ({
       label: item.name,
       value: item.cityCode
     }))
@@ -60,7 +61,7 @@ const initial = {
 
 // 默认选中首个城市
 const inject = computed(() => ({
-  cityCode: props.cityList[0]?.cityCode || ''
+  cityCode: ((props.cityList as any[])[0]?.cityCode || '') as string
 }))
 
 const onSearch = (data: Record<string, any>) => {

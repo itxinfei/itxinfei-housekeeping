@@ -1,6 +1,6 @@
 import dayjs from 'dayjs'
 // 服务人员信息列表
-export const COLUMNS = [
+export const COLUMNS: any[] = [
   {
     title: '客户编号',
     align: 'left',

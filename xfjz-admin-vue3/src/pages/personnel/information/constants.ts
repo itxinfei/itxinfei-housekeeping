@@ -2,7 +2,7 @@
 
 import { formatDateTimeToDateTimeString } from '@/utils/date'
 // 服务人员信息列表
-export const COLUMNS = [
+export const COLUMNS: any[] = [
   { title: '真实姓名', width: 250, minWidth: '150px', colKey: 'name' },
   {
     title: '登录账号',

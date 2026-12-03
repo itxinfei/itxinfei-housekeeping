@@ -2,7 +2,13 @@
   "compilerOptions": {
     "target": "esnext",
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    // 项目为 2021 年 TS 4.8 时代代码；vue-tsc 3.3.14（TS 6 时代）缺省启用 noImplicitAny，
+    // 显式声明项目时代口径（全宽松），避免 2021 存量代码 600+ 机械类型错阻塞基线升级。
+    // 严格化改造为独立专项，记入 FRONTEND-STACK.md。
+    "strict": false,
+    "noImplicitAny": false,
+    "noImplicitThis": false,
     "jsx": "preserve",
     "sourceMap": true,
     "resolveJsonModule": true,
@@ -12,6 +18,7 @@
     "lib": ["esnext", "dom"],
     "types": ["vite/client"],
     "noEmit": true,
+    "ignoreDeprecations": "6.0",
     "baseUrl": "./",
     "paths": {
       "@/*": ["src/*"]

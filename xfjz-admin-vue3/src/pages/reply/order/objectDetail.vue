@@ -395,7 +395,7 @@ const replayValue = ref({
 })
 
 // 请求获取数据
-const getData = async () => {
+const getData = async (_data?: any) => {
   // await getEvaluationsList(val)
   //   .then((res) => {
   //     if (res.code === 200) {

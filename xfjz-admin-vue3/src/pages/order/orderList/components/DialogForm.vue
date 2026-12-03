@@ -66,20 +66,20 @@ const rules = {
     {
       required: true,
       message: '请输入产品描述',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     },
     {
       validator: validateText,
       message: '请输入至少5个字符,至多50个字符',
-      type: 'error',
-      trigger: 'change'
+      type: 'error' as const,
+      trigger: 'change' as const
     },
     {
       validator: validateText,
       message: '请输入至少5个字符,至多50个字符',
-      type: 'error',
-      trigger: 'blur'
+      type: 'error' as const,
+      trigger: 'blur' as const
     }
   ]
 }

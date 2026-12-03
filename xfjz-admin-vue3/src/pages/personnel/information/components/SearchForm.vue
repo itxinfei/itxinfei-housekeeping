@@ -5,10 +5,11 @@
 
 <script setup lang="ts">
 import BaseSearchForm from '@/components/baseSearchForm/index.vue'
+import type { SearchField } from '@/components/baseSearchForm/index.vue'
 
 const emit: Function = defineEmits(['handleSearch'])
 
-const fields = [
+const fields: SearchField[] = [
   { key: 'name', label: '真实姓名：', type: 'input', inputType: 'search' },
   { key: 'phone', label: '登录账号：', type: 'input', inputType: 'search' },
   {
