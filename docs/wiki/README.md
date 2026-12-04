@@ -14,7 +14,7 @@
 | 方案设计与需求基线 | `docs/方案设计/`、`docs/需求文档/`（仓库本地维护，未随仓库公开） |
 | 源码 | <https://gitee.com/itxinfei/xfjz> |
 | 发行版 | <https://gitee.com/itxinfei/xfjz/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/xfjz/>（GitHub Pages · 海外稳）<br>Cloudflare Pages · 项目名 `xfjz`（域名部署后回填） |
+| 项目官网 | <https://itxinfei.github.io/xfjz/> · <https://itxinfei-xfjz.pages.dev/xfjz/> |
 
 ## 适用读者
 
