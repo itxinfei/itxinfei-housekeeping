@@ -33,8 +33,9 @@ export const useUserStore = defineStore('user', {
       this.token = ''
     }
   },
+  // pinia-plugin-persistedstate v4：afterRestore 改名 afterHydrate
   persist: {
-    afterRestore: (ctx) => {
+    afterHydrate: (ctx) => {
       if (ctx.store.roles && ctx.store.roles.length > 0) {
         const permissionStore = usePermissionStore()
         permissionStore.initRoutes(ctx.store.roles)

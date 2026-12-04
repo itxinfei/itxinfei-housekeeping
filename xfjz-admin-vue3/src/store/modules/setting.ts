@@ -83,8 +83,9 @@ export const useSettingStore = defineStore('setting', {
       this.requestList = []
     }
   },
+  // pinia-plugin-persistedstate v4：paths 拆分为 pick/omit
   persist: {
-    paths: [...keys(STYLE_CONFIG), 'colorList', 'chartColors']
+    pick: [...keys(STYLE_CONFIG), 'colorList', 'chartColors']
   }
 })
 
