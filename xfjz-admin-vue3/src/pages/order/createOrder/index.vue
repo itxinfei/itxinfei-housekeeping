@@ -239,7 +239,7 @@ const loadCustomers = async () => {
       label: customerLabel(item),
       value: String(item.id)
     }))
-  } catch (e) {
+  } catch {
     MessagePlugin.error('客户列表加载失败，请刷新重试')
   }
 }
@@ -252,7 +252,7 @@ const loadRegions = async () => {
       label: item.name,
       value: String(item.id)
     }))
-  } catch (e) {
+  } catch {
     MessagePlugin.error('区域列表加载失败，请刷新重试')
   }
 }
@@ -277,7 +277,7 @@ const loadServes = async (regionId: string) => {
     if (!serveOptions.value.length) {
       MessagePlugin.warning('该区域暂无已上架服务，请先在服务管理里上架')
     }
-  } catch (e) {
+  } catch {
     MessagePlugin.error('服务列表加载失败，请稍后重试')
   } finally {
     serveLoading.value = false
@@ -300,7 +300,7 @@ const loadAddresses = async (userId: string) => {
     if (!addressOptions.value.length) {
       MessagePlugin.warning('该客户还没有服务地址，请先在客户端新增地址')
     }
-  } catch (e) {
+  } catch {
     MessagePlugin.error('地址加载失败，请稍后重试')
   } finally {
     addressLoading.value = false

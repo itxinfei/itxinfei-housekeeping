@@ -97,11 +97,11 @@ const props = defineProps({
     type: Object,
     default: () => ({})
   },
-  DialogFormData: {
+  dialogFormData: {
     type: [Object, Array],
     default: () => []
   },
-  AssignPagination: {
+  assignPagination: {
     type: Object,
     default: () => ({})
   },
@@ -128,10 +128,10 @@ const tableColumns = computed(() =>
   isAssignTab.value ? PERSON_COLUMNS : COLUMNS
 )
 const tableData = computed(() =>
-  isAssignTab.value ? props.DialogFormData : props.listData
+  isAssignTab.value ? props.dialogFormData : props.listData
 )
 const paginationData = computed(() =>
-  isAssignTab.value ? props.AssignPagination : props.pagination
+  isAssignTab.value ? props.assignPagination : props.pagination
 )
 const tableHeight = computed(() => (isAssignTab.value ? '335' : undefined))
 const rowKey = 'id'

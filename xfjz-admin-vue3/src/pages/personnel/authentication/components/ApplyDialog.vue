@@ -2,7 +2,7 @@
 <template>
   <t-dialog
     v-model:visible="formVisible"
-    :header="title"
+    :header="dialogTitle"
     :width="728"
     :footer="false"
     :on-close="onClickCloseBtn"
@@ -47,7 +47,7 @@ const formData = ref({
   accountLockReason: ''
 })
 // 弹窗标题
-const title = ref()
+const dialogTitle = ref()
 
 // 点击取消关闭
 const onClickCloseBtn = () => {
@@ -60,7 +60,7 @@ watch(
   () => props.visible,
   () => {
     formVisible.value = props.visible
-    title.value = props.title
+    dialogTitle.value = props.title
   }
 )
 // 监听器，监听父级传递的data值，控制表单数据

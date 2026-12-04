@@ -2,7 +2,7 @@
 <template>
   <t-dialog
     v-model:visible="formVisible"
-    :header="title"
+    :header="dialogTitle"
     :width="920"
     :footer="false"
     top="10vh"
@@ -62,7 +62,7 @@
       <div class="tableBox">
         <TableList
           :dialog-form-data="listData"
-          :assign-pagination="pagination"
+          :assign-pagination="dialogPagination"
           :active-status="1"
           @onPageChange="onPageChange"
           @handleVoid="onVoid"
@@ -116,8 +116,8 @@ const listData = ref([])
 const formVisible = ref(false)
 
 // 弹窗标题
-const title = ref()
-const pagination = ref() // 分页
+const dialogTitle = ref()
+const dialogPagination = ref() // 分页
 // 点击取消关闭
 const onClickCloseBtn = () => {
   formVisible.value = false
@@ -129,7 +129,7 @@ watch(
   () => props.visible,
   () => {
     formVisible.value = props.visible
-    title.value = props.title
+    dialogTitle.value = props.title
   }
 )
 // 监听器，监听父级传递的data值，控制表单数据
@@ -137,13 +137,13 @@ watch(
   () => props.data,
   (val) => {
     listData.value = JSON.parse(JSON.stringify(val))
-    if (pagination.value) return
-    pagination.value = JSON.parse(JSON.stringify(props.pagination))
+    if (dialogPagination.value) return
+    dialogPagination.value = JSON.parse(JSON.stringify(props.pagination))
   }
 )
 const onPageChange = (val) => {
-  pagination.value.defaultCurrent = val.defaultCurrent
-  pagination.value.defaultPageSize = val.defaultPageSize
+  dialogPagination.value.defaultCurrent = val.defaultCurrent
+  dialogPagination.value.defaultPageSize = val.defaultPageSize
   emit('onPageChange', val)
 }
 const onVoid = (row) => {

@@ -5,10 +5,9 @@ declare interface ImportMeta {
   env: {
     MODE: 'mock' | 'development' | 'test' | 'release'
   }
-  // eslint-disable-next-line no-unused-vars
   glob: (
-    url: string,
-    options?: { eager?: boolean; [key: string]: any }
+    _url: string,
+    _options?: { eager?: boolean; [key: string]: any }
   ) => Record<string, any>
 }
 

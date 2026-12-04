@@ -2,7 +2,7 @@
 <template>
   <t-dialog
     v-model:visible="formVisible"
-    :header="title"
+    :header="dialogTitle"
     :width="628"
     :footer="false"
     :on-close="onClickCloseBtn"
@@ -78,16 +78,16 @@ const props = defineProps({
   }
 })
 // 触发父组件事件
-const emit: Function = defineEmits(['replayComment', 'handleClose'])
+const emit: Function = defineEmits(['replayComment', 'batchReply', 'handleClose'])
 const formVisible = ref(false)
 const formData = ref({
   description: ''
 })
-const title = ref()
+const dialogTitle = ref()
 // 提交
 const onSubmit = (result: ValidateResultContext<FormData>) => {
   if (result.validateResult === true) {
-    if (title.value === '回复评价') {
+    if (dialogTitle.value === '回复评价') {
       emit('replayComment', formData.value.description)
     } else {
       emit('batchReply', formData.value.description)
@@ -106,7 +106,7 @@ watch(
   () => props.visible,
   () => {
     formVisible.value = props.visible
-    title.value = props.title
+    dialogTitle.value = props.title
   }
 )
 

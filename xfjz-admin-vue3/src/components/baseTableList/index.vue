@@ -198,9 +198,15 @@ const sortChange = (val: any) => {
 const onPageChange = (val: any) => {
   if (props.pagination) {
     // 同时同步受控（current/pageSize）与默认（defaultCurrent/defaultPageSize）两种写法
+    // 分页对象为父子共享 reactive 引用（父组件持有唯一实例），此处就地同步是本项目列表分页的统一设计，
+    // 下方 emit('onPageChange') 同步给父组件做副作用；改动需连同全部调用方一起改，勿在此文件单独改。
+    // eslint-disable-next-line vue/no-mutating-props -- 父子共享 reactive 分页对象，就地同步
     props.pagination.defaultCurrent = val.current
+    // eslint-disable-next-line vue/no-mutating-props -- 父子共享 reactive 分页对象，就地同步
     props.pagination.defaultPageSize = val.pageSize
+    // eslint-disable-next-line vue/no-mutating-props -- 父子共享 reactive 分页对象，就地同步
     props.pagination.current = val.current
+    // eslint-disable-next-line vue/no-mutating-props -- 父子共享 reactive 分页对象，就地同步
     props.pagination.pageSize = val.pageSize
   }
   emit('onPageChange', {

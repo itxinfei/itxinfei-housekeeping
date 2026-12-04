@@ -16,34 +16,34 @@ export interface CreateAxiosOptions extends AxiosRequestConfig {
 export abstract class AxiosTransform {
   // 请求前Hook
   beforeRequestHook?: (
-    config: AxiosRequestConfig,
-    options: RequestOptions
+    _config: AxiosRequestConfig,
+    _options: RequestOptions
   ) => AxiosRequestConfig
 
   // 转换前Hook
   transformRequestHook?: (
-    res: AxiosResponse<Result>,
-    options: RequestOptions
+    _res: AxiosResponse<Result>,
+    _options: RequestOptions
   ) => any
 
   // 请求失败处理
   requestCatchHook?: (
-    e: Error | AxiosError,
-    options: RequestOptions
+    _e: Error | AxiosError,
+    _options: RequestOptions
   ) => Promise<any>
 
   // 请求前的拦截器
   requestInterceptors?: (
-    config: AxiosRequestConfig,
-    options: CreateAxiosOptions
+    _config: AxiosRequestConfig,
+    _options: CreateAxiosOptions
   ) => AxiosRequestConfig
 
   // 请求后的拦截器
-  responseInterceptors?: (res: AxiosResponse) => AxiosResponse
+  responseInterceptors?: (_res: AxiosResponse) => AxiosResponse
 
   // 请求前的拦截器错误处理
-  requestInterceptorsCatch?: (error: AxiosError) => void
+  requestInterceptorsCatch?: (_error: AxiosError) => void
 
   // 请求后的拦截器错误处理
-  responseInterceptorsCatch?: (error: AxiosError) => void
+  responseInterceptorsCatch?: (_error: AxiosError) => void
 }
