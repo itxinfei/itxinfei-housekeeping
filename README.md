@@ -19,11 +19,17 @@
 </div>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjz/"><b>🌐 官网</b></a>
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjz/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/xfjz/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/xfjz/demo/staff/"><b>👷 服务人员端</b></a> ·
+  <a href="https://itxinfei.github.io/xfjz/demo/user/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfjz.pages.dev/xfjz/"><b>🌐 官网</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-xfjz.pages.dev/xfjz/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfjz.pages.dev/xfjz/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfjz.pages.dev/xfjz/demo/staff/"><b>👷 服务人员端</b></a> ·
+  <a href="https://itxinfei-xfjz.pages.dev/xfjz/demo/user/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
