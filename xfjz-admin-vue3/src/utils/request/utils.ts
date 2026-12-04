@@ -1,11 +1,9 @@
 import isString from 'lodash/isString'
 import isObject from 'lodash/isObject'
 
-const DATE_TIME_FORMAT = 'YYYY-MM-DD HH:mm:ss'
-
 export function joinTimestamp<T extends boolean>(
-  join: boolean,
-  restful: T
+  _join: boolean,
+  _restful: T
 ): T extends true ? string : object
 
 export function joinTimestamp(join: boolean, restful = false): string | object {

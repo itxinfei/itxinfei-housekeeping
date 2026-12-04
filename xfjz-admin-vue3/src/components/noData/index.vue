@@ -5,8 +5,8 @@
       :style="{
         width: props.photoWidth + 'px',
         height: props.photoHeight + 'px',
-        marginTop: props.PhotoMt + 'px',
-        marginBottom: props.PhotoMb + 'px'
+        marginTop: props.photoMt + 'px',
+        marginBottom: props.photoMb + 'px'
       }"
       alt="暂无数据"
     />
@@ -30,11 +30,11 @@ const props = defineProps({
     type: Number,
     default: 128
   },
-  PhotoMt: {
+  photoMt: {
     type: Number,
     default: 24
   },
-  PhotoMb: {
+  photoMb: {
     type: Number,
     default: 12
   },

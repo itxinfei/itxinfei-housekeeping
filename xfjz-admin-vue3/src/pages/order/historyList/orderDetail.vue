@@ -685,15 +685,6 @@ const getStepsData = (val) => {
   activeStep.value = stepsData.value.length
 }
 
-// 拆分文字，将括号前后的文字分开，并去除括号
-const splitText = (val) => {
-  const arr = val.split('（')
-  const arr1 = arr[1].split('）')
-  return {
-    text1: arr[0],
-    text2: arr1[0]
-  }
-}
 watch(
   () => route.query,
   () => {

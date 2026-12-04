@@ -52,7 +52,11 @@ const props = defineProps({
     type: [Object, Array],
     default: () => []
   },
-  isActive: {},
+  // 调用方 editRegion.vue 从 route.params 解构，类型为 string | string[]
+  isActive: {
+    type: [Boolean, String, Array],
+    default: undefined
+  },
   pagination: {
     type: Object,
     default: () => ({})
