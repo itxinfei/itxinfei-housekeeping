@@ -234,6 +234,15 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 - 支付保持测试模式：`pay.realEnabled=false`，沙箱直通，不产生真实扣款；真实商户号、私钥、证书、V3 密钥、回调域名上线前再填并联调。
 - 未做生产部署和长时间稳定性压测。
 
+## 联系
+
+技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
+
+- 邮箱：[747011882@qq.com](mailto:747011882@qq.com)
+- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
+- 微信公众号：心飞为你飞
+- Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
+
 ## 版权与 License
 
 本项目基于公开的家政 O2O 课程项目二次开发，原始代码著作权归原课程机构所有。作者改造与新增的部分（服务拆分调整、品牌更名、文档、配置与部署脚本）以 **Apache-2.0** 授权，见 [LICENSE](LICENSE)；该授权不覆盖原始课程代码，也不构成对其再许可，完整归属见 [NOTICE](NOTICE)。
