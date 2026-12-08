@@ -1,0 +1,1 @@
+var e=e=>{if(!(e instanceof Date))throw Error(`Invalid date format.`);return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)} ${String(e.getHours()).padStart(2,`0`)}:${String(e.getMinutes()).padStart(2,`0`)}`};export{e as t};
