@@ -1,8 +1,8 @@
 # Cloudflare Pages 路径前缀映射（GitHub Pages 自带 /xfjz/，CF 站点根无前缀）
 # 顺序敏感：以下两条必须在其他规则之前，首条命中即生效。
-/xfjz        /xfjz/        301
-
 /xfjz/       /            200
+
+/xfjz        /xfjz/      301
 /xfjz/*      /:splat       200
 
 # 心飞家政 · 站点重定向表（Cloudflare Pages / GitHub Pages 共用一份产物）
@@ -17,6 +17,7 @@
 /工程质量与规范建设.md    /index.html   302
 /发版与发行流程.md        /index.html   302
 
+/模块与接口.md    /index.html   302
 # ---- 内部目录 ----
 /方案设计/*               /index.html   302
 /需求文档/*               /index.html   302
@@ -28,4 +29,3 @@
 # ---- 旧站点路径 ----
 /site                     /index.html   302
 /doc                      /doc.html     302
-
