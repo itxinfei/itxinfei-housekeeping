@@ -1,1 +1,0 @@
-import{Dt as e,et as t,gt as n,pt as r}from"./index-CX1PHkZZ.js";var i=new URL(`wuwang@2x-DYwO-3GS.png`,import.meta.url).href,a={},o={class:`netWorkAnomaly`};function s(t,a){return e(),n(`div`,o,[...a[0]||=[r(`img`,{src:i},null,-1),r(`p`,null,`网络开小差了～`,-1)]])}var c=t(a,[[`render`,s],[`__scopeId`,`data-v-a78a044f`]]);export{c as default};

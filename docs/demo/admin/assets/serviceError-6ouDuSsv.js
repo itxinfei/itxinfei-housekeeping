@@ -1,1 +1,0 @@
-import{Dt as e,et as t,gt as n,pt as r}from"./index-CX1PHkZZ.js";var i=new URL(`500@2x-Dxp8AF_l.png`,import.meta.url).href,a={},o={class:`serviceError`};function s(t,a){return e(),n(`div`,o,[...a[0]||=[r(`img`,{src:i},null,-1),r(`p`,null,`抱歉，服务器出错啦～`,-1)]])}var c=t(a,[[`render`,s],[`__scopeId`,`data-v-83013611`]]);export{c as default};

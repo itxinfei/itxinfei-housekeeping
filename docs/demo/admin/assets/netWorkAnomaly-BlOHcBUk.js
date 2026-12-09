@@ -1,1 +1,0 @@
-import{Dt as e,et as t,gt as n,pt as r}from"./index-CX1PHkZZ.js";var i=new URL(`duanwang@2x-BxcQCBHk.png`,import.meta.url).href,a={},o={class:`netWorkAnomaly`};function s(t,a){return e(),n(`div`,o,[...a[0]||=[r(`img`,{src:i},null,-1),r(`p`,null,`网络崩溃了～`,-1)]])}var c=t(a,[[`render`,s],[`__scopeId`,`data-v-64bf3831`]]);export{c as default};
