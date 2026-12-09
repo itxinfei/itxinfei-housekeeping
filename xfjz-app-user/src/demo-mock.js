@@ -1,13 +1,23 @@
 /**
  * 演示站专用假数据层
  * ------------------------------------------------------------------
- * 只在构建时设置 VITE_DEMO_MOCK=1 生效（演示站用）；正常构建时本文件被引入
- * 但逻辑不执行，接口仍走真实网关。不修改 request.js，不污染业务代码。
+ * 只在 `vite build --mode demo`（.env.demo 里 VITE_DEMO=true）时生效；
+ * 正常构建时本文件仍被引入，但逻辑不执行，接口走真实网关。
+ * 不修改 request.js，不污染业务代码。
  */
 
-const ENABLED = import.meta.env.VITE_DEMO_MOCK === '1';
+const ENABLED = import.meta.env.VITE_DEMO === 'true';
 
-const ICON = '/static/default-serve.png';
+// 演示站服务配图：真实数据的 serveItemIcon 来自 serve_sync 同步表，
+// 这里用同风格线稿（品牌红 #F74346）代替，避免卡片出现空白占位块。
+const ICON_DIR = '/static/demo-serves/';
+const ICON = {
+  mop: ICON_DIR + 'mop.png',
+  spray: ICON_DIR + 'spray.png',
+  ac: ICON_DIR + 'ac.png',
+  pan: ICON_DIR + 'pan.png',
+  scraper: ICON_DIR + 'scraper.png'
+};
 
 const CITIES = [
   { id: 1, name: '杭州市', cityCode: '0571' },
@@ -19,8 +29,8 @@ const SERVES = [
   {
     id: '1860000000000000001',
     serveItemName: '日常保洁 · 2 小时',
-    serveItemIcon: ICON,
-    serveItemImg: ICON,
+    serveItemIcon: ICON.mop,
+    serveItemImg: ICON.mop,
     detailImg: '',
     price: 128,
     unit: 1,
@@ -30,8 +40,8 @@ const SERVES = [
   {
     id: '1860000000000000002',
     serveItemName: '深度保洁 · 4 小时',
-    serveItemIcon: ICON,
-    serveItemImg: ICON,
+    serveItemIcon: ICON.spray,
+    serveItemImg: ICON.spray,
     detailImg: '',
     price: 298,
     unit: 3,
@@ -41,8 +51,8 @@ const SERVES = [
   {
     id: '1860000000000000003',
     serveItemName: '空调清洗 · 挂机',
-    serveItemIcon: ICON,
-    serveItemImg: ICON,
+    serveItemIcon: ICON.ac,
+    serveItemImg: ICON.ac,
     detailImg: '',
     price: 120,
     unit: 4,
@@ -52,8 +62,8 @@ const SERVES = [
   {
     id: '1860000000000000004',
     serveItemName: '做饭阿姨 · 2 小时',
-    serveItemIcon: ICON,
-    serveItemImg: ICON,
+    serveItemIcon: ICON.pan,
+    serveItemImg: ICON.pan,
     detailImg: '',
     price: 158,
     unit: 1,
@@ -63,8 +73,8 @@ const SERVES = [
   {
     id: '1860000000000000005',
     serveItemName: '开荒保洁 · 6 小时',
-    serveItemIcon: ICON,
-    serveItemImg: ICON,
+    serveItemIcon: ICON.scraper,
+    serveItemImg: ICON.scraper,
     detailImg: '',
     price: 428,
     unit: 3,
@@ -77,9 +87,9 @@ const ORDERS = [
   {
     id: '1860000000000001001',
     ordersCode: 'JZ20261208001201',
-    ordersStatus: 4,
+    ordersStatus: 200,
     serveItemName: '日常保洁 · 2 小时',
-    serveItemImg: ICON,
+    serveItemImg: ICON.mop,
     serveStartTime: '2026-12-08 14:00:00',
     serveAddress: '杭州市西湖区文三路 128 号 3 幢 1902',
     contactsName: '林女士',
@@ -101,9 +111,9 @@ const ORDERS = [
   {
     id: '1860000000000001002',
     ordersCode: 'JZ20261207001188',
-    ordersStatus: 5,
+    ordersStatus: 500,
     serveItemName: '深度保洁 · 4 小时',
-    serveItemImg: ICON,
+    serveItemImg: ICON.spray,
     serveStartTime: '2026-12-07 09:00:00',
     serveAddress: '杭州市滨江区江南大道 9 号 2 单元 601',
     contactsName: '陈先生',
@@ -125,9 +135,9 @@ const ORDERS = [
   {
     id: '1860000000000001003',
     ordersCode: 'JZ20261206001066',
-    ordersStatus: 7,
+    ordersStatus: 300,
     serveItemName: '空调清洗 · 挂机',
-    serveItemImg: ICON,
+    serveItemImg: ICON.ac,
     serveStartTime: '2026-12-06 15:00:00',
     serveAddress: '杭州市拱墅区莫干山路 66 号 1 幢 502',
     contactsName: '周女士',
@@ -166,7 +176,12 @@ function resolve(path, options) {
     return { code: 0, msg: 'ok', data: hit };
   }
   if (path === '/orders-manager/consumer/orders/consumerQueryList') {
-    return { code: 0, msg: 'ok', data: ORDERS };
+    // tab 传 ordersStatus 做筛选，null/空 表示"全部"
+    const st = query && query.ordersStatus;
+    const filtered = st === undefined || st === null || st === ''
+      ? ORDERS
+      : ORDERS.filter((o) => String(o.ordersStatus) === String(st));
+    return { code: 0, msg: 'ok', data: filtered };
   }
   m = path.match(/^\/orders-manager\/consumer\/orders\/([^/]+)$/);
   if (m && m[1] !== 'cancel' && m[1] !== 'place' && m[1] !== 'consumerQueryList') {
