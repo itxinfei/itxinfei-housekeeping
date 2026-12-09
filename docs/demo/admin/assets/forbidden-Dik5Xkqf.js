@@ -1,0 +1,1 @@
+import{Dt as e,et as t,gt as n,pt as r}from"./index-CFUkOhC2.js";var i=new URL(`noAuthority@2x-BLpR5M8i.png`,import.meta.url).href,a={},o={class:`netWorkAnomaly`};function s(t,a){return e(),n(`div`,o,[...a[0]||=[r(`img`,{src:i},null,-1),r(`p`,null,`您没有权限访问该页面～`,-1)]])}var c=t(a,[[`render`,s],[`__scopeId`,`data-v-1d044e36`]]);export{c as default};

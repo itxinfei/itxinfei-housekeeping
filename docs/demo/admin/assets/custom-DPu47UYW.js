@@ -1,1 +1,0 @@
-import{Z as e}from"./index-CX1PHkZZ.js";function t(t){return e.get({url:`/customer/operation/common-user/page`,params:t})}function n(t){return e.put({url:`/customer/operation/common-user/updateStatus`,data:t})}function r(t){return e.get({url:`/customer/operation/address-book/by-user`,params:{userId:t}})}export{r as n,t as r,n as t};
