@@ -4,5 +4,5 @@ export const data = {
   latitude:40.008,
   city:'北京市',
   cityCode:'010',
-  address:'北京黑马程序员'
+  address:'北京心飞程序员'
 }
