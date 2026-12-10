@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
 <img src="https://img.shields.io/badge/status-%E5%AD%A6%E4%B9%A0%E5%BD%92%E6%A1%A3-lightgrey.svg" alt="status">
 <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
-<a href="https://github.com/itxinfei/xfjz"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fxfjz-181717.svg?logo=github&logoColor=white" alt="github"></a>
+<a href="https://github.com/itxinfei/itxinfei-housekeeping"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fxfjz-181717.svg?logo=github&logoColor=white" alt="github"></a>
 <a href="https://itxinfei.github.io/xfjz/"><img src="https://img.shields.io/badge/项目官网-itxinfei.github.io%2Fxfjz-F74346.svg" alt="site"></a>
 
 </div>
@@ -34,7 +34,7 @@
 
 <p align="center">
   <a href="https://gitee.com/itxinfei/xfjz/releases">版本发布</a> ·
-  <a href="https://github.com/itxinfei/xfjz">GitHub 镜像</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-housekeeping">GitHub 镜像</a> ·
   <a href="https://itxinfei.github.io/xfjz/">项目官网</a>
 </p>
 
@@ -254,5 +254,5 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 ---
 
-仓库：[gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz)　·　[github.com/itxinfei/xfjz](https://github.com/itxinfei/xfjz)<br>
+仓库：[gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz)　·　[github.com/itxinfei/itxinfei-housekeeping](https://github.com/itxinfei/itxinfei-housekeeping)<br>
 官网：[itxinfei.github.io/xfjz](https://itxinfei.github.io/xfjz/)　·　[itxinfei-xfjz.pages.dev/xfjz](https://itxinfei-xfjz.pages.dev/xfjz/)
