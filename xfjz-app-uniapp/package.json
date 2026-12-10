@@ -1,4 +1,7 @@
 {
+  "name": "itxinfei-housekeeping-app",
+  "version": "1.0.0",
+  "private": true,
   "dependencies": {
     "date-fns": "^2.30.0"
   }
