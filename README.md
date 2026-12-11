@@ -238,7 +238,7 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
 
-- 邮箱：[747011882@qq.com](mailto:747011882@qq.com)
+- 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
 - 微信公众号：心飞为你飞 · 扫码关注
   <img src="wechat-qr.jpg" alt="心飞为你飞 公众号二维码" width="160">
@@ -250,7 +250,7 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，漏洞报告见 [SECURITY.md](SECURITY.md)。
 
-维护者 [itxinfei](https://gitee.com/itxinfei) ｜ [gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz) ｜ itxinfei@163.com
+维护者 [itxinfei](https://gitee.com/itxinfei) ｜ [gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz) ｜ itxinfei@gmail.com
 
 ---
 
