@@ -5,34 +5,34 @@
     <packaging>pom</packaging>
 
     <groupId>com.itxinfei</groupId>
-    <artifactId>xfjz-parent</artifactId>
+    <artifactId>itxinfei-housekeeping</artifactId>
     <version>1.0.1</version>
-    <name>xfjz-parent</name>
+    <name>itxinfei-housekeeping-parent</name>
     <description>家政o2o父项目，用于管理依赖版本</description>
 
     <modules>
-        <module>xfjz-framework/xfjz-common</module>
-        <module>xfjz-framework/xfjz-mysql</module>
-        <module>xfjz-framework/xfjz-knife4j-web</module>
-        <module>xfjz-framework/xfjz-xxl-job</module>
-        <module>xfjz-framework/xfjz-mvc</module>
-        <module>xfjz-framework/xfjz-redis</module>
-        <module>xfjz-framework/xfjz-thirdparty</module>
-        <module>xfjz-framework/xfjz-es</module>
-        <module>xfjz-framework/xfjz-rabbitmq</module>
-        <module>xfjz-framework/xfjz-statemachine</module>
-        <module>xfjz-framework/xfjz-shardingsphere-jdbc</module>
-        <module>xfjz-framework/xfjz-canal-sync</module>
-        <module>xfjz-framework/xfjz-seata</module>
-        <module>xfjz-framework/xfjz-sentinel</module>
-        <module>xfjz-customer</module>
-        <module>xfjz-foundations</module>
-        <module>xfjz-publics</module>
-        <module>xfjz-market</module>
-        <module>xfjz-orders</module>
-        <module>xfjz-trade</module>
-        <module>xfjz-api</module>
-        <module>xfjz-gateway</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-common</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-mysql</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-knife4j-web</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-xxl-job</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-mvc</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-redis</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-thirdparty</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-es</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-rabbitmq</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-statemachine</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-shardingsphere-jdbc</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-canal-sync</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-seata</module>
+        <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-sentinel</module>
+        <module>itxinfei-housekeeping-customer</module>
+        <module>itxinfei-housekeeping-foundations</module>
+        <module>itxinfei-housekeeping-publics</module>
+        <module>itxinfei-housekeeping-market</module>
+        <module>itxinfei-housekeeping-orders</module>
+        <module>itxinfei-housekeeping-trade</module>
+        <module>itxinfei-housekeeping-api</module>
+        <module>itxinfei-housekeeping-gateway</module>
     </modules>
 
     <properties>
@@ -274,82 +274,82 @@
             <!-- 内部模块 -->
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-api</artifactId>
+                <artifactId>itxinfei-housekeeping-api</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-common</artifactId>
+                <artifactId>itxinfei-housekeeping-common</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-knife4j-web</artifactId>
+                <artifactId>itxinfei-housekeeping-knife4j-web</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-es</artifactId>
+                <artifactId>itxinfei-housekeeping-es</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-mvc</artifactId>
+                <artifactId>itxinfei-housekeeping-mvc</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-mysql</artifactId>
+                <artifactId>itxinfei-housekeeping-mysql</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-rabbitmq</artifactId>
+                <artifactId>itxinfei-housekeeping-rabbitmq</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-redis</artifactId>
+                <artifactId>itxinfei-housekeeping-redis</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-shardingsphere-jdbc</artifactId>
+                <artifactId>itxinfei-housekeeping-shardingsphere-jdbc</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-thirdparty</artifactId>
+                <artifactId>itxinfei-housekeeping-thirdparty</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-xxl-job</artifactId>
+                <artifactId>itxinfei-housekeeping-xxl-job</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-canal-sync</artifactId>
+                <artifactId>itxinfei-housekeeping-canal-sync</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-statemachine</artifactId>
+                <artifactId>itxinfei-housekeeping-statemachine</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-seata</artifactId>
+                <artifactId>itxinfei-housekeeping-seata</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-orders-base</artifactId>
+                <artifactId>itxinfei-housekeeping-orders-base</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfjz-sentinel</artifactId>
+                <artifactId>itxinfei-housekeeping-sentinel</artifactId>
                 <version>${xinfei.version}</version>
             </dependency>
             <!-- EasyExcel -->

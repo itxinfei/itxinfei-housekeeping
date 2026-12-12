@@ -10,8 +10,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$adminRoot = Join-Path $repoRoot "xfjz-admin-vue3"
-$appRoot = Join-Path $repoRoot "xfjz-app-uniapp"
+$adminRoot = Join-Path $repoRoot "itxinfei-housekeeping-admin-vue3"
+$appRoot = Join-Path $repoRoot "itxinfei-housekeeping-app-uniapp"
 
 if (-not $AuditScript) {
     $AuditScript = Join-Path $env:USERPROFILE ".aiglobal\ui-kit\audit.py"
@@ -40,7 +40,7 @@ try {
 Write-Host "`n== 3/3 小程序 scss 语法（项目无 CLI 构建链，用 sass 兜住语法级）" -ForegroundColor Cyan
 Push-Location $appRoot
 try {
-    $tmp = Join-Path $env:TEMP "xfjz_app_syntax.css"
+    $tmp = Join-Path $env:TEMP "itxinfei-housekeeping_app_syntax.css"
     $bad = 0
     Get-ChildItem -Recurse -Include *.scss -File |
         Where-Object { $_.FullName -notmatch "node_modules|unpackage|uni_modules" } |

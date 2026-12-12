@@ -1,4 +1,4 @@
-# 心飞家政（xfjz）文档站
+# 心飞家政（itxinfei-housekeeping）文档站
 
 > 仓库 README 讲「这是什么」，这里给出线上入口与使用手册。
 
@@ -6,11 +6,11 @@
 
 | 内容 | 地址 |
 |---|---|
-| 源码（Gitee） | <https://gitee.com/itxinfei/xfjz> |
-| 发行版 | <https://gitee.com/itxinfei/xfjz/releases>（当前 v1.0.0） |
-| 项目官网 | <https://itxinfei.github.io/xfjz/> · <https://itxinfei-xfjz.pages.dev/xfjz/> |
-| API 文档 | <https://itxinfei.github.io/xfjz/api.html> |
-| 文档站 | <https://itxinfei.github.io/xfjz/doc.html> |
+| 源码（Gitee） | <https://gitee.com/itxinfei/housekeeping> |
+| 发行版 | <https://gitee.com/itxinfei/housekeeping/releases>（当前 v1.0.0） |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-housekeeping/> · <https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/> |
+| API 文档 | <https://itxinfei.github.io/itxinfei-housekeeping/api.html> |
+| 文档站 | <https://itxinfei.github.io/itxinfei-housekeeping/doc.html> |
 
 ## 使用手册（Wiki）
 

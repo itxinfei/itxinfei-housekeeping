@@ -13,16 +13,16 @@ $releaseRoot = Join-Path $repoRoot "release"
 
 # 服务清单：名称、构建产物、配置源、端口
 $services = @(
-    @{ Name = "xfjz-gateway";         Jar = "xfjz-gateway\target\xfjz-gateway.jar";                            Cfg = "xfjz-gateway\src\main\resources\application.yml";              Port = 11500 },
-    @{ Name = "xfjz-customer";        Jar = "xfjz-customer\target\xfjz-customer.jar";                          Cfg = "xfjz-customer\src\main\resources\application.yml";             Port = 11502 },
-    @{ Name = "xfjz-publics";         Jar = "xfjz-publics\target\xfjz-publics.jar";                            Cfg = "xfjz-publics\src\main\resources\application.yml";              Port = 11503 },
-    @{ Name = "xfjz-orders-manager";  Jar = "xfjz-orders\xfjz-orders-manager\target\xfjz-orders-manager.jar";  Cfg = "xfjz-orders\xfjz-orders-manager\src\main\resources\application.yml";  Port = 11504 },
-    @{ Name = "xfjz-trade";           Jar = "xfjz-trade\target\xfjz-trade.jar";                                Cfg = "xfjz-trade\src\main\resources\application.yml";                Port = 11505 },
-    @{ Name = "xfjz-orders-seize";    Jar = "xfjz-orders\xfjz-orders-seize\target\xfjz-orders-seize.jar";      Cfg = "xfjz-orders\xfjz-orders-seize\src\main\resources\application.yml";    Port = 11506 },
-    @{ Name = "xfjz-orders-dispatch"; Jar = "xfjz-orders\xfjz-orders-dispatch\target\xfjz-orders-dispatch.jar"; Cfg = "xfjz-orders\xfjz-orders-dispatch\src\main\resources\application.yml"; Port = 11507 },
-    @{ Name = "xfjz-orders-history";  Jar = "xfjz-orders\xfjz-orders-history\target\xfjz-orders-history.jar";  Cfg = "xfjz-orders\xfjz-orders-history\src\main\resources\application.yml";  Port = 11508 },
-    @{ Name = "xfjz-foundations";     Jar = "xfjz-foundations\target\xfjz-foundations.jar";                    Cfg = "xfjz-foundations\src\main\resources\application.yml";           Port = 11509 },
-    @{ Name = "xfjz-market";          Jar = "xfjz-market\target\xfjz-market.jar";                              Cfg = "xfjz-market\src\main\resources\application.yml";                Port = 11510 }
+    @{ Name = "itxinfei-housekeeping-gateway";         Jar = "itxinfei-housekeeping-gateway\target\itxinfei-housekeeping-gateway.jar";                            Cfg = "itxinfei-housekeeping-gateway\src\main\resources\application.yml";              Port = 11500 },
+    @{ Name = "itxinfei-housekeeping-customer";        Jar = "itxinfei-housekeeping-customer\target\itxinfei-housekeeping-customer.jar";                          Cfg = "itxinfei-housekeeping-customer\src\main\resources\application.yml";             Port = 11502 },
+    @{ Name = "itxinfei-housekeeping-publics";         Jar = "itxinfei-housekeeping-publics\target\itxinfei-housekeeping-publics.jar";                            Cfg = "itxinfei-housekeeping-publics\src\main\resources\application.yml";              Port = 11503 },
+    @{ Name = "itxinfei-housekeeping-orders-manager";  Jar = "itxinfei-housekeeping-orders\itxinfei-housekeeping-orders-manager\target\itxinfei-housekeeping-orders-manager.jar";  Cfg = "itxinfei-housekeeping-orders\itxinfei-housekeeping-orders-manager\src\main\resources\application.yml";  Port = 11504 },
+    @{ Name = "itxinfei-housekeeping-trade";           Jar = "itxinfei-housekeeping-trade\target\itxinfei-housekeeping-trade.jar";                                Cfg = "itxinfei-housekeeping-trade\src\main\resources\application.yml";                Port = 11505 },
+    @{ Name = "itxinfei-housekeeping-orders-seize";    Jar = "itxinfei-housekeeping-orders\itxinfei-housekeeping-orders-seize\target\itxinfei-housekeeping-orders-seize.jar";      Cfg = "itxinfei-housekeeping-orders\itxinfei-housekeeping-orders-seize\src\main\resources\application.yml";    Port = 11506 },
+    @{ Name = "itxinfei-housekeeping-orders-dispatch"; Jar = "itxinfei-housekeeping-orders\itxinfei-housekeeping-orders-dispatch\target\itxinfei-housekeeping-orders-dispatch.jar"; Cfg = "itxinfei-housekeeping-orders\itxinfei-housekeeping-orders-dispatch\src\main\resources\application.yml"; Port = 11507 },
+    @{ Name = "itxinfei-housekeeping-orders-history";  Jar = "itxinfei-housekeeping-orders\itxinfei-housekeeping-orders-history\target\itxinfei-housekeeping-orders-history.jar";  Cfg = "itxinfei-housekeeping-orders\itxinfei-housekeeping-orders-history\src\main\resources\application.yml";  Port = 11508 },
+    @{ Name = "itxinfei-housekeeping-foundations";     Jar = "itxinfei-housekeeping-foundations\target\itxinfei-housekeeping-foundations.jar";                    Cfg = "itxinfei-housekeeping-foundations\src\main\resources\application.yml";           Port = 11509 },
+    @{ Name = "itxinfei-housekeeping-market";          Jar = "itxinfei-housekeeping-market\target\itxinfei-housekeeping-market.jar";                              Cfg = "itxinfei-housekeeping-market\src\main\resources\application.yml";                Port = 11510 }
 )
 
 if (-not $SkipBuild) {
@@ -53,7 +53,7 @@ foreach ($s in $targetServices) {
 }
 
 Write-Host "打包版本：$Version" -ForegroundColor Cyan
-$stage = Join-Path $releaseRoot "xfjz-$Version"
+$stage = Join-Path $releaseRoot "itxinfei-housekeeping-$Version"
 if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
 
 foreach ($dir in @("app", "web", "sql", "docs", "bin", "logs")) {
@@ -67,14 +67,14 @@ foreach ($s in $targetServices) {
     Copy-Item -LiteralPath (Join-Path $repoRoot $s.Cfg) -Destination (Join-Path $cfgDir "application.yml")
 }
 
-$adminDist = Join-Path $repoRoot "xfjz-admin-vue3\dist"
+$adminDist = Join-Path $repoRoot "itxinfei-housekeeping-admin-vue3\dist"
 if (Test-Path -LiteralPath (Join-Path $adminDist "index.html")) {
     Copy-Item -Path (Join-Path $adminDist "*") -Destination (Join-Path $stage "web\admin") -Recurse -Force
 } else {
     Write-Host "未找到管理端产物，跳过 web\admin" -ForegroundColor Yellow
 }
 
-foreach ($h5 in @("xfjz-app-uniapp\unpackage\dist\build\h5", "xfjz-app-uniapp\dist\build\h5")) {
+foreach ($h5 in @("itxinfei-housekeeping-app-uniapp\unpackage\dist\build\h5", "itxinfei-housekeeping-app-uniapp\dist\build\h5")) {
     $h5Path = Join-Path $repoRoot $h5
     if (Test-Path -LiteralPath (Join-Path $h5Path "index.html")) {
         Copy-Item -Path (Join-Path $h5Path "*") -Destination (Join-Path $stage "web\app-h5") -Recurse -Force
@@ -159,7 +159,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0stop.ps1" %*
 Set-Content -LiteralPath (Join-Path $stage "bin\stop.bat") -Value $stopBat -Encoding ASCII
 
 $manifest = @"
-# 心飞家政 xfjz 部署包 v$Version
+# 心飞家政 itxinfei-housekeeping 部署包 v$Version
 
 ## 目录
 
@@ -178,7 +178,7 @@ $manifest = @"
 .\bin\start.ps1 -JavaHome "C:\Program Files\Java\jdk-25"
 
 # 单个服务
-.\bin\start.ps1 -Service xfjz-customer -JavaHome "C:\Program Files\Java\jdk-25"
+.\bin\start.ps1 -Service itxinfei-housekeeping-customer -JavaHome "C:\Program Files\Java\jdk-25"
 
 # 停止
 .\bin\stop.ps1
@@ -208,7 +208,7 @@ if ($NoZip) {
     return
 }
 
-$zip = Join-Path $releaseRoot ("xfjz-" + $Version + ".zip")
+$zip = Join-Path $releaseRoot ("itxinfei-housekeeping-" + $Version + ".zip")
 if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
 Compress-Archive -LiteralPath $stage -DestinationPath $zip -CompressionLevel Optimal
 Write-Host "部署包：$zip" -ForegroundColor Green

@@ -3,7 +3,7 @@
     把 MySQL 抢单池表 orders_seize 同步进 Elasticsearch 索引 orders_seize。
 
 .DESCRIPTION
-    正常链路是 MySQL binlog -> canal -> RabbitMQ -> xfjz-orders-seize 的 OrdersSeizeSyncHandler
+    正常链路是 MySQL binlog -> canal -> RabbitMQ -> itxinfei-housekeeping-orders-seize 的 OrdersSeizeSyncHandler
     -> ES。canal 未部署时这条链路断开，师傅端「附近订单」列表恒为空。
     本脚本用于本地/测试环境补数：直接读库、写 ES，字段集合严格对齐 OrdersSeizeInfo，
     不写 lon/lat/sort_by/is_time_out/pay_success_time 之类的表字段
@@ -17,15 +17,15 @@
 
 .PARAMETER EsHost
     默认 192.168.20.88
-    凭据固定为 xfjz/123456（MySQL）与无认证 ES 9200，与 AGENTS.md 的中间件口径一致。
+    凭据固定为 itxinfei-housekeeping/123456（MySQL）与无认证 ES 9200，与 AGENTS.md 的中间件口径一致。
 
 .EXAMPLE
     pwsh scripts/sync-orders-seize-es.ps1
-    pwsh scripts/sync-orders-seize-es.ps1 -Database xfjz_orders_1 -WhatIf
+    pwsh scripts/sync-orders-seize-es.ps1 -Database itxinfei-housekeeping_orders_1 -WhatIf
 #>
 [CmdletBinding()]
 param(
-    [string]$Database = 'xfjz_orders_0',
+    [string]$Database = 'itxinfei-housekeeping_orders_0',
     [string]$MySqlHost = '192.168.20.88',
     [string]$EsHost = '192.168.20.88',
     [string]$MySqlExe = 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe',
@@ -63,7 +63,7 @@ try {
 $sql = "select id,city_code,serve_type_id,serve_type_name,serve_item_id,serve_item_name," +
        "serve_item_img,serve_address,orders_amount,serve_start_time,pur_num,lon,lat " +
        "from $Database.$index;"
-$raw = & $MySqlExe "--host=$MySqlHost" '--user=xfjz' '--password=123456' `
+$raw = & $MySqlExe "--host=$MySqlHost" '--user=itxinfei-housekeeping' '--password=123456' `
     '--default-character-set=utf8mb4' '-N' '-B' '-e' $sql 2>$null
 if ($LASTEXITCODE -ne 0) { throw "读取 $Database.$index 失败" }
 

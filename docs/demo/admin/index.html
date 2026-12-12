@@ -7,14 +7,14 @@
 <meta name="description" content="心飞家政管理后台演示：订单派单、阿姨管理、结算。">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="./assets/logo-xinfei-avatar-C7gs43YG.png" />
-<script src="../assets/gate/demo-gate.js" data-demo-project="xfjz" data-demo-title="心飞家政" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-standalone="1"></script>
+<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-housekeeping" data-demo-title="心飞家政" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-standalone="1"></script>
 <script type="module" crossorigin src="./assets/index-CFUkOhC2.js"></script>
 <link rel="stylesheet" crossorigin href="./assets/index-DhuNO-Wg.css">
   <script>
   /* 演示首屏固定落登录页：该端默认路由是工作台，演示环境没有后端，进来就是空白/报错 */
   (function () {
     try {
-      var KEY = 'xfjz:demo:login-entry'
+      var KEY = 'itxinfei-housekeeping:demo:login-entry'
       if (location.hash.indexOf('/login') > -1 || sessionStorage.getItem(KEY)) return
       sessionStorage.setItem(KEY, '1')
       location.replace(location.pathname + location.search + '#/login')

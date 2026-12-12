@@ -26,17 +26,17 @@
 ### 新增
 
 - 后端 10 个可启动服务的完整打包链路：网关、客户、基础、公众、营销、交易、订单管理、抢单、派单、订单历史
-- 机构端 `xfjz-admin-vue3`（Vue 3 + TypeScript + TDesign）与用户端 `xfjz-app-uniapp`（uni-app）纳入主仓库统一管理
+- 机构端 `itxinfei-housekeeping-admin-vue3`（Vue 3 + TypeScript + TDesign）与用户端 `itxinfei-housekeeping-app-uniapp`（uni-app）纳入主仓库统一管理
 - `scripts/build.ps1`：后端全量编译、管理端构建、用户端可选构建
-- `scripts/package.ps1`：一键生成 `release/xfjz-<版本>.zip`，含 10 个 JAR、外置配置、静态前端、建库脚本、启停脚本与版本清单
+- `scripts/package.ps1`：一键生成 `release/itxinfei-housekeeping-<版本>.zip`，含 10 个 JAR、外置配置、静态前端、建库脚本、启停脚本与版本清单
 - 开源协作文件：`CONTRIBUTING.md`、`.gitee` 的 Issue / PR 模板、[发版与发行流程](docs/发版与发行流程.md)
 - `.gitattributes` 统一换行与二进制标记，`.gitignore` 覆盖前端产物、IDE 私有配置与本地备份文件
 
 ### 变更
 
 - 技术栈升级到 Spring Boot 4.1.1 + Spring Cloud 2025.1.2 + JDK 25，组件映射与踩坑记录见 [改造与升级记录](docs/改造与升级记录.md)
-- 品牌由 `jzo2o` / 云岚到家改造为 `xfjz` / 心飞家政
-- 版本号由 `1.0-SNAPSHOT` 收敛为 `1.0.0`，各 `xfjz-framework` 子模块补齐父 POM 相对路径，首次克隆即可构建，无需先安装父 POM
+- 品牌由 `jzo2o` / 云岚到家改造为 `itxinfei-housekeeping` / 心飞家政
+- 版本号由 `1.0-SNAPSHOT` 收敛为 `1.0.0`，各 `itxinfei-housekeeping-framework` 子模块补齐父 POM 相对路径，首次克隆即可构建，无需先安装父 POM
 
 ### 优化
 

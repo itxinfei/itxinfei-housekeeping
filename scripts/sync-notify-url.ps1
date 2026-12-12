@@ -3,9 +3,9 @@ param(
     [string]$CpolarLog = "D:\devops\cpolar\tunnel.log",
     [string]$MysqlExe = "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe",
     [string]$DbHost = "192.168.20.88",
-    [string]$DbUser = "xfjz",
+    [string]$DbUser = "itxinfei-housekeeping",
     [string]$DbPassword = "123456",
-    [string]$DbName = "xfjz_trade",
+    [string]$DbName = "itxinfei-housekeeping_trade",
     [long]$AliEnterpriseId = 2088721026178279,
     [long]$WxEnterpriseId = 1561414331
 )

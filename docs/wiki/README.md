@@ -9,12 +9,12 @@
 | 30 分钟跑起来 | [01-快速开始.md](./01-快速开始.md) |
 | 部署与运维 | [02-部署与运维.md](./02-部署与运维.md) |
 | 二次开发 | [03-二次开发.md](./03-二次开发.md) |
-| 项目约定（仓库根） | [AGENTS.md](https://gitee.com/itxinfei/xfjz/blob/master/AGENTS.md)（命名定版 / 配置落点 / 版本基线） |
+| 项目约定（仓库根） | [AGENTS.md](https://gitee.com/itxinfei/housekeeping/blob/master/AGENTS.md)（命名定版 / 配置落点 / 版本基线） |
 | 运维与改造记录 | `环境与部署手册.md`、`改造与升级记录.md`、`工程质量与规范建设.md`（仓库本地维护，未随仓库公开） |
 | 方案设计与需求基线 | `docs/方案设计/`、`docs/需求文档/`（仓库本地维护，未随仓库公开） |
-| 源码 | <https://gitee.com/itxinfei/xfjz> |
-| 发行版 | <https://gitee.com/itxinfei/xfjz/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/xfjz/> · <https://itxinfei-xfjz.pages.dev/xfjz/> |
+| 源码 | <https://gitee.com/itxinfei/housekeeping> |
+| 发行版 | <https://gitee.com/itxinfei/housekeeping/releases>（当前 v3.0.0） |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-housekeeping/> · <https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/> |
 
 ## 适用读者
 

@@ -1,0 +1,35 @@
+package com.itxinfei.housekeeping.orders.dispatch.model.dto.request;
+
+
+
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import lombok.Data;
+
+
+
+import jakarta.validation.constraints.NotNull;
+
+
+
+/**
+
+ * @author itxinfei
+
+ */
+
+@Schema(description = "接单模型")
+
+@Data
+
+public class DispatchReceiveReqDTO {
+
+    @Schema(description = "派单id", requiredMode = Schema.RequiredMode.REQUIRED)
+
+    @NotNull(message = "接单id")
+
+    private Long id;
+
+}
+
