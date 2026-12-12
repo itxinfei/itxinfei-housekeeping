@@ -1,5 +1,5 @@
 -- 参数中心（GAP-CFG-001~005，需求文档 13）
--- 库：xfjz_foundations（与 config_region 同库）
+-- 库：itxinfei_housekeeping_foundations（与 config_region 同库）
 
 -- ----------------------------
 -- Table structure for sys_config

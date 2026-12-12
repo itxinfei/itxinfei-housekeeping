@@ -1,8 +1,8 @@
 -- 支付中心 V2：多应用 + 回调重试 + 对账
 -- 幂等设计：全部 CREATE TABLE IF NOT EXISTS；pay_channel 加列用 information_schema 判断后动态执行
--- 执行库：xfjz_trade
+-- 执行库：itxinfei_housekeeping_trade
 
-USE `xfjz_trade`;
+USE `itxinfei_housekeeping_trade`;
 
 -- 1. 支付应用：一个业务项目注册一个应用，一个应用可挂多渠道
 CREATE TABLE IF NOT EXISTS `pay_app` (
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS `pay_notify_task` (
 -- 5. pay_channel 增加 pay_app_id（一个应用可挂多渠道）
 -- 注意：pay_channel 已有 app_id（varchar，存微信 AppID），新列必须命名 pay_app_id，不能复用 app_id
 SET @has_app_id := (SELECT COUNT(*) FROM information_schema.columns
-                    WHERE table_schema = 'xfjz_trade' AND table_name = 'pay_channel' AND column_name = 'pay_app_id');
+                    WHERE table_schema = 'itxinfei_housekeeping_trade' AND table_name = 'pay_channel' AND column_name = 'pay_app_id');
 SET @ddl := IF(@has_app_id = 0,
   'ALTER TABLE `pay_channel` ADD COLUMN `pay_app_id` bigint DEFAULT NULL COMMENT ''所属支付应用ID，NULL 表示历史数据待回填'' AFTER `id`, ADD INDEX `idx_pay_app_id` (`pay_app_id`)',
   'SELECT ''pay_channel.pay_app_id 已存在，跳过'' AS skipped');

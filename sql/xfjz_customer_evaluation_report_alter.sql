@@ -1,5 +1,5 @@
--- OP-EVL-002 评价举报处理字段增量（xfjz_customer 库）
--- 老库执行；新建库见 xfjz_customer.sql 全量建表，列已包含。
+-- OP-EVL-002 评价举报处理字段增量（itxinfei_housekeeping_customer 库）
+-- 老库执行；新建库见 itxinfei_housekeeping_customer.sql 全量建表，列已包含。
 -- 幂等：MySQL 8 不支持 ADD COLUMN IF NOT EXISTS，重复执行前请确认列已存在。
 
 ALTER TABLE `evaluation_report`

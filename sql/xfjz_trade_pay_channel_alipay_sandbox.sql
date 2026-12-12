@@ -18,7 +18,7 @@
 -- 回滚：把下面第 2 步插入的行 enable_flag 置 NO，把第 1 步禁用行置回 YES，
 --      并把 xinfei.trade.ali-enterprise-id 改回正式值。
 
-USE xfjz_trade;
+USE itxinfei_housekeeping_trade;
 
 -- 1) 先禁用现有正式支付宝渠道（保留记录，便于回滚，不删除）
 UPDATE `pay_channel`

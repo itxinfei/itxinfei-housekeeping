@@ -4,7 +4,7 @@
 -- 依赖：order 侧 xinfei.trade.mock-enterprise-id（默认 1000002）与本行 enterprise_id 一致。
 -- 幂等：已存在则跳过。
 
-USE xfjz_trade;
+USE itxinfei_housekeeping_trade;
 
 -- 1) 插入 MOCK 渠道
 INSERT INTO `pay_channel`
