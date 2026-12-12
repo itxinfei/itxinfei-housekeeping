@@ -6,17 +6,17 @@ mode:
 dataSources:
   itxinfei-housekeeping_orders_0:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://192.168.20.88:3306/itxinfei-housekeeping_orders_0?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    url: 192.168.20.88:3306itxinfei_housekeeping_orders_0?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
     username: itxinfei-housekeeping
     password: "123456"
   itxinfei-housekeeping_orders_1:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://192.168.20.88:3306/itxinfei-housekeeping_orders_1?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    url: 192.168.20.88:3306itxinfei_housekeeping_orders_1?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
     username: itxinfei-housekeeping
     password: "123456"
   itxinfei-housekeeping_orders_2:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://192.168.20.88:3306/itxinfei-housekeeping_orders_2?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    url: 192.168.20.88:3306itxinfei_housekeeping_orders_2?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
     username: itxinfei-housekeeping
     password: "123456"
 rules:
