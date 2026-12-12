@@ -2,11 +2,11 @@
 -- 券分摊快照前置：券发行方落库 + 实抵额（2026-11-25）
 -- 关联：docs/方案设计/06-券分摊快照落地方案.md
 -- 口径：只增列、可回滚；禁止重建表、禁止改库名/账号
--- 目标库：xfjz_market（单库，非分片）
+-- 目标库：itxinfei_housekeeping_market（单库，非分片）
 -- 执行顺序：先 coupon 后 activity；执行后核对 SHOW COLUMNS
 -- =============================================================================
 
-USE xfjz_market;
+USE itxinfei_housekeeping_market;
 
 -- 1) 券：发行方 + 实际抵扣额（核销时写、回退时清）
 ALTER TABLE coupon

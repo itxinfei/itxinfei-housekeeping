@@ -5,7 +5,7 @@
 --       trade 侧 xinfei.antom.enterprise-id 同理。
 -- 幂等：已存在则跳过。
 
-USE xfjz_trade;
+USE itxinfei_housekeeping_trade;
 
 -- 1) 插入 ANTOM 渠道（app_id 填 Antom clientId，真实值按沙箱返回填写，此处占位）
 INSERT INTO `pay_channel`

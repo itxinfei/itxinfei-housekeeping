@@ -1,25 +1,25 @@
 -- ============================================================================
 -- 02-drop-legacy-empty-orders.sql
--- 清理分库改造前的遗留空表 orders（xfjz_orders_0 / _1 / _2）
+-- 清理分库改造前的遗留空表 orders（itxinfei_housekeeping_orders_0 / _1 / _2）
 --
 -- 背景：分库分表改造前，每个订单库各有一张单表 orders；改造后订单写入
---       xfjz_orders_${0..2}.orders_${0..2}，这张单表不再被 ShardingSphere
+--       itxinfei_housekeeping_orders_${0..2}.orders_${0..2}，这张单表不再被 ShardingSphere
 --       路由（shardingsphere-jdbc-*.yml 只配置 actualDataNodes=...orders_${0..2}），
 --       改造完成后恒为 0 行。留着它容易让人在手工执行 DDL/初始化脚本时误操作
---       （例如此前 sql/xfjz_orders_*.sql 曾包含它的建表语句）。
+--       （例如此前 sql/itxinfei_housekeeping_orders_*.sql 曾包含它的建表语句）。
 --
 -- 处理：2026-11-26 确认三库该表均为 0 行且无外键/触发器引用后 DROP。
 --       执行前已用 SHOW CREATE TABLE orders 留档，留档结构见本文件末尾注释。
 --
 -- 影响面：仅删除三个测试/开发库中的空表，不涉及任何数据；分表 orders_0..orders_10 不受影响。
--- 使用方式：分别在 xfjz_orders_0、xfjz_orders_1、xfjz_orders_2 中执行（可重复执行）。
+-- 使用方式：分别在 itxinfei_housekeeping_orders_0、itxinfei_housekeeping_orders_1、itxinfei_housekeeping_orders_2 中执行（可重复执行）。
 -- ============================================================================
 
 DROP TABLE IF EXISTS `orders`;
 -- ↑ 注意：这条语句要在三个库里分别执行，不是只执行一次
 
 -- ============================================================================
--- 留档：2026-11-26 DROP 前的 SHOW CREATE TABLE orders（xfjz_orders_0/_1/_2 三库结构一致）
+-- 留档：2026-11-26 DROP 前的 SHOW CREATE TABLE orders（itxinfei_housekeeping_orders_0/_1/_2 三库结构一致）
 -- ============================================================================
 /*
 CREATE TABLE `orders` (
