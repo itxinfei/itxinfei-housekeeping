@@ -1,7 +1,7 @@
 -- ============================================================================
--- 04-xxl-job-seed.sql —— xfjz 各服务调度执行器组与定时任务种子
+-- 04-xxl-job-seed.sql —— 心飞家政各服务调度执行器组与定时任务种子
 --
--- 背景：xfjz 的 8 个服务各自挂独立 xxl-job 执行器组。执行器组按 appname 聚合，
+-- 背景：心飞家政的 8 个服务各自挂独立 xxl-job 执行器组。执行器组按 appname 聚合，
 --       同一 appname 下路由策略 FIRST 会挑到不含该 handler 的实例，因此一个服务
 --       一个组，不要合并。
 --
@@ -15,14 +15,14 @@
 --   mysql -h<host> -uroot -p < deploy/mysql-init/04-xxl-job-seed.sql
 --
 -- 组与服务的对应关系（端口为执行器端口，非业务端口）：
---   5  xfjz-executor          orders-seize     19991  抢单同步/超时转派单/停抢单
---   6  xfjz-orders-manager    orders-manager   19992  取消/退款/售后/清理
---   7  xfjz-orders-dispatch   orders-dispatch  19993  自动派单/停派单
---   8  xfjz-trade             trade            19994  交易/退款/对账/结算/保险
---   9  xfjz-customer          customer         19995  MQ 重发/用户注销
---   10 xfjz-foundations       foundations      19996  区域/城市/热门服务缓存、ES 对账
---   11 xfjz-market            market           19997  活动/优惠券
---   12 xfjz-orders-history    orders-history   19998  数据统计/历史归档
+--   5  itxinfei-housekeeping-executor          orders-seize     19991  抢单同步/超时转派单/停抢单
+--   6  itxinfei-housekeeping-orders-manager    orders-manager   19992  取消/退款/售后/清理
+--   7  itxinfei-housekeeping-orders-dispatch   orders-dispatch  19993  自动派单/停派单
+--   8  itxinfei-housekeeping-trade             trade            19994  交易/退款/对账/结算/保险
+--   9  itxinfei-housekeeping-customer          customer         19995  MQ 重发/用户注销
+--   10 itxinfei-housekeeping-foundations       foundations      19996  区域/城市/热门服务缓存、ES 对账
+--   11 itxinfei-housekeeping-market            market           19997  活动/优惠券
+--   12 itxinfei-housekeeping-orders-history    orders-history   19998  数据统计/历史归档
 -- ============================================================================
 
 USE `xxl_job`;
