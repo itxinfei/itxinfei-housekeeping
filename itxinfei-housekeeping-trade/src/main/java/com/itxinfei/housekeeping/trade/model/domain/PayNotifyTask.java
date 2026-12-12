@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 /**
  * 业务方回调重试任务。
  * <p>
- * 渠道回调只负责把钱收到；业务项目（尤其是不在 MQ 体系内的 xfyl/xfjy 等独立部署项目）
+ * 渠道回调只负责把钱收到；业务项目（尤其是不在 MQ 体系内的 itxinfei-eldercare/itxinfei-social 等独立部署项目）
  * 通过 HTTP 回调获知支付结果，失败后按指数退避重试，最多 6 次。
  *
  * @author itxinfei

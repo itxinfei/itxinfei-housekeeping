@@ -212,7 +212,7 @@ public class TradeJob {
 
     /**
      * 业务回调投递（pay_notify_task）：扫到期任务投 HTTP 回调，失败按 1/2/4/8/16 分钟退避，6 次后转人工。
-     * 调度建议 1 分钟一次；只影响外部项目（xfyl/xfjy 等），itxinfei-housekeeping 内部走 MQ 不受影响。
+     * 调度建议 1 分钟一次；只影响外部项目（itxinfei-eldercare/itxinfei-social 等），itxinfei-housekeeping 内部走 MQ 不受影响。
      */
     @XxlJob("payNotifyJob")
     public void payNotifyJob() {

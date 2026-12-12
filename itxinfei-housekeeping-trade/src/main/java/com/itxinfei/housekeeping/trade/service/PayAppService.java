@@ -13,7 +13,7 @@ public interface PayAppService extends IService<PayApp> {
     /**
      * 按应用标识查询（不过滤启用状态）
      *
-     * @param appKey 应用标识，如 xfyl.app
+     * @param appKey 应用标识，如 itxinfei-eldercare.app
      * @return 应用，不存在返回 null
      */
     PayApp findByAppKey(String appKey);
