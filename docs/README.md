@@ -8,7 +8,7 @@
 |---|---|
 | 源码（Gitee） | <https://gitee.com/itxinfei/housekeeping> |
 | 发行版 | <https://gitee.com/itxinfei/housekeeping/releases>（当前 v1.0.0） |
-| 项目官网 | <https://itxinfei.github.io/itxinfei-housekeeping/> · <https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/> |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-housekeeping/> · <https://itxinfei-housekeeping.pages.dev/> |
 | API 文档 | <https://itxinfei.github.io/itxinfei-housekeeping/api.html> |
 | 文档站 | <https://itxinfei.github.io/itxinfei-housekeeping/doc.html> |
 
