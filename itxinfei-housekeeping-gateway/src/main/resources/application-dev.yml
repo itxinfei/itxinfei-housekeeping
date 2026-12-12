@@ -1,0 +1,14 @@
+spring:
+  cloud:
+    nacos:
+      username: nacos
+      password: "123456"
+      server-addr: 192.168.20.88:8848
+      config:
+        namespace: itxinfei-housekeeping
+        file-extension: yaml
+      discovery:
+        namespace: itxinfei-housekeeping
+logging:
+  level:
+    com.itxinfei.housekeeping: debug

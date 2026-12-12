@@ -1,0 +1,83 @@
+#################     服务器配置     #################
+server:
+  port: 11502
+  undertow:
+    accesslog:
+      enabled: true
+      pattern: "%t %a &quot;%r&quot; %s (%D ms)"
+      dir: /data/logs/undertow/${spring.application.name}/access-logs/
+  servlet:
+    context-path: /customer
+
+#################     spring公共配置     #################
+spring:
+  mvc:
+    path-match:
+      matching-strategy: ant_path_matcher
+    format:
+      date: yyyy-MM-dd HH:mm:ss
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  profiles:
+    active: dev
+  application:
+    name: itxinfei-housekeeping-customer
+  main:
+    # 支持循环依赖注入
+    allow-circular-references: true
+    # bean名相同覆盖
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      username: ${NACOS_USERNAME}
+      password: ${NACOS_PASSWORD}
+      server-addr: ${NACOS_ADDR}
+      discovery:
+        namespace: ${NACOS_NAMESPACE}
+      config:
+        namespace: ${NACOS_NAMESPACE}
+  config:
+    import:
+      # 共享配置（Nacos），声明越靠后优先级越高
+      - optional:nacos:shared-redis-cluster.yaml
+      - optional:nacos:shared-xxl-job.yaml
+      - optional:nacos:shared-rabbitmq.yaml
+      - optional:nacos:shared-mysql.yaml
+      - optional:nacos:shared-es.yaml
+      # 服务自身配置，最后声明=最高优先级
+      - optional:nacos:itxinfei-housekeeping-customer.yaml
+
+#################     项目独有配置     #################
+mysql:
+  db-name: itxinfei-housekeeping_customer
+mybatis:
+  mapper-locations: mapper/*.xml
+  type-aliases-package: com.itxinfei.housekeeping.customer.mapper
+swagger:
+  enable: true
+  package-path: com.itxinfei.housekeeping.customer.controller
+  title: 家政服务-客户中心接口文档
+  description: 用于客户信息管理
+  contact-name: 心飞
+  contact-url: https://gitee.com/itxinfei/housekeeping
+  contact-email: 747011882@qq.com
+  version: v1.0
+
+#################     日志配置     #################
+logging:
+  level:
+    com.itxinfei.housekeeping: debug
+    org.mongodb.driver: info
+feign:
+  enable: true
+
+#################     sa-token配置     #################
+sa-token:
+  token-name: Authorization
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: false

@@ -22,10 +22,10 @@
 cd /opt/middleware && sudo docker compose up -d
 
 # addon：XXL-Job + Seata
-cd /opt/middleware && sudo docker compose -f docker-compose.xfjz-addon.yml up -d
+cd /opt/middleware && sudo docker compose -f docker-compose.itxinfei-housekeeping-addon.yml up -d
 ```
 
-`docker-compose.xfjz-addon.yml` 用独立项目名 `middleware-addon`，与主栈共用外部网络 `middleware`，避免和主栈的 `docker compose` 互相把对方当 orphan 清掉。
+`docker-compose.itxinfei-housekeeping-addon.yml` 用独立项目名 `middleware-addon`，与主栈共用外部网络 `middleware`，避免和主栈的 `docker compose` 互相把对方当 orphan 清掉。
 
 ## Nacos 配置导入
 
@@ -33,10 +33,10 @@ cd /opt/middleware && sudo docker compose -f docker-compose.xfjz-addon.yml up -d
 
 ```bash
 python3 nacos_import.py            # 干跑，打印改写结果
-python3 nacos_import.py --publish  # 发布到命名空间 xfjz
+python3 nacos_import.py --publish  # 发布到命名空间 itxinfei-housekeeping
 ```
 
-改写的口径：主机 `192.168.20.88`、MySQL 账号 `xfjz/123456`、对象存储 `minioadmin/itxinfei123` + `:9000`、XXL-Job 地址 `:8086`，其余端口用默认值。
+改写的口径：主机 `192.168.20.88`、MySQL 账号 `itxinfei-housekeeping/123456`、对象存储 `minioadmin/itxinfei123` + `:9000`、XXL-Job 地址 `:8086`，其余端口用默认值。
 
 ## 版本核对出来的事实（2026-11-24）
 
@@ -44,4 +44,4 @@ python3 nacos_import.py --publish  # 发布到命名空间 xfjz
 - `library/rabbitmq` **没有 4.4.0**，4.4 线当前是 `4.4.1`；按"只能更优"用 `4.4.1-management`。
 - `elasticsearch:9.5.7` 只在 `docker.elastic.co` 有，国内镜像站还停在 9.5.5，必须直连拉。
 - XXL-Job 3.x 的表结构与 2.4.1 不同（8 张表，含 `xxl_job_registry`），升级前要重建 `xxl_job` 库；本机已按 3.5.0 的 `tables_xxl_job.sql` 重建。
-- Seata 2.6.0 控制台回到 7091（`server.port: 7091`），事务端口走 `seata.server.service-port: 8091`；注册到 Nacos 的命名空间必须与客户端一致（`xfjz`）。
+- Seata 2.6.0 控制台回到 7091（`server.port: 7091`），事务端口走 `seata.server.service-port: 8091`；注册到 Nacos 的命名空间必须与客户端一致（`itxinfei-housekeeping`）。

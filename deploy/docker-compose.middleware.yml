@@ -1,6 +1,6 @@
 # 心飞家政 · 核心中间件（部署目标：192.168.20.88）
 # 用法：docker compose -f docker-compose.middleware.yml up -d
-name: xfjz-middleware
+name: itxinfei-housekeeping-middleware
 
 services:
   mysql8:

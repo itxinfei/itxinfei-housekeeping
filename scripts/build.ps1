@@ -9,8 +9,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$adminRoot = Join-Path $repoRoot "xfjz-admin-vue3"
-$appRoot = Join-Path $repoRoot "xfjz-app-uniapp"
+$adminRoot = Join-Path $repoRoot "itxinfei-housekeeping-admin-vue3"
+$appRoot = Join-Path $repoRoot "itxinfei-housekeeping-app-uniapp"
 
 function Assert-Exists([string]$Path, [string]$Label) {
     if (-not (Test-Path -LiteralPath $Path)) {
@@ -60,7 +60,7 @@ if (-not $SkipAdmin) {
         Pop-Location
     }
     Assert-Exists (Join-Path $adminRoot "dist\index.html") "管理端产物"
-    Write-Host "管理端构建完成：xfjz-admin-vue3\dist" -ForegroundColor Green
+    Write-Host "管理端构建完成：itxinfei-housekeeping-admin-vue3\dist" -ForegroundColor Green
 }
 
 if (-not $SkipApp) {

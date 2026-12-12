@@ -1,4 +1,4 @@
-# xfjz 设计规范（DESIGN.md）
+# itxinfei-housekeeping 设计规范（DESIGN.md）
 
 适用范围：本仓库的静态官网（`docs/site/`）。项目本体是 Spring Boot 微服务 + Vue 3 / uni-app，管理端走 TDesign 默认主题；本文件是对外站点的视觉口径真源，任何位置不出现裸色值、裸尺寸。
 

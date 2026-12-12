@@ -18,7 +18,7 @@
     标签名，默认 v<Version>。
 
 .PARAMETER Title
-    发行版标题，默认「心飞家政 xfjz v<Version>」。
+    发行版标题，默认「心飞家政 itxinfei-housekeeping v<Version>」。
 
 .PARAMETER NotesFile
     发行说明的 Markdown 文件，默认从 CHANGELOG.md 抽取 [Version] 段落。
@@ -64,7 +64,7 @@ if (-not $Version) {
 }
 if ($Version -match 'SNAPSHOT') { throw "版本号仍是开发号 $Version，先把版本收敛为正式号再发版（见 docs/发版与发行流程.md）" }
 if (-not $Tag) { $Tag = "v$Version" }
-if (-not $Title) { $Title = "心飞家政 xfjz v$Version" }
+if (-not $Title) { $Title = "心飞家政 itxinfei-housekeeping v$Version" }
 
 Write-Step "版本 $Version，标签 $Tag"
 

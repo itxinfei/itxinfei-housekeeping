@@ -4,7 +4,7 @@
 
 请不要在公开 Issue 中披露可利用细节。通过以下任一渠道私下联系维护者：
 
-- 邮箱：itxinfei@163.com（标题前缀 `[xfjz-security]`）
+- 邮箱：itxinfei@163.com（标题前缀 `[itxinfei-housekeeping-security]`）
 - Gitee 私信：[@itxinfei](https://gitee.com/itxinfei)
 
 请在报告里尽量给出：影响的服务或接口、复现步骤、所需权限、影响范围（数据泄露 / 越权 / 拒绝服务等）、你猜测的修复方向。能提供最小复现最好。

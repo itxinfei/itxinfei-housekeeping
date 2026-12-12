@@ -1,0 +1,78 @@
+package com.itxinfei.housekeeping.customer.controller.agency;
+
+
+
+
+
+import com.itxinfei.housekeeping.customer.model.dto.request.InstitutionResetPasswordReqDTO;
+
+import com.itxinfei.housekeeping.customer.model.dto.response.ServeProviderInfoResDTO;
+
+import com.itxinfei.housekeeping.customer.service.IServeProviderService;
+
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import io.swagger.v3.oas.annotations.Operation;
+
+import org.springframework.web.bind.annotation.*;
+
+
+
+import jakarta.annotation.Resource;
+
+
+
+/**
+
+ * <p>
+
+ * 服务人员/机构表 前端控制器
+
+ * </p>
+
+ *
+
+ * @author itxinfei
+
+ * @since 2023-07-17
+
+ */
+
+@RestController("agencyServeProviderController")
+
+@RequestMapping("/agency/serve-provider")
+
+@Tag(name = "机构端 - 服务人员或机构相关接口")
+
+public class ServeProviderController {
+
+    @Resource
+
+    private IServeProviderService serveProviderService;
+
+
+
+    @PostMapping("/institution/resetPassword")
+
+    @Operation(summary = "机构登录密码重置接口")
+
+    public void resetPassword(@RequestBody InstitutionResetPasswordReqDTO institutionResetPasswordReqDTO) {
+
+        serveProviderService.resetPassword(institutionResetPasswordReqDTO);
+
+    }
+
+
+
+    @GetMapping("/currentUserInfo")
+
+    @Operation(summary = "获取当前用户信息")
+
+    public ServeProviderInfoResDTO currentUserInfo() {
+
+        return serveProviderService.currentUserInfo();
+
+    }
+
+}
+

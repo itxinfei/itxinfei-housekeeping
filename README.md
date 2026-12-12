@@ -6,36 +6,36 @@
 
 四端一体的家政 O2O 服务端 · 10 个可部署服务 / 14 个框架组件
 
-<a href="https://gitee.com/itxinfei/xfjz/stargazers"><img src="https://gitee.com/itxinfei/xfjz/badge/star.svg?theme=gvp" alt="star"></a>
-<a href="https://gitee.com/itxinfei/xfjz/members"><img src="https://gitee.com/itxinfei/xfjz/badge/fork.svg?theme=gvp" alt="fork"></a>
+<a href="https://gitee.com/itxinfei/housekeeping/stargazers"><img src="https://gitee.com/itxinfei/housekeeping/badge/star.svg?theme=gvp" alt="star"></a>
+<a href="https://gitee.com/itxinfei/housekeeping/members"><img src="https://gitee.com/itxinfei/housekeeping/badge/fork.svg?theme=gvp" alt="fork"></a>
 <img src="https://img.shields.io/badge/release-v1.0.0-2563eb.svg" alt="release">
 <img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
 <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
 <img src="https://img.shields.io/badge/status-%E5%AD%A6%E4%B9%A0%E5%BD%92%E6%A1%A3-lightgrey.svg" alt="status">
 <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
-<a href="https://github.com/itxinfei/itxinfei-housekeeping"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fxfjz-181717.svg?logo=github&logoColor=white" alt="github"></a>
-<a href="https://itxinfei.github.io/xfjz/"><img src="https://img.shields.io/badge/项目官网-itxinfei.github.io%2Fxfjz-F74346.svg" alt="site"></a>
+<a href="https://github.com/itxinfei/itxinfei-housekeeping"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fitxinfei-housekeeping-181717.svg?logo=github&logoColor=white" alt="github"></a>
+<a href="https://itxinfei.github.io/itxinfei-housekeeping/"><img src="https://img.shields.io/badge/项目官网-itxinfei.github.io%2Fitxinfei-housekeeping-F74346.svg" alt="site"></a>
 
 </div>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjz/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/xfjz/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/xfjz/demo/staff/"><b>👷 服务人员端</b></a> ·
-  <a href="https://itxinfei.github.io/xfjz/demo/user/"><b>📱 用户端</b></a>
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-housekeeping/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-housekeeping/demo/staff/"><b>👷 服务人员端</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-housekeeping/demo/user/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfjz.pages.dev/xfjz/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfjz.pages.dev/xfjz/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-xfjz.pages.dev/xfjz/demo/staff/"><b>👷 服务人员端</b></a> ·
-  <a href="https://itxinfei-xfjz.pages.dev/xfjz/demo/user/"><b>📱 用户端</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/demo/staff/"><b>👷 服务人员端</b></a> ·
+  <a href="https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/demo/user/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/xfjz/releases">版本发布</a> ·
+  <a href="https://gitee.com/itxinfei/housekeeping/releases">版本发布</a> ·
   <a href="https://github.com/itxinfei/itxinfei-housekeeping">GitHub 镜像</a> ·
-  <a href="https://itxinfei.github.io/xfjz/">项目官网</a>
+  <a href="https://itxinfei.github.io/itxinfei-housekeeping/">项目官网</a>
 </p>
 
 **是什么：** 一套覆盖用户下单、机构抢单/派单、上门服务、结算抽成的家政 O2O 服务端；运营后台、机构端、用户端共用一套订单模型。
@@ -81,7 +81,7 @@
 | 数据层完整 | ShardingSphere 分库分表、Seata 分布式事务、Canal + RabbitMQ 异构同步、Elasticsearch 检索与地理定位 |
 | 四端一体 | 运营后台 / 机构端 / 用户端共用一套接口，用户端一套代码出 H5 / 小程序 / App |
 | 版本升到新基线 | Spring Boot 4.0.10 + JDK 25；javax→jakarta、ES 客户端重写、Boot 4 starter 替换都有记录 |
-| 发版可复现 | `build.ps1` → `package.ps1` → `release.ps1`，产物固定为 `release/xfjz-1.0.0.zip` |
+| 发版可复现 | `build.ps1` → `package.ps1` → `release.ps1`，产物固定为 `release/itxinfei-housekeeping-1.0.0.zip` |
 
 ## 界面
 
@@ -124,16 +124,16 @@
 
 | 服务 | 职责 |
 | --- | --- |
-| `xfjz-gateway` | 网关：过滤、负载、路由 |
-| `xfjz-customer` | 用户、服务人员、机构管理 |
-| `xfjz-foundations` | 服务管理、区域管理 |
-| `xfjz-orders` | 订单域，内含 manager / seize / dispatch / history 四个工程 |
-| `xfjz-trade` | 小程序支付、退款 |
-| `xfjz-market` | 优惠券、活动 |
-| `xfjz-publics` | 上传、定位等通用能力 |
-| `xfjz-api` | 微服务间远程调用接口 |
-| `xfjz-framework` | 架构封装：mvc / rabbitmq / es / mysql / redis / statemachine / seata / canal-sync 等 14 个组件 |
-| `xfjz-admin-vue3` / `xfjz-app-uniapp` | 前端两套工程，见“前端工程” |
+| `itxinfei-housekeeping-gateway` | 网关：过滤、负载、路由 |
+| `itxinfei-housekeeping-customer` | 用户、服务人员、机构管理 |
+| `itxinfei-housekeeping-foundations` | 服务管理、区域管理 |
+| `itxinfei-housekeeping-orders` | 订单域，内含 manager / seize / dispatch / history 四个工程 |
+| `itxinfei-housekeeping-trade` | 小程序支付、退款 |
+| `itxinfei-housekeeping-market` | 优惠券、活动 |
+| `itxinfei-housekeeping-publics` | 上传、定位等通用能力 |
+| `itxinfei-housekeeping-api` | 微服务间远程调用接口 |
+| `itxinfei-housekeeping-framework` | 架构封装：mvc / rabbitmq / es / mysql / redis / statemachine / seata / canal-sync 等 14 个组件 |
+| `itxinfei-housekeeping-admin-vue3` / `itxinfei-housekeeping-app-uniapp` | 前端两套工程，见“前端工程” |
 
 <div align="center">
 <img src="docs/images/项目架构.png" width="78%" alt="项目架构">
@@ -154,13 +154,13 @@
 
 | 工程 | 面向 | 技术栈 | 本地端口 |
 | --- | --- | --- | --- |
-| `xfjz-admin-vue3` | 机构端 / 平台后台 | Vue 3 + TypeScript + TDesign + Vite + Pinia | 5173 |
-| `xfjz-app-uniapp` | 家庭用户（H5 / 小程序 / App） | uni-app（Vue 3）+ Vite + uni-ui | 8080 |
+| `itxinfei-housekeeping-admin-vue3` | 机构端 / 平台后台 | Vue 3 + TypeScript + TDesign + Vite + Pinia | 5173 |
+| `itxinfei-housekeeping-app-uniapp` | 家庭用户（H5 / 小程序 / App） | uni-app（Vue 3）+ Vite + uni-ui | 8080 |
 
-两套前端统一走 `/api` 前缀，Vite 代理到网关 `http://localhost:11500`。后端换地址只改代理一处：`xfjz-admin-vue3/src/config/proxy.ts`、`vite.config.ts` 和 `xfjz-app-uniapp/vite.config.js`。
+两套前端统一走 `/api` 前缀，Vite 代理到网关 `http://localhost:11500`。后端换地址只改代理一处：`itxinfei-housekeeping-admin-vue3/src/config/proxy.ts`、`vite.config.ts` 和 `itxinfei-housekeeping-app-uniapp/vite.config.js`。
 
 ```bash
-cd xfjz-admin-vue3
+cd itxinfei-housekeeping-admin-vue3
 npm install
 npm run dev       # mock 模式，不依赖后端
 npm run dev:pro   # 连真实网关
@@ -175,24 +175,24 @@ npm run dev:pro   # 连真实网关
 环境：JDK 25、Maven 3.9+、MySQL、Redis、Nacos、RabbitMQ、Elasticsearch、Canal、XXL-JOB。中间件不少，全起一遍对机器有要求，完整清单与部署步骤见 [环境与部署手册](docs/环境与部署手册.md)。
 
 ```bash
-git clone https://gitee.com/itxinfei/xfjz.git
-cd xfjz
+git clone https://gitee.com/itxinfei/housekeeping.git
+cd itxinfei-housekeeping
 mvn clean install
 ```
 
 启动顺序有讲究，按“网关 → 客户 → 通用 → 基础 → 订单 → 交易 → 营销”来。下面每行开一个终端，在仓库根目录执行：
 
 ```bash
-mvn -f xfjz-gateway/pom.xml spring-boot:run
-mvn -f xfjz-customer/pom.xml spring-boot:run
-mvn -f xfjz-publics/pom.xml spring-boot:run
-mvn -f xfjz-foundations/pom.xml spring-boot:run
-mvn -f xfjz-orders/xfjz-orders-manager/pom.xml spring-boot:run
-mvn -f xfjz-orders/xfjz-orders-seize/pom.xml spring-boot:run
-mvn -f xfjz-orders/xfjz-orders-dispatch/pom.xml spring-boot:run
-mvn -f xfjz-orders/xfjz-orders-history/pom.xml spring-boot:run
-mvn -f xfjz-trade/pom.xml spring-boot:run
-mvn -f xfjz-market/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-gateway/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-customer/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-publics/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-foundations/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-orders/itxinfei-housekeeping-orders-manager/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-orders/itxinfei-housekeeping-orders-seize/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-orders/itxinfei-housekeeping-orders-dispatch/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-orders/itxinfei-housekeeping-orders-history/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-trade/pom.xml spring-boot:run
+mvn -f itxinfei-housekeeping-market/pom.xml spring-boot:run
 ```
 
 Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `meta.dat`，否则位点对不上，同步不生效。
@@ -213,9 +213,9 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 当前版本 **v1.0.0**，版本号唯一真源是根 `pom.xml` 的 `<version>`，标签格式 `v<主>.<次>.<修订>`。发版后开发线已推进到 `1.0.1-SNAPSHOT`，不要在正式号上继续堆改动。
 
-发版三件套：`scripts/build.ps1` → `scripts/package.ps1` → `scripts/release.ps1`；产物为 `release/xfjz-1.0.0.zip`。详细步骤见 [发版与发行流程](docs/发版与发行流程.md)，变更历史见 [CHANGELOG.md](CHANGELOG.md)。
+发版三件套：`scripts/build.ps1` → `scripts/package.ps1` → `scripts/release.ps1`；产物为 `release/itxinfei-housekeeping-1.0.0.zip`。详细步骤见 [发版与发行流程](docs/发版与发行流程.md)，变更历史见 [CHANGELOG.md](CHANGELOG.md)。
 
-发行版见 [Gitee Releases](https://gitee.com/itxinfei/xfjz/releases)。
+发行版见 [Gitee Releases](https://gitee.com/itxinfei/housekeeping/releases)。
 
 ## 文档
 
@@ -250,9 +250,9 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，漏洞报告见 [SECURITY.md](SECURITY.md)。
 
-维护者 [itxinfei](https://gitee.com/itxinfei) ｜ [gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz) ｜ itxinfei@gmail.com
+维护者 [itxinfei](https://gitee.com/itxinfei) ｜ [gitee.com/itxinfei/housekeeping](https://gitee.com/itxinfei/housekeeping) ｜ itxinfei@gmail.com
 
 ---
 
-仓库：[gitee.com/itxinfei/xfjz](https://gitee.com/itxinfei/xfjz)　·　[github.com/itxinfei/itxinfei-housekeeping](https://github.com/itxinfei/itxinfei-housekeeping)<br>
-官网：[itxinfei.github.io/xfjz](https://itxinfei.github.io/xfjz/)　·　[itxinfei-xfjz.pages.dev/xfjz](https://itxinfei-xfjz.pages.dev/xfjz/)
+仓库：[gitee.com/itxinfei/housekeeping](https://gitee.com/itxinfei/housekeeping)　·　[github.com/itxinfei/itxinfei-housekeeping](https://github.com/itxinfei/itxinfei-housekeeping)<br>
+官网：[itxinfei.github.io/itxinfei-housekeeping](https://itxinfei.github.io/itxinfei-housekeeping/)　·　[itxinfei-xfjz.pages.dev/itxinfei-housekeeping](https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/)

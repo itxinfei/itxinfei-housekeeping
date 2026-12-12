@@ -1,6 +1,6 @@
 # 参与贡献
 
-感谢愿意参与心飞家政（xfjz）。
+感谢愿意参与心飞家政（itxinfei-housekeeping）。
 
 ## 一、开发环境
 
@@ -57,7 +57,7 @@ mvn -B -DskipTests package
 前端（管理端）：
 
 ```powershell
-cd xfjz-admin-vue3
+cd itxinfei-housekeeping-admin-vue3
 npm run lint
 npm run build
 ```

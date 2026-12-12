@@ -1,4 +1,4 @@
-# Xinfei Housework (xfjz)
+# Xinfei Housework (itxinfei-housekeeping)
 
 [中文](README.md) · English
 
@@ -19,15 +19,15 @@ Housekeeping services as an O2O platform: the customer places an order, an agenc
 
 | Service | Responsibility |
 | --- | --- |
-| `xfjz-gateway` | Gateway: filtering, load balancing, routing |
-| `xfjz-customer` | Customers, staff, agencies |
-| `xfjz-foundations` | Service and region management |
-| `xfjz-orders` | Order domain, containing manager / seize / dispatch / history |
-| `xfjz-trade` | Mini-program payment and refunds |
-| `xfjz-market` | Coupons and campaigns |
-| `xfjz-publics` | Upload, geolocation and other shared capabilities |
-| `xfjz-api` | Remote-call interfaces between services |
-| `xfjz-framework` | 14 architecture components: mvc, rabbitmq, es, mysql, redis, statemachine, seata, canal-sync and more |
+| `itxinfei-housekeeping-gateway` | Gateway: filtering, load balancing, routing |
+| `itxinfei-housekeeping-customer` | Customers, staff, agencies |
+| `itxinfei-housekeeping-foundations` | Service and region management |
+| `itxinfei-housekeeping-orders` | Order domain, containing manager / seize / dispatch / history |
+| `itxinfei-housekeeping-trade` | Mini-program payment and refunds |
+| `itxinfei-housekeeping-market` | Coupons and campaigns |
+| `itxinfei-housekeeping-publics` | Upload, geolocation and other shared capabilities |
+| `itxinfei-housekeeping-api` | Remote-call interfaces between services |
+| `itxinfei-housekeeping-framework` | 14 architecture components: mvc, rabbitmq, es, mysql, redis, statemachine, seata, canal-sync and more |
 
 ## Tech stack
 
