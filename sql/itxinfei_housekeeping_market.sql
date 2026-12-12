@@ -39,7 +39,7 @@ CREATE TABLE `activity` (
   `is_deleted` tinyint NOT NULL DEFAULT '0' COMMENT '逻辑删除',
   `city_codes` varchar(500) DEFAULT NULL COMMENT '适用城市编码，逗号分隔；空=全城通用（GAP-MK-006）',
   `serve_item_ids` varchar(500) DEFAULT NULL COMMENT '适用服务项id，逗号分隔；空=全服务项通用（GAP-MK-006）',
-  `source_type` tinyint NOT NULL DEFAULT '1' COMMENT '活动来源 1平台 2机构（券分摊，见 sql/xfjz_coupon_share_snapshot.sql）',
+  `source_type` tinyint NOT NULL DEFAULT '1' COMMENT '活动来源 1平台 2机构（券分摊，见 sql/itxinfei_housekeeping_coupon_share_snapshot.sql）',
   `institution_id` bigint DEFAULT NULL COMMENT '发行机构id（source_type=2 时必填）',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
