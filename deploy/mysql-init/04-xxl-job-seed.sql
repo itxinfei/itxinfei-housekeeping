@@ -34,14 +34,14 @@ USE `xxl_job`;
 -- ---------------------------------------------------------------------------
 INSERT INTO `xxl_job_group` (`id`, `app_name`, `name`, `address_type`, `address_list`, `access_token`)
 VALUES
-  (5,  'xfjz-executor',        '心飞家政执行器',       0, NULL, 'xfjz_job_token_2026'),
-  (6,  'xfjz-orders-manager',  '心飞家政-订单管理',     0, NULL, 'xfjz_job_token_2026'),
-  (7,  'xfjz-orders-dispatch', '心飞家政-派单调度',     0, NULL, 'xfjz_job_token_2026'),
-  (8,  'xfjz-trade',           '心飞家政-交易支付',     0, NULL, 'xfjz_job_token_2026'),
-  (9,  'xfjz-customer',        '心飞家政-用户中心',     0, NULL, 'xfjz_job_token_2026'),
-  (10, 'xfjz-foundations',     '心飞家政-基础数据',     0, NULL, 'xfjz_job_token_2026'),
-  (11, 'xfjz-market',          '心飞家政-营销活动',     0, NULL, 'xfjz_job_token_2026'),
-  (12, 'xfjz-orders-history',  '心飞家政-历史归档',     0, NULL, 'xfjz_job_token_2026')
+  (5,  'itxinfei-housekeeping-executor',        '心飞家政执行器',       0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (6,  'itxinfei-housekeeping-orders-manager',  '心飞家政-订单管理',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (7,  'itxinfei-housekeeping-orders-dispatch', '心飞家政-派单调度',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (8,  'itxinfei-housekeeping-trade',           '心飞家政-交易支付',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (9,  'itxinfei-housekeeping-customer',        '心飞家政-用户中心',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (10, 'itxinfei-housekeeping-foundations',     '心飞家政-基础数据',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (11, 'itxinfei-housekeeping-market',          '心飞家政-营销活动',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (12, 'itxinfei-housekeeping-orders-history',  '心飞家政-历史归档',     0, NULL, 'itxinfei_housekeeping_job_token_2026')
 ON DUPLICATE KEY UPDATE
   `name` = VALUES(`name`),
   `access_token` = VALUES(`access_token`);
