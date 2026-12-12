@@ -26,10 +26,10 @@
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/demo/staff/"><b>👷 服务人员端</b></a> ·
-  <a href="https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/demo/user/"><b>📱 用户端</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/demo/staff/"><b>👷 服务人员端</b></a> ·
+  <a href="https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/demo/user/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
@@ -255,4 +255,4 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 ---
 
 仓库：[gitee.com/itxinfei/housekeeping](https://gitee.com/itxinfei/housekeeping)　·　[github.com/itxinfei/itxinfei-housekeeping](https://github.com/itxinfei/itxinfei-housekeeping)<br>
-官网：[itxinfei.github.io/itxinfei-housekeeping](https://itxinfei.github.io/itxinfei-housekeeping/)　·　[itxinfei-xfjz.pages.dev/itxinfei-housekeeping](https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/)
+官网：[itxinfei.github.io/itxinfei-housekeeping](https://itxinfei.github.io/itxinfei-housekeeping/)　·　[itxinfei-housekeeping.pages.dev/itxinfei-housekeeping](https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/)
