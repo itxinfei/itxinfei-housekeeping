@@ -14,7 +14,7 @@
 | 方案设计与需求基线 | `docs/方案设计/`、`docs/需求文档/`（仓库本地维护，未随仓库公开） |
 | 源码 | <https://gitee.com/itxinfei/housekeeping> |
 | 发行版 | <https://gitee.com/itxinfei/housekeeping/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/itxinfei-housekeeping/> · <https://itxinfei-xfjz.pages.dev/itxinfei-housekeeping/> |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-housekeeping/> · <https://itxinfei-housekeeping.pages.dev/> |
 
 ## 适用读者
 
