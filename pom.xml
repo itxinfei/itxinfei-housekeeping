@@ -52,7 +52,6 @@
         <easyexcel.version>4.0.3</easyexcel.version>
         <aspectj.version>1.9.22.1</aspectj.version>
         <!-- Spring 全家桶 -->
-        <spring-boot.version>4.0.10</spring-boot.version>
         <spring-cloud.version>2025.1.5</spring-cloud.version>
         <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
         <!-- Nacos 客户端：与服务端 3.3.1 同版本。SCA 2025.1.0.0 BOM 默认 3.1.1，必须显式钉住 -->
