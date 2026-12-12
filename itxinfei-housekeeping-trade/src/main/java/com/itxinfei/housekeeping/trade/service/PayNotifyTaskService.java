@@ -8,7 +8,7 @@ import com.itxinfei.housekeeping.trade.model.domain.Trading;
  * 业务回调重试服务。
  * <p>
  * 渠道回调把交易单推到已付款后，除了发 MQ（itxinfei-housekeeping 内部消费），
- * 还要给「不在 MQ 体系内」的外部项目（xfyl / xfjy 等）投 HTTP 回调，
+ * 还要给「不在 MQ 体系内」的外部项目（itxinfei-eldercare / itxinfei-social 等）投 HTTP 回调，
  * 失败按指数退避重试。
  *
  * @author itxinfei
