@@ -11,7 +11,7 @@ const staticSrc = path.join(distDir, 'build', 'h5', 'static')
 const outDir = path.join(repoDir, 'docs', 'demo', 'user')
 
 const gate =
-  '<script src="../assets/gate/demo-gate.js" data-demo-project="xfjz" data-demo-title="心飞家政" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-standalone="1"></script>'
+  '<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-housekeeping" data-demo-title="心飞家政" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-standalone="1"></script>'
 
 // 项目规则：演示站打开第一个画面必须是登录页。pages.json 的第一页是首页，
 // 所以空 hash 进站时先把路由钉到登录页，再让门禁浮在上面；深链（已有 hash）不受影响。
