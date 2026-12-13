@@ -6,8 +6,8 @@
 
 四端一体的家政 O2O 服务端 · 10 个可部署服务 / 14 个框架组件
 
-<a href="https://gitee.com/itxinfei/housekeeping/stargazers"><img src="https://gitee.com/itxinfei/housekeeping/badge/star.svg?theme=gvp" alt="star"></a>
-<a href="https://gitee.com/itxinfei/housekeeping/members"><img src="https://gitee.com/itxinfei/housekeeping/badge/fork.svg?theme=gvp" alt="fork"></a>
+<a href="https://gitee.com/itxinfei/itxinfei-housekeeping/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-housekeeping/badge/star.svg?theme=gvp" alt="star"></a>
+<a href="https://gitee.com/itxinfei/itxinfei-housekeeping/members"><img src="https://gitee.com/itxinfei/itxinfei-housekeeping/badge/fork.svg?theme=gvp" alt="fork"></a>
 <img src="https://img.shields.io/badge/release-v1.0.0-2563eb.svg" alt="release">
 <img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
 <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
@@ -19,21 +19,21 @@
 </div>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
+  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-housekeeping/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-housekeeping/demo/staff/"><b>👷 服务人员端</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-housekeeping/demo/user/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　<a href="https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/demo/staff/"><b>👷 服务人员端</b></a> ·
   <a href="https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/demo/user/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/housekeeping/releases">版本发布</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-housekeeping/releases">版本发布</a> ·
   <a href="https://github.com/itxinfei/itxinfei-housekeeping">GitHub 镜像</a> ·
   <a href="https://itxinfei.github.io/itxinfei-housekeeping/">项目官网</a>
 </p>
@@ -175,7 +175,7 @@ npm run dev:pro   # 连真实网关
 环境：JDK 25、Maven 3.9+、MySQL、Redis、Nacos、RabbitMQ、Elasticsearch、Canal、XXL-JOB。中间件不少，全起一遍对机器有要求，完整清单与部署步骤见 [环境与部署手册](docs/环境与部署手册.md)。
 
 ```bash
-git clone https://gitee.com/itxinfei/housekeeping.git
+git clone https://gitee.com/itxinfei/itxinfei-housekeeping.git
 cd itxinfei-housekeeping
 mvn clean install
 ```
@@ -215,7 +215,7 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 发版三件套：`scripts/build.ps1` → `scripts/package.ps1` → `scripts/release.ps1`；产物为 `release/itxinfei-housekeeping-1.0.0.zip`。详细步骤见 [发版与发行流程](docs/发版与发行流程.md)，变更历史见 [CHANGELOG.md](CHANGELOG.md)。
 
-发行版见 [Gitee Releases](https://gitee.com/itxinfei/housekeeping/releases)。
+发行版见 [Gitee Releases](https://gitee.com/itxinfei/itxinfei-housekeeping/releases)。
 
 ## 文档
 
@@ -250,9 +250,9 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，漏洞报告见 [SECURITY.md](SECURITY.md)。
 
-维护者 [itxinfei](https://gitee.com/itxinfei) ｜ [gitee.com/itxinfei/housekeeping](https://gitee.com/itxinfei/housekeeping) ｜ itxinfei@gmail.com
+维护者 [itxinfei](https://gitee.com/itxinfei) ｜ [gitee.com/itxinfei/itxinfei-housekeeping](https://gitee.com/itxinfei/itxinfei-housekeeping) ｜ itxinfei@gmail.com
 
 ---
 
-仓库：[gitee.com/itxinfei/housekeeping](https://gitee.com/itxinfei/housekeeping)　·　[github.com/itxinfei/itxinfei-housekeeping](https://github.com/itxinfei/itxinfei-housekeeping)<br>
+仓库：[gitee.com/itxinfei/itxinfei-housekeeping](https://gitee.com/itxinfei/itxinfei-housekeeping)　·　[github.com/itxinfei/itxinfei-housekeeping](https://github.com/itxinfei/itxinfei-housekeeping)<br>
 官网：[itxinfei.github.io/itxinfei-housekeeping](https://itxinfei.github.io/itxinfei-housekeeping/)　·　[itxinfei-housekeeping.pages.dev/itxinfei-housekeeping](https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping/)
