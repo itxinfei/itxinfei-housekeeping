@@ -94,7 +94,7 @@ swagger:
   description: 该微服务完记录交易、对接支付宝微信支付平台。
   contact-name: 心飞
   contact-url: https://gitee.com/itxinfei/housekeeping
-  contact-email: 747011882@qq.com
+  contact-email: itxinfei@gmail.com
   version: v1.0
 
 #################     日志配置     #################
