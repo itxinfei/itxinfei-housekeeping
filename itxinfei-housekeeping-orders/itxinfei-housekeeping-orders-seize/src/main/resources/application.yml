@@ -55,7 +55,7 @@ swagger:
   description: 用于向机构或服务端抢单，抢单列表检索
   contact-name: 心飞
   contact-url: https://gitee.com/itxinfei/housekeeping
-  contact-email: 747011882@qq.com
+  contact-email: itxinfei@gmail.com
   version: v1.0
 feign:
   enable: true

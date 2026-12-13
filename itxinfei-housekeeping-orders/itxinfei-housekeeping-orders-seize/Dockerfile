@@ -1,5 +1,5 @@
 FROM eclipse-temurin:25-jre
-LABEL maintainer="心飞 <747011882@qq.com>"
+LABEL maintainer="心飞 <itxinfei@gmail.com>"
 RUN echo "Asia/Shanghai" > /etc/timezone
 ARG PACKAGE_PATH=./target/itxinfei-housekeeping-orders-seize.jar
 

@@ -54,7 +54,7 @@ swagger:
   description: 管理订单的生命周期、订单状态、订单信息
   contact-name: 心飞
   contact-url: https://gitee.com/itxinfei/housekeeping
-  contact-email: 747011882@qq.com
+  contact-email: itxinfei@gmail.com
   version: v1.0
 feign:
   enable: true
