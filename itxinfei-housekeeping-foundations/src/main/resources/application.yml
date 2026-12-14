@@ -56,7 +56,7 @@ swagger:
   title: 家政服务-运营基础服务接口文档
   description: 用于服务、区域进行管理
   contact-name: 心飞
-  contact-url: https://gitee.com/itxinfei/housekeeping
+  contact-url: https://gitee.com/itxinfei/itxinfei-housekeeping
   contact-email: itxinfei@gmail.com
   version: v1.0
 

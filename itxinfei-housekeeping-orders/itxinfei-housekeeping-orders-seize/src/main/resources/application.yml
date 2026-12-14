@@ -54,7 +54,7 @@ swagger:
   title: 家政服务-抢单模块接口文档
   description: 用于向机构或服务端抢单，抢单列表检索
   contact-name: 心飞
-  contact-url: https://gitee.com/itxinfei/housekeeping
+  contact-url: https://gitee.com/itxinfei/itxinfei-housekeeping
   contact-email: itxinfei@gmail.com
   version: v1.0
 feign:
