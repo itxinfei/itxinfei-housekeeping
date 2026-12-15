@@ -97,6 +97,12 @@
 
 <p align="center"><sub>工作台 · 今日订单、经营分析、订单趋势（mock 数据）</sub></p>
 
+<div align="center">
+<img src="docs/itxinfei-housekeeping-workbench.png" width="100%" alt="运营工作台实拍">
+</div>
+
+<p align="center"><sub>运营工作台 · 快捷入口、经营分析、订单 / 营业分析（本地演示数据）</sub></p>
+
 ## 业务模型
 
 家政 O2O 平台的服务端。三种角色、两种模式，共用一套订单与结算模型。
