@@ -103,6 +103,18 @@
 
 <p align="center"><sub>运营工作台 · 快捷入口、经营分析、订单 / 营业分析（本地演示数据）</sub></p>
 
+<div align="center">
+<img src="docs/screenshots/demo-staff.png" width="100%" alt="服务人员端接单大厅">
+</div>
+
+<p align="center"><sub>服务人员端 · 接单大厅（在线演示站实拍，静态演示数据）</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-user-01.png" width="100%" alt="用户端首页">
+</div>
+
+<p align="center"><sub>用户端 · 服务首页（在线演示站实拍，静态演示数据）</sub></p>
+
 ## 业务模型
 
 家政 O2O 平台的服务端。三种角色、两种模式，共用一套订单与结算模型。
