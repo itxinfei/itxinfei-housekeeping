@@ -1,42 +1,50 @@
-<div align="center">
+<p align="center"><img src="docs/brand/banner.png" alt="心飞家政 · ITXINFEI HOUSEWORK" width="100%"/></p>
 
-<img src="docs/brand/banner.png" width="100%" alt="心飞家政 · XINFEI HOUSEWORK">
-
-**用户下单、机构接单、平台抽成，一条链路跑完。**
-
-四端一体的家政 O2O 服务端 · 10 个可部署服务 / 14 个框架组件
-
-<a href="https://gitee.com/itxinfei/itxinfei-housekeeping/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-housekeeping/badge/star.svg?theme=gvp" alt="star"></a>
-<a href="https://gitee.com/itxinfei/itxinfei-housekeeping/members"><img src="https://gitee.com/itxinfei/itxinfei-housekeeping/badge/fork.svg?theme=gvp" alt="fork"></a>
-<img src="https://img.shields.io/badge/release-v1.0.0-2563eb.svg" alt="release">
-<img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="jdk">
-<img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="spring">
-<img src="https://img.shields.io/badge/status-%E5%AD%A6%E4%B9%A0%E5%BD%92%E6%A1%A3-lightgrey.svg" alt="status">
-<img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
-<a href="https://github.com/itxinfei/itxinfei-housekeeping"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fitxinfei-housekeeping-181717.svg?logo=github&logoColor=white" alt="github"></a>
-<a href="https://itxinfei.github.io/itxinfei-housekeeping/"><img src="https://img.shields.io/badge/项目官网-itxinfei.github.io%2Fitxinfei-housekeeping-F74346.svg" alt="site"></a>
-
-</div>
+<h1 align="center">心飞家政</h1>
 
 <p align="center">
-  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
+  <b>用户下单、机构接单、平台抽成，一条链路跑完的家政 O2O 服务端</b><br/>
+  四端一体，10 个可部署服务 + 14 个框架组件，B2B2C / C2B2C 两种模式共用一套订单与结算模型
+</p>
+
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-housekeeping/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-housekeeping/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-housekeeping/demo/staff/"><b>👷 服务人员端</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-housekeeping/demo/user/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　<a href="https://itxinfei-housekeeping.pages.dev/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-housekeeping.pages.dev/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-housekeeping.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei-housekeeping.pages.dev/demo/staff/"><b>👷 服务人员端</b></a> ·
   <a href="https://itxinfei-housekeeping.pages.dev/demo/user/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/itxinfei-housekeeping/releases">版本发布</a> ·
-  <a href="https://github.com/itxinfei/itxinfei-housekeeping">GitHub 镜像</a> ·
-  <a href="https://itxinfei.github.io/itxinfei-housekeeping/">项目官网</a>
+  <a href="https://gitee.com/itxinfei/itxinfei-housekeeping" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-housekeeping" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-housekeeping/releases">版本发布</a>
 </p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-housekeeping/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-housekeeping/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-housekeeping/members"><img src="https://gitee.com/itxinfei/itxinfei-housekeeping/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填。完整后端需按「快速开始」本地部署。GitHub Pages 为备用镜像。</sub></p>
 
 **是什么：** 一套覆盖用户下单、机构抢单/派单、上门服务、结算抽成的家政 O2O 服务端；运营后台、机构端、用户端共用一套订单模型。
 
@@ -161,7 +169,7 @@
 
 | 层 | 选型 |
 | --- | --- |
-| 后端 | JDK 25 · Spring Boot 4.0.10 · Spring Cloud 2025.1.1 · Spring Cloud Alibaba 2025.1.0.0 |
+| 后端 | JDK 25 · Spring Boot 4.0.10 · Spring Cloud 2025.1.5 · Spring Cloud Alibaba 2025.1.0.0 |
 | 注册配置 | Nacos 3.3.1 |
 | 数据 | MySQL 8.4.13 · MyBatis-Plus · ShardingSphere 5.5.3 · Seata 2.6.0 |
 | 缓存与检索 | Redis 8.10.3 · Redisson · Elasticsearch（检索 + 地理定位） |
@@ -225,7 +233,7 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 | 营销 | `http://localhost:8083/doc.html` |
 | 交易 | `http://localhost:8084/doc.html` |
 
-没有公共演示环境，只能本地部署。
+在线演示站（`docs/demo/`，入口访问码 `itxinfei`、演示账号 `admin / 123456`）为静态 mock 数据，不连真实后端；完整服务端需按上面的启动顺序本地部署。
 
 ## 版本与发行
 
