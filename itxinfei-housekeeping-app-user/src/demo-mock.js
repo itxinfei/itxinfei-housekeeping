@@ -28,25 +28,25 @@ const CITIES = [
 const SERVES = [
   {
     id: '1860000000000000001',
-    serveItemName: '日常保洁 · 2 小时',
+    serveItemName: '空调维修 · 2 小时',
     serveItemIcon: ICON.mop,
     serveItemImg: ICON.mop,
     detailImg: '',
     price: 128,
     unit: 1,
     visitFee: 0,
-    serveTypeName: '保洁'
+    serveTypeName: '家电维修'
   },
   {
     id: '1860000000000000002',
-    serveItemName: '深度保洁 · 4 小时',
+    serveItemName: '水电维修 · 4 小时',
     serveItemIcon: ICON.spray,
     serveItemImg: ICON.spray,
     detailImg: '',
     price: 298,
     unit: 3,
     visitFee: 0,
-    serveTypeName: '保洁'
+    serveTypeName: '水电维修'
   },
   {
     id: '1860000000000000003',
@@ -61,25 +61,25 @@ const SERVES = [
   },
   {
     id: '1860000000000000004',
-    serveItemName: '做饭阿姨 · 2 小时',
+    serveItemName: '管道疏通 · 2 小时',
     serveItemIcon: ICON.pan,
     serveItemImg: ICON.pan,
     detailImg: '',
     price: 158,
     unit: 1,
     visitFee: 0,
-    serveTypeName: '烹饪'
+    serveTypeName: '管道疏通'
   },
   {
     id: '1860000000000000005',
-    serveItemName: '开荒保洁 · 6 小时',
+    serveItemName: '家电维修 · 6 小时',
     serveItemIcon: ICON.scraper,
     serveItemImg: ICON.scraper,
     detailImg: '',
     price: 428,
     unit: 3,
     visitFee: 0,
-    serveTypeName: '保洁'
+    serveTypeName: '家电维修'
   }
 ];
 
@@ -88,7 +88,7 @@ const ORDERS = [
     id: '1860000000000001001',
     ordersCode: 'JZ20261208001201',
     ordersStatus: 200,
-    serveItemName: '日常保洁 · 2 小时',
+    serveItemName: '空调维修 · 2 小时',
     serveItemImg: ICON.mop,
     serveStartTime: '2026-12-08 14:00:00',
     serveAddress: '杭州市西湖区文三路 128 号 3 幢 1902',
@@ -101,8 +101,8 @@ const ORDERS = [
     price: 64,
     unit: 1,
     visitFee: 0,
-    serverName: '王秀英',
-    serveTypeName: '保洁',
+    serverName: '王建国',
+    serveTypeName: '家电维修',
     createTime: '2026-12-07 20:15:00',
     cancelReason: '',
     cancelTime: '',
@@ -112,7 +112,7 @@ const ORDERS = [
     id: '1860000000000001002',
     ordersCode: 'JZ20261207001188',
     ordersStatus: 500,
-    serveItemName: '深度保洁 · 4 小时',
+    serveItemName: '水电维修 · 4 小时',
     serveItemImg: ICON.spray,
     serveStartTime: '2026-12-07 09:00:00',
     serveAddress: '杭州市滨江区江南大道 9 号 2 单元 601',
@@ -125,8 +125,8 @@ const ORDERS = [
     price: 298,
     unit: 3,
     visitFee: 0,
-    serverName: '陈美玲',
-    serveTypeName: '保洁',
+    serverName: '陈志强',
+    serveTypeName: '水电维修',
     createTime: '2026-12-06 18:02:00',
     cancelReason: '',
     cancelTime: '',
@@ -149,7 +149,7 @@ const ORDERS = [
     price: 120,
     unit: 4,
     visitFee: 20,
-    serverName: '刘建国',
+    serverName: '刘师傅',
     serveTypeName: '家电清洗',
     createTime: '2026-12-05 21:40:00',
     cancelReason: '客户临时调整时间',

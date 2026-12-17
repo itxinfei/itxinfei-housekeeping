@@ -81,8 +81,8 @@ const isRob = ref(true);
 let list = reactive({
   data: [
     {
-      serveTypeName: '保洁服务',
-      serveItemName: '空调清洗',
+      serveTypeName: '家电维修',
+      serveItemName: '空调维修',
       serveStartTime: '2023-7-28 11:48:00',
       serveAddress: '金燕龙',
       serveFee: '666',

@@ -10,7 +10,7 @@
         <input
           class="search-input"
           v-model="keyword"
-          placeholder="搜索服务，如：保洁 / 搬家"
+          placeholder="搜索服务，如：空调维修 / 水电疏通"
           confirm-type="search"
           @confirm="onSearch"
         />

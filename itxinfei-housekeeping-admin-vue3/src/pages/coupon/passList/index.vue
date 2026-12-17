@@ -62,7 +62,7 @@
   >
     <t-form label-width="88px">
       <t-form-item label="名称">
-        <t-input v-model="form.name" placeholder="如：10 次保洁卡" clearable />
+        <t-input v-model="form.name" placeholder="如：10 次家电维修卡" clearable />
       </t-form-item>
       <t-form-item label="总次数">
         <t-input-number v-model="form.totalCount" :min="1" class="form-ctl" />

@@ -1,9 +1,9 @@
-<p align="center"><img src="docs/brand/banner.png" alt="ITXINFEI HOUSEWORK" width="100%"/></p>
+<p align="center"><img src="docs/brand/banner.png" alt="ITXINFEI HOME REPAIR" width="100%"/></p>
 
-<h1 align="center">ITXINFEI Housekeeping</h1>
+<h1 align="center">ITXINFEI Home Repair</h1>
 
 <p align="center">
-  <b>A housekeeping O2O service platform: the customer places an order, an agency takes it, the platform takes its cut — one continuous path</b><br/>
+  <b>An on-site home repair O2O service platform: the customer places an order, an agency takes it, the platform takes its cut — one continuous path</b><br/>
   Four ends on one backend, 10 deployable services and 14 framework components; B2B2C and C2B2C share one order and settlement model
 </p>
 
@@ -137,7 +137,7 @@ All three lines share one order and settlement model; B2B2C and C2B2C differ onl
 
 ## Business model
 
-The service-side of a housekeeping O2O platform. Three roles and two models share one order and settlement model.
+The service-side of an on-site home repair O2O platform. Three roles and two models share one order and settlement model.
 
 | Role | What they do |
 | --- | --- |
@@ -145,7 +145,7 @@ The service-side of a housekeeping O2O platform. Three roles and two models shar
 | Staff / agency | Set service range and skills, grab or accept dispatched orders, serve on site |
 | Operator | Publish services per region, set pricing, manage regions and settlement |
 
-- **B2B2C**: the agency lists services and the platform matches and commissions; suited to licensed cleaning / repair companies.
+- **B2B2C**: the agency lists services and the platform matches and commissions; suited to licensed appliance repair, plumbing and drain-cleaning companies.
 - **C2B2C**: the customer posts a need and an agency or individual takes it; suited to fragmented, non-standard demand.
 
 The only difference is who lists the service; the order and settlement model is identical.
