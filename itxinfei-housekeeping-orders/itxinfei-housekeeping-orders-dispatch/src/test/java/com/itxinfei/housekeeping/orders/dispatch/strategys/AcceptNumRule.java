@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
  * @date 2023/11/24 5:58
  */
 public class AcceptNumRule extends AbstractProcessRule implements IProcessRule {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AcceptNumRule.class);
     private IProcessRule next;
 
     public AcceptNumRule(IProcessRule next) {
@@ -22,7 +23,7 @@ public class AcceptNumRule extends AbstractProcessRule implements IProcessRule {
     }
 
     public List<ServeProviderDTO> doFilter(List<ServeProviderDTO> serveProviderDTOS) {
-        System.out.println("按接单数排序");
+        log.info());
         if (CollUtils.size(serveProviderDTOS) < 2) {
             return serveProviderDTOS;
         }

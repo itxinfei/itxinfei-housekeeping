@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
  * @date 2023/11/24 5:58
  */
 public class DistanceRule extends AbstractProcessRule implements IProcessRule {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DistanceRule.class);
     private IProcessRule next;
 
     public DistanceRule(IProcessRule next) {
@@ -23,7 +24,7 @@ public class DistanceRule extends AbstractProcessRule implements IProcessRule {
     }
 
     public List<ServeProviderDTO> doFilter(List<ServeProviderDTO> serveProviderDTOS) {
-        System.out.println("按距离排序");
+        log.info());
         if (CollUtils.size(serveProviderDTOS) < 2) {
             return serveProviderDTOS;
         }

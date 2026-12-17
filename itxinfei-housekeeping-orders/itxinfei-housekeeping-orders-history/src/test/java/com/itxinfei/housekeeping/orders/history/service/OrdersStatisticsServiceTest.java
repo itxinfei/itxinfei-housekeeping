@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 class OrdersStatisticsServiceTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OrdersStatisticsServiceTest.class);
     @Resource
     private OrdersStatisticsService ordersStatisticsService;
 
@@ -24,7 +25,7 @@ class OrdersStatisticsServiceTest {
     @Test
     void test(){
         OperationHomePageResDTO operationHomePageResDTO = ordersStatisticsService.homePage(LocalDateTime.now().plusDays(-2), LocalDateTime.now().plusDays(2));
-        System.out.println(operationHomePageResDTO);
+        log.info("{}", operationHomePageResDTO);
     }
 
     @Test

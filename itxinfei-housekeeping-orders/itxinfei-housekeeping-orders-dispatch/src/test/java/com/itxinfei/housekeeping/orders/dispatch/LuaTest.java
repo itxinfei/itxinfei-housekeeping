@@ -12,6 +12,7 @@ import java.util.Arrays;
 @SpringBootTest
 @Slf4j
 public class LuaTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LuaTest.class);
 
     @Resource(name = "dispatchOrdersScript")
     private DefaultRedisScript<Long> dispatchOrdersScript;
@@ -39,7 +40,7 @@ public class LuaTest {
                     id, 1683504743982964738L, serveTime, 10);
 
         }catch (Exception e) {
-            e.printStackTrace();
+            log.error("testLua", e);
         }
         log.info("result : {}", result);
     }

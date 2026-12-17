@@ -13,6 +13,7 @@ import java.util.List;
  * @date 2023/11/24 6:05
  */
 public class StrategyTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(StrategyTest.class);
 
     public static void main(String[] args) {
         // 创建数据
@@ -33,6 +34,6 @@ public class StrategyTest {
         IProcessStrategy processStrategy =null;
         //通过策略bean进行匹配处理
         ServeProviderDTO precedenceServeProvider = processStrategy.getPrecedenceServeProvider(serveProviderDTOS);
-        System.out.println(precedenceServeProvider);
+        log.info("{}", precedenceServeProvider);
     }
 }

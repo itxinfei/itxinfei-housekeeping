@@ -15,13 +15,14 @@ import java.util.List;
 @SpringBootTest
 @Slf4j
 class IServeServiceTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(IServeServiceTest.class);
     @Resource
     private IServeService serveService;
 
     @Test
     void listServeItemByCityCode() {
         List<Long> longs = serveService.queryServeItemIdListByCityCode("010");
-        System.out.println(longs);
+        log.info("{}", longs);
     }
 
 //    @Test
@@ -45,7 +46,7 @@ class IServeServiceTest {
     @Test
     void findDetailById() {
         ServeAggregationSimpleResDTO detail = serveService.findDetailById(1693815624114970626L);
-        System.out.println(detail);
+        log.info("{}", detail);
     }
 
 

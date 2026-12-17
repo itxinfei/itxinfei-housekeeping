@@ -21,6 +21,7 @@ import java.io.IOException;
 @SpringBootTest
 @Slf4j
 public class SpringCacheTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SpringCacheTest.class);
 
     @Resource
     SpringCacheService springCacheService;
@@ -29,19 +30,19 @@ public class SpringCacheTest {
     @Test
     public void test_update() throws IOException {
         Region update = springCacheService.update(1675857554875428866L);
-        System.out.println(update);
+        log.info("{}", update);
     }
 
     @Test
     public void test_update2() throws IOException {
         Region update = springCacheService.update2(1675857554875428866L);
-        System.out.println(update);
+        log.info("{}", update);
     }
 
     @Test
     public void test_get() throws IOException {
         Region region = springCacheService.get(1677152267410149374L);
-        System.out.println(region);
+        log.info("{}", region);
     }
 
 
