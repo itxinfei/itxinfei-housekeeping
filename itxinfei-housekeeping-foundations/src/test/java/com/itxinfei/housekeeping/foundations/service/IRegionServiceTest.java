@@ -9,13 +9,14 @@ import java.util.List;
 
 @SpringBootTest
 class IRegionServiceTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(IRegionServiceTest.class);
     @Resource
     private IRegionService regionService;
 
     @Test
     void listSimple() {
         List<RegionSimpleResDTO> regionSimpleResDTOS = regionService.queryActiveRegionList();
-        System.out.println(regionSimpleResDTOS);
+        log.info("{}", regionSimpleResDTOS);
     }
 
 //    @Test

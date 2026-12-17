@@ -27,6 +27,7 @@ import java.util.List;
 
 @SpringBootTest
 class HomeServiceTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(HomeServiceTest.class);
     @Resource
     private HomeService homeService;
 
@@ -52,7 +53,7 @@ class HomeServiceTest {
     public void test_queryServeIconCategoryByRegionIdCache(){
 
         List<ServeCategoryResDTO> serveCategoryResDTOS = homeService.queryServeIconCategoryByRegionIdCache(1686303222843662337L);
-        System.out.println(serveCategoryResDTOS);
+        log.info("{}", serveCategoryResDTOS);
 
     }
 
@@ -85,7 +86,7 @@ class HomeServiceTest {
                 , JsonTypeInfo.As.WRAPPER_ARRAY);
 
         String s = om.writeValueAsString(list);
-        System.out.println(s);
+        log.info("{}", s);
     }
 
 

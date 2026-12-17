@@ -13,6 +13,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
 class EvaluationServiceTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EvaluationServiceTest.class);
     @Resource
     private EvaluationProperties evaluationProperties;
     @Resource
@@ -21,10 +22,10 @@ class EvaluationServiceTest {
     @Test
     void test01(){
         String serveItemTargetTypeId = evaluationProperties.getServeItem().getTargetTypeId();
-        System.out.println(serveItemTargetTypeId);
+        log.info("{}", serveItemTargetTypeId);
 
         String serveProviderTargetTypeId = evaluationProperties.getServeProvider().getTargetTypeId();
-        System.out.println(serveProviderTargetTypeId);
+        log.info("{}", serveProviderTargetTypeId);
     }
 
     @Test
@@ -33,6 +34,6 @@ class EvaluationServiceTest {
         ids.add(2309070000000000526L);
         ids.add(2309070000000000527L);
         Map<String, Double> stringDoubleMap = evaluationService.queryServeProviderScoreByOrdersId(ids);
-        System.out.println(stringDoubleMap);
+        log.info("{}", stringDoubleMap);
     }
 }

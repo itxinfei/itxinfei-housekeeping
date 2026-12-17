@@ -14,6 +14,7 @@ import static com.itxinfei.housekeeping.orders.base.constants.RedisConstants.Red
 @SpringBootTest
 @Slf4j
 public class SeizeSyncTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SeizeSyncTest.class);
 
     @Resource
     private SyncManager syncManager;
@@ -26,7 +27,7 @@ public class SeizeSyncTest {
         try {
             syncManager.start(ORERS_SEIZE_SYNC_QUEUE_NAME, RedisSyncQueueConstants.STORAGE_TYPE_HASH, RedisSyncQueueConstants.MODE_SINGLE);
         }catch (Exception e){
-            e.printStackTrace();
+            log.error("testSync", e);
         }
     }
 

@@ -20,6 +20,7 @@ import java.io.IOException;
 @SpringBootTest
 @Slf4j
 public class SpringCacheTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SpringCacheTest.class);
 
     @Resource
     SpringCacheTestService springCacheTestService;
@@ -27,7 +28,7 @@ public class SpringCacheTest {
     @Test
     public void test_findRegionById() throws IOException {
         Region region = springCacheTestService.findRegionById(1677152267410149373L);
-        System.out.println(region);
+        log.info("{}", region);
     }
 
     @Test

@@ -13,6 +13,7 @@ import java.util.List;
  * @date 2023/11/24 6:05
  */
 public class RuleHandlerTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RuleHandlerTest.class);
 
     public static void main(String[] args) {
         IProcessRule ruleChain = null;
@@ -52,6 +53,6 @@ public class RuleHandlerTest {
         // 3.2.多个高优先级随机返回
         int randomIndex = (int) (Math.random() * size);
         result = list.get(randomIndex);
-        System.out.println(result);
+        log.info("{}", result);
     }
 }
