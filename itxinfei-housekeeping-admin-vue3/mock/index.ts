@@ -59,7 +59,7 @@ export default [
         total: 24,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: `XF202611${String(1000 + i)}`,
-          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][
+          serveItemName: ['空调维修', '水电维修', '管道疏通', '家电清洗'][
             i % 4
           ],
           createTime: `2026-11-${String(10 + i).padStart(2, '0')} 10:2${i}:00`,
@@ -69,16 +69,16 @@ export default [
           // -1 未设置 0 休息中 1 接单中
           canPickUp: [1, 1, 0, -1][i % 4],
           distance: (1 + i * 0.8).toFixed(1),
-          serveProviderStaffName: ['王秀兰', '李建国', '张美玲'][i % 3],
+          serveProviderStaffName: ['王建国', '李志强', '张师傅'][i % 3],
           serveProviderStaffPhone: `139****${String(2000 + i)}`,
           serveProviderName: [
-            '杭州安心家政服务有限公司',
-            '武汉洁净到家服务有限公司'
+            '杭州速达家电维修服务有限公司',
+            '武汉捷修上门维修服务有限公司'
           ][i % 2],
           // 0 未超时 1 已超时转人工
           isTransferManual: i % 4 === 0 ? 1 : 0,
           serveStartTime: `2026-11-${String(12 + i).padStart(2, '0')} 09:00:00`,
-          contactsName: ['张女士', '李先生', '王阿姨', '赵先生'][i % 4],
+          contactsName: ['张女士', '李先生', '王师傅', '赵先生'][i % 4],
           contactsPhone: `138****${String(1000 + i)}`,
           totalAmount: (88 + i * 10).toFixed(2),
           realPayAmount: (86.5 + i * 10).toFixed(2),
@@ -180,8 +180,8 @@ export default [
           commission: 20 + i * 3,
           net: 180 + i * 27,
           remark: [
-            '日常保洁订单',
-            '深度保洁订单',
+            '空调维修订单',
+            '水电维修订单',
             '用户取消退款',
             '平台补贴',
             '券分摊',
@@ -212,7 +212,7 @@ export default [
         list: Array.from({ length: 10 }, (_, i) => ({
           index: i,
           id: `15698528672${String(9523202 + i).slice(-8)}`,
-          nickname: ['张*女士', '李先生', '王*阿姨', '赵先生'][i % 4],
+          nickname: ['张*女士', '李先生', '王*师傅', '赵先生'][i % 4],
           phone: `138****${String(1000 + i)}`,
           createTime: `2026-11-${String(10 + i).padStart(2, '0')} 10:2${i}:00`,
           status: i % 2
@@ -231,7 +231,7 @@ export default [
         total: 18,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: `HD202611${String(100 + i)}`,
-          name: ['新客立减券', '满 100 减 20 元', '深度保洁 9 折券'][i % 3],
+          name: ['新客立减券', '满 100 减 20 元', '家电维修 9 折券'][i % 3],
           // 1 满减 2 折扣
           type: i % 2 === 0 ? 1 : 2,
           amountCondition: [0, 100, 200][i % 3],
@@ -264,7 +264,7 @@ export default [
         total: 6,
         list: Array.from({ length: 6 }, (_, i) => ({
           id: 300 + i,
-          name: ['日常保洁 10 次卡', '深度保洁 5 次卡', '家电清洗 3 次卡'][
+          name: ['空调清洗 10 次卡', '水电检修 5 次卡', '家电维修 3 次卡'][
             i % 3
           ],
           totalCount: [10, 5, 3][i % 3],
@@ -292,12 +292,12 @@ export default [
             nickName: ['小*鱼', '阿*木', 'C*C', '老*张'][i % 4]
           },
           content: [
-            '阿姨很专业，厨房油烟机擦得非常干净，下次还找她 😀',
+            '师傅很专业，空调清洗后制冷明显变好，下次还找他 😀',
             '迟到二十分钟，也没有提前打电话说明，体验一般',
-            '服务很细致，玻璃擦完没有水痕，好评 👍👍',
+            '维修很细致，漏水点处理完没有再漏，好评 👍👍',
             '价格透明，干活利索，整体满意'
           ][i % 4],
-          targetName: ['日常保洁 · 王阿姨', '深度保洁 · 李师傅'][i % 2],
+          targetName: ['空调维修 · 王师傅', '水电维修 · 李师傅'][i % 2],
           pictureArray: [DemoPhoto],
           totalScore: [5, 3, 5, 4][i % 4],
           createTime: `2026-11-${String(8 + i).padStart(2, '0')} 18:00:00`,
@@ -319,7 +319,7 @@ export default [
         list: Array.from({ length: 10 }, (_, i) => ({
           id: 50 + i,
           code: `ST2026${String(10 + i)}`,
-          name: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][i % 4],
+          name: ['家电维修', '水电维修', '管道疏通', '家具维修'][i % 4],
           serveTypeIcon: DemoPhoto,
           img: DemoPhoto,
           sortNum: i + 1,
@@ -370,19 +370,19 @@ export default [
           id: 80 + i,
           code: `SV2026${String(20 + i)}`,
           name: [
-            '日常保洁 2 小时',
-            '深度保洁 4 小时',
+            '空调维修 2 小时',
+            '水电维修 4 小时',
             '油烟机清洗',
-            '开荒保洁'
+            '管道疏通'
           ][i % 4],
           serveTypeIcon: DemoPhoto,
           img: DemoPhoto,
           referencePrice: [88, 268, 158, 388][i % 4],
-          serveTypeName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][
+          serveTypeName: ['家电维修', '水电维修', '家电清洗', '管道疏通'][
             i % 4
           ],
           description:
-            '含厨房、卫生间、客厅卧室日常清洁，不含高空外墙与地毯深度清洗，节假日价格另计',
+            '含上门检测、常见故障维修与配件更换，不含高空作业与大件配件费用，节假日价格另计',
           sortNum: i + 1,
           activeStatus: [2, 2, 1, 0][i % 4],
           updateTime: `2026-11-${String(6 + i).padStart(2, '0')} 10:10:00`
@@ -401,7 +401,7 @@ export default [
         total: 26,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: 900 + i,
-          name: ['王秀兰', '李国强', '张桂芳', '陈志强'][i % 4],
+          name: ['王建国', '李志强', '张桂芳', '陈志强'][i % 4],
           phone: `137****${String(3000 + i)}`,
           idNumber: `4201**********${String(1200 + i)}`,
           cityName: ['武汉市', '杭州市'][i % 2],
@@ -428,7 +428,7 @@ export default [
         total: 9,
         list: Array.from({ length: 9 }, (_, i) => ({
           id: 950 + i,
-          name: ['杭州安心家政服务有限公司', '武汉洁净到家服务有限公司'][i % 2],
+          name: ['杭州速达家电维修服务有限公司', '武汉捷修上门维修服务有限公司'][i % 2],
           phone: `135****${String(4000 + i)}`,
           idNumber: `91330100MA2${String(1000 + i)}XY`,
           cityName: ['武汉市', '杭州市'][i % 2],
@@ -453,7 +453,7 @@ export default [
         total: 11,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: 990 + i,
-          name: ['杭州安心家政服务有限公司', '武汉洁净到家服务有限公司'][i % 2],
+          name: ['杭州速达家电维修服务有限公司', '武汉捷修上门维修服务有限公司'][i % 2],
           idNumber: `91330100MA2${String(2000 + i)}XY`,
           legalPersonName: ['周建国', '孙丽娟'][i % 2],
           legalPersonIdCardNo: `3301**********${String(3300 + i)}`,
@@ -462,7 +462,7 @@ export default [
           auditStatus: i % 2,
           // 1 待认证 2 认证成功 3 认证失败
           certificationStatus: [1, 2, 3][i % 3],
-          rejectReason: i % 3 === 2 ? '营业执照经营范围不含家政服务' : '',
+          rejectReason: i % 3 === 2 ? '营业执照经营范围不含家用电器维修服务' : '',
           createTime: `2026-11-${String(2 + i).padStart(2, '0')} 08:30:00`,
           auditorName: i % 2 ? '运营-李四' : '',
           auditTime:
@@ -482,10 +482,10 @@ export default [
         total: 16,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: `XF202611${String(2000 + i)}`,
-          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][
+          serveItemName: ['空调维修', '水电维修', '管道疏通', '家电清洗'][
             i % 4
           ],
-          contactsName: ['张女士', '李先生', '王阿姨'][i % 3],
+          contactsName: ['张女士', '李先生', '王师傅'][i % 3],
           contactsPhone: `138****${String(5000 + i)}`,
           realPayAmount: (86.5 + i * 12).toFixed(2),
           purNum: (i % 3) + 1,
@@ -513,7 +513,7 @@ export default [
         total: 32,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: `XF202610${String(3000 + i)}`,
-          serveItemName: ['日常保洁', '深度保洁', '家电清洗', '开荒保洁'][
+          serveItemName: ['空调维修', '水电维修', '管道疏通', '家电清洗'][
             i % 4
           ],
           placeOrderTime: `2026-10-${String(10 + i).padStart(2, '0')} 10:00:00`,
@@ -522,7 +522,7 @@ export default [
           // 0 待支付 100 派单中 200 待服务 300 服务中 400 待评价 500 订单完成 600 订单取消 700 已关闭
           ordersStatus: [500, 500, 600, 700, 0, 100, 200][i % 7],
           sortTime: `2026-10-${String(11 + i).padStart(2, '0')} 09:00:00`,
-          serveProviderStaffName: ['王秀兰', '李国强'][i % 2],
+          serveProviderStaffName: ['王建国', '李志强'][i % 2],
           serveProviderStaffPhone: `137****${String(3000 + i)}`,
           totalAmount: (128 + i * 10).toFixed(2),
           realPayAmount: (118 + i * 10).toFixed(2),
@@ -548,8 +548,8 @@ export default [
           ticketNo: `AS202611${String(100 + i)}`,
           ordersCode: `XF202611${String(1000 + i)}`,
           title: [
-            '退单申请：服务未上门',
-            '投诉：阿姨迟到 40 分钟',
+            '退单申请：师傅未上门',
+            '投诉：维修师傅迟到 40 分钟',
             '咨询：能否改约时间'
           ][i % 3],
           // 1 退款 2 投诉 3 咨询
@@ -620,7 +620,7 @@ export default [
         total: 10,
         list: Array.from({ length: 10 }, (_, i) => ({
           id: 300 + i,
-          name: ['王秀兰', '李建国', '张美玲'][i % 3],
+          name: ['王建国', '李志强', '张师傅'][i % 3],
           idCardNo: `4201${String(19900101 + i * 37)}${1000 + i}`,
           frontImg: DemoPhoto,
           backImg: DemoPhoto,
@@ -652,15 +652,15 @@ export default [
         list: Array.from({ length: 10 }, (_, i) => ({
           id: 400 + i,
           code: `SI20261${String(100 + i)}`,
-          name: ['日常保洁 2 小时', '深度保洁 3 小时', '家电清洗（挂机）'][
+          name: ['空调维修 2 小时', '水电维修 3 小时', '家电清洗（挂机）'][
             i % 3
           ],
           serveTypeIcon: DemoPhoto,
           img: DemoPhoto,
           referencePrice: [128, 268, 159][i % 3],
-          serveTypeName: ['日常保洁', '深度保洁', '家电清洗'][i % 3],
+          serveTypeName: ['家电维修', '水电维修', '家电清洗'][i % 3],
           description:
-            '标准上门服务，含地面清扫、台面擦拭、厨卫深度清洁；超出 80 平米按面积加收，具体以师傅到场评估为准',
+            '标准上门维修，含故障检测、常见部件更换与调试；超出常规配件或高空作业另行报价，具体以师傅到场检测为准',
           sortNum: 10 + i,
           // 0 草稿 1 禁用 2 启用
           activeStatus: i % 3,

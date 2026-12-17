@@ -2,8 +2,8 @@
   <view class="page">
     <view class="brand">
       <image class="logo" src="/static/logo.png" mode="aspectFit" />
-      <view class="title">心飞家政</view>
-      <view class="subtitle">让每一次上门都值得托付</view>
+      <view class="title">心飞维修</view>
+      <view class="subtitle">让每一次上门维修都值得托付</view>
     </view>
 
     <view class="action">

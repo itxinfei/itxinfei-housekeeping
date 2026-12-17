@@ -281,8 +281,8 @@ let info = reactive({
       cancelTime: '2026.5.26 12:30',
     },
     serveInfo: {
-      serveTypeName: '保洁清洗',
-      serveItemName: '日常保洁',
+      serveTypeName: '家电维修',
+      serveItemName: '空调维修',
       serveNum: '1',
       serveFee: '198',
       serveBeforeIllustrate: '服务开始说明',
