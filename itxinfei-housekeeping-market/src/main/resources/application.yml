@@ -54,7 +54,7 @@ mybatis:
 swagger:
   enable: true
   package-path: com.itxinfei.housekeeping.market.controller
-  title: 家政服务-促销中心接口文档
+  title: 上门维修服务-促销中心接口文档
   description: 用于活动优惠券的管理和使用
   contact-name: 心飞
   contact-url: https://gitee.com/itxinfei/itxinfei-housekeeping

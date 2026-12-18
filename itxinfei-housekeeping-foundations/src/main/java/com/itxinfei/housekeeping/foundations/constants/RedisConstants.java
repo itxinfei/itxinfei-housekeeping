@@ -10,7 +10,7 @@ public class RedisConstants {
 
     public static final class CacheName {
         /**
-         * 家政服务缓存
+         * 上门维修服务缓存
          */
         public static final String JZ_CACHE = "JZ_CACHE";
 

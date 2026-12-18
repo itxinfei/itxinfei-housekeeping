@@ -1,6 +1,6 @@
 # 参与贡献
 
-感谢愿意参与心飞家政（itxinfei-housekeeping）。
+感谢愿意参与心飞上门维修（itxinfei-housekeeping）。
 
 ## 一、开发环境
 

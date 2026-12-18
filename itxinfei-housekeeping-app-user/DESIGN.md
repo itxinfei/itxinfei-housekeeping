@@ -1,4 +1,4 @@
-# 心飞家政 C 端 设计规范（DESIGN.md）
+# 心飞上门维修 C 端 设计规范（DESIGN.md）
 
 > 本文件是本项目视觉的唯一依据。写页面前先读它；与本文件冲突的"设计建议"一律不改。
 > token 真源只有一个：`src/styles/theme.scss`（`page, :root { ... }`，值用 rpx）。

@@ -20,6 +20,6 @@ public class TradeApplication {
         new SpringApplicationBuilder(TradeApplication.class)
                 .build(args)
                 .run(args);
-        log.info("家政服务-支付服务启动");
+        log.info("上门维修服务-支付服务启动");
     }
 }

@@ -17,6 +17,6 @@ public class PublicsApplication {
         new SpringApplicationBuilder(PublicsApplication.class)
                 .build(args)
                 .run(args);
-        log.info("家政服务-通用服务启动");
+        log.info("上门维修服务-通用服务启动");
     }
 }

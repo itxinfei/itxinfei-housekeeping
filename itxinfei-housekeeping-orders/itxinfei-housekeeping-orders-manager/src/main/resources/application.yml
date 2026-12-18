@@ -50,7 +50,7 @@ mybatis:
 swagger:
   enable: true
   package-path: com.itxinfei.housekeeping.orders.manager.controller
-  title: 家政服务-订单管理模块接口文档
+  title: 上门维修服务-订单管理模块接口文档
   description: 管理订单的生命周期、订单状态、订单信息
   contact-name: 心飞
   contact-url: https://gitee.com/itxinfei/itxinfei-housekeeping
