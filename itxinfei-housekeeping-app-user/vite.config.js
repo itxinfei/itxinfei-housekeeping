@@ -22,13 +22,16 @@ function demoStaticBase(base) {
       const next = code.replace(/(["'`])\/static\//g, `$1${prefix}/static/`)
       return next === code ? null : { code: next, map: null }
     },
-    // CSS 里的 url(/static/...) 走 asset，不经过 renderChunk
+    // CSS 里的 url(/static/...) 走 asset，不经过 renderChunk。
+    // CSS 文件位于 assets/ 目录，url() 相对 CSS 文件解析：相对 base（prefix='.'）时
+    // 需回退一级到 static/（../static/）；绝对 base 时直接用 prefix 拼绝对路径。
     generateBundle(_options, bundle) {
+      const cssPrefix = prefix === '.' ? '../' : prefix
       for (const item of Object.values(bundle)) {
         if (item.type === 'asset' && item.fileName.endsWith('.css')) {
           const src = String(item.source)
           if (src.includes('/static/')) {
-            item.source = src.replace(/url\(\/static\//g, `url(${prefix}/static/`)
+            item.source = src.replace(/url\(\/static\//g, `url(${cssPrefix}/static/`)
           }
         }
       }
