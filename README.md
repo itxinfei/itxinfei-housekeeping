@@ -282,3 +282,10 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 仓库：[gitee.com/itxinfei/itxinfei-housekeeping](https://gitee.com/itxinfei/itxinfei-housekeeping)　·　[github.com/itxinfei/itxinfei-housekeeping](https://github.com/itxinfei/itxinfei-housekeeping)<br>
 官网：[itxinfei.github.io/itxinfei-housekeeping](https://itxinfei.github.io/itxinfei-housekeeping/)　·　[itxinfei-housekeeping.pages.dev](https://itxinfei-housekeeping.pages.dev/)
+
+## 商业交付方案
+
+本仓源码以 Apache-2.0 协议开源，可自由修改与商用，不收授权费。若需要在此基础上部署上线、按你的业务改造，或由我方承担交付，请先看方案：
+
+- [在线查看方案](docs/paid/商业交付方案-housekeeping.md)　|　[下载 Word 版](docs/paid/商业交付方案-housekeeping.docx)
+- 咨询与报价：itxinfei@gmail.com
