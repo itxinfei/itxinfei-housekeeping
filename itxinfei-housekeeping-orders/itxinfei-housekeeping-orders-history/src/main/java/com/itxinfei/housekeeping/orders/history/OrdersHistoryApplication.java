@@ -15,6 +15,6 @@ public class OrdersHistoryApplication {
         new SpringApplicationBuilder(OrdersHistoryApplication.class)
                 .build(args)
                 .run(args);
-        log.info("家政服务-历史订单微服务启动");
+        log.info("上门维修服务-历史订单微服务启动");
     }
 }

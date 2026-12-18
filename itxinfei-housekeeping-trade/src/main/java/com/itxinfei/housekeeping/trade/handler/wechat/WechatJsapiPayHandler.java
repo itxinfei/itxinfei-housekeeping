@@ -46,7 +46,7 @@ public class WechatJsapiPayHandler implements JsapiPayHandler {
         WxPayUnifiedOrderV3Request request = new WxPayUnifiedOrderV3Request();
         request.setAppid(wxPayService.getConfig().getAppId());
         request.setMchid(wxPayService.getConfig().getMchId());
-        request.setDescription(StrUtil.blankToDefault(tradingEntity.getMemo(), "家政服务订单"));
+        request.setDescription(StrUtil.blankToDefault(tradingEntity.getMemo(), "上门维修服务订单"));
         request.setOutTradeNo(Convert.toStr(tradingEntity.getTradingOrderNo()));
         request.setNotifyUrl(wxPayService.getConfig().getNotifyUrl());
         WxPayUnifiedOrderV3Request.Amount amount = new WxPayUnifiedOrderV3Request.Amount();

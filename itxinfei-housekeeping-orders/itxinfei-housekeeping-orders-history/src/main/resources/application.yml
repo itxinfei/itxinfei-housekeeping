@@ -53,7 +53,7 @@ mybatis:
 swagger:
   enable: true
   package-path: com.itxinfei.housekeeping.orders.history.controller
-  title: 家政服务历史订单接口文档
+  title: 上门维修服务历史订单接口文档
   description: 用于管理历史订单的迁移和查询
   contact-name: 心飞
   contact-url: https://gitee.com/itxinfei/itxinfei-housekeeping

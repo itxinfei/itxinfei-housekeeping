@@ -8,7 +8,7 @@
     <artifactId>itxinfei-housekeeping</artifactId>
     <version>1.0.1</version>
     <name>itxinfei-housekeeping-parent</name>
-    <description>家政o2o父项目，用于管理依赖版本</description>
+    <description>上门维修o2o父项目，用于管理依赖版本</description>
 
     <modules>
         <module>itxinfei-housekeeping-framework/itxinfei-housekeeping-common</module>

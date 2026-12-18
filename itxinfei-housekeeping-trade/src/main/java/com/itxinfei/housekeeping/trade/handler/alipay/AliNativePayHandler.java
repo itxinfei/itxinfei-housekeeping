@@ -40,7 +40,7 @@ public class AliNativePayHandler implements NativePayHandler {
                 //商户订单号，用交易单号，回调与查询都靠它定位
                 .set("out_trade_no", Convert.toStr(tradingEntity.getTradingOrderNo()))
                 .set("total_amount", Convert.toStr(tradingEntity.getTradingAmount()))
-                .set("subject", StrUtil.blankToDefault(tradingEntity.getMemo(), "心飞家政订单"))
+                .set("subject", StrUtil.blankToDefault(tradingEntity.getMemo(), "心飞上门维修订单"))
                 .toString());
         //异步通知地址：渠道表里配错了会 404，这里不再兜底猜测
         if (StrUtil.isNotBlank(payChannel.getNotifyUrl())) {

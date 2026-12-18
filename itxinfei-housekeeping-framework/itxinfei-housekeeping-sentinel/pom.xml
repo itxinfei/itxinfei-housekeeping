@@ -35,7 +35,7 @@
         <dependency>
             <groupId>org.hibernate.validator</groupId>
             <artifactId>hibernate-validator</artifactId>
-            <!--家政项目使用的是8.0.0.CR1，和spring-cloud-starter-alibaba-sentinel不兼容，降低版本到6.0.18.Final-->
+            <!--本项目使用的是8.0.0.CR1，和spring-cloud-starter-alibaba-sentinel不兼容，降低版本到6.0.18.Final-->
             <version>6.0.18.Final</version>
         </dependency>
     </dependencies>

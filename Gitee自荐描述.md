@@ -8,7 +8,7 @@
 ## 一、自荐弹窗字段（直接复制）
 
 **项目名称**
-心飞家政 O2O（itxinfei-housekeeping）
+心飞上门维修 O2O（itxinfei-housekeeping）
 
 **仓库地址**
 https://gitee.com/itxinfei/itxinfei-housekeeping
@@ -17,7 +17,7 @@ https://gitee.com/itxinfei/itxinfei-housekeeping
 Apache-2.0（仅覆盖作者改造与新增部分；原始课程代码著作权归原课程机构，见 README「版权与 License」与 NOTICE）
 
 **一句话简介**
-用户下单、机构接单、平台抽成一条链路跑完的家政 O2O 系统：运营后台、机构端、服务人员端、用户端四端一体；订单用状态机驱动、按压力拆服务，支持 B2B2C 与 C2B2C 两种业务模式。
+用户下单、机构接单、平台抽成一条链路跑完的上门维修 O2O 系统：运营后台、机构端、服务人员端、用户端四端一体；订单用状态机驱动、按压力拆服务，支持 B2B2C 与 C2B2C 两种业务模式。
 
 **项目亮点**（对应 README「60 秒看懂」「关键数字」「为什么选它」，均有仓库内证据）
 

@@ -51,7 +51,7 @@ mybatis:
 swagger:
   enable: true
   package-path: com.itxinfei.housekeeping.orders.seize.controller
-  title: 家政服务-抢单模块接口文档
+  title: 上门维修服务-抢单模块接口文档
   description: 用于向机构或服务端抢单，抢单列表检索
   contact-name: 心飞
   contact-url: https://gitee.com/itxinfei/itxinfei-housekeeping

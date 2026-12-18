@@ -95,7 +95,7 @@ public class WeChatBasicPayHandler implements BasicPayHandler {
         WxPayRefundV3Request request = new WxPayRefundV3Request();
         request.setOutRefundNo(Convert.toStr(refundRecord.getRefundNo()));
         request.setOutTradeNo(Convert.toStr(refundRecord.getTradingOrderNo()));
-        request.setReason("家政服务退款");
+        request.setReason("上门维修服务退款");
         WxPayRefundV3Request.Amount amount = new WxPayRefundV3Request.Amount();
         // 金额单位：分
         amount.setRefund(Convert.toInt(NumberUtil.mul(refundRecord.getRefundAmount(), 100)));

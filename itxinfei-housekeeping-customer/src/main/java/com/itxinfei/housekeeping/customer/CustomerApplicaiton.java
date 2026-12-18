@@ -18,6 +18,6 @@ public class CustomerApplicaiton {
         new SpringApplicationBuilder(CustomerApplicaiton.class)
                 .build(args)
                 .run(args);
-        log.info("家政服务-客户中心启动");
+        log.info("上门维修服务-客户中心启动");
     }
 }

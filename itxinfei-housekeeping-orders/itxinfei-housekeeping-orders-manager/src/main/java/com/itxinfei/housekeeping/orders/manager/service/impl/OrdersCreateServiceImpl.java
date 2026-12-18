@@ -879,7 +879,7 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         jsapiReqDTO.setTradingAmount(orders.getRealPayAmount());
         jsapiReqDTO.setEnterpriseId(enterpriseId);
         jsapiReqDTO.setOpenId(openId);
-        jsapiReqDTO.setMemo("心飞家政订单 " + orders.getId());
+        jsapiReqDTO.setMemo("心飞上门维修订单 " + orders.getId());
 
         JsapiPayResDTO jsapiResDTO = jsapiPayApi.createJsapiTrading(jsapiReqDTO);
 
@@ -939,7 +939,7 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         nativePayReqDTO.setTradingChannel(tradingChannel);
         nativePayReqDTO.setTradingAmount(orders.getRealPayAmount());
         nativePayReqDTO.setEnterpriseId(enterpriseId);
-        nativePayReqDTO.setProductAppId(PRODUCT_APP_ID);//指定支付来源是家政订单
+        nativePayReqDTO.setProductAppId(PRODUCT_APP_ID);//指定支付来源是上门维修订单
         //判断是否切换支付渠道
         if (ObjectUtil.isNotEmpty(orders.getTradingChannel())
                 && ObjectUtil.notEqual(orders.getTradingChannel(), tradingChannel.toString())) {

@@ -18,6 +18,6 @@ public class OrdersManagerApplication {
         new SpringApplicationBuilder(OrdersManagerApplication.class)
                 .build(args)
                 .run(args);
-        log.info("家政服务-订单管理微服务启动");
+        log.info("上门维修服务-订单管理微服务启动");
     }
 }

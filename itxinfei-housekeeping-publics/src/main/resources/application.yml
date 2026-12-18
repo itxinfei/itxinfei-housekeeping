@@ -44,7 +44,7 @@ spring:
 swagger:
   enable: true
   package-path: com.itxinfei.housekeeping.publics.controller
-  title: 家政服务-通用服务接口文档
+  title: 上门维修服务-通用服务接口文档
   description: 用于通用服务进行管理
   contact-name: 心飞
   contact-url: https://gitee.com/itxinfei/itxinfei-housekeeping

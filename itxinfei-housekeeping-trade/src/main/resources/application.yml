@@ -90,7 +90,7 @@ mybatis:
 swagger:
   enable: true
   package-path: com.itxinfei.housekeeping.trade.controller
-  title: 家政服务-支付服务接口文档
+  title: 上门维修服务-支付服务接口文档
   description: 该微服务完记录交易、对接支付宝微信支付平台。
   contact-name: 心飞
   contact-url: https://gitee.com/itxinfei/itxinfei-housekeeping

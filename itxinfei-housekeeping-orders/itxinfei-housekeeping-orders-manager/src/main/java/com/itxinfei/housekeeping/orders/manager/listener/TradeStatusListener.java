@@ -49,7 +49,7 @@ public class TradeStatusListener {
         List<TradeStatusMsg> tradeStatusMsgList = JSONUtil.toBean(msg, new TypeReference<List<TradeStatusMsg>>() {
         }, false);
 
-        // 只处理家政服务的订单；按交易状态分流：已付款走支付成功，取消订单/付款失败走取消分支
+        // 只处理上门维修服务的订单；按交易状态分流：已付款走支付成功，取消订单/付款失败走取消分支
         List<TradeStatusMsg> validMsgList = tradeStatusMsgList.stream()
                 .filter(v -> PRODUCT_APP_ID.equals(v.getProductAppId()))
                 .collect(Collectors.toList());

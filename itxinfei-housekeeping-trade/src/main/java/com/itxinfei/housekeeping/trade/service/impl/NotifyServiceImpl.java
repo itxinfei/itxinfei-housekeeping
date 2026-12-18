@@ -378,7 +378,7 @@ public class NotifyServiceImpl implements NotifyService {
             trading.setResultJson(resultJson);
             this.tradingService.saveOrUpdate(trading);
 
-            // 保险随单：家政订单支付成功即登记保障，失败不影响支付回调（需求文档 26 §3.3）
+            // 保险随单：上门维修订单支付成功即登记保障，失败不影响支付回调（需求文档 26 §3.3）
             if (ObjectUtil.equal(targetState, TradingStateEnum.YJS)
                     && TradingConstant.PRODUCT_APP_ID_ORDERS.equals(trading.getProductAppId())) {
                 try {
