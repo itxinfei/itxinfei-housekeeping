@@ -12,7 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * 模板的读取类
  *
- * @author Jiaju Zhuang
+ * @author itxinfei
  */
 @Slf4j
 public class IndexOrNameDataListener extends AnalysisEventListener<IndexOrNameData> {

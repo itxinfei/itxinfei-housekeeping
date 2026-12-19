@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import jakarta.annotation.Resource;
 
 /**
- * @author 86188
+ * @author itxinfei
  */
 @Component
 public class TokenGatewayFilterFactory extends AbstractGatewayFilterFactory<Object> {

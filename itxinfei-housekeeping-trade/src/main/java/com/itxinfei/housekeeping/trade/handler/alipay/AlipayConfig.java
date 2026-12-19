@@ -19,7 +19,7 @@ import com.itxinfei.housekeeping.trade.service.PayChannelService;
  * 这里负责把 pay_channel 里的一行配置转成官方 SDK 的 {@link AlipayClient}。
  * 每次调用按 enterpriseId 现查库、现建客户端：渠道配置改了不用重启。
  *
- * @author zzj
+ * @author itxinfei
  * @version 1.0
  */
 public class AlipayConfig {

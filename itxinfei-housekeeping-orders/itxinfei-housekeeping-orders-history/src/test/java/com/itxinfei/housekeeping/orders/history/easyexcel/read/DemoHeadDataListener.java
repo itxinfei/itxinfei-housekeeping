@@ -15,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * 读取头
  *
- * @author Jiaju Zhuang
+ * @author itxinfei
  */
 @Slf4j
 public class DemoHeadDataListener implements ReadListener<DemoData> {

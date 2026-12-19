@@ -31,7 +31,7 @@ import java.util.List;
 /**
  * token解析过滤器（sa-token）
  *
- * @author 86188
+ * @author itxinfei
  */
 @Slf4j
 public class TokenFilter implements GatewayFilter {

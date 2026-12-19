@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 import static com.itxinfei.housekeeping.orders.base.constants.RedisConstants.RedisKey.DISPATCH_LIST;
 
 /**
- * @author 86188
+ * @author itxinfei
  */
 @Component
 public class OrdersDispatchSyncHandler extends AbstractCanalRabbitMqMsgListener<OrdersDispatch> {

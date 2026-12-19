@@ -28,7 +28,7 @@ import jakarta.annotation.Resource;
  * <p>
  * JSAPI 的前端签名（paySign）由 WxJava 的 JsapiResult 直接给出，不再手工拼 SHA256withRSA。
  *
- * @author zzj
+ * @author itxinfei
  * @version 1.0
  */
 @Component("wechatJsapiPayHandler")

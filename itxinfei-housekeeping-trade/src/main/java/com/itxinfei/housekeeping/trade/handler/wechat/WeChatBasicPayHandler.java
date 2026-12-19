@@ -29,7 +29,7 @@ import jakarta.annotation.Resource;
 /**
  * 微信基础支付功能的实现，基于 WxJava 的 V3 查单 / 关单 / 退款 / 退款查询接口。
  *
- * @author zzj
+ * @author itxinfei
  * @version 1.0
  */
 @Slf4j

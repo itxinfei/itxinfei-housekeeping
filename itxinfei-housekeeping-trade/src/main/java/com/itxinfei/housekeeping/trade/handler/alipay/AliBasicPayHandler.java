@@ -32,7 +32,7 @@ import org.springframework.stereotype.Component;
  * 迁移说明：原 EasySDK 的 {@code Factory.Payment.Common()} 门面换成官方 SDK 的
  * 请求对象 + {@link AlipayClient#execute}，业务判定（终态、金额、异常码）保持原口径。
  *
- * @author zzj
+ * @author itxinfei
  * @version 1.0
  */
 @Slf4j

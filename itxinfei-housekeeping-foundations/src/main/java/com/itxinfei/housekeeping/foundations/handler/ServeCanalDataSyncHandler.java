@@ -16,7 +16,7 @@ import jakarta.annotation.Resource;
 import java.util.List;
 
 /**
- * @author 86188
+ * @author itxinfei
  */
 @Component
 public class ServeCanalDataSyncHandler extends AbstractCanalRabbitMqMsgListener<ServeSync> {
