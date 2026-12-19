@@ -17,7 +17,7 @@ import lombok.Setter;
 /**
  * 图片导出类
  *
- * @author Jiaju Zhuang
+ * @author itxinfei
  */
 @Getter
 @Setter

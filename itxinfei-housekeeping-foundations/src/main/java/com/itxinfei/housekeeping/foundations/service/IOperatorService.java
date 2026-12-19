@@ -9,7 +9,7 @@ import com.itxinfei.housekeeping.foundations.model.dto.OperatorAddDTO;
  * 运营人员 服务类
  * </p>
  *
- * @author author
+ * @author itxinfei
  * @since 2023-06-29
  */
 public interface IOperatorService extends IService<Operator> {

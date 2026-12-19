@@ -27,7 +27,7 @@ import static com.itxinfei.housekeeping.orders.base.constants.RedisConstants.Red
 /**
  *
  * 服务提供者服务状态同步类
- * @author 86188
+ * @author itxinfei
  */
 @Component
 public class ServeProviderStateSyncHandler extends AbstractCanalRabbitMqMsgListener<ServeProviderSync> {

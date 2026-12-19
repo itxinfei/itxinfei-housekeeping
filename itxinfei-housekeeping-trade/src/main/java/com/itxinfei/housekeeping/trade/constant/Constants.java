@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.trade.constant;
 /**
  * 静态变量
  *
- * @author zzj
+ * @author itxinfei
  * @version 1.0
  */
 public interface Constants {

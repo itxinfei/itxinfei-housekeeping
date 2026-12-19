@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 /**
  * 支付通知
  *
- * @author zzj
+ * @author itxinfei
  * @version 1.0
  */
 public interface NotifyService {

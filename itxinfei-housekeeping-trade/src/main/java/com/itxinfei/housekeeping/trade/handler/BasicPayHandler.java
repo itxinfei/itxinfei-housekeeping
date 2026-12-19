@@ -7,7 +7,7 @@ import com.itxinfei.housekeeping.trade.model.domain.Trading;
 /**
  * 基础支付功能的定义，具体业务由不同的支付渠道实现
  *
- * @author zzj
+ * @author itxinfei
  * @version 1.0
  */
 public interface BasicPayHandler {

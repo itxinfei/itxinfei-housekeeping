@@ -5,7 +5,7 @@ import com.itxinfei.housekeeping.trade.model.domain.Trading;
 /**
  * jsapi支付、微信小程序支付
  *
- * @author zzj
+ * @author itxinfei
  * @version 1.0
  */
 public interface JsapiPayService {
