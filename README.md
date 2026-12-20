@@ -89,7 +89,7 @@
 | 数据层完整 | ShardingSphere 分库分表、Seata 分布式事务、Canal + RabbitMQ 异构同步、Elasticsearch 检索与地理定位 |
 | 四端一体 | 运营后台 / 机构端 / 用户端共用一套接口，用户端一套代码出 H5 / 小程序 / App |
 | 版本升到新基线 | Spring Boot 4.0.10 + JDK 25；javax→jakarta、ES 客户端重写、Boot 4 starter 替换都有记录 |
-| 发版可复现 | `build.ps1` → `package.ps1` → `release.ps1`，产物固定为 `release/itxinfei-housekeeping-1.0.0.zip` |
+| 发版可复现 | `build.ps1` → `package.ps1` → `release.ps1`，产物固定为 `release/itxinfei-housekeeping-<版本>.zip` |
 
 ## 界面
 
