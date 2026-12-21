@@ -17,7 +17,7 @@
 			"path": "pages/index/index",
 			"style": {
 				"navigationStyle": "custom",
-				"navigationBarTitleText": "心飞维修",
+				"navigationBarTitleText": "心飞家政",
         "app-plus": {
           "pullToRefresh": {
               "support": true,
@@ -151,7 +151,7 @@
 	],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
-		"navigationBarTitleText": "心飞维修",
+		"navigationBarTitleText": "心飞家政",
 		"backgroundColor": "#F8F8F8",
 		"onReachBottomDistance": 50
 	},

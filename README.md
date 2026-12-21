@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/brand/banner.png" alt="心飞维修 · ITXINFEI HOME REPAIR" width="100%"/></p>
+<p align="center"><img src="docs/brand/banner.png" alt="心飞家政 · ITXINFEI HOUSEKEEPING" width="100%"/></p>
 
-<h1 align="center">心飞维修</h1>
+<h1 align="center">心飞家政</h1>
 
 <p align="center">
   <b>用户下单、机构接单、平台抽成，一条链路跑完的上门维修 O2O 服务端</b><br/>
@@ -162,7 +162,7 @@
 | `itxinfei-housekeeping-admin-vue3` / `itxinfei-housekeeping-app-uniapp` | 前端两套工程，见“前端工程” |
 
 <div align="center">
-<img src="docs/images/项目架构.png" width="88%" alt="心飞维修 系统架构">
+<img src="docs/images/项目架构.png" width="88%" alt="心飞家政 系统架构">
 </div>
 
 ## 技术栈

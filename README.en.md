@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/brand/banner.png" alt="ITXINFEI HOME REPAIR" width="100%"/></p>
+<p align="center"><img src="docs/brand/banner.png" alt="ITXINFEI HOUSEKEEPING" width="100%"/></p>
 
-<h1 align="center">ITXINFEI Home Repair</h1>
+<h1 align="center">ITXINFEI Housekeeping</h1>
 
 <p align="center">
   <b>An on-site home repair O2O service platform: the customer places an order, an agency takes it, the platform takes its cut — one continuous path</b><br/>
