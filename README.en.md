@@ -174,7 +174,7 @@ Full flow diagram: [docs/images/项目核心业务流程.png](docs/images/项目
 | `itxinfei-housekeeping-admin-vue3` / `itxinfei-housekeeping-app-uniapp` | Two frontend projects, see Frontend |
 
 <div align="center">
-<img src="docs/images/项目架构.png" width="78%" alt="Project architecture">
+<img src="docs/images/项目架构.png" width="88%" alt="System architecture">
 </div>
 
 ## Tech stack

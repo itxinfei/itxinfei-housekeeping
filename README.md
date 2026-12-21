@@ -162,7 +162,7 @@
 | `itxinfei-housekeeping-admin-vue3` / `itxinfei-housekeeping-app-uniapp` | 前端两套工程，见“前端工程” |
 
 <div align="center">
-<img src="docs/images/项目架构.png" width="78%" alt="项目架构">
+<img src="docs/images/项目架构.png" width="88%" alt="心飞维修 系统架构">
 </div>
 
 ## 技术栈
@@ -257,7 +257,6 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 - [api.html](docs/api.html)
 - [doc.html](docs/doc.html)
 - [02-部署与运维.md](docs/wiki/02-部署与运维.md)
-- [21-第十二章-项目总结与部署.md](docs/培训讲义/21-第十二章-项目总结与部署.md)
 - [03-中间件与数据部署方案.md](docs/方案设计/03-中间件与数据部署方案.md)
 - [04-中间件部署实录-192.168.20.88.md](docs/方案设计/04-中间件部署实录-192.168.20.88.md)
 - [10-数据模型与接口契约.md](docs/需求文档/10-数据模型与接口契约.md)
