@@ -75,7 +75,7 @@ xinfei:
     debug-log-path: ${antom.debug-log-path:antom_debug.log}
   trade: #支付中心向业务方推送支付结果（pay_notify_task 重试队列）
     notify:
-      token: itxinfei-housekeeping-trade-notify-2026 #业务方验签密钥，请求头 X-Pay-Sign=HMAC-SHA256(token,body)；生产改强随机
+      token: ${TRADE_NOTIFY_TOKEN:change-me} #业务方验签密钥，请求头 X-Pay-Sign=HMAC-SHA256(token,body)；生产必须通过环境变量注入强随机值
       timeout-seconds: 10 #单次回调超时
       batch-size: 20 #每轮最多捞取待重试任务数
 
