@@ -33,7 +33,7 @@
 ### 变更
 
 - 技术栈升级到 Spring Boot 4.1.1 + Spring Cloud 2025.1.2 + JDK 25，组件映射与踩坑记录见 [改造与升级记录](docs/改造与升级记录.md)
-- 品牌由 `jzo2o` / 云岚到家改造为 `itxinfei-housekeeping` / 心飞家政
+- 品牌：`itxinfei-housekeeping` / 心飞家政
 - 版本号由 `1.0-SNAPSHOT` 收敛为 `1.0.0`，各 `itxinfei-housekeeping-framework` 子模块补齐父 POM 相对路径，首次克隆即可构建，无需先安装父 POM
 
 ### 优化
