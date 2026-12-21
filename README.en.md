@@ -3,7 +3,7 @@
 <h1 align="center">ITXINFEI Housekeeping</h1>
 
 <p align="center">
-  <b>An on-site home repair O2O service platform: the customer places an order, an agency takes it, the platform takes its cut — one continuous path</b><br/>
+  <b>An on-site housekeeping O2O service platform: the customer places an order, an agency takes it, the platform takes its cut — one continuous path</b><br/>
   Four ends on one backend, 10 deployable services and 14 framework components; B2B2C and C2B2C share one order and settlement model
 </p>
 
@@ -137,7 +137,7 @@ All three lines share one order and settlement model; B2B2C and C2B2C differ onl
 
 ## Business model
 
-The service-side of an on-site home repair O2O platform. Three roles and two models share one order and settlement model.
+The service-side of an on-site housekeeping O2O platform. Three roles and two models share one order and settlement model.
 
 | Role | What they do |
 | --- | --- |
