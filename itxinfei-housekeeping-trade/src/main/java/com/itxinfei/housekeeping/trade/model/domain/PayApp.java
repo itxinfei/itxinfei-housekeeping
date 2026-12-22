@@ -10,7 +10,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * 支付应用：一个业务项目（itxinfei-housekeeping/itxinfei-eldercare/itxinfei-social/xfwm/xfjr）注册一个应用，
+ * 支付应用：一个业务项目（itxinfei-housekeeping/itxinfei-eldercare/itxinfei-social/itxinfei-takeout/itxinfei-finance）注册一个应用，
  * 一个应用下可以挂多个通道（支付宝、微信、MOCK、OFFLINE）。
  *
  * @author itxinfei
