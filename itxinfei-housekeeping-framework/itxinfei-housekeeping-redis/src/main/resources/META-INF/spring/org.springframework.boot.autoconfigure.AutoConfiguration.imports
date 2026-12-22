@@ -1,5 +1,5 @@
-com.xinfei.redis.config.RedisConfiguration
-com.xinfei.redis.config.RedissonConfiguration
-com.xinfei.redis.config.LockConfiguration
-com.xinfei.redis.config.SpringCacheConfig
-com.xinfei.redis.config.RedisQueueSyncConfiguration
+com.itxinfei.housekeeping.redis.config.RedisConfiguration
+com.itxinfei.housekeeping.redis.config.RedissonConfiguration
+com.itxinfei.housekeeping.redis.config.LockConfiguration
+com.itxinfei.housekeeping.redis.config.SpringCacheConfig
+com.itxinfei.housekeeping.redis.config.RedisQueueSyncConfiguration

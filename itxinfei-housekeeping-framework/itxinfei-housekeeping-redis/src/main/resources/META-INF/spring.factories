@@ -1,2 +1,2 @@
 org.springframework.boot.autoconfigure.AutoConfigurationImportFilter=\
-com.xinfei.redis.filter.RedisAutoConfigurationImportFilter
+com.itxinfei.housekeeping.redis.filter.RedisAutoConfigurationImportFilter
