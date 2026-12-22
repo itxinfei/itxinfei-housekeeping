@@ -1,2 +1,2 @@
-com.xinfei.mysql.config.MybatisPlusConfiguration
-com.xinfei.mysql.config.PageHelperConfiguration
+com.itxinfei.housekeeping.mysql.config.MybatisPlusConfiguration
+com.itxinfei.housekeeping.mysql.config.PageHelperConfiguration
