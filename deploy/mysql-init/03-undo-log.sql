@@ -1,5 +1,5 @@
 -- ============================================================================
--- 03-undo-log.sql —— 为 xfjz 各业务库补 Seata AT 模式所需的 undo_log 表
+-- 03-undo-log.sql —— 为 itxinfei-housekeeping 各业务库补 Seata AT 模式所需的 undo_log 表
 --
 -- 背景：服务开启 Seata 自动数据源代理（seata.enable-auto-data-source-proxy，默认
 --   true）时，DataSourceProxy 启动会检查业务库里的 undo_log 表。缺表会直接抛
@@ -45,4 +45,4 @@ CREATE TABLE IF NOT EXISTS `itxinfei_housekeeping_trade`.`undo_log` LIKE `itxinf
 
 -- 自查：应返回 8 行（itxinfei_housekeeping_orders 是 ShardingSphere 逻辑库名，不是实体库，不要建）
 -- SELECT table_schema FROM information_schema.tables
---   WHERE table_name = 'undo_log' AND table_schema LIKE 'xfjz\_%';
+--   WHERE table_name = 'undo_log' AND table_schema LIKE 'itxinfei\_housekeeping\_%';

@@ -7,7 +7,7 @@
 --         itxinfei_housekeeping_foundations（sys_config 参数中心 6 个 key）
 -- 注意：orders 是 ShardingSphere 逻辑表，物理上每个库有 orders_0/1/2 三张分表，
 --       必须按【3 库 × 3 分表 = 9 张】逐张执行；禁止对遗留空表 orders 执行。
--- 执行后：需重打 xfjz-orders-manager 与 xfjz-market jar 才改变计价行为
+-- 执行后：需重打 itxinfei-housekeeping-orders-manager 与 itxinfei-housekeeping-market jar 才改变计价行为
 -- =============================================================================
 
 -- ---------------------------------------------------------------------------

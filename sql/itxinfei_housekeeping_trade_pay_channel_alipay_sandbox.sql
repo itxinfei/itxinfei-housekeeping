@@ -11,7 +11,7 @@
 --   4. 沙箱卖家 PID          —— 沙箱账号里的商家账号，形如 2088xxxxxxxxxxxx
 --   5. 公网可访问的回调地址   —— 内网需 cpolar/ngrok 暴露 trade 服务
 --
--- 对应还要改订单侧配置（Nacos xfjz 命名空间，xfjz-orders-manager 的专属 yaml）：
+-- 对应还要改订单侧配置（Nacos xfjz 命名空间——实体待随统一治理切换，itxinfei-housekeeping-orders-manager 的专属 yaml）：
 --   xinfei.trade.ali-enterprise-id = <沙箱卖家 PID>
 --   否则订单侧拿正式商户号去查 pay_channel 会查不到记录（findByEnterpriseId 精确匹配）。
 --
