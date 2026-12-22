@@ -179,7 +179,7 @@ public class AgencyCertificationAuditServiceImpl extends ServiceImpl<AgencyCerti
             boolean success = CertificationStatusEnum.SUCCESS.getStatus() == certificationStatus;
             Map<String, Object> params = new HashMap<>();
             params.put("result", success ? "审核通过" : "审核未通过");
-            params.put("reason", success ? "欢迎加入心飞上门维修"
+            params.put("reason", success ? "欢迎加入心飞家政"
                     : (StringUtils.isEmpty(rejectReason) ? "请补充材料后重新提交" : rejectReason));
             NotifySmsSendReqDTO req = new NotifySmsSendReqDTO();
             req.setPhone(provider.getPhone());

@@ -879,7 +879,7 @@ public class OrdersCreateServiceImpl extends ServiceImpl<OrdersMapper, Orders> i
         jsapiReqDTO.setTradingAmount(orders.getRealPayAmount());
         jsapiReqDTO.setEnterpriseId(enterpriseId);
         jsapiReqDTO.setOpenId(openId);
-        jsapiReqDTO.setMemo("心飞上门维修订单 " + orders.getId());
+        jsapiReqDTO.setMemo("心飞家政订单 " + orders.getId());
 
         JsapiPayResDTO jsapiResDTO = jsapiPayApi.createJsapiTrading(jsapiReqDTO);
 

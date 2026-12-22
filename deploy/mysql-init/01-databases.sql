@@ -1,4 +1,4 @@
--- 心飞上门维修 · 初始化脚本（MySQL 首次启动时执行）
+-- 心飞家政 · 初始化脚本（MySQL 首次启动时执行）
 -- 命名口径：库名 = itxinfei_housekeeping_<微服务子域>，账号 = 库名
 -- 禁止 GRANT ALL ON *.*，一律按库授权
 CREATE DATABASE IF NOT EXISTS `itxinfei_housekeeping_orders`         DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;

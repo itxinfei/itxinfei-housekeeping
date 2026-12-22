@@ -1,4 +1,4 @@
-# 心飞上门维修 · 核心中间件（部署目标：192.168.20.88）
+# 心飞家政 · 核心中间件（部署目标：192.168.20.88）
 # 用法：docker compose -f docker-compose.middleware.yml up -d
 name: itxinfei-housekeeping-middleware
 

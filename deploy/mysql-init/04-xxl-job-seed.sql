@@ -1,7 +1,7 @@
 -- ============================================================================
--- 04-xxl-job-seed.sql —— 心飞上门维修各服务调度执行器组与定时任务种子
+-- 04-xxl-job-seed.sql —— 心飞家政各服务调度执行器组与定时任务种子
 --
--- 背景：心飞上门维修的 8 个服务各自挂独立 xxl-job 执行器组。执行器组按 appname 聚合，
+-- 背景：心飞家政的 8 个服务各自挂独立 xxl-job 执行器组。执行器组按 appname 聚合，
 --       同一 appname 下路由策略 FIRST 会挑到不含该 handler 的实例，因此一个服务
 --       一个组，不要合并。
 --
@@ -34,14 +34,14 @@ USE `xxl_job`;
 -- ---------------------------------------------------------------------------
 INSERT INTO `xxl_job_group` (`id`, `app_name`, `name`, `address_type`, `address_list`, `access_token`)
 VALUES
-  (5,  'itxinfei-housekeeping-executor',        '心飞上门维修执行器',       0, NULL, 'itxinfei_housekeeping_job_token_2026'),
-  (6,  'itxinfei-housekeeping-orders-manager',  '心飞上门维修-订单管理',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
-  (7,  'itxinfei-housekeeping-orders-dispatch', '心飞上门维修-派单调度',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
-  (8,  'itxinfei-housekeeping-trade',           '心飞上门维修-交易支付',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
-  (9,  'itxinfei-housekeeping-customer',        '心飞上门维修-用户中心',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
-  (10, 'itxinfei-housekeeping-foundations',     '心飞上门维修-基础数据',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
-  (11, 'itxinfei-housekeeping-market',          '心飞上门维修-营销活动',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
-  (12, 'itxinfei-housekeeping-orders-history',  '心飞上门维修-历史归档',     0, NULL, 'itxinfei_housekeeping_job_token_2026')
+  (5,  'itxinfei-housekeeping-executor',        '心飞家政执行器',       0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (6,  'itxinfei-housekeeping-orders-manager',  '心飞家政-订单管理',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (7,  'itxinfei-housekeeping-orders-dispatch', '心飞家政-派单调度',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (8,  'itxinfei-housekeeping-trade',           '心飞家政-交易支付',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (9,  'itxinfei-housekeeping-customer',        '心飞家政-用户中心',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (10, 'itxinfei-housekeeping-foundations',     '心飞家政-基础数据',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (11, 'itxinfei-housekeeping-market',          '心飞家政-营销活动',     0, NULL, 'itxinfei_housekeeping_job_token_2026'),
+  (12, 'itxinfei-housekeeping-orders-history',  '心飞家政-历史归档',     0, NULL, 'itxinfei_housekeeping_job_token_2026')
 ON DUPLICATE KEY UPDATE
   `name` = VALUES(`name`),
   `access_token` = VALUES(`access_token`);
