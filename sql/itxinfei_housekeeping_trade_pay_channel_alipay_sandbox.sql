@@ -1,6 +1,6 @@
 -- 支付宝沙箱渠道切换（联调用，不要当生产脚本跑）
 --
--- 原理：xfjz-trade 的 AlipayConfig 用 pay_channel.domain 作为 easysdk 的 gatewayHost，
+-- 原理：itxinfei-housekeeping-trade 的 AlipayConfig 用 pay_channel.domain 作为 easysdk 的 gatewayHost，
 --      路径 /gateway.do 由 SDK 自动拼接。因此把 domain 换成沙箱网关、密钥换成沙箱应用的，
 --      代码零改动即可切到支付宝沙箱。
 --

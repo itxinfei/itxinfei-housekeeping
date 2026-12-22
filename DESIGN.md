@@ -4,7 +4,7 @@
 
 ## 一、色彩
 
-心飞系列品牌红，与 xfjr / choujiang 站点同色，保证系列辨识一致。
+心飞系列品牌红，与 itxinfei-finance / itxinfei-lottery 站点同色，保证系列辨识一致。
 
 | 用途 | 变量 | 值 |
 |---|---|---|
