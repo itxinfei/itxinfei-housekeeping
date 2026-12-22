@@ -46,7 +46,7 @@ spring:
       config:
         namespace: ${NACOS_NAMESPACE}
 mysql:
-  db-name: itxinfei-housekeeping_orders_history
+  db-name: itxinfei_housekeeping_orders_history
 mybatis:
   mapper-locations: mapper/*.xml
   type-aliases-package: com.itxinfei.housekeeping.orders.history.mapper

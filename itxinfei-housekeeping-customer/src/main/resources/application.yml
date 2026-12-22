@@ -50,7 +50,7 @@ spring:
 
 #################     项目独有配置     #################
 mysql:
-  db-name: itxinfei-housekeeping_customer
+  db-name: itxinfei_housekeeping_customer
 mybatis:
   mapper-locations: mapper/*.xml
   type-aliases-package: com.itxinfei.housekeeping.customer.mapper
