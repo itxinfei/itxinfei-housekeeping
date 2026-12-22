@@ -20,13 +20,13 @@ NS = os.environ.get("NACOS_NAMESPACE", "xfjz")
 BACKUP = os.environ.get("NACOS_BACKUP", os.path.join(os.path.dirname(os.path.abspath(__file__)), "nacos-backup"))
 
 REPLACEMENTS = [
-    ("192.168.20.130", "192.168.20.88"),
+    # 目标服务器：192.168.20.88（旧测试主机均已下线，快照里若残留一并改指 88）
     ("192.168.20.131", "192.168.20.88"),
     ("192.168.20.133", "192.168.20.88"),
-    ("username: xf", "username: xfjz"),
-    ("endpoint: http://192.168.20.88:9005", "endpoint: http://192.168.20.88:9000"),
+    ("username: xfjz", "username: xf"),
     ("access-key: xinfei", "access-key: minioadmin"),
     ('secret-key: "12345678"', 'secret-key: "itxinfei123"'),
+    # 旧快照里的 XXL-Job 8090 → 88 的 8086
     ("address: http://192.168.20.88:8090/xxl-job-admin", "address: http://192.168.20.88:8086/xxl-job-admin"),
     ("localhost:3306", "192.168.20.88:3306"),
     ("localhost:6379", "192.168.20.88:6379"),

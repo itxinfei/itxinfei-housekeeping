@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 public class MinioProperties {
 
     /**
-     * MinIO 服务地址，如 http://192.168.20.130:9005
+     * MinIO 服务地址，如 http://192.168.20.88:9000
      */
     private String endpoint;
 
