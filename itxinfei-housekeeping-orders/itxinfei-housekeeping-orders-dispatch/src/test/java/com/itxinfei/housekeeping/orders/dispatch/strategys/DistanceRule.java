@@ -24,7 +24,7 @@ private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Di
     }
 
     public List<ServeProviderDTO> doFilter(List<ServeProviderDTO> serveProviderDTOS) {
-        log.info());
+        log.info("");
         if (CollUtils.size(serveProviderDTOS) < 2) {
             return serveProviderDTOS;
         }
