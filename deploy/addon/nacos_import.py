@@ -16,8 +16,20 @@ import urllib.parse
 import urllib.request
 
 NACOS = os.environ.get("NACOS_ADDR", "http://127.0.0.1:8848")
-NS = os.environ.get("NACOS_NAMESPACE", "xfjz")
-BACKUP = os.environ.get("NACOS_BACKUP", os.path.join(os.path.dirname(os.path.abspath(__file__)), "nacos-backup"))
+NS = os.environ.get("NACOS_NAMESPACE", "itxinfei-housekeeping")
+BACKUP = os.environ.get("NACOS_BACKUP",
+                      os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "nacos-backup")))
+
+# 快照文件名/dataId 里的旧前缀 xfjz- 对齐到代码实际引用的 itxinfei-housekeeping-
+DATAID_RENAME = {
+    "xfjz-customer.yaml": "itxinfei-housekeeping-customer.yaml",
+    "xfjz-foundations.yaml": "itxinfei-housekeeping-foundations.yaml",
+    "xfjz-market.yaml": "itxinfei-housekeeping-market.yaml",
+    "xfjz-orders-base.yaml": "itxinfei-housekeeping-orders-base.yaml",
+    "xfjz-orders-manager.yaml": "itxinfei-housekeeping-orders-manager.yaml",
+    "xfjz-publics.yaml": "itxinfei-housekeeping-publics.yaml",
+    "xfjz-trade.yaml": "itxinfei-housekeeping-trade.yaml",
+}
 
 REPLACEMENTS = [
     # 目标服务器：192.168.20.88（旧测试主机均已下线，快照里若残留一并改指 88）
@@ -81,6 +93,7 @@ def main() -> int:
         if not m:
             continue
         group, dataid = m.group(1), m.group(2)
+        dataid = DATAID_RENAME.get(dataid, dataid)
         text = rewrite(open(os.path.join(BACKUP, name), encoding="utf-8").read())
         if do_publish:
             if publish(dataid, group, text):
