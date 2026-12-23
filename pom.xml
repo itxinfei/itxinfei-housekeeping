@@ -64,7 +64,7 @@
         <!-- 缓存 / 消息 / 调度 -->
         <redisson.version>4.8.0</redisson.version>
         <xxl-job.version>3.5.0</xxl-job.version>
-        <canal.version>1.1.6</canal.version>
+        <canal.version>1.1.8</canal.version>
         <!-- 搜索 -->
         <es.version>9.5.7</es.version>
         <!-- 认证 / 文档 -->
