@@ -31,7 +31,7 @@ public class AntomReturnController {
               <meta name="viewport" content="width=device-width, initial-scale=1">
               <title>支付结果</title>
               <style>
-                body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+                body { margin: 0; font-family: 'Noto Sans SC', -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
                        background: #f5f6f7; color: #1f2329; }
                 .card { max-width: 480px; margin: 64px auto; background: #fff; border-radius: 12px;
                         padding: 32px 24px; box-shadow: 0 2px 12px rgba(0,0,0,.06); text-align: center; }

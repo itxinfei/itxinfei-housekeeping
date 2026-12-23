@@ -54,7 +54,7 @@ public class MockPayController {
                 <meta name="viewport" content="width=device-width,initial-scale=1">
                 <title>模拟收银台</title>
                 <style>
-                  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#1f2329}
+                  body{margin:0;font-family:'Noto Sans SC', -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;background:#f5f6f8;color:#1f2329}
                   .wrap{max-width:420px;margin:64px auto 0;padding:0 20px}
                   .card{background:#fff;border-radius:12px;padding:24px;border:1px solid #e5e6eb}
                   .badge{display:inline-block;font-size:12px;color:#8a6d3b;background:#fff7e6;border:1px solid #ffe7ba;border-radius:4px;padding:2px 8px;margin-bottom:16px}
