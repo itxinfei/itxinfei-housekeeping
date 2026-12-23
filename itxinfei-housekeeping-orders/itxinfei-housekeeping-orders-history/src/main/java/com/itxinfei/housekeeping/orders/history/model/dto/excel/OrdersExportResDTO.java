@@ -17,7 +17,7 @@ import java.math.BigDecimal;
  */
 @Data
 @ContentStyle(verticalAlignment = VerticalAlignmentEnum.CENTER, horizontalAlignment = HorizontalAlignmentEnum.CENTER)
-@ContentFontStyle(fontName = "宋体", fontHeightInPoints = 11)
+@ContentFontStyle(fontName = "Noto Sans SC", fontHeightInPoints = 11)
 public class OrdersExportResDTO {
 
     @ExcelProperty(value = "订单号", index = 0)

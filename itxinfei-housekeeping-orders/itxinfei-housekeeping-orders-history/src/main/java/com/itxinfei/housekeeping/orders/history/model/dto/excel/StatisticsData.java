@@ -30,7 +30,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @ContentStyle(verticalAlignment = VerticalAlignmentEnum.CENTER, horizontalAlignment = HorizontalAlignmentEnum.CENTER)
-@ContentFontStyle(fontName = "宋体", fontHeightInPoints = 11)
+@ContentFontStyle(fontName = "Noto Sans SC", fontHeightInPoints = 11)
 public class StatisticsData {
 
     /**

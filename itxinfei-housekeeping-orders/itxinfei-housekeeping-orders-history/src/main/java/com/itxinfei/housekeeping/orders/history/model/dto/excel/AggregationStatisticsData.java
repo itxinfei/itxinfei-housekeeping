@@ -26,7 +26,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 @ContentStyle(fillPatternType = FillPatternTypeEnum.SOLID_FOREGROUND, fillForegroundColor = 42, verticalAlignment = VerticalAlignmentEnum.CENTER, horizontalAlignment = HorizontalAlignmentEnum.CENTER)
-@ContentFontStyle(fontName = "宋体", fontHeightInPoints = 12, bold = BooleanEnum.TRUE)
+@ContentFontStyle(fontName = "Noto Sans SC", fontHeightInPoints = 12, bold = BooleanEnum.TRUE)
 public class AggregationStatisticsData {
 
     /**

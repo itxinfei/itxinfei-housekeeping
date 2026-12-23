@@ -25,7 +25,7 @@ public class MonthElement {
      * 月份
      */
     @HeadStyle(hidden = BooleanEnum.TRUE)
-    @ContentFontStyle(fontName = "宋体", fontHeightInPoints = 13, bold = BooleanEnum.TRUE, color = 30)
+    @ContentFontStyle(fontName = "Noto Sans SC", fontHeightInPoints = 13, bold = BooleanEnum.TRUE, color = 30)
     @ContentStyle(horizontalAlignment = HorizontalAlignmentEnum.CENTER, verticalAlignment = VerticalAlignmentEnum.CENTER)
     @ExcelProperty(value = "月份", index = 0)
     private String month;
