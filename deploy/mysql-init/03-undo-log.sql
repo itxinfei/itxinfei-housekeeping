@@ -12,7 +12,7 @@
 --   补表后应去掉该参数，否则该服务的本地事务不会被 Seata 托管。
 --
 -- 执行方式（幂等，已存在的库跳过）：
---   mysql -h<host> -uxfjz -p < deploy/mysql-init/03-undo-log.sql
+--   mysql -h<host> -uxf -p < deploy/mysql-init/03-undo-log.sql
 -- ============================================================================
 
 CREATE TABLE IF NOT EXISTS `itxinfei_housekeeping_orders_0`.`undo_log` (

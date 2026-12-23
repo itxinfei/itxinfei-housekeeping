@@ -64,7 +64,7 @@ def post(path: str, params: dict, timeout: int = 20) -> dict:
 
 def ensure_namespace() -> bool:
     r = post("/nacos/v3/admin/core/namespace", {
-        "namespaceId": NS, "namespaceName": "心飞家政", "namespaceDesc": "xfjz business config",
+        "namespaceId": NS, "namespaceName": "心飞家政", "namespaceDesc": "itxinfei-housekeeping business config",
     })
     print("namespace:", r["body"][:160])
     # 已存在时接口返回 400，视为就绪

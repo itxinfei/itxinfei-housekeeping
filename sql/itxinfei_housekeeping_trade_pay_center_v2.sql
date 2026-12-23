@@ -7,7 +7,7 @@ USE `itxinfei_housekeeping_trade`;
 -- 1. 支付应用：一个业务项目注册一个应用，一个应用可挂多渠道
 CREATE TABLE IF NOT EXISTS `pay_app` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '应用主键',
-  `app_key` varchar(64) NOT NULL COMMENT '应用标识，如 xfyl.app / xfjy.app',
+  `app_key` varchar(64) NOT NULL COMMENT '应用标识，如 itxinfei-eldercare.app / itxinfei-social.app',
   `app_name` varchar(64) NOT NULL COMMENT '应用名称',
   `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户ID，0 表示平台自营',
   `notify_url` varchar(255) DEFAULT NULL COMMENT '业务方支付结果回调地址',
@@ -57,17 +57,17 @@ DEALLOCATE PREPARE stmt;
 
 -- 6. 预置五个应用（重复执行安全）
 INSERT INTO `pay_app` (`app_key`,`app_name`,`tenant_id`,`status`,`memo`)
-SELECT 'xfjz.app','心飞家政','0',1,'支付中心本体' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='xfjz.app');
+SELECT 'itxinfei-housekeeping.app','心飞家政','0',1,'支付中心本体' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='itxinfei-housekeeping.app');
 INSERT INTO `pay_app` (`app_key`,`app_name`,`tenant_id`,`status`,`memo`)
-SELECT 'xfyl.app','心飞扬/心飞引流','0',1,'已接入' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='xfyl.app');
+SELECT 'itxinfei-eldercare.app','心飞养老','0',1,'已接入' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='itxinfei-eldercare.app');
 INSERT INTO `pay_app` (`app_key`,`app_name`,`tenant_id`,`status`,`memo`)
-SELECT 'xfjy.app','心飞交友','0',1,'已接入（MOCK 已实测）' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='xfjy.app');
+SELECT 'itxinfei-social.app','心飞社交','0',1,'已接入（MOCK 已实测）' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='itxinfei-social.app');
 INSERT INTO `pay_app` (`app_key`,`app_name`,`tenant_id`,`status`,`memo`)
-SELECT 'xfwm.app','心飞外卖/微商','0',1,'待灰度切换' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='xfwm.app');
+SELECT 'itxinfei-takeout.app','心飞外卖/微商','0',1,'待灰度切换' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='itxinfei-takeout.app');
 INSERT INTO `pay_app` (`app_key`,`app_name`,`tenant_id`,`status`,`memo`)
-SELECT 'xfjr.app','心飞金融/还款','0',1,'待勘察' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='xfjr.app');
+SELECT 'itxinfei-finance.app','心飞金融/还款','0',1,'待勘察' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `pay_app` WHERE `app_key`='itxinfei-finance.app');
