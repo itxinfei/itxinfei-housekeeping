@@ -73,7 +73,7 @@
       <l-content />
     </t-content>
     <!-- <div class="companyFooter">
-      Copyright @ 2019-2020 Tencent. All Rights Reserved
+      Copyright © 2019-2020 心飞家政（itxinfei）. All Rights Reserved
     </div> -->
   </t-layout>
 </template>
