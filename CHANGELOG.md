@@ -2,6 +2,48 @@
 
 本文件记录每个发行版本的主要变化，格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循语义化版本。
 
+## [1.0.2] - 2026-12-25
+
+### 修复
+
+- fix: canal.client由1.1.6升至1.1.8
+- fix: fastjson2内联版本对齐2.0.66
+- fix: 页脚版权去 Tencent 改心飞家政，官网页脚换本仓文档入口
+- fix(orders): 分片数据源账号与测试文件语法，订单 4 服务可启动
+- fix(config): 自动装配声明里的旧包名 com.xinfei.* 改为 com.itxinfei.housekeeping.*
+- fix(config): 数据源库名对齐 88 实际库 itxinfei_housekeeping_*
+- fix: 修正家政 Redis 自动配置注册与分片数据源账号
+- fix: 修正 ShardingSphere 自动配置注册名（旧包名 com.xinfei 改为实际包名）
+
+### 文档与维护
+
+- docs: 官网与演示链接切换到 Cloudflare Pages
+- docs: 官网与演示链接切换到 Cloudflare Pages
+- chore: 补齐开源协作基建（CODEOWNERS / dependabot / 行为准则）
+- docs(readme): 开头点明克隆后跑不起来是正常的，避免重复提问
+- build: 加 .mvn/jvm.config 抑制 lombok 在 JDK25 的 Unsafe 弃用告警
+- style: 清理代码中的他人署名，统一为 itxinfei
+- style: 全站字体改用免费可商用的思源黑体（Noto Sans SC），清除商业字体声明
+- style: 全站字体改用免费可商用的思源黑体（Noto Sans SC），清除商业字体声明
+- chore: 清理后端旧代号与启动脚本命名
+- docs: SQL 注释与脚本内 jar 名去旧代号 xfjz
+- chore(env): 清掉最后一个失效主机地址，导入脚本默认值对齐 88
+- chore(env): 部署环境口径统一到 192.168.20.88，移除已下线主机引用
+- docs(trade): PayApp 注释里的旧简称改为 itxinfei-takeout / itxinfei-finance
+- chore: 部署脚本与代码内品牌文案统一为心飞家政（xxl-job 执行器标题/支付备注/审核文案）
+- docs: 业务定位统一为「家政服务 · 上门维修」，品牌定稿心飞家政
+- docs: 清理家政设计与支付沙箱脚本旧项目名
+- chore: 同步 lockfile（依赖去 ^/~ 钉版后）
+- chore: 同步 admin-vue3 lockfile（TDesign 钉版 1.20.11）
+- chore: 前端依赖去 ^/~，钉精确版本
+- chore: 删除误建的嵌套重复目录（内层仅一个孤立 package-lock）
+- …… 另 7 条
+
+### 其它
+
+- rules: AGENTS.md 按规则源刷新（版本基线指针 + 文档入口注入）
+
+
 ## [1.0.1] - 2026-12-20
 
 ### 变更
