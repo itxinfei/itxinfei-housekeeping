@@ -299,7 +299,7 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 ---
 
 仓库：[gitee.com/itxinfei/itxinfei-housekeeping](https://gitee.com/itxinfei/itxinfei-housekeeping)　·　[github.com/itxinfei/itxinfei-housekeeping](https://github.com/itxinfei/itxinfei-housekeeping)<br>
-官网：[itxinfei.github.io/itxinfei-housekeeping](https://itxinfei-housekeeping.pages.dev/)　·　[itxinfei-housekeeping.pages.dev](https://itxinfei-housekeeping.pages.dev/)
+官网：[itxinfei-housekeeping.pages.dev](https://itxinfei-housekeeping.pages.dev/)　·　[itxinfei-housekeeping.pages.dev](https://itxinfei-housekeeping.pages.dev/)
 
 ## 商业交付方案
 
