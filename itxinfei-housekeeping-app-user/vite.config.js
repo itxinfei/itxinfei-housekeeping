@@ -1,9 +1,13 @@
 import { defineConfig, loadEnv } from 'vite'
 import path from 'node:path'
+import { readFileSync } from 'node:fs'
 import uni from "@dcloudio/vite-plugin-uni";
 
 // @ 指向 src（uni-app 官方 Vite 工程结构）
 const srcDir = path.resolve(process.cwd(), 'src')
+
+// 版本号从 package.json 注入，与工作区基线口径一致。
+const pkg = JSON.parse(readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf8'))
 
 // 演示构建专用：uni-app 的 static 资源在代码里以 /static/ 绝对路径引用，
 // vite 的 base 只改写 index.html，不改这些字符串字面量。这里在构建期补上子路径前缀，
@@ -45,6 +49,9 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     base: env.VITE_BASE || '/',
+    define: {
+      __APP_VERSION__: JSON.stringify(pkg.version),
+    },
     resolve: {
       alias: {
         '@': srcDir
