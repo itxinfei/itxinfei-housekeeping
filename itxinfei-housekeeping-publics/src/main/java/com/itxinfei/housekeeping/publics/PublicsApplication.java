@@ -7,7 +7,7 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 /**
  * 通用服务启动类
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create 2023/8/23 17:14
  **/
 @Slf4j

@@ -11,7 +11,7 @@ import java.math.BigDecimal;
  * 次卡下单核销结果（07 方案：折扣与免上门费拆分，供结算 item_type=5 取数）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-26
  */
 @Data

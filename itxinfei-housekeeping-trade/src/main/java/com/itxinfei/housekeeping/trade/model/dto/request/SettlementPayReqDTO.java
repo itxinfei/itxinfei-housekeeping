@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
  * <p>必填凭证号、打款时间、操作人；打款金额必须等于应结净额，差 1 分拒绝；
  * 同一凭证号不允许重复核销多单。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "结算单打款登记请求")

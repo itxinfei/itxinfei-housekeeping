@@ -5,7 +5,7 @@ import com.itxinfei.housekeeping.api.publics.dto.request.NotifySmsSendReqDTO;
 /**
  * 通知类短信服务（订单进度、认证结果、账号状态等触达）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface INotifySmsService {
 

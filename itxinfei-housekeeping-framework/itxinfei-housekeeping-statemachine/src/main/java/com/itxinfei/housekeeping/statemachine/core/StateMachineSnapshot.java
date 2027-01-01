@@ -1,7 +1,7 @@
 package com.itxinfei.housekeeping.statemachine.core;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  * @description 状态快照基础类
  * @date 2023/9/18 11:07

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 /**
  * 订单保障（保险）内部接口（需求文档 26 §3.4）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @FeignClient(contextId = "itxinfei-housekeeping-trade", value = "itxinfei-housekeeping-trade", path = "/trade/inner/insurance")

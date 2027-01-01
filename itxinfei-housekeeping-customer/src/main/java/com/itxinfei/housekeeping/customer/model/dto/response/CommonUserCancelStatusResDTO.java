@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 /**
  * 账号注销申请状态（CU-AUTH-002）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Accessors(chain = true)

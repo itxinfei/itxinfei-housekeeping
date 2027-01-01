@@ -10,7 +10,7 @@ import java.util.List;
  * 发现状态/金额/单边差异落 {@code reconciliation_diff} 差异表，供运营核查导出。
  * 渠道对账单文件下载属上线前对接项，本期以逐单渠道查询复核为准。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface ReconciliationService {
 

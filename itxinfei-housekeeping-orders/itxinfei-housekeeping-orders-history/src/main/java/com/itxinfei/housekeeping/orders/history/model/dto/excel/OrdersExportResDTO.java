@@ -13,7 +13,7 @@ import java.math.BigDecimal;
  * 运营端订单明细导出行（OP-ORD-005）。
  * 时间字段在 Service 层格式化为字符串，避免 EasyExcel 日期格式差异。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ContentStyle(verticalAlignment = VerticalAlignmentEnum.CENTER, horizontalAlignment = HorizontalAlignmentEnum.CENTER)

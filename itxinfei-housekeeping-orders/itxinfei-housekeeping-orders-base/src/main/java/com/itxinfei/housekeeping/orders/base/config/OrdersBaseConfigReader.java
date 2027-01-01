@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
  * 参数中心读取辅助（GAP-CFG-001）：orders 各子服务（manager/seize/dispatch/history）共享。
  * 业务代码统一经此读配置，未命中/异常走显式兜底值，禁止静默用 0。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component

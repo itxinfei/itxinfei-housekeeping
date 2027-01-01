@@ -24,7 +24,7 @@ import jakarta.annotation.Resource;
 /**
  * 微信二维码支付（Native），基于 WxJava 的 V3 下单接口。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  */
 @Component("wechatNativePayHandler")

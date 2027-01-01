@@ -7,7 +7,7 @@ import lombok.Data;
  * 按用户次卡分组的核销条数（S3-A5 台账异常校验用）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-26
  */
 @Data

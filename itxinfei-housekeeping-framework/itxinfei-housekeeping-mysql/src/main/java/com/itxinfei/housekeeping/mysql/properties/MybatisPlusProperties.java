@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Configuration
 @ConfigurationProperties(prefix = "mybatis-plus")

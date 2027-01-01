@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 结算单明细类型枚举（Sprint4 S4-A1，GAP-SET-001）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public enum SettlementItemTypeEnum {
 

@@ -26,7 +26,7 @@ import java.util.Map;
  * 订单保障实现（需求文档 26 §3）
  * <p>本期只做 provider=internal 的"平台保障"版：不出真保单、不向保司结算，对外文案必须写"平台保障"。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @Slf4j

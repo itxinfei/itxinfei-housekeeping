@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 /**
  * 服务人员/机构主体信息（S4-A5 退款扣回定位结算主体用）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create 2023/9/11 19:19
  **/
 @Data

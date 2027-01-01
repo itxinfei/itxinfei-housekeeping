@@ -8,7 +8,7 @@ import cn.hutool.crypto.SecureUtil;
  * 微信/支付宝的回调验签由官方 SDK 完成，MOCK 渠道没有官方渠道，用 HMAC-SHA256 顶替，
  * 目的是让"验签失败拒绝、验签通过放行"这条分支在离线环境也能被真实覆盖。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public final class MockSign {
 

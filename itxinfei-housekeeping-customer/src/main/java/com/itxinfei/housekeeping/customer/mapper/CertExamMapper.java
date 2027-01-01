@@ -6,7 +6,7 @@ import com.itxinfei.housekeeping.customer.model.domain.CertExam;
 /**
  * 准入考试考卷 Mapper（S4-B1）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface CertExamMapper extends BaseMapper<CertExam> {
 }

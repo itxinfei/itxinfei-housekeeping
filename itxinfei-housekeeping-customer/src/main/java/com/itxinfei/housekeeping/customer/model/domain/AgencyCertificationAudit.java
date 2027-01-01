@@ -14,7 +14,7 @@ import lombok.experimental.Accessors;
  * 机构认证审核表
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-09-06
  */
 @Data

@@ -5,7 +5,7 @@ import com.itxinfei.housekeeping.foundations.model.dto.response.ServeSimpleResDT
 import java.util.List;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface ServeAggregationService {
 

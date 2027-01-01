@@ -7,7 +7,7 @@ import com.itxinfei.housekeeping.customer.model.dto.response.CommonUserCancelSta
  *
  * <p>流程：前置校验（无进行中订单、无未使用券）→ 进入冷静期（可撤销）→ 到期由定时任务执行注销。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface ICommonUserCancelApplyService {
 

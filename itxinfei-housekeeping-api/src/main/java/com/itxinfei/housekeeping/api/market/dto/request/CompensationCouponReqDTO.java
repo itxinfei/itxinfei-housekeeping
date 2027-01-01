@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 /**
  * 承诺补偿定向赠券请求模型（PRM-001：超时/承诺命中后由订单服务内部调用，不对 C 端暴露）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-25
  */
 @Data

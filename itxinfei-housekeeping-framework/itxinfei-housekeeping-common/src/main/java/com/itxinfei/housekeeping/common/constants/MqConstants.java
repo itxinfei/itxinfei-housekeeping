@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.common.constants;
 /**
  * 静态变量
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  */
 public interface MqConstants {

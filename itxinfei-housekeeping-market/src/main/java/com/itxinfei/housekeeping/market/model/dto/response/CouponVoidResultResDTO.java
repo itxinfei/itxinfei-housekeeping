@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 运营端券作废结果（OP-CPN-003）：成功数 + 失败明细。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "运营端券作废结果")

@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * 银行账户 Mapper 接口
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-09-06
  */
 public interface BankAccountMapper extends BaseMapper<BankAccount> {

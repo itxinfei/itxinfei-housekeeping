@@ -44,7 +44,7 @@ import java.math.RoundingMode;
  * 状态判定以 Antom 的 TransactionStatusType 为准：
  * SUCCESS → 已付款；FAIL / CANCELLED → 关单；PROCESSING / PENDING 为非终态，返回 false 交由调度继续轮询。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component("antomBasicPayHandler")

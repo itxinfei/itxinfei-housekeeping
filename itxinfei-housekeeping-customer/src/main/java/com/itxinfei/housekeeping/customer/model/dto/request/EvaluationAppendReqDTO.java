@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 评价追评请求体（CU-EVL-002）：首评后 7 日内可追加 1 次，不改首评星级。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "评价追评请求体")

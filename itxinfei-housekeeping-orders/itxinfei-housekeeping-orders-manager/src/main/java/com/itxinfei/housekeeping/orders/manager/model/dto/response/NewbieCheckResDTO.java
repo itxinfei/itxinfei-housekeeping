@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 新手单抽检清单条目（S4-B4）：前 N 单 100% 进人工抽检队列。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "新手单抽检清单条目")

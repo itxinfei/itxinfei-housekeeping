@@ -9,7 +9,7 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @MapperScan("com.itxinfei.housekeeping.trade.mapper")

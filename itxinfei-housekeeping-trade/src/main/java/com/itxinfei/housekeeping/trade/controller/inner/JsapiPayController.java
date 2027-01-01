@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * JSAPI / 小程序支付内部接口
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Validated
 @RestController("innerJsapiPayController")

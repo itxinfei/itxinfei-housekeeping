@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * Native支付方式Face接口：商户生成二维码，用户扫描支付
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service
 @Slf4j

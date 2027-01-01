@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.api.trade.enums;
 /**
  * 支付渠道枚举
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  */
 public enum PayChannelEnum {

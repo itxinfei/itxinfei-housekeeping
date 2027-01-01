@@ -12,7 +12,7 @@ import java.util.List;
  * 服务人员/机构附属信息 Mapper 接口
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-07-20
  */
 public interface ServeProviderSettingsMapper extends BaseMapper<ServeProviderSettings> {

@@ -19,7 +19,7 @@ import java.util.List;
  * A4 提供机构/个体/运营三端的列表、详情、确认、异议、打款登记、人工调整、归档链路。
  * 本期"做账不做钱"：不做自动代付/提现，打款为线下凭证登记。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface SettlementService {
 

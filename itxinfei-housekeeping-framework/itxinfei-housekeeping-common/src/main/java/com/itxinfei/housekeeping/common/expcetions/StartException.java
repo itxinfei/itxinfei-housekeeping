@@ -2,7 +2,7 @@ package com.itxinfei.housekeeping.common.expcetions;
 
 /**
  * 应用启动异常
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class StartException extends CommonException{
 

@@ -10,7 +10,7 @@ import java.io.*;
 /**
  * 重写response返回值
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class ResponseWrapper extends HttpServletResponseWrapper {
     private ByteArrayOutputStream buffer = null;

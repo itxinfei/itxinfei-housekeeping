@@ -12,7 +12,7 @@ import java.util.HexFormat;
  * <p>签名内容：请求方法 + URI + 时间戳，HMAC-SHA256(secret) 后转小写十六进制。
  * 校验方需同时校验时间戳窗口，防止签名重放（GAP-API-003）。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class InnerSignUtils {
 

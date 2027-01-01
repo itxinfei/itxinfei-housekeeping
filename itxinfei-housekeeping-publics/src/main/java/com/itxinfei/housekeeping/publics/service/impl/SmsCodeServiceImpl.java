@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
  * 频率间隔、单日上限、连续错误锁定等规则已按规格（04 服务人员端 WK-AUTH-001）落地，
  * 阈值经参数中心读取、未命中走兜底默认值。接真实通道时仅替换验证码生成与下发动作。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service
 @Slf4j

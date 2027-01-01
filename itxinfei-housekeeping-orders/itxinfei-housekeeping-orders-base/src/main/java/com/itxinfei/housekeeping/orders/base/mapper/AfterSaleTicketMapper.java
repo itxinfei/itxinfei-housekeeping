@@ -8,7 +8,7 @@ import com.itxinfei.housekeeping.orders.base.model.domain.AfterSaleTicket;
  * 售后工单 Mapper
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 public interface AfterSaleTicketMapper extends BaseMapper<AfterSaleTicket> {

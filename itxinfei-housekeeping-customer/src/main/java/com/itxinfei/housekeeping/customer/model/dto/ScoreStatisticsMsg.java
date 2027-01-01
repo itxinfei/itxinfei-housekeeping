@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * mq消息 - 评分统计数据
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create 2023/9/14 15:56
  **/
 @Data

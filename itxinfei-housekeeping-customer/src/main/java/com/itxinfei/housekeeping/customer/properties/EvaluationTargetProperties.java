@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 /**
  * 评价对象配置
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create 2023/9/11 17:03
  **/
 @Data

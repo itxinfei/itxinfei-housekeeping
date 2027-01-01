@@ -14,7 +14,7 @@ import com.itxinfei.housekeeping.customer.model.dto.response.RejectReasonResDTO;
  * 机构认证审核表 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-09-06
  */
 public interface IAgencyCertificationAuditService extends IService<AgencyCertificationAudit> {

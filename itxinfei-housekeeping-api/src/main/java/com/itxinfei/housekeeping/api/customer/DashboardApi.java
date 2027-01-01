@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 /**
  * 内部接口 - 运营看板 customer 域待办计数。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @FeignClient(contextId = "itxinfei-housekeeping-customer-dashboard", value = "itxinfei-housekeeping-customer", path = "/customer/inner/dashboard")
 public interface DashboardApi {

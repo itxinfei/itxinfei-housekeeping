@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * 运营端首页数据模型
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create 2023/9/21 15:21
  **/
 @Data

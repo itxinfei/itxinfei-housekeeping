@@ -5,7 +5,7 @@ import static com.itxinfei.housekeeping.common.constants.ErrorInfo.Msg.PROCESS_F
 import static java.net.HttpURLConnection.HTTP_SERVER_ERROR;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class DBException extends CommonException {
     public DBException() {

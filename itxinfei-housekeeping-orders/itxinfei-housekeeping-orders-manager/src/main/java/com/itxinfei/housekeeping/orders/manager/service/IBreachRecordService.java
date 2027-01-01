@@ -16,7 +16,7 @@ import java.util.List;
  * 违约记录 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-08-02
  */
 public interface IBreachRecordService extends IService<BreachRecord> {

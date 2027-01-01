@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 /**
  * 业务数据快照
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Builder

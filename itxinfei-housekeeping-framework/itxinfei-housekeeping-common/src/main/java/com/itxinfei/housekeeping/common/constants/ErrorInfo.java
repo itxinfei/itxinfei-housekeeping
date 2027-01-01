@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.common.constants;
 /**
  * 通用异常信息，只放系统相关异常信息
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class ErrorInfo {
     public static class Msg {

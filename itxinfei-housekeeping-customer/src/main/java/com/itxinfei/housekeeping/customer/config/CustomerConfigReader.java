@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 /**
  * 参数中心读取辅助（GAP-CFG-001）：业务代码统一经此读配置，未命中/异常走显式兜底值。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component

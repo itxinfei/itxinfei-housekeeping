@@ -21,7 +21,7 @@ import java.util.List;
 /**
  * 服务端 - 准入考试与准入状态（S4-B3）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestController("workerCertExamController")
 @RequestMapping("/worker/cert")

@@ -10,7 +10,7 @@ import tools.jackson.databind.ValueSerializer;
  * <p>将 Long / BigInteger 等大整数序列化为字符串，避免其到达前端后被
  * JS Number 按双精度浮点解析而发生精度截断（雪花 ID 超过 2^53 安全整数范围）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class Jackson3ToStringSerializer extends ValueSerializer<Object> {
 

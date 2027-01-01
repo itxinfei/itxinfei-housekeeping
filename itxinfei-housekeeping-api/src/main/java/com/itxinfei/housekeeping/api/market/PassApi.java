@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * 内部接口 - 次卡/权益包（MK-CARD-001）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @FeignClient(contextId = "itxinfei-housekeeping-market-pass", value = "itxinfei-housekeeping-market", path = "/market/inner/pass")

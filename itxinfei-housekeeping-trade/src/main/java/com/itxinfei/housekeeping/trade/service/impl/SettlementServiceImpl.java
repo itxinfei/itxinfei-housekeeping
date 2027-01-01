@@ -69,7 +69,7 @@ import java.util.stream.Collectors;
  * 平台补贴 item_type=5（次卡权益折扣 / 免上门费，金额记 subsidy_amount，不进 gross/net；历史单按 discountAmount 兜底，07 方案 §五）；
  * 未接入：罚金 item_type=3、人工调整之外的负项结转自动调度。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Service

@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 import static java.net.HttpURLConnection.HTTP_INTERNAL_ERROR;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 public abstract class AbstractStateMachine<T extends StateMachineSnapshot> {

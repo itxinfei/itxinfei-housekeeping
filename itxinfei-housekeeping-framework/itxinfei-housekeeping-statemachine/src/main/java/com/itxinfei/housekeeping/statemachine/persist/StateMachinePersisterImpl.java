@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 /**
  * 状态机持久化实现
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  **/
 @Component
 @Primary

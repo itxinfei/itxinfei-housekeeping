@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * <p>三关：1 入驻培训 → 2 服务意识 → 3 服务项 SOP（按 serve_type 隔离）；
  * 考卷未配置时允许跳过（见施工单 §9.1），不得伪造通过。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

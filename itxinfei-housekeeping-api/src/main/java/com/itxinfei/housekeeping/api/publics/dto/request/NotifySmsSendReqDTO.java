@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * 通知类短信下发请求（内部 Feign 契约）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "通知类短信下发请求")

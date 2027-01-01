@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.redis.handler;
 import java.util.List;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface HashCacheKeyHandler {
 

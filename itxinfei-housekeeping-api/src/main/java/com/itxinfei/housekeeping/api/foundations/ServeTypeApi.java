@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 内部接口 - 服务类型相关接口
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @FeignClient(contextId = "itxinfei-housekeeping-foundations", value = "itxinfei-housekeeping-foundations", path = "/foundations/inner/serve-type")
 public interface ServeTypeApi {

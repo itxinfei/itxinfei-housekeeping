@@ -15,7 +15,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
  *
  * <p>仅当 classpath 存在 {@link StringRedisTemplate} 时生效；无 Redis 的服务不会创建该切面。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Configuration
 @ConditionalOnClass(StringRedisTemplate.class)

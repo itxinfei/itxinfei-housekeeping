@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * 服务人员认证信息表 Mapper 接口
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-09-06
  */
 public interface WorkerCertificationMapper extends BaseMapper<WorkerCertification> {

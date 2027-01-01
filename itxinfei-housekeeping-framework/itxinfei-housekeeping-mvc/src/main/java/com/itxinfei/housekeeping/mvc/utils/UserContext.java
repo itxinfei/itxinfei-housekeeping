@@ -5,7 +5,7 @@ import com.itxinfei.housekeeping.common.model.CurrentUserInfo;
 /**
  * 用户信息上下文，主要存储用户id
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class UserContext {
     private static final ThreadLocal<CurrentUserInfo> THREAD_LOCAL_USER = new ThreadLocal<>();

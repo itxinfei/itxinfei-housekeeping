@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @Description：退款记录表
  */
 @Data

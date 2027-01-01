@@ -15,7 +15,7 @@ import java.util.List;
  *  服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-09-16
  */
 public interface IActivityService extends IService<Activity> {

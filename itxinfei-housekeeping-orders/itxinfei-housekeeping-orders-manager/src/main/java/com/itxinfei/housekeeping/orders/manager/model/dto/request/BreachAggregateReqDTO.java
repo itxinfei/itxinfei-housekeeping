@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 运营端违约聚合查询入参（OP-BRK-001）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "运营端违约聚合查询入参")

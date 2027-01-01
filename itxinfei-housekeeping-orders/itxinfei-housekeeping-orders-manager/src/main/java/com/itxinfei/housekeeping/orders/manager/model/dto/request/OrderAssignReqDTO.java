@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 运营人工指派服务者/机构入参
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "人工指派服务者入参")

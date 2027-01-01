@@ -5,7 +5,7 @@ import com.itxinfei.housekeeping.api.trade.enums.PayChannelEnum;
 import java.lang.annotation.*;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

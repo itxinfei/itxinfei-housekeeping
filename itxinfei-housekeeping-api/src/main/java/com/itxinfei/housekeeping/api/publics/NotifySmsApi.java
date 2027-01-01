@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
  *
  * <p>当前为测试假通道：服务端本地渲染模板并留痕，不接真实短信平台。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @FeignClient(contextId = "itxinfei-housekeeping-publics", value = "itxinfei-housekeeping-publics", path = "/publics/inner/notify-sms")
 public interface NotifySmsApi {

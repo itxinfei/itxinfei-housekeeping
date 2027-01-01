@@ -42,7 +42,7 @@ import java.util.List;
  * 服务承诺实现（需求文档 26 §4）
  * <p>不变量：同一订单同一承诺只兑现一次，由 promise_record 唯一键 uk_orders_code 兜底。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @Slf4j

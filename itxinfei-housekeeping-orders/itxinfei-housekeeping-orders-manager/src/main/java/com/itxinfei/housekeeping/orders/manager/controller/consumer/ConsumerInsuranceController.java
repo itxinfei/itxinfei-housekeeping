@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
  * 用户端-订单保障（需求文档 26 §3.4）
  * <p>保障数据在 trade 域，客户侧入口挂在订单侧，避免新增跨域路由。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @RestController("consumerInsuranceController")

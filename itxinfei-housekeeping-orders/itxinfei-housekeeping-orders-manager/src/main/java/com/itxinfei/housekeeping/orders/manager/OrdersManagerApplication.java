@@ -7,7 +7,7 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @SpringBootApplication
 @EnableAspectJAutoProxy

@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * 内部接口 - 服务人员/机构相关接口
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @FeignClient(contextId = "itxinfei-housekeeping-customer", value = "itxinfei-housekeeping-customer", path = "/customer/inner/serve-provider", qualifiers = "customerServeProviderApi")
 public interface ServeProviderApi {

@@ -23,7 +23,7 @@ import java.util.List;
  * 阶梯折扣实现（S3-A2）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-26
  */
 @Service

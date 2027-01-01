@@ -11,7 +11,7 @@ import lombok.Setter;
 /**
  * 基础数据类
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  **/
 @Getter
 @Setter

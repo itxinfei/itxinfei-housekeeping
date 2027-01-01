@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 内部接口 - 服务技能相关接口
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @FeignClient(contextId = "itxinfei-housekeeping-customer", value = "itxinfei-housekeeping-customer", path = "/customer/inner/serve-skill")
 public interface ServeSkillApi {

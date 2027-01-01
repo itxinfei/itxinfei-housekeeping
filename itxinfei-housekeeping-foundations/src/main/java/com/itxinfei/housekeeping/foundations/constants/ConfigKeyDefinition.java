@@ -8,7 +8,7 @@ import lombok.Getter;
  * <p>同一 key 只允许在此处定义一个默认值（单一来源），启动时自动登记到 sys_config，
  * 业务代码统一通过 ISysConfigService 读取，禁止硬编码业务阈值。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 @Getter

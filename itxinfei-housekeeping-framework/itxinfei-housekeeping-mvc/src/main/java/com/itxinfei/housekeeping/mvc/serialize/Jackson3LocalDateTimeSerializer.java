@@ -11,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 /**
  * Jackson3 LocalDateTime 序列化器：输出 {@code yyyy-MM-dd HH:mm:ss} 字符串。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class Jackson3LocalDateTimeSerializer extends ValueSerializer<LocalDateTime> {
 

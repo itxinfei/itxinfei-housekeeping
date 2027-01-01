@@ -25,7 +25,7 @@ import static com.itxinfei.housekeeping.orders.base.constants.OrderConstants.PRO
 /**
  * 监听mq消息，接收支付结果
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  **/
 @Slf4j
 @Component

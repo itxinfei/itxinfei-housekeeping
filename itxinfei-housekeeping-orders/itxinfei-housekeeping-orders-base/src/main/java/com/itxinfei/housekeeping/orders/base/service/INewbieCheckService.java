@@ -8,7 +8,7 @@ import com.itxinfei.housekeeping.orders.base.model.domain.OrdersServe;
  * <p>判定口径：已完成单数 &lt; 新手基数（{@code cert.newbieOrderCount}）+ 累计延长单数（{@code newbie_extend_count}），
  * 则当前单标记为新手单（{@code is_newbie_order=1}）；标记落库、不实时算并发单量。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface INewbieCheckService {
 

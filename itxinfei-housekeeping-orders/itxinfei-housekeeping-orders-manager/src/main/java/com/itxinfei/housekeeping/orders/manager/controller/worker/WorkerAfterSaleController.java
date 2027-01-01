@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * 服务者端-现场异常上报（复用售后工单，需求文档 26 §2.5）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @RestController("workerAfterSaleController")

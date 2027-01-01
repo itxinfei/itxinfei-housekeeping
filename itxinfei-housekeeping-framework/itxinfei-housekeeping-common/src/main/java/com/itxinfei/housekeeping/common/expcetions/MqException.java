@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.common.expcetions;
 import lombok.Data;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class MqException extends CommonException{

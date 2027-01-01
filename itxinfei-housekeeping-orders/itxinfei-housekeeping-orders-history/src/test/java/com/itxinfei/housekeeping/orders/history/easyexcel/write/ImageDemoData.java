@@ -17,7 +17,7 @@ import lombok.Setter;
 /**
  * 图片导出类
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Getter
 @Setter

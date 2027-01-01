@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 区域服务批量上下架入参（OP-SRV-008）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "区域服务批量上下架入参")

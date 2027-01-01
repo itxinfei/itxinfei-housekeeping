@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 /**
  * 账号注销申请（CU-AUTH-002：注销后 30 天冷静期可撤销）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

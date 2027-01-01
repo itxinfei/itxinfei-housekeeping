@@ -9,7 +9,7 @@ import lombok.experimental.SuperBuilder;
 /**
  * 交易状态消息
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @SuperBuilder

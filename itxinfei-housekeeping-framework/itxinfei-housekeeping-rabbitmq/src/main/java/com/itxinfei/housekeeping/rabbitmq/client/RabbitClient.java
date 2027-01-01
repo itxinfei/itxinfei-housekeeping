@@ -28,7 +28,7 @@ import jakarta.annotation.Resource;
 /**
  * 消息处理类
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  */
 @Slf4j

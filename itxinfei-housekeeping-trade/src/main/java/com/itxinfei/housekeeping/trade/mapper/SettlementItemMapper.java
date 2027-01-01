@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Mapper;
 /**
  * 结算单明细 Mapper 接口（GAP-SET-001）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface SettlementItemMapper extends BaseMapper<SettlementItem> {

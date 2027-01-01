@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.statemachine.persist;
 import com.itxinfei.housekeeping.statemachine.core.StatusDefine;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface StateMachinePersister {
 

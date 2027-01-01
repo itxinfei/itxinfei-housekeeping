@@ -17,7 +17,7 @@ import java.util.UUID;
 /**
  * MinIO 对象存储实现（S3 兼容协议）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Service

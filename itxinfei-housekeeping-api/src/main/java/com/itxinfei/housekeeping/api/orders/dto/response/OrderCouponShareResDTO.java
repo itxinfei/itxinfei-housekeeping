@@ -10,7 +10,7 @@ import java.math.BigDecimal;
  * <p>来源：orders 状态机快照（biz_snapshot.biz_data → OrderSnapshotDTO），
  * 结算侧只读本对象、绝不读当前配置（20-Sprint4 §4.3 红线1）。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class OrderCouponShareResDTO {

@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 /**
  * JSAPI / 小程序支付请求模型
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class JsapiPayReqDTO {

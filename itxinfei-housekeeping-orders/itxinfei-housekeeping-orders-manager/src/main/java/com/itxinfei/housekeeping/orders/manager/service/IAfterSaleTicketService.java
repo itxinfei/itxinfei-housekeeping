@@ -13,7 +13,7 @@ import com.itxinfei.housekeeping.orders.manager.model.dto.response.AfterSaleTick
 /**
  * 售后工单（需求文档 26 §2）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 public interface IAfterSaleTicketService {

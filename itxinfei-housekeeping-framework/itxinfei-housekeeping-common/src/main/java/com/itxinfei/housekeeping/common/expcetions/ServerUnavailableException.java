@@ -6,7 +6,7 @@ import static java.net.HttpURLConnection.HTTP_UNAVAILABLE;
 /**
  * 服务不可用，注册中心找不到对应服务
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class ServerUnavailableException extends CommonException {
     public ServerUnavailableException() {

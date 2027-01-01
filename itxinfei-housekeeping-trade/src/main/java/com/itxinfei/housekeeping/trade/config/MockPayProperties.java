@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * 模拟支付渠道配置（仅 MOCK 渠道使用，不参与真实收款）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Configuration

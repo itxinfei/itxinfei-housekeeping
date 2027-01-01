@@ -5,7 +5,7 @@ import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFac
 import org.springframework.stereotype.Component;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Component
 public class AuthGatewayFilterFactory extends AbstractGatewayFilterFactory<Object> {

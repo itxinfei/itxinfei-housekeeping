@@ -31,7 +31,7 @@ import java.nio.charset.StandardCharsets;
  * <p>启用条件：配置 xinfei.inner.sign.secret 非空；未配置时跳过校验并告警，
  * 便于灰度上线（不影响现网）。可通过 xinfei.inner.sign.enabled=false 应急关闭。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component

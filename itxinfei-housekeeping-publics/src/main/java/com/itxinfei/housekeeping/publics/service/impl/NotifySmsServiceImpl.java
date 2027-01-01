@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  * <p>当前为<b>测试假实现</b>：本地按枚举模板渲染文案，写结构化日志并在 Redis 留最近一条记录，
  * 不接真实短信平台；接真实通道时仅替换模板 ID 解析与下发动作（todo: 平台模板管理与回执落库）。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service
 @Slf4j

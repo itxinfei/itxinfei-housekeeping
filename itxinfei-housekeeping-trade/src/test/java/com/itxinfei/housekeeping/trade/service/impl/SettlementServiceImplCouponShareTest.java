@@ -32,7 +32,7 @@ import static org.mockito.Mockito.when;
  * <p>只测 {@code buildItems} 的纯计算逻辑：mock 配置读取，反射调私有方法，
  * 断言 item_type=6 负项、platform_subsidy、net 汇总与 cap 行为。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @ExtendWith(MockitoExtension.class)
 class SettlementServiceImplCouponShareTest {

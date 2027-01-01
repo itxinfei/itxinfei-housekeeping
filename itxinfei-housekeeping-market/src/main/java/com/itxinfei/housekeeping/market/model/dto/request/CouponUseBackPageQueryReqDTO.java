@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 运营端券回退流水分页查询入参（OP-CPN-002）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "运营端券回退流水分页查询入参")

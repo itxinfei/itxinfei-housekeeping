@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Mapper;
 /**
  * 已结算退款待扣回登记 Mapper（GAP-SET-001，S4-A5）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface SettlementRefundHoldMapper extends BaseMapper<SettlementRefundHold> {

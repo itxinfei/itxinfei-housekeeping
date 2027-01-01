@@ -9,7 +9,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * <p>状态机：1 待生成 → 2 待确认 →（确认）3 已确认 →（打款）4 已打款 →（归档）5 已归档；
  * 2 待确认 →（异议）6 有异议 →（运营处理）2 待确认。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public enum SettlementStatusEnum {
 

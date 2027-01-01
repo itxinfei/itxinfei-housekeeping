@@ -12,7 +12,7 @@ import java.util.List;
  *
  * <p>必填原因；调整额可为负；生成 {@code item_type=4 人工调整} 明细并回写结算单净额。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "结算单人工调整请求")

@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 用户持有的次卡/权益包（MK-CARD-001）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @Data

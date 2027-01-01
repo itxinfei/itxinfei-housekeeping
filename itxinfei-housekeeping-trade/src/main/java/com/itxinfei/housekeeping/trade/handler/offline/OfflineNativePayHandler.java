@@ -20,7 +20,7 @@ import java.util.Map;
  * 现金、对公转账这类收款不经过第三方，没有"统一下单"这一步：这里只把交易单补齐为付款中，
  * 二维码内容为空，等运营在后台确认到账后再置为已付款（见 NotifyService#confirmOfflinePay）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component("offlineNativePayHandler")

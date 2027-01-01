@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 运营端手动作废优惠券入参（OP-CPN-003）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "运营端手动作废优惠券入参")

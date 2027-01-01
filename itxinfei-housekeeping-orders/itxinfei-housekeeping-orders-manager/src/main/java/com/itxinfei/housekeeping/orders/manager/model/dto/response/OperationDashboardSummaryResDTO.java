@@ -11,7 +11,7 @@ import java.math.BigDecimal;
  * <p>本地可算指标（今日订单量/成交额/待接单/退款失败/活跃服务者/超时）在 orders-manager 落库计数；
  * 跨域指标（待审核认证/差评待处理）由 customer 内部接口返回，远程失败时兜底为 0，不阻断看板。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "运营看板首页汇总")

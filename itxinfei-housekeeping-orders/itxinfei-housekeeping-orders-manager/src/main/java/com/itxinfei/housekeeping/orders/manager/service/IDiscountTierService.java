@@ -10,7 +10,7 @@ import java.math.BigDecimal;
  * 规则、档位、开关全部读参数中心（marketing.pass.tier.*），改后即时生效。
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-26
  */
 public interface IDiscountTierService {

@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
  * 查询不改状态（状态只由运营确认收款推进）；关单直接置取消；
  * 退款按"运营已实际退回并登记"处理，置退款成功，退款单号带 offline- 前缀便于对账甄别。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component("offlineBasicPayHandler")

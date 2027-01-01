@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  * <p>逐项承载证件/健康证/无犯罪承诺/技能证书/培训合格；审核状态、有效期、驳回原因独立落库，
  * 不把材料过期写成账号冻结（能力级，见施工单 §8.2）。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

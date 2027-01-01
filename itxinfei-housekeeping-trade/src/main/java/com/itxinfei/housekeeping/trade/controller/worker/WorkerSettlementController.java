@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <p>路径前缀 {@code /worker/settlement}，主体归属以登录主体 id + 个体类型为准。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestController("trade-worker-settlement")
 @RequestMapping("/worker/settlement")

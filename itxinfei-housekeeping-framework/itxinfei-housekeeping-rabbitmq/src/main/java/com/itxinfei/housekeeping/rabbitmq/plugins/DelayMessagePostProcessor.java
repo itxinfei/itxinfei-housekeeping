@@ -8,7 +8,7 @@ import org.springframework.amqp.core.MessagePostProcessor;
 /**
  * 延迟消息处理器
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class DelayMessagePostProcessor implements MessagePostProcessor {
 

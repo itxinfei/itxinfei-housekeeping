@@ -39,7 +39,7 @@ import java.math.RoundingMode;
  * 前端沿用现有二维码渲染逻辑即可；买家在 Antom 托管页完成支付，结果以异步通知为准，
  * 同步跳转（redirect）不作为最终支付状态。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component("antomNativePayHandler")

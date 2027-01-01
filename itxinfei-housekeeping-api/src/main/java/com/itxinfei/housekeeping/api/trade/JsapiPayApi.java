@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 /**
  * JSAPI / 小程序支付内部接口
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @FeignClient(contextId = "itxinfei-housekeeping-trade-jsapi", value = "itxinfei-housekeeping-trade", path = "/trade/inner/jsapi")
 public interface JsapiPayApi {

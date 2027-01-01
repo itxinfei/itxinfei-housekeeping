@@ -4,7 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class Base64Utils {
 

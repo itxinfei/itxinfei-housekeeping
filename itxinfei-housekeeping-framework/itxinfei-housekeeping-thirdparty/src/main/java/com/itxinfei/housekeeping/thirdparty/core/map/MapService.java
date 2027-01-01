@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.thirdparty.core.map;
 import com.itxinfei.housekeeping.thirdparty.dto.MapLocationDTO;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface MapService {
     /**

@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 运营端违约聚合条目（OP-BRK-001）：按服务者汇总累计与近 30 天违约次数。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "运营端违约聚合条目")

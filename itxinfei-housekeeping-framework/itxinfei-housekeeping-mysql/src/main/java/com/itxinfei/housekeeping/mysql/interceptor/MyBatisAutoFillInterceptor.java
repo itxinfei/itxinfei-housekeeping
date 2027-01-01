@@ -15,7 +15,7 @@ import static com.itxinfei.housekeeping.mysql.constants.DbFiledConstants.CREATE_
 import static com.itxinfei.housekeeping.mysql.constants.DbFiledConstants.UPDATE_BY;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class MyBatisAutoFillInterceptor implements InnerInterceptor {
 

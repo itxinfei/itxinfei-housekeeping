@@ -30,7 +30,7 @@ import java.util.List;
  * 订单表 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-07-10
  */
 public interface IOrdersManagerService extends IService<Orders> {

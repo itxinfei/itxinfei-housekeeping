@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * JSAPI / 小程序支付响应模型（返回小程序端调起支付所需参数）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class JsapiPayResDTO {

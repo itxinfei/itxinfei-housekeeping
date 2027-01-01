@@ -6,7 +6,7 @@ import lombok.Getter;
 /**
  * 材料审核状态（S4-B1）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Getter
 @AllArgsConstructor

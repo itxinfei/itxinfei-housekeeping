@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
  * 退款默认成功；要验证"退款失败重试"链路，把 refund_record 的 refund_status 手工改成 1
  * 让定时任务重新查一次（见 docs/方案设计/08-支付链路模拟环境.md）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component("mockBasicPayHandler")

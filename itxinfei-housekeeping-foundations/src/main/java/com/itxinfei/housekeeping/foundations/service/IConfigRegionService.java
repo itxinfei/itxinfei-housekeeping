@@ -13,7 +13,7 @@ import java.util.List;
  * 区域业务配置 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-08-21
  */
 public interface IConfigRegionService extends IService<ConfigRegion> {

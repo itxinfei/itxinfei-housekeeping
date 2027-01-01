@@ -14,7 +14,7 @@ import java.math.BigDecimal;
  * <p>佣金率唯一真源在参数中心，存小数（0.15 = 15%），禁止 /100 折算；
  * 遗留 DTO 百分数字段与 {@code RegionUtils.calculateCommissionRate} 已废弃，业务代码不得再读。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component

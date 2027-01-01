@@ -13,7 +13,7 @@ import java.math.BigDecimal;
  * 支付成功时把 config_region 全部参数与 serve.price 快照进 biz_snapshot，
  * 派单、退款、评价只读快照，不实时读配置——同一订单结果可复现，不受配置变更影响。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 @Data

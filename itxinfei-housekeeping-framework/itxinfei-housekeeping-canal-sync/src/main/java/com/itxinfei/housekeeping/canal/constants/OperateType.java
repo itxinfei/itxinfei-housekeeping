@@ -1,7 +1,7 @@
 package com.itxinfei.housekeeping.canal.constants;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class OperateType {
     /**

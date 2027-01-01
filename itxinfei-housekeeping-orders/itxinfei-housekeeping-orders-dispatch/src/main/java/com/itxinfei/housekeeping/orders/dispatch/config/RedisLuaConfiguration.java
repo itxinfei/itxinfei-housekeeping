@@ -7,7 +7,7 @@ import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.scripting.support.ResourceScriptSource;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Configuration
 public class RedisLuaConfiguration {

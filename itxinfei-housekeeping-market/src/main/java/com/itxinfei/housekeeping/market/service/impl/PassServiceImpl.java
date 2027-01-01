@@ -42,7 +42,7 @@ import java.util.stream.Collectors;
  * 次卡/权益包服务实现（MK-CARD-001）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @Service

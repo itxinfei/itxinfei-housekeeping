@@ -16,7 +16,7 @@ import java.time.format.DateTimeFormatter;
  * <p>与 {@link Jackson3LocalDateTimeSerializer} 对称：出站统一输出带空格的格式，
  * 入站要能同时兼容两种写法，否则 Feign 对端按本地格式返回的时间字符串会解码失败。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class Jackson3LocalDateTimeDeserializer extends ValueDeserializer<LocalDateTime> {
 

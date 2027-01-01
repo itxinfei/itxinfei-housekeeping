@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Mapper;
  * 用户次卡 Mapper（MK-CARD-001）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @Mapper

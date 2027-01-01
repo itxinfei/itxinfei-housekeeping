@@ -11,7 +11,7 @@ import com.itxinfei.housekeeping.trade.model.domain.Trading;
  * 还要给「不在 MQ 体系内」的外部项目（itxinfei-eldercare / itxinfei-social 等）投 HTTP 回调，
  * 失败按指数退避重试。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface PayNotifyTaskService extends IService<PayNotifyTask> {
 

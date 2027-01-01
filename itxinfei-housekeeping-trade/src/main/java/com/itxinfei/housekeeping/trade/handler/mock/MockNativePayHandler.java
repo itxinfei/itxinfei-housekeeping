@@ -27,7 +27,7 @@ import java.util.Map;
  * 页面把带签名的参数 POST 回 {@code /open/notify/mock/{enterpriseId}}，
  * 走与微信/支付宝回调同一段验签、金额校验、幂等落库逻辑。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component("mockNativePayHandler")

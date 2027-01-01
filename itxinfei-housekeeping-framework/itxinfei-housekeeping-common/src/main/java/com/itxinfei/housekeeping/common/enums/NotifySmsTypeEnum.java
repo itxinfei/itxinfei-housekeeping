@@ -10,7 +10,7 @@ import lombok.Getter;
  * 账号状态等<b>通知触达</b>场景。当前为测试假实现，模板文案在服务端本地渲染；
  * 接真实短信通道时，仅需将 {@link #template} 替换为平台模板 ID 并改下发动作。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Getter
 @AllArgsConstructor

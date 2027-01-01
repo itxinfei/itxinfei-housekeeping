@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @SpringBootApplication
 @Slf4j

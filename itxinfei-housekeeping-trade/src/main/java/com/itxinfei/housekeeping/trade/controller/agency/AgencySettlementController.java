@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
  * <p>路径前缀 {@code /agency/settlement}，由网关 trade 路由鉴权后转发；
  * 主体归属以登录主体 id + 机构类型为准。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestController("trade-agency-settlement")
 @RequestMapping("/agency/settlement")

@@ -6,7 +6,7 @@ import lombok.Getter;
 /**
  * 售后工单状态（需求文档 26 §2.3）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @Getter

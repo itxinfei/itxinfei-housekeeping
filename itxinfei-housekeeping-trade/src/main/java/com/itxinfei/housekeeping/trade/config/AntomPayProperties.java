@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
  * 沙箱凭据由 {@code antom sandbox create} 生成，只允许放环境变量或 Nacos，
  * 仓库内的 application.yml 只保留占位符，禁止把私钥写进代码或提交历史。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Component

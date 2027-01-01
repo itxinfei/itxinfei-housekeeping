@@ -26,7 +26,7 @@ import java.time.LocalDateTime;
  *     <li>BigDecimal 保留两位小数（向下取整）后输出字符串。</li>
  * </ul>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Configuration
 @ConditionalOnClass(ObjectMapper.class)

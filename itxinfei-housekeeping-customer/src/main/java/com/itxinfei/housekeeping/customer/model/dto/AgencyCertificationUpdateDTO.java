@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 /**
  * 机构认证信息更新模型
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create 2023/9/6 10:49
  **/
 @Data

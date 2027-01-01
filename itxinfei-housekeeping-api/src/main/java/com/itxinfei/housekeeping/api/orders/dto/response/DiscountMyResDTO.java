@@ -11,7 +11,7 @@ import java.math.BigDecimal;
  * 我的阶梯折扣视图（S3-A2）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-26
  */
 @Data

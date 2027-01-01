@@ -10,7 +10,7 @@ import java.util.List;
  *
  * <p>必填异议原因，且至少指定一条争议明细；提交后状态置为「有异议」。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "结算单异议请求")

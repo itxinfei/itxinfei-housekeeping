@@ -104,6 +104,12 @@
             <artifactId>shardingsphere-authority-simple</artifactId>
             <version>${shardingsphere-jdbc.version}</version>
         </dependency>
+        <!-- 单元测试（仓库测试开关默认 skip.tests=true，跑测试需 -Dskip.tests=false） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.yaml</groupId>
             <artifactId>snakeyaml</artifactId>

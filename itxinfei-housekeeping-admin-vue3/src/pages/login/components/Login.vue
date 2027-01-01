@@ -66,9 +66,10 @@ import { userLogins } from '@/api/user'
 const userStore = useUserStore()
 const loadSt = ref(false)
 
+// 演示账号不再写死在源码里：原预填明文口令已移除，演示环境请用部署时注入的账号登录
 const INITIAL_DATA = {
-  username: 'lisi',
-  password: '888itxinfei.CN764%...'
+  username: '',
+  password: ''
 }
 
 const FORM_RULES: Record<string, FormRule[]> = {

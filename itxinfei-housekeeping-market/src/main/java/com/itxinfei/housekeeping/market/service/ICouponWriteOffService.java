@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 优惠券核销表 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-09-22
  */
 public interface ICouponWriteOffService extends IService<CouponWriteOff> {

@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * 断言工具类，符合条件不会抛出异常，不符合条件则会抛出异常
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class AssertUtils {
     /**

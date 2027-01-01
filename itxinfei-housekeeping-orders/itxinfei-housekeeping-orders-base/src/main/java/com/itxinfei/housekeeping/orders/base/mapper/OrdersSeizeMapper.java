@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * 抢单池 Mapper 接口
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-08-15
  */
 public interface OrdersSeizeMapper extends BaseMapper<OrdersSeize> {

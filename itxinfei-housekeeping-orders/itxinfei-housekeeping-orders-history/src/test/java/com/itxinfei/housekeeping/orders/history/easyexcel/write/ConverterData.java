@@ -13,7 +13,7 @@ import lombok.Setter;
 /**
  * 基础数据类.这里的排序和excel里面的排序一致
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  **/
 @Getter
 @Setter

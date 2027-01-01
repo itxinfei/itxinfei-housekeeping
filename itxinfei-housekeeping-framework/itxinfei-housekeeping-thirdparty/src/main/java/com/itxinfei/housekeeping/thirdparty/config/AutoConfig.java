@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * 自动装配
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create 2023/7/6 15:19
  **/
 @Configuration

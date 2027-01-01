@@ -21,7 +21,7 @@ import java.util.List;
  * 只告警不拦启动：MOCK/OFFLINE 要在无凭据环境里跑通全链路，
  * 微信/支付宝缺配置时问题必须提前在启动日志里暴露，而不是等用户点支付才发现。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Component
 @Slf4j

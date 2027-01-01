@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
  * 次卡核销/回退流水行（S3-A5）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-26
  */
 @Data

@@ -29,7 +29,7 @@ import static org.mockito.Mockito.when;
 /**
  * 阶梯折扣档位计算单测（S3-A2）。只验档位判定与升档牵引，不连库、不起 Spring 容器。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 class DiscountTierServiceImplTest {
 

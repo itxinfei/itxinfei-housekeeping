@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.statemachine.core;
 /**
  * 状态抽象接口
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface StatusDefine {
 

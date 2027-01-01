@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 内部接口 - 敏感词库（GAP-EVL-001）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @FeignClient(contextId = "itxinfei-housekeeping-foundations-sensitive-word", value = "itxinfei-housekeeping-foundations",

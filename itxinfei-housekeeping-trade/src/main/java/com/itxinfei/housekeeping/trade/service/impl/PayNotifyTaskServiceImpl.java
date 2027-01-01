@@ -39,7 +39,7 @@ import java.util.concurrent.TimeUnit;
  * 签名约定：请求头 `X-Pay-Sign` = HMAC-SHA256(token, 原始 body) 的十六进制。
  * token 取配置 `xinfei.trade.notify.token`，为空时只发不签，仅限本地联调。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Service

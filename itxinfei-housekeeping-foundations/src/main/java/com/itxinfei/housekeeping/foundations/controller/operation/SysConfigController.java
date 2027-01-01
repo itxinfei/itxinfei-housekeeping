@@ -24,7 +24,7 @@ import java.util.List;
  * <p>
  * 页面结构：参数树（按域分组搜索）/ 生效范围切换 / 编辑（含范围校验）/ 变更历史 / 一键回滚。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 @Validated

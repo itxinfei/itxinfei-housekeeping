@@ -4,7 +4,7 @@ import com.itxinfei.housekeeping.foundations.model.dto.request.LoginReqDTO;
 
 /**
  * 登录相关业务
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface ILoginService {
     /**

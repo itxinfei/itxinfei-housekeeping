@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * 用户端-服务承诺（需求文档 26 §4）：目前仅开放不满意重做申请，超时必赔由系统判定
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @RestController("consumerPromiseController")

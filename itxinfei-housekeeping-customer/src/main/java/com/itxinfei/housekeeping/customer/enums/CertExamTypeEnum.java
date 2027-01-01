@@ -6,7 +6,7 @@ import lombok.Getter;
 /**
  * 准入考试类型（S4-B3 三关顺序不可跳）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Getter
 @AllArgsConstructor

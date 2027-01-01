@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
  * <p>路径前缀 {@code /operation/settlement}；打款仅已确认单、归档仅已打款单；
  * 已确认及之后金额不可改，调整只能在待确认/有异议单上进行。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestController("trade-operation-settlement")
 @RequestMapping("/operation/settlement")

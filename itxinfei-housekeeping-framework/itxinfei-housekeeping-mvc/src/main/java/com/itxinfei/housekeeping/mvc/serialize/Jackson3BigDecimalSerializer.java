@@ -10,7 +10,7 @@ import java.math.RoundingMode;
 /**
  * Jackson3 BigDecimal 序列化器：保留两位小数（向下取整）后输出字符串。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class Jackson3BigDecimalSerializer extends ValueSerializer<BigDecimal> {
 

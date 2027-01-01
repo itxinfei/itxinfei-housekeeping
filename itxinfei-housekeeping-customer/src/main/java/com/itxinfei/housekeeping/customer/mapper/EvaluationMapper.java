@@ -8,7 +8,7 @@ import com.itxinfei.housekeeping.customer.model.domain.Evaluation;
  *  Mapper 接口
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-09-11
  */
 public interface EvaluationMapper extends BaseMapper<Evaluation> {

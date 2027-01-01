@@ -5,7 +5,7 @@ import com.itxinfei.housekeeping.common.constants.ErrorInfo;
 /**
  * 禁止操作异常
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class ForbiddenOperationException extends CommonException {
 

@@ -11,7 +11,7 @@ import java.util.List;
  * 运营人员 Mapper 接口
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-07-03
  */
 public interface OperatorMapper extends BaseMapper<Operator> {

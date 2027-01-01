@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 交卷结果（S4-B3）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "交卷结果")

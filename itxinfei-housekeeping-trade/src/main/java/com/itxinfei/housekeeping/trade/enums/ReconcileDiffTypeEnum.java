@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.trade.enums;
 /**
  * 对账差异类型枚举（GAP-PAY-003）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public enum ReconcileDiffTypeEnum {
 

@@ -18,7 +18,7 @@ import java.math.BigDecimal;
  * 故本期先落 global/city 两级 + 发行方选择；待 foundations 提供带 objectId 的 resolve 接口后，
  * 由分配阶段二次覆盖补全「活动 > 机构 > 城市 > 平台」完整优先级（见 06 方案 §五）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component

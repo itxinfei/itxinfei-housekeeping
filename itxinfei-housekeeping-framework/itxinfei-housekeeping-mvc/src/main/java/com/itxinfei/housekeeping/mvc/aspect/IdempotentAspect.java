@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
  *
  * <p>Redis 不可用时降级放行并告警，不阻断业务主链路。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Aspect
 @Slf4j

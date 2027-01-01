@@ -22,7 +22,7 @@ import java.util.List;
  * 运营端 - 敏感词库维护（GAP-EVL-001）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @RestController("operationSensitiveWordController")

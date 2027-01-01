@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 准入材料审核请求体（S4-B2）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "准入材料审核请求体")

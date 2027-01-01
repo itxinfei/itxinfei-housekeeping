@@ -50,7 +50,7 @@ import java.util.List;
  * 售后工单实现（需求文档 26 §2）
  * <p>关键不变量：同一订单 + 同一类型同时最多一张未结案工单，由数据库唯一键 uk_orders_type_open 兜底。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @Slf4j

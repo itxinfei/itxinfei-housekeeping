@@ -6,7 +6,7 @@ import static java.net.HttpURLConnection.HTTP_FORBIDDEN;
 /**
  * 权限校验被拒
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class RequestForbiddenException extends CommonException{
 

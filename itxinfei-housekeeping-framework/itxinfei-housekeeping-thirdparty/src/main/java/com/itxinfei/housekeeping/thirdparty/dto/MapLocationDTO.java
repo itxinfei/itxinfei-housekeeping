@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * 地图定位信息
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create 2023/7/11 09:31
  **/
 @Data

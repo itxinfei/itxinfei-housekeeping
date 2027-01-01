@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 /**
  * 结算单明细响应（S4-A4，逐单可展开）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "结算单明细响应")

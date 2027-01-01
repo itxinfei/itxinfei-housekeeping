@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 订单保障（保险随单，需求文档 26 §3）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @Data

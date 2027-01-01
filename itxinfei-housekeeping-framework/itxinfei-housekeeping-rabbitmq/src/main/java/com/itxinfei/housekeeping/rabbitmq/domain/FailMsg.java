@@ -13,7 +13,7 @@ import java.io.Serializable;
  * 失败消息
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-07-11
  */
 @Data

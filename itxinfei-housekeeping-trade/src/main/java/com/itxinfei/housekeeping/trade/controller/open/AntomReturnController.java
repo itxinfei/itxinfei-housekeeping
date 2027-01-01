@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
  * 这里只做提示，不查单、不改单：支付结果一律以异步通知/查询接口为准，
  * 同步跳转可以被用户手动篡改，不能作为付款依据。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestController("antomReturnController")
 @Tag(name = "白名单接口 - Antom 同步跳回")

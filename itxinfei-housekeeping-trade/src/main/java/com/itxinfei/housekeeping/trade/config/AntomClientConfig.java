@@ -16,7 +16,7 @@ import jakarta.annotation.Resource;
  * 签名与验签全部在服务端完成：商户私钥只在这里出现，前端与二维码内容里不出现任何密钥。
  * clientId 缺失时不装配 Bean，ANTOM 渠道会明确抛出"未配置"，而不是带着空凭据去调网关。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Configuration

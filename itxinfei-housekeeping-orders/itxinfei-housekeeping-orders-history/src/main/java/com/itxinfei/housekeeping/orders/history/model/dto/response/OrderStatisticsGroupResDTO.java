@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 /**
  * 运营端订单多维统计分组结果（OP-DASH-002）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "订单多维统计分组结果")

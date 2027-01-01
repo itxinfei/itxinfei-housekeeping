@@ -34,7 +34,7 @@ import java.util.stream.Collectors;
  * <p>真源为库表 {@code serve_sync}；补偿动作：缺失补推、幽灵删除、字段漂移覆盖更新。
  * 数量受 {@code xinfei.job.es-reconcile.batch} 限制，单轮兜底，避免一次性全量压垮 ES。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Service

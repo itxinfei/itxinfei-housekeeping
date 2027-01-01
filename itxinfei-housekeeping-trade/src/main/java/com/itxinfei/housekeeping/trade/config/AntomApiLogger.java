@@ -19,7 +19,7 @@ import java.time.format.DateTimeFormatter;
  * 格式：{@code [Antom][{timestamp}][{API 或类型}] {body}}；私钥、卡号、CVV 写出前统一打码。
  * 仅开发联调用，上线前把 {@code xinfei.antom.debug-log} 置 false。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Component

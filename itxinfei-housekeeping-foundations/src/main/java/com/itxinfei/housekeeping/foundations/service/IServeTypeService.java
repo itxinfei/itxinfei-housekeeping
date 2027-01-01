@@ -11,7 +11,7 @@ import com.itxinfei.housekeeping.foundations.model.dto.response.ServeTypeResDTO;
 import java.util.List;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface IServeTypeService extends IService<ServeType> {
 

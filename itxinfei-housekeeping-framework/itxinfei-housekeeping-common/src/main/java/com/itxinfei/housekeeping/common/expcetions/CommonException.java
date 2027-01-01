@@ -12,7 +12,7 @@ import static java.net.HttpURLConnection.HTTP_BAD_REQUEST;
  *
  * <p>对外通过 {@code code + message} 透传；包装底层异常时保留根因 cause，避免堆栈丢失。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

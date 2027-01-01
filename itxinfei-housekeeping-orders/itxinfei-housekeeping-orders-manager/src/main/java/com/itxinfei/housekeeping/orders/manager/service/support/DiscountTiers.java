@@ -10,7 +10,7 @@ import java.util.List;
  * 阶梯折扣档位模型（S3-A2）：门槛升序、折扣率与门槛一一对应，档位求解与"下一档差距"只在此处算。
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-26
  */
 public class DiscountTiers {

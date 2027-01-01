@@ -10,7 +10,7 @@ import java.lang.reflect.Method;
  * （customer/foundations/trade/publics 等）在发起 Feign 调用时抛 {@code NoClassDefFoundError}。
  * 这里做一次性探测：有 Seata 就透传 XID，没有就返回 null，不影响原有请求头。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public final class SeataXidUtils {
 

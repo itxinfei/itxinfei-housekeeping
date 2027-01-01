@@ -24,7 +24,7 @@ import java.util.List;
 /**
  * 内部接口 - 优惠券核销/回退（供订单服务 Feign 调用，不对 C 端暴露）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-23
  */
 @RestController

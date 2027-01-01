@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 结算单详情响应（表头 + 明细列表，S4-A4）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "结算单详情响应")

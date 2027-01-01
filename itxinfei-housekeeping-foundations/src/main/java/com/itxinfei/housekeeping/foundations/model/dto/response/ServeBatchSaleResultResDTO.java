@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 区域服务批量上下架结果（OP-SRV-008）：成功数 + 失败明细。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "区域服务批量上下架结果")

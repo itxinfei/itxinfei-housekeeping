@@ -11,7 +11,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 优惠券使用回退记录 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-09-18
  */
 public interface ICouponUseBackService extends IService<CouponUseBack> {

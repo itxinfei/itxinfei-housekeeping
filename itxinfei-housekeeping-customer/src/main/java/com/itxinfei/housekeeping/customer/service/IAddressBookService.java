@@ -14,7 +14,7 @@ import java.util.List;
  * 地址薄 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-07-06
  */
 public interface IAddressBookService extends IService<AddressBook> {

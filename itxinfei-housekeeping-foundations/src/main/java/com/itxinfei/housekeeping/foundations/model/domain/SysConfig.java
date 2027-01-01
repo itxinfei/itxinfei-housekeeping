@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 /**
  * 系统配置（参数中心主表，需求文档 13 §6.1）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 @Data

@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 /**
  * 运营端违约记录条目（OP-BRK-001）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "运营端违约记录条目")

@@ -3,7 +3,7 @@ package com.itxinfei.housekeeping.foundations.constants;
 /**
  * 配置范围类型（sys_config.scope_type）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 public final class ConfigScopeType {

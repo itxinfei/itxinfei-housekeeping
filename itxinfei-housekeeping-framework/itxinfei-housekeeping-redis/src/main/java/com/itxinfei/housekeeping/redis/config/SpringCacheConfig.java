@@ -31,7 +31,7 @@ import java.util.Random;
 /**
  * SpringCache配置
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create 2023/8/15 10:04
  **/
 @Configuration

@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * <p>对账唯一依据：结算单汇总金额必须能由本表按 item_type 求和复算，误差 0；
  * 对不上则拒绝生成结算单并告警，不允许先出单再手工调平。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Builder

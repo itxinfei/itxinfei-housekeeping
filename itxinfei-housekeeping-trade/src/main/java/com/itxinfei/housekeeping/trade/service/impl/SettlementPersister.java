@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * 结算单落库事务组件（独立 Bean，避免自调用导致 {@code @Transactional} 失效）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Component
 public class SettlementPersister {

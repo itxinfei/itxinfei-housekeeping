@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 运营端 - 配置保存请求（需求文档 13 §5.2，保存即校验拦截）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 @Data

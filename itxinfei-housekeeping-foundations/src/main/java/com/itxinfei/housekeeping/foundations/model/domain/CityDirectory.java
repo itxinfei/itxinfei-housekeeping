@@ -14,7 +14,7 @@ import java.io.Serializable;
  * 城市编码表
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-07-04
  */
 @Data

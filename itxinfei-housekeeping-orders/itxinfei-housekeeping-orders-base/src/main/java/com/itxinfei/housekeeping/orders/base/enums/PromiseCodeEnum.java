@@ -6,7 +6,7 @@ import lombok.Getter;
 /**
  * 服务承诺编码（需求文档 26 §4.1）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-24
  */
 @Getter

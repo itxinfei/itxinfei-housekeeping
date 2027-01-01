@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * 由下期结算聚合成 {@code item_type=2 退款扣回} 明细；扣回额取该单已结算的 `net`（服务者实得部分），
  * 不是用户退款额。未出单的退款直接从 gross 排除，不进本表。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Builder

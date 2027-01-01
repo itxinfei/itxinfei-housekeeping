@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * 内部接口 - 参数中心读取（GAP-CFG-001，业务代码统一经此读配置，禁止直读 Nacos/@Value）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 @RestController

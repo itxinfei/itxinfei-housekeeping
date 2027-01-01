@@ -13,7 +13,7 @@ import lombok.experimental.Accessors;
  * 优惠券核销表
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-09-22
  */
 @Data

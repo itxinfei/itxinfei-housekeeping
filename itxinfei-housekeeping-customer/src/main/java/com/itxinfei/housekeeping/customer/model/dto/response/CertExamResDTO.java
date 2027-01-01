@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * 可参加考试项（S4-B3）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "可参加考试项")

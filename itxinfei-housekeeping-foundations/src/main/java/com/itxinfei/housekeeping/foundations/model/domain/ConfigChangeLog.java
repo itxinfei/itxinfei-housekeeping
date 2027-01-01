@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 /**
  * 配置变更审计日志（需求文档 13 §5.3，保留 2 年，只读不可改）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 @Data

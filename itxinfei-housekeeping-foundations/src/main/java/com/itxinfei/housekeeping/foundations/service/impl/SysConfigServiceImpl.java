@@ -41,7 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 三级查找：对象级 → 城市级 → 平台级，命中即返回；
  * 本地缓存 TTL 60 秒兜底；变更通过 Redis pub/sub `config-change` 频道即时刷新（≤5 秒生效）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 @Slf4j

@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * 参数中心配置值（内部批量读取）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-11-10
  */
 @Data

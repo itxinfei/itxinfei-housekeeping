@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * <p>口径：做账不做钱——本期不做自动代付，线下转账后回填凭证。
  * 汇总金额必须可由 {@link SettlementItem} 按 item_type 求和复算，误差 0。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Builder

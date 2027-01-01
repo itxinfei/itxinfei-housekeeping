@@ -13,7 +13,7 @@ import java.util.Map;
  * </ul>
  * Canal 中断/消费失败导致的漂移由此任务兜底重建。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface EsReconciliationService {
 

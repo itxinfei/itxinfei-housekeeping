@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * WxJava 的 spring-boot-starter 只适合单商户全量配置，所以这里按渠道台账手工构建并缓存。
  * 缓存 key 带 updateTime，改配置后自然换新实例，不需要重启。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Component
 @Slf4j

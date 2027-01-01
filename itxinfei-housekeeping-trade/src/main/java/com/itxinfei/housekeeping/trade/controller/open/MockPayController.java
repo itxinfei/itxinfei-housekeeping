@@ -26,7 +26,7 @@ import java.util.Map;
  * 回调与三方回调同路径风格 {@code /open/notify/mock/{enterpriseId}}，
  * 保证"回调 → 验签 → 金额校验 → 幂等 → MQ"整条链路被真实走一遍。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @RestController

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 /**
  * MinIO 对象存储配置
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Component
 @ConfigurationProperties(prefix = "minio")

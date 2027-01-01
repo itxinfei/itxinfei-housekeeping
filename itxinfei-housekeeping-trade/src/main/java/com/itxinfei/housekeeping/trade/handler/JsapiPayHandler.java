@@ -5,7 +5,7 @@ import com.itxinfei.housekeeping.trade.model.domain.Trading;
 /**
  * jsapi下单处理
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface JsapiPayHandler {
 

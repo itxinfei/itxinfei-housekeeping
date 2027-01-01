@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
  * <p>口径（规格 OP-DASH-001）：超时订单 = 派单超时 + 服务超时。
  * 服务阶段迟到仅作看板提醒，不自动取消/记违约（见 06 规格自动动作边界）。</p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @AllArgsConstructor

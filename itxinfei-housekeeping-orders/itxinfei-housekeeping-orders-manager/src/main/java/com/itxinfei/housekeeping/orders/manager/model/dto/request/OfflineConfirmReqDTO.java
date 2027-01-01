@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 /**
  * 线下收款确认请求（现金/对公转账到账后由运营提交）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class OfflineConfirmReqDTO {

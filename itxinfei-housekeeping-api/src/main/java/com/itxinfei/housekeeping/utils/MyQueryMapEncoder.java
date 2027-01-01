@@ -13,7 +13,7 @@ import java.util.Map;
 
 /**
  * 请求参数序列化
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class MyQueryMapEncoder implements QueryMapEncoder {
     private static final ObjectMapper objectMapper = new ObjectMapper();
