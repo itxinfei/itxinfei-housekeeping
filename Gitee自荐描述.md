@@ -14,7 +14,7 @@
 https://gitee.com/itxinfei/itxinfei-housekeeping
 
 **开源协议**
-Apache-2.0（仅覆盖作者改造与新增部分；原始代码著作权归原作者，见 README「版权与 License」与 NOTICE）
+Apache-2.0（项目由心飞 itxinfei／心飞为你飞 开发维护，第三方依赖许可以各自上游发布物为准，归属声明见 README「版权与 License」与 NOTICE）
 
 **一句话简介**
 用户下单、机构接单、平台抽成一条链路跑完的家政服务 · 上门维修 O2O 系统：运营后台、机构端、服务人员端、用户端四端一体；订单用状态机驱动、按压力拆服务，支持 B2B2C 与 C2B2C 两种业务模式。

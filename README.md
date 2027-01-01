@@ -290,7 +290,7 @@ Canal 有个坑：起之前先在 MySQL 执行 `reset master` 并删掉旧的 `m
 
 ## 版权与 License
 
-本项目基于公开的家政 O2O 公开项目二次开发，原始代码著作权归原作者所有。作者改造与新增的部分（服务拆分调整、品牌更名、文档、配置与部署脚本）以 **Apache-2.0** 授权，见 [LICENSE](LICENSE)；该授权不覆盖原始代码，也不构成对其再许可，完整归属见 [NOTICE](NOTICE)。
+本项目由心飞（itxinfei／心飞为你飞）开发维护，以 **Apache-2.0** 授权发布，见 [LICENSE](LICENSE)；第三方依赖与组件的许可以各自上游发布物为准，完整归属声明见 [NOTICE](NOTICE)。
 
 参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，漏洞报告见 [SECURITY.md](SECURITY.md)。
 
