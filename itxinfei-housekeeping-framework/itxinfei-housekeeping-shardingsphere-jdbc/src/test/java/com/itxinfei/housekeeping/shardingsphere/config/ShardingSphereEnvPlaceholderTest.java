@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 2. ShardingSphere 自己的 Groovy 分片表达式 ${...} 必须原样保留，否则整份配置报废；
  * 3. KEY 未定义时必须快速失败并点名变量，不允许静默使用假口令。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 class ShardingSphereEnvPlaceholderTest {
 
