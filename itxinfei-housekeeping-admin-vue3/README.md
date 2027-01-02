@@ -59,7 +59,7 @@ Vue 3 + TypeScript +Tdesign + Vite + pinia
 │   │   │   ├──switchBar              - tab切换
 │   │   │   ├──switchBarindex         - 首页tab切换
 │   │   │   ├──switchBartop           - 线条tab
-│   ├── czriComponents                - 组件包：常用，但是原有组件库实现不了，因此进行了二次开发
+│   ├── xfComponents                - 组件包：常用，但是原有组件库实现不了，因此进行了二次开发
 │   │   ├──index.less                 - 组件包样式
 │   ├── layouts                       - 页面架构
 │   │   ├──components				  - 页面架构公共组件
