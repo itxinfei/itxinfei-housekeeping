@@ -187,12 +187,12 @@ const goHome = () => {
 }
 .logofull {
   width: 140px;
-  height: 56px;
+  height: 48px;
   object-fit: contain;
 }
 .logo {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
 }
 .t-default-menu__inner .t-menu--scroll {
