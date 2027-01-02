@@ -1,6 +1,12 @@
 // ===== Dashboard 首屏（设计规范见 DESIGN.md）=====
 
 .home-wrapper {
+  // 全页卡片统一「只描边、不叠阴影」：描边 + 投影一起上会显脏
+  :deep(.t-card) {
+    box-shadow: none;
+    border: 1px solid var(--line);
+  }
+
   :deep(.t-card__header-wrapper) {
     font-size: var(--font-base);
     font-weight: 400;
@@ -44,7 +50,7 @@
   // ---- 今日概览指标（OP-DASH-001）----
   .overview-cards {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-4);
 
     .ov-card {
@@ -52,7 +58,6 @@
       background-color: var(--surface-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      box-shadow: var(--shadow-card);
 
       .ov-title {
         margin-bottom: var(--space-3);
@@ -86,11 +91,10 @@
     .leftCard,
     .rightCard {
       padding: var(--space-4);
-      height: 166px;
+      min-height: 166px;
       background-color: var(--surface-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      box-shadow: var(--shadow-card);
 
       .title {
         position: relative;
@@ -166,6 +170,13 @@
         }
       }
 
+      // 区块标题与「快捷入口」「订单数趋势」「用户分析」统一成 16px/600
+      > .title {
+        margin-bottom: var(--space-4);
+        font-size: var(--font-lg);
+        font-weight: 600;
+      }
+
       .cardBox {
         display: flex;
 
@@ -221,7 +232,7 @@
     }
 
     .leftCard {
-      width: calc((100% - 20px) * 0.546);
+      width: calc((100% - var(--space-4)) * 0.546);
     }
 
     .rightCard {
@@ -251,8 +262,7 @@
 
 // ---- 经营分析（operate.vue）----
 .operate {
-  margin-left: var(--space-1);
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-3);
   font-size: var(--font-lg);
   font-weight: 600;
   color: var(--text-title);
@@ -265,28 +275,32 @@
   }
 }
 
-.statistics {
-  padding: var(--space-4) var(--space-4);
+// 带日期与导出按钮的标题行：控件跟着标题走，不再单独占一张空卡
+.operate--with-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
   margin-bottom: var(--space-4);
-  background-color: var(--surface-card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
 
   .export {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     gap: var(--space-3);
+    // 标题行是 16px/600，控件要回到正文口径，不能被标题的字号字重带跑
+    font-size: var(--font-base);
+    font-weight: 400;
+    color: var(--text-body);
 
     .bt {
       transition: var(--transition-interactive);
       display: inline-block;
       width: auto;
-      height: 32px;
+      height: var(--control-sm);
       padding: 0 var(--space-4);
-      line-height: 32px;
+      line-height: var(--control-sm);
       white-space: nowrap;
+      color: var(--color-white);
       background: var(--brand);
       border-radius: var(--radius-md);
 
@@ -314,12 +328,12 @@
   }
 
   .home-wrapper .overview-cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media screen and (max-width: 768px) {
   .home-wrapper .overview-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 }

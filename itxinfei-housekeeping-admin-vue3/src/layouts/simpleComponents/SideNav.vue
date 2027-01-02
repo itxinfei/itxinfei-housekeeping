@@ -175,8 +175,14 @@ const goHome = () => {
   margin-top: var(--space-6);
   height: auto;
 }
-:deep(.yldj-side-nav-logo-wrapper) {
+// logo 要在侧栏正中：TDesign 对 .t-menu__logo > * 写了左边距（展开 32px、收起 16px），
+// 叠加 40/140 宽的 logo 后整列偏右，这里用同层级的后代选择器盖掉，不用 !important
+:deep(.t-menu__logo > .yldj-side-nav-logo-wrapper) {
   height: auto;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 .logofull {
   width: 140px;

@@ -153,8 +153,7 @@ const onCurrencyChange = (count: string[] | number[], countDate: string[]) => {
 
 <style lang="less" scoped>
 .dashboard-chart-card {
-  padding: var(--td-comp-paddingTB-l) var(--space-5);
-  padding-top: 0;
+  padding: var(--space-4);
 
   :deep(.t-card__header) {
     padding-bottom: var(--space-4);

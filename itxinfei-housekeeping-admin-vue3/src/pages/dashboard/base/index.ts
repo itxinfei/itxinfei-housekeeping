@@ -157,7 +157,8 @@ export function getLineChartDataSet({
       }
     },
     grid: {
-      left: '0',
+      // 左留 36px 给首个日期标签，否则「2025-01-01」会被画布切掉前半截
+      left: '36px',
       right: '20px',
       top: '15px',
       bottom: '0',

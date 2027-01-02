@@ -150,7 +150,6 @@ const handleToPath = (url) => {
   background-color: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
 
   .title {
     margin-bottom: var(--space-4);
@@ -171,12 +170,16 @@ const handleToPath = (url) => {
       gap: var(--space-2);
       height: 44px;
       padding: 0 var(--space-3);
-      border: 1px solid var(--line);
+      // 卡里再套描边小卡会显得碎，这里用浅底块，只有 hover 才出现品牌色
+      background-color: var(--fill-hover);
+      border: 1px solid transparent;
       border-radius: var(--radius-md);
       color: var(--text-body);
       font-size: var(--font-base);
       cursor: pointer;
-      transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+      transition: border-color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
 
       &:hover {
         border-color: var(--brand);

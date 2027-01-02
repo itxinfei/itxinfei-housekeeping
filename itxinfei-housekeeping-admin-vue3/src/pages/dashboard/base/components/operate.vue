@@ -1,10 +1,6 @@
 <template>
-  <div class="operate">经营分析</div>
-  <div class="statistics">
-    <!--    <div class="tips">
-      <span></span
-      >此数据统计的订单为统计时间内，已结束订单15个自然日之后的数据（已结束订单包含已取消、已关闭、已完成订单）
-    </div>-->
+  <div class="operate operate--with-tools">
+    <div class="operate-title">经营分析</div>
     <div class="export">
       <t-date-range-picker
         ref="datePicker"

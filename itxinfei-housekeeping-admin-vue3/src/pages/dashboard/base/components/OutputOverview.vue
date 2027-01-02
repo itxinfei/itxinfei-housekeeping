@@ -10,7 +10,7 @@
         id="funnelContainer"
         ref="funnelContainer"
         class="dashboard-chart-container"
-        :style="{ width: '99.6%', height: `${resizeTime * 400}px` }"
+        :style="{ width: '100%', height: `${resizeTime * 320}px` }"
       />
     </div>
     <div class="rightCard">
@@ -19,7 +19,7 @@
         id="DoubleMonitorContainer"
         ref="DoubleMonitorContainer"
         class="dashboard-chart-container"
-        :style="{ width: '99.6%', height: `${resizeTime * 400}px` }"
+        :style="{ width: '100%', height: `${resizeTime * 320}px` }"
       />
     </div>
   </div>
@@ -124,11 +124,11 @@ const updateContainer = () => {
   }
   monitorChart.resize({
     width: DoubleMonitorContainer.clientWidth,
-    height: resizeTime.value * 400
+    height: resizeTime.value * 320
   })
   funnelChart.resize({
     width: funnelContainer.clientWidth,
-    height: resizeTime.value * 400
+    height: resizeTime.value * 320
   })
 }
 
@@ -157,20 +157,20 @@ watch(
     if (store.isSidebarCompact) {
       monitorChart.resize({
         width: DoubleMonitorContainer.clientWidth + 160,
-        height: resizeTime.value * 400
+        height: resizeTime.value * 320
       })
       funnelChart.resize({
         width: funnelContainer.clientWidth + 160,
-        height: resizeTime.value * 400
+        height: resizeTime.value * 320
       })
     } else {
       monitorChart.resize({
         width: DoubleMonitorContainer.clientWidth - 160,
-        height: resizeTime.value * 400
+        height: resizeTime.value * 320
       })
       funnelChart.resize({
         width: funnelContainer.clientWidth - 160,
-        height: resizeTime.value * 400
+        height: resizeTime.value * 320
       })
     }
   }
@@ -236,23 +236,22 @@ const onCurrencyChange = (
 <style lang="less" scoped>
 .leftCard,
 .rightCard {
-  padding: var(--space-4) var(--space-4);
+  padding: var(--space-4);
   background-color: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  width: calc((100% - 20px) * 0.5);
-  height: calc(((100% - 20px) * 0.5) * 0.651);
+  // 宽度用 gap 的同一变量，高度交给内容，避免 20px/0.651 这类魔法数字让右边缘差 4px
+  width: calc((100% - var(--space-4)) / 2);
 
   .title {
     display: flex;
     align-items: center;
     justify-content: space-between;
     position: relative;
-    height: 38px;
-    margin-bottom: 25px;
-    font-size: var(--font-base);
-    font-weight: 400;
+    min-height: 38px;
+    margin-bottom: var(--space-4);
+    font-size: var(--font-lg);
+    font-weight: 600;
     color: var(--text-title);
 
     :deep(.sw-box) {
@@ -265,14 +264,10 @@ const onCurrencyChange = (
   }
 }
 
-.leftCard {
-  margin-right: var(--space-4);
-}
-
 @media screen and (max-width: 1024px) {
   .leftCard,
   .rightCard {
-    margin-right: 0;
+    width: 100%;
   }
 
   .leftCard .title {
