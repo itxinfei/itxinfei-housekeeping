@@ -496,9 +496,7 @@ button {
   background-color: var(--fill-hover);
 }
 
-.tableBoxs .t-table__body tr.t-table__empty-row:hover {
-  background-color: rgba(255, 255, 255, 0);
-}
+// 空数据行的 hover 本来就只把背景设成透明（等于没变），删掉避免让人以为有交互
 
 .t-table__ellipsis {
   width: auto;
@@ -812,6 +810,9 @@ button {
 // 弹窗标题
 .t-dialog {
   border-radius: var(--radius-lg);
+  // 弹层的出现/关闭是 tdesign 自己的动画，这里声明过渡是为了让尺寸、
+  // 圆角等状态变化不掉帧；不要在这里加 scale，会和组件动画打架
+  transition: var(--transition-surface);
 }
 
 // 弹窗主体：内容超过一屏时内部滚动，避免底部按钮落在视口外
@@ -960,75 +961,6 @@ button {
   right: 0;
 }
 
-// 上传图片按钮样式
-.upbtn {
-  width: 112px;
-  height: 32px;
-  background: var(--color-white);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
-  color: var(--color-bk1);
-  padding: var(--space-1) var(--space-4);
-  margin-top: var(--space-2);
-  // 文字上下居中
-  line-height: 32px;
-  margin-left: 18.5px;
-  margin-top: auto;
-            bottom: 63px;;
-  cursor: pointer;
-  outline: transparent;
-
-  &:hover {
-    color: var(--color-main);
-    border-color: var(--color-main);
-
-    span {
-      svg {
-        width: 16px;
-
-        // 修改svg的颜色
-        path {
-          fill: var(--color-main);
-        }
-      }
-    }
-  }
-
-  // 按下时
-  &:active {
-    color: var(--color-active);
-    border-color: var(--color-active);
-
-    span {
-      svg {
-        width: 16px;
-
-        // 修改svg的颜色
-        path {
-          fill: var(--color-active);
-        }
-      }
-    }
-  }
-
-  span {
-    // 居中
-    display: block;
-    vertical-align: middle;
-    line-height: 12px;
-    margin-right: var(--space-2);
-
-    svg {
-      width: 16px;
-
-      // 修改svg的颜色
-      path {
-        fill: var(--color-bk1);
-      }
-    }
-  }
-}
-
 // 输入框
 // 输入框hover
 .t-input:hover {
@@ -1161,6 +1093,12 @@ button {
   margin-left: var(--space-2);
   margin-right: var(--space-2);
 }
+// 收起态（只留图标）侧栏宽度紧张，把所有菜单项的内缩归零，保持原来的紧凑观感
+.yldj-sidebar-compact .t-default-menu .t-menu__item {
+  margin-left: 0;
+  margin-right: 0;
+}
+
 .yldj-sidebar-compact .t-default-menu .t-menu__item.t-is-active:not(.t-is-opened){
   margin-left: 0;
   margin-right: 0;
@@ -1225,19 +1163,25 @@ button {
   }
 }
 
-// 侧栏菜单 hover 会左右内缩 8px，把 margin 一起纳入 motion token，避免瞬移
+// 侧栏菜单项常态就带 8px 左右内缩和圆角（与选中态一致）；
+// 早前是 hover 时才加 margin/border-radius，悬停整列文字会左右抽动，属于布局动画
 .t-default-menu .t-menu__item {
-  transition: var(--transition-interactive),
-    margin-left var(--duration-base) var(--ease-out),
-    margin-right var(--duration-base) var(--ease-out),
-    border-radius var(--duration-base) var(--ease-out);
+  margin-left: var(--space-2);
+  margin-right: var(--space-2);
+  border-radius: var(--radius-sm);
+
+  // 图标是 fill/stroke 换色，得单独挂过渡
+  .t-icon rect,
+  .t-icon path,
+  .t-fake-arrow path {
+    transition: fill var(--duration-fast) var(--ease-out),
+      stroke var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
 }
 
 .t-default-menu .t-menu__item:hover:not(.t-is-active):not(.t-is-disabled) {
   background-color: var(--fill-hover);
-  border-radius: var(--radius-sm);
-  margin-left: var(--space-2);
-  margin-right: var(--space-2);
   .t-menu__content{
     color: var(--color-main);
   }
@@ -1756,6 +1700,11 @@ button {
   }
 }
 
+// 树节点文字换色也走 token（hover 规则只改颜色，过渡要挂在常态上）
+.t-tree__label span {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
 // 树状图选中样式
 .t-tree--hoverable .t-tree__label:not(.t-is-active):not(.t-is-checked):hover,
 .t-is-active .t-tree__label {
@@ -1786,8 +1735,74 @@ button {
   box-shadow: var(--shadow-card);
 }
 
+// 开关滑块按 Toggle 配方走 350ms；滑杆/轨道用带回弹的曲线，推起来有"被吸住"的手感
+.t-switch__handle {
+  transition-duration: var(--duration-toggle);
+}
+
+.t-slider__button-wrapper,
+.t-slider__track {
+  transition-timing-function: var(--ease-spring);
+}
+
+// 弹层/弹窗入场动画：组件挂载时播一次，250ms 从 0.97/0.96 放大到 1（对齐 transitions.dev 配方）；
+// 退出是组件直接卸载，CSS 拿不到时机，所以只有入场有动画
+@keyframes xf-surface-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(calc(-1 * var(--space-1)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes xf-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.t-popup__content,
+.t-select__dropdown,
+.t-cascader__panel,
+.t-dropdown {
+  animation: xf-surface-in var(--duration-open) var(--ease-smooth-out);
+}
+
+.t-dialog {
+  animation: xf-dialog-in var(--duration-open) var(--ease-smooth-out);
+}
+
+// 系统要求减少动态效果时，入场动画一起关掉
+@media (prefers-reduced-motion: reduce) {
+  .t-popup__content,
+  .t-select__dropdown,
+  .t-cascader__panel,
+  .t-dropdown,
+  .t-dialog {
+    animation: none;
+  }
+}
+
+// 弹层表面（下拉、气泡、级联）统一走 surface 过渡；
+// 入场挂载由 tdesign 完成，这里保证挂载后的大小/位移变化不硬跳
+.t-popup__content,
+.t-select__dropdown,
+.t-cascader__panel,
+.t-dropdown {
+  transition: var(--transition-surface);
+}
+
 //按钮点击，hover样式
 .btn-hover-active {
+  transition: var(--transition-interactive);
   cursor: pointer;
   border-radius: var(--radius-sm);
 
@@ -2193,6 +2208,7 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
+  transition: background-color var(--duration-fast) var(--ease-out);
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   background-clip: content-box;

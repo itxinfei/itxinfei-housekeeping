@@ -59,9 +59,11 @@ const changeSearchFocus = (value: boolean) => {
   margin-left: var(--space-4);
   .hover-active {
     .t-input__inner {
+      transition: background var(--duration-fast) var(--ease-smooth-out);
       background: var(--td-bg-color-secondarycontainer);
     }
     .t-icon {
+      transition: color var(--duration-fast) var(--ease-out);
       color: var(--td-brand-color);
     }
   }

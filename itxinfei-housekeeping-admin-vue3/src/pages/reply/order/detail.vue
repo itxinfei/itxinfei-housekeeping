@@ -846,6 +846,9 @@ const transferText = (text) => {
               }
               .reply {
                 transition: var(--transition-interactive);
+                span {
+                  transition: color var(--duration-fast) var(--ease-out);
+                }
                 div {
                   width: 20px;
                   height: 20px;

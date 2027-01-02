@@ -19,6 +19,10 @@
     color: var(--brand-active);
   }
 
+  :deep(a) {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
   :deep(a:hover) {
     color: var(--brand);
   }
@@ -103,11 +107,23 @@
           margin-left: var(--space-1);
 
           .beizhu {
+            position: relative;
             display: inline-block;
             width: 18px;
             height: 18px;
             background-image: url('@/assets/icon_beizhu@2x.png');
             background-size: 100% 100%;
+
+            // 选中态的图标叠一层，用透明度过渡；直接换 background-image 是硬切
+            &::after {
+              content: '';
+              position: absolute;
+              inset: 0;
+              background-image: url('@/assets/icon_beizhu_sel@2x.png');
+              background-size: 100% 100%;
+              opacity: 0;
+              transition: opacity var(--duration-fast) var(--ease-out);
+            }
           }
 
           .hover {
@@ -139,9 +155,8 @@
           }
 
           &:hover {
-            .beizhu {
-              background-image: url('@/assets/icon_beizhu_sel@2x.png');
-              background-size: 100% 100%;
+            .beizhu::after {
+              opacity: 1;
             }
 
             .hover {

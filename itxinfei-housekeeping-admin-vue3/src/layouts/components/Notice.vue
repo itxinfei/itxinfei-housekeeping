@@ -167,6 +167,7 @@ const goDetail = () => {
       background: var(--td-bg-color-container-hover);
 
       .msg-content {
+        transition: color var(--duration-fast) var(--ease-out);
         color: var(--td-brand-color);
       }
 

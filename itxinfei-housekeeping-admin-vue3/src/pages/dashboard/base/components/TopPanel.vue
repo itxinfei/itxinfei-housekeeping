@@ -192,6 +192,13 @@ const handleToPath = (url) => {
       }
 
       .icon {
+        // 图标是 svg 的 fill/stroke 换色，挂过渡才不会硬切
+        .design-iconfont g,
+        .design-iconfont g[stroke],
+        .design-iconfont g[fill] {
+          transition: stroke var(--duration-fast) var(--ease-out),
+            fill var(--duration-fast) var(--ease-out);
+        }
         display: inline-flex;
         width: 20px;
         height: 20px;

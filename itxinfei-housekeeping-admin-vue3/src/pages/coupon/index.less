@@ -112,14 +112,16 @@
       left: 0;
       top: 0;
       opacity: 0;
+      transform: scale(0.97);
       background-color: var(--mask-image);
       color: var(--td-text-color-anti);
       line-height: 22px;
-      transition: opacity var(--duration-base) var(--ease-out);
+      transition: var(--transition-surface);
     }
 
     .tdesign-demo-image-viewer__ui-image:hover .tdesign-demo-image-viewer__ui-image--hover {
       opacity: 1;
+      transform: scale(1);
       cursor: pointer;
     }
 

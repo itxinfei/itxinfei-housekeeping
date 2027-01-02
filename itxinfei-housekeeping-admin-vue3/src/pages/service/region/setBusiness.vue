@@ -490,11 +490,23 @@ watch(
     display: flex;
     margin-left: var(--space-1);
     .beizhu {
+      position: relative;
       background-image: url('@/assets/icon_beizhu@2x.png');
       background-size: 100% 100%;
       width: 18px;
       height: 18px;
       display: inline-block;
+
+      // 选中态图标叠一层做交叉淡入，换图本身不可过渡
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url('@/assets/icon_beizhu_sel@2x.png');
+        background-size: 100% 100%;
+        opacity: 0;
+        transition: opacity var(--duration-fast) var(--ease-out);
+      }
     }
     .hover {
       display: none;
@@ -527,9 +539,8 @@ watch(
     }
 
     &:hover {
-      .beizhu {
-        background-image: url('@/assets/icon_beizhu_sel@2x.png');
-        background-size: 100% 100%;
+      .beizhu::after {
+        opacity: 1;
       }
       .hover {
         display: block;

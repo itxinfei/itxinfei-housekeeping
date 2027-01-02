@@ -349,6 +349,7 @@ defineExpose({
       background-color: transparent; /* 设置滚动条轨道背景色 */
     }
     &::-webkit-scrollbar-thumb {
+      transition: background-color var(--duration-fast) var(--ease-out);
       width: 4px;
       background-color: var(--scrollbar-thumb); /* 设置滚动条滑块颜色 */
       border-radius: var(--radius-xs); /* 设置滚动条滑块的圆角 */
@@ -427,6 +428,7 @@ defineExpose({
       background-color: transparent; /* 设置滚动条轨道背景色 */
     }
     &::-webkit-scrollbar-thumb {
+      transition: background-color var(--duration-fast) var(--ease-out);
       width: 4px;
       background-color: var(--scrollbar-thumb); /* 设置滚动条滑块颜色 */
       border-radius: var(--radius-xs); /* 设置滚动条滑块的圆角 */
