@@ -58,6 +58,7 @@ watch(
   padding-left: var(--space-1);
   padding-right: var(--space-1);
   .title {
+    transition: var(--transition-interactive);
     margin-right: 40px;
     position: relative;
     cursor: pointer;

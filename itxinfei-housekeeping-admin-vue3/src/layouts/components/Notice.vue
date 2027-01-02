@@ -161,9 +161,9 @@ const goDetail = () => {
     color: var(--td-text-color-primary);
     line-height: 22px;
     cursor: pointer;
+    transition: background-color var(--duration-base) var(--ease-out);
 
     &:hover {
-      transition: background 0.2s ease;
       background: var(--td-bg-color-container-hover);
 
       .msg-content {
@@ -172,13 +172,13 @@ const goDetail = () => {
 
       .t-list-item__action {
         button {
-          bottom: 16px;
+          transform: translateY(0);
           opacity: 1;
         }
       }
 
       .msg-time {
-        bottom: -6px;
+        transform: translateY(calc(-1 * var(--space-5)));
         opacity: 0;
       }
     }
@@ -196,16 +196,20 @@ const goDetail = () => {
         opacity: 0;
         position: absolute;
         right: 24px;
-        bottom: -6px;
+        // 与 .msg-time 同一基线，上下换位用 transform，不改 bottom 触发重排
+        bottom: 16px;
+        transform: translateY(var(--space-5));
+        transition: var(--transition-transform);
       }
     }
 
     .msg-time {
-      transition: all 0.2s ease;
       opacity: 1;
       position: absolute;
       right: 24px;
       bottom: 16px;
+      transform: translateY(0);
+      transition: var(--transition-transform);
       color: var(--td-text-color-secondary);
     }
   }

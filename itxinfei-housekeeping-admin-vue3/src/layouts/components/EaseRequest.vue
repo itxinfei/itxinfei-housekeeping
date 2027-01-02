@@ -425,6 +425,7 @@ const closeModal = () => {
   }
 }
 .easeRequest {
+  transition: var(--transition-interactive);
   position: fixed;
   right: 10px;
   top: 50%;

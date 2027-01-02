@@ -880,6 +880,7 @@ const confirmComments = async () => {
               margin-right: 34.3px;
             }
             .reply {
+              transition: var(--transition-interactive);
               div {
                 width: 20px;
                 height: 20px;
@@ -899,6 +900,7 @@ const confirmComments = async () => {
               margin-right: 34.3px;
             }
             .setTop {
+              transition: var(--transition-interactive);
               margin-right: 34.3px;
               div {
                 width: 20px;
@@ -918,6 +920,7 @@ const confirmComments = async () => {
               }
             }
             .delete {
+              transition: var(--transition-interactive);
               margin-right: var(--space-4);
               div {
                 width: 20px;
@@ -1020,6 +1023,7 @@ const confirmComments = async () => {
                   }
                 }
                 .reply {
+                  transition: var(--transition-interactive);
                   div {
                     width: 20px;
                     height: 20px;
@@ -1039,6 +1043,7 @@ const confirmComments = async () => {
                   margin-right: 34.3px;
                 }
                 .delete {
+                  transition: var(--transition-interactive);
                   margin-right: var(--space-4);
                   div {
                     width: 20px;
@@ -1064,6 +1069,7 @@ const confirmComments = async () => {
         .replyBoxBottom {
           // margin-left: 48.6px;
           .bt-more {
+            transition: var(--transition-interactive);
             color: var(--color-main);
             cursor: pointer;
             img {
@@ -1097,6 +1103,7 @@ const confirmComments = async () => {
   border-top: 1px solid var(--color-border);
   border-radius: 0 0 2px 2px;
   .bt-more {
+    transition: var(--transition-interactive);
     background: transparent;
     color: var(--color-main);
     &:hover {

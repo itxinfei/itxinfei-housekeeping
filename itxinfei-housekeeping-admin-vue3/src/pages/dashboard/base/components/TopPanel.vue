@@ -176,7 +176,7 @@ const handleToPath = (url) => {
       color: var(--text-body);
       font-size: var(--font-base);
       cursor: pointer;
-      transition: all var(--duration-fast) var(--ease-out);
+      transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 
       &:hover {
         border-color: var(--brand);

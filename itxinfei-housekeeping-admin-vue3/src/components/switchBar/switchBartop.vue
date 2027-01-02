@@ -54,6 +54,7 @@ watch(
     font-size: var(--font-lg);
     color: var(--color-bk3);
     .title {
+      transition: var(--transition-interactive);
       color: var(--color-bk2);
       font-size: var(--font-base);
       padding-left: var(--space-4);

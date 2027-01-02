@@ -486,6 +486,7 @@ watch(
     content: '*';
   }
   .description {
+    transition: var(--transition-interactive);
     display: flex;
     margin-left: var(--space-1);
     .beizhu {

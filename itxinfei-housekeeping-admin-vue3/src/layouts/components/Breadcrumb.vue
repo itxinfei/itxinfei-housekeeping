@@ -88,6 +88,7 @@ const handleRefresh = () => {
   display: flex;
   justify-content: space-between;
   .fresh {
+    transition: var(--transition-interactive);
     display: flex;
     align-items: center;
     gap: var(--space-1);

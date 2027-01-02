@@ -725,6 +725,7 @@ const transferText = (text) => {
         .op {
           display: flex;
           div {
+            transition: var(--transition-interactive);
             display: flex;
             cursor: pointer;
             color: var(--color-bk3);
@@ -742,6 +743,7 @@ const transferText = (text) => {
             }
           }
           .setTop {
+            transition: var(--transition-interactive);
             div {
               width: 20px;
               height: 20px;
@@ -758,6 +760,7 @@ const transferText = (text) => {
             }
           }
           .delete {
+            transition: var(--transition-interactive);
             div {
               width: 20px;
               height: 20px;
@@ -842,6 +845,7 @@ const transferText = (text) => {
                 }
               }
               .reply {
+                transition: var(--transition-interactive);
                 div {
                   width: 20px;
                   height: 20px;
@@ -861,6 +865,7 @@ const transferText = (text) => {
                 margin-right: 34.3px;
               }
               .delete {
+                transition: var(--transition-interactive);
                 span {
                   font-size: var(--font-base);
                 }

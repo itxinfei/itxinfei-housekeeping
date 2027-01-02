@@ -74,6 +74,7 @@ const handleDetail = (val: any) => {
 
 // 操作列文字按钮：间距 8、竖线 1px --line
 .op-btn {
+  transition: var(--transition-interactive);
   color: var(--brand);
   cursor: pointer;
 
@@ -86,6 +87,7 @@ const handleDetail = (val: any) => {
   }
 
   &.op-btn--danger {
+    transition: var(--transition-interactive);
     color: var(--state-danger);
 
     &:hover {

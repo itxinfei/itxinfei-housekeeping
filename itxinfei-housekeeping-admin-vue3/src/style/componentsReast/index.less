@@ -11,6 +11,95 @@
   margin-top: var(--space-2);
 }
 
+// 交互态过渡基线
+// 各业务页的 hover 原先要么没写过渡直接跳变，要么各写一套 0.2s ease；
+// 这里按交互元素统一挂 motion token，改时长只改 --duration-* 一处。
+// reduced-motion 段落复用了同一份清单，两处增删元素时保持一致
+.t-button,
+.t-input,
+.t-textarea__inner,
+.t-select,
+.t-radio,
+.t-checkbox,
+.t-checkbox__input,
+.t-radio__input,
+.t-switch,
+.t-tag,
+.t-link,
+.t-menu__item,
+.t-tabs__nav-item,
+.t-pagination__btn,
+.t-transfer__list-item,
+.t-list-item,
+.t-dropdown__item,
+.t-table tbody tr,
+.t-table th,
+.t-table thead.t-table__header,
+.t-table__sort-icon,
+.t-select-option,
+.t-date-picker__cell,
+.t-tree__label,
+.t-tree__icon,
+.t-range-input,
+.t-input__suffix > .t-icon,
+.tdesign-demo-image-viewer__ui-image,
+.t-menu__content,
+.t-tabs__nav-item-wrapper,
+.t-breadcrumb__inner,
+.t-cascader__item,
+.t-upload__card-container,
+.t-table__filter-icon,
+.t-date-picker__cell-inner,
+.design-iconfont g,
+a,
+button {
+  transition: var(--transition-interactive);
+}
+
+// 系统开了"减少动态效果"时，把上面这批交互过渡整体关掉
+@media (prefers-reduced-motion: reduce) {
+  .t-button,
+  .t-input,
+  .t-textarea__inner,
+  .t-select,
+  .t-radio,
+  .t-checkbox,
+  .t-checkbox__input,
+  .t-radio__input,
+  .t-switch,
+  .t-tag,
+  .t-link,
+  .t-menu__item,
+  .t-tabs__nav-item,
+  .t-pagination__btn,
+  .t-transfer__list-item,
+  .t-list-item,
+  .t-dropdown__item,
+  .t-table tbody tr,
+  .t-table th,
+  .t-table thead.t-table__header,
+  .t-table__sort-icon,
+  .t-select-option,
+  .t-date-picker__cell,
+  .t-tree__label,
+  .t-tree__icon,
+  .t-range-input,
+  .t-input__suffix > .t-icon,
+  .tdesign-demo-image-viewer__ui-image,
+  .t-menu__content,
+  .t-tabs__nav-item-wrapper,
+  .t-breadcrumb__inner,
+  .t-cascader__item,
+  .t-upload__card-container,
+  .t-table__filter-icon,
+  .t-date-picker__cell-inner,
+  .design-iconfont g,
+  a,
+  button {
+    transition: none;
+  }
+}
+
 
 // 组件库的布局重写 layout rewrite
 .t-layout__sider {
@@ -67,7 +156,7 @@
   text-decoration: none;
   margin-right: var(--space-5);
   cursor: pointer;
-  transition: color 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+  transition: color var(--duration-base) var(--ease-out);
 }
 
 .@{starter-prefix} {
@@ -149,7 +238,8 @@
     top: 0;
     bottom: 0;
     z-index: 200;
-    transition: all 0.3s;
+    // 只动宽度（折叠/展开），不再用 all 连带把其它属性一起缓动
+    transition: width var(--duration-slow) var(--ease-out);
     min-height: 100%;
 
 
@@ -201,12 +291,13 @@
     &-logo-normal {
       color: var(--td-brand-color);
       font: var(--td-font-body-large);
-      transition: all 0.3s;
+      transition: color var(--duration-slow) var(--ease-out);
     }
   }
 
   // 暗黑模式
   .modeStyle &-side-nav {
+    transition: var(--transition-interactive);
     background-color: var(--color-black);
     color: var(--color-white);
 
@@ -255,7 +346,7 @@
     &-logo-normal {
       color: var(--td-brand-color);
       font: var(--td-font-body-large);
-      transition: all 0.3s;
+      transition: color var(--duration-slow) var(--ease-out);
     }
 
     .t-menu__item {
@@ -320,15 +411,14 @@
 
   // 暗黑模式 - end
   // 侧边栏占位（高 0，只用于撑高度）：宽度跟随容器，避免固定 232 撑出横向滚动条
+  // 占位块在折叠前后样式完全一致，不需要过渡
   &-side-nav-placeholder {
     flex: 1 1 0;
     min-width: 0;
-    transition: all 0.3s;
 
     &-hidden {
       flex: 1 1 0;
       min-width: 0;
-      transition: all 0.3s;
     }
   }
 }
@@ -449,6 +539,7 @@
   }
 
   .formBox {
+    transition: var(--transition-interactive);
     border-bottom: 0 none;
   }
 }
@@ -614,6 +705,7 @@ button {
 }
 
 .t-pagination__number.t-is-current {
+  transition: var(--transition-interactive);
   border: 1px solid var(--color-main);
   color: var(--color-white);
   background-color: var(--color-main);
@@ -748,6 +840,7 @@ button {
   }
 
   .t-dialog__close {
+    transition: var(--transition-interactive);
     color: var(--color-bk3);
     width: var(--control-sm);
     height: var(--control-sm);
@@ -948,6 +1041,7 @@ button {
 .t-input--focused {
   border-color: var(--color-main);
   &:hover{
+    transition: var(--transition-interactive);
     border-color: var(--color-main);
   }
 }
@@ -1131,6 +1225,14 @@ button {
   }
 }
 
+// 侧栏菜单 hover 会左右内缩 8px，把 margin 一起纳入 motion token，避免瞬移
+.t-default-menu .t-menu__item {
+  transition: var(--transition-interactive),
+    margin-left var(--duration-base) var(--ease-out),
+    margin-right var(--duration-base) var(--ease-out),
+    border-radius var(--duration-base) var(--ease-out);
+}
+
 .t-default-menu .t-menu__item:hover:not(.t-is-active):not(.t-is-disabled) {
   background-color: var(--fill-hover);
   border-radius: var(--radius-sm);
@@ -1242,6 +1344,7 @@ button {
 
 // 多选项当前色和背景色
 .t-checkbox__input {
+  transition: var(--transition-interactive);
   border: 1px solid var(--color-border); //多选框边框线
 
   &:hover {
@@ -1398,7 +1501,7 @@ button {
   background-color: var(--mask-image);
   color: var(--td-text-color-anti);
   line-height: 22px;
-  transition: 0.2s;
+  transition: opacity var(--duration-base) var(--ease-out);
 }
 
 .tdesign-demo-image-viewer__ui-image:hover .tdesign-demo-image-viewer__ui-image--hover {
@@ -1678,6 +1781,7 @@ button {
 
 .t-card,
 .secondary-notification {
+  transition: var(--transition-interactive);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
 }
@@ -1703,9 +1807,11 @@ button {
 
 // 筛选弹框样式
 .t-popup[data-popper-placement^="bottom"] .t-popup__content--arrow {
+  transition: var(--transition-interactive);
   box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.10), 0 8px 10px 1px rgba(0, 0, 0, 0.06), 0 3px 14px 2px rgba(0, 0, 0, 0.05);
 
   .t-button--variant-base:not(.t-is-disabled):not(.t-button--ghost) {
+    transition: var(--transition-interactive);
     display: block;
     width: 100%;
     color: var(--color-bk1);

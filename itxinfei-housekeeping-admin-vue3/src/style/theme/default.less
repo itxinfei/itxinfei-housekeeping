@@ -64,6 +64,20 @@
   --ease-out: cubic-bezier(0.38, 0, 0.24, 1);
   --duration-fast: 0.15s;
   --duration-base: 0.2s;
+  // 只给侧栏折叠这类大块布局变化用，普通交互别用
+  --duration-slow: 0.3s;
+
+  // 交互态过渡：hover/active 只动颜色、背景、边框、阴影和图标填充，全站同一组时长与曲线
+  --transition-interactive: color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    fill var(--duration-fast) var(--ease-out),
+    stroke var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+  // 位移过渡：要动位置时用 transform，别改 bottom/width/margin
+  --transition-transform: transform var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
 }
 
 :root, :root[theme-color='defult']  {
@@ -134,6 +148,7 @@
 }
 
 a {
+  transition: var(--transition-interactive);
   text-decoration: none;
   color: var(--color-main);
 
@@ -163,6 +178,7 @@ a {
 .bt,
 .bt-grey,
 .bt-red {
+  transition: var(--transition-interactive);
   display: block;
   line-height: 32px;
   height: 32px;
@@ -191,6 +207,7 @@ a {
 }
 
 .bt-grey {
+  transition: var(--transition-interactive);
   color: var(--color-bk1);
   background: var(--color-bk7);
   cursor: pointer;
@@ -208,6 +225,7 @@ a {
 }
 
 .bt-red {
+  transition: var(--transition-interactive);
   color: var(--color-white);
   background: var(--color-error);
 
@@ -225,6 +243,7 @@ a {
 
 // 文字按钮（列表操作列统一品牌色，见 DESIGN.md 第 5 节）
 .font-bt {
+  transition: var(--transition-interactive);
   color: var(--brand);
   cursor: pointer;
 
@@ -238,6 +257,7 @@ a {
 }
 
 .font-del {
+  transition: var(--transition-interactive);
   color: var(--color-error);
   cursor: pointer;
 
@@ -251,6 +271,7 @@ a {
 }
 
 .font-bt2 {
+  transition: var(--transition-interactive);
   color: var(--color-font1);
   cursor: pointer;
 
@@ -261,6 +282,7 @@ a {
 }
 
 .font-bt3 {
+  transition: var(--transition-interactive);
   cursor: pointer;
 
   &:hover {
@@ -275,6 +297,7 @@ a {
 }
 
 .font-bt4 {
+  transition: var(--transition-interactive);
   color: var(--color-font3);
   cursor: pointer;
 
@@ -286,6 +309,7 @@ a {
 
 // 禁用样式
 .text-forbidden {
+  transition: var(--transition-interactive);
   // color: var(--color-disable);
   opacity: 0.3;
   cursor: no-drop;
