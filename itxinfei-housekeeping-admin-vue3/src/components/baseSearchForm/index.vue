@@ -65,7 +65,7 @@
           <button class="bt-grey wt-60" @click="handleReset()">重置</button>
           <button class="bt wt-60" @click="handleSearch()">搜索</button>
           <t-tooltip
-            v-if="foldable"
+            v-if="canFold"
             :content="expanded ? '收起筛选' : '更多筛选'"
             placement="top"
           >
@@ -108,6 +108,9 @@ interface Props {
   searchOnReset?: boolean
   // 变化即重置（用于跟随父级切换 tab 等场景）
   resetToken?: any
+  // 是否允许折叠：默认允许（字段超过 4 个才出现「更多筛选」开关）；
+  // 个别页面希望一次看全所有字段时传 false
+  foldable?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -115,7 +118,8 @@ const props = withDefaults(defineProps<Props>(), {
   initial: () => ({}),
   labelWidth: 70,
   inject: () => ({}),
-  searchOnReset: true
+  searchOnReset: true,
+  foldable: true
 })
 
 const emit = defineEmits(['search', 'reset'])
@@ -127,9 +131,11 @@ const formData = ref<Record<string, any>>({})
 // 隐藏用 v-show 而不是 v-if，避免收起后丢字段值/校验状态
 const KEEP_VISIBLE = 4
 const expanded = ref(false)
-const foldable = computed(() => props.fields.length > KEEP_VISIBLE)
+const canFold = computed(
+  () => props.foldable && props.fields.length > KEEP_VISIBLE
+)
 const isFieldVisible = (index: number) =>
-  !foldable.value || expanded.value || index < KEEP_VISIBLE
+  !canFold.value || expanded.value || index < KEEP_VISIBLE
 
 const resetData = () => {
   formData.value = JSON.parse(
