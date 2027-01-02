@@ -142,8 +142,12 @@ defineExpose({ formData, resetData })
 
 <style lang="less" scoped>
 .formBox {
+  // 列宽必须等分：只写 max-width 时 t-col 是 flex: 0 1 auto，宽度由内容撑，
+  // 于是「输入框 172 / 下拉 196 / 日期 389」三种宽度混排，上下行对不齐
   :deep(.t-row > .t-col) {
-    max-width: 33.333%;
+    flex: 0 0 33.3333%;
+    width: 33.3333%;
+    max-width: 33.3333%;
     padding: 0 var(--space-2);
     box-sizing: border-box;
   }
@@ -151,10 +155,13 @@ defineExpose({ formData, resetData })
   :deep(.form-item-content) {
     width: 100%;
   }
-  // 日期区间控件自带两个日期输入，列宽不足时占位文字被截成"2026-05-2…"，
-  // 给它撑满整列宽度
-  :deep(.t-row > .t-col.col-wide .t-date-range-picker) {
+
+  :deep(.t-row > .t-col .t-date-range-picker) {
     width: 100%;
+  }
+
+  :deep(.t-row > .t-col .t-form-item) {
+    margin-bottom: 0;
   }
 
   // 按钮列要用到 flex 与 gap：单写 .searchBtn（0,2,1）压不过列级规则给 t-col 的 display: block，
@@ -162,8 +169,9 @@ defineExpose({ formData, resetData })
   :deep(.t-row > .t-col.searchBtn) {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: flex-end;
     gap: var(--space-2);
+    margin-left: auto;
 
     button {
       display: inline-flex;
@@ -179,19 +187,18 @@ defineExpose({ formData, resetData })
   }
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1200px) {
   .formBox :deep(.t-row > .t-col) {
+    flex: 0 0 50%;
+    width: 50%;
     max-width: 50%;
-  }
-
-  // 窄屏下日期区间独占一行，两个日期输入才放得下
-  .formBox :deep(.t-row > .t-col.col-wide) {
-    max-width: 100%;
   }
 }
 
 @media screen and (max-width: 560px) {
   .formBox :deep(.t-row > .t-col) {
+    flex: 0 0 100%;
+    width: 100%;
     max-width: 100%;
   }
 }

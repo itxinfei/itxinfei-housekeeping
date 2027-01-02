@@ -75,11 +75,12 @@ const handleDetail = (val: any) => {
 // 操作列文字按钮：间距 8、竖线 1px --line
 .op-btn {
   transition: var(--transition-interactive);
-  color: var(--brand);
+  // 常规动作（查看/详情）走正文色，别和危险动作抢红：一屏只留一处红
+  color: var(--text-body);
   cursor: pointer;
 
   &:hover {
-    color: var(--brand-hover);
+    color: var(--brand);
   }
 
   &:active {
