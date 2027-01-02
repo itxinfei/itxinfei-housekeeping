@@ -1789,6 +1789,7 @@ button {
   .t-dialog {
     animation: none;
   }
+
 }
 
 // 弹层表面（下拉、气泡、级联）统一走 surface 过渡；
@@ -2265,4 +2266,52 @@ button {
 // 用 body 前缀提升权重，不用
 body #nprogress .bar {
   background: var(--brand);
+}
+
+// ===== 弹层/弹窗退场 =====
+// TDesign 关闭时直接给元素写 display: none，默认是硬切。
+// transition-behavior: allow-discrete 会把 display 的切换拖到过渡结束，这期间淡出+缩放能走完。
+// 放在文件末尾是必须的：.t-select__dropdown 这类元素同时带 .t-popup 类，
+// 前面的 transition 声明会把这里的覆盖掉。
+.t-popup,
+.t-select__dropdown,
+.t-cascader__panel,
+.t-dropdown,
+.t-dialog__ctx {
+  transition: opacity var(--duration-quick) var(--ease-smooth-out),
+    display var(--duration-quick) allow-discrete;
+}
+
+// 关闭时 TDesign 会把 display 内联成 none，属性选择器立即命中，
+// 元素仍保持 display: block 直到过渡结束
+.t-popup[style*='display: none'],
+.t-select__dropdown[style*='display: none'],
+.t-cascader__panel[style*='display: none'],
+.t-dropdown[style*='display: none'],
+.t-dialog__ctx[style*='display: none'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+// 内容也收一点，退场像缩回去而不是单纯变淡
+.t-popup[style*='display: none'] .t-popup__content,
+.t-select__dropdown[style*='display: none'] .t-popup__content {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.t-dialog__ctx[style*='display: none'] .t-dialog {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+// 系统要求减少动态效果时退场也直接切
+@media (prefers-reduced-motion: reduce) {
+  .t-popup,
+  .t-select__dropdown,
+  .t-cascader__panel,
+  .t-dropdown,
+  .t-dialog__ctx {
+    transition: none;
+  }
 }
