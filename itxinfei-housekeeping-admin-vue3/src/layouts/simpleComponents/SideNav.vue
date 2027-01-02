@@ -172,7 +172,8 @@ const goHome = () => {
 }
 :deep(.t-default-menu__inner .t-menu__logo:not(:empty)) {
   border-bottom: 0;
-  margin-top: var(--space-6);
+  // 品牌位顶部留白跟菜单同一条 16px 节奏，原来 32px 把菜单整体压低了
+  margin-top: var(--space-4);
   height: auto;
 }
 // logo 要在侧栏正中：TDesign 对 .t-menu__logo > * 写了左边距（展开 32px、收起 16px），
