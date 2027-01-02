@@ -111,7 +111,9 @@ defineExpose({ reset: () => formRef.value?.reset(), close: handleClose })
   display: flex;
   justify-content: flex-end;
   gap: var(--space-2);
-  padding-top: var(--space-2);
+  // 校验提示是绝对定位（贴在字段下方 20px 高），底栏只留 8px 会被提示压住按钮，
+  // 这里留出整条提示位，出错时提示与按钮不重叠
+  padding-top: var(--space-5);
 }
 
 .dialog-form__btn {

@@ -2269,6 +2269,64 @@ body #nprogress .bar {
   background: var(--brand);
 }
 
+// ===== Apple HIG 组件层：焦点环、圆角、按钮状态 =====
+// 苹果的焦点提示是「一圈半透明焦点环 + 边框同色加深 + 去掉系统 outline」，
+// 而不是只把边框染红。原来聚焦规则散在 L973 / L2042 两处互相覆盖，这里统一到一处。
+.t-input:focus,
+.t-input.t-is-focused,
+.t-textarea__inner:focus,
+.t-range-input:focus-within,
+.t-select:focus-within .t-input {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+// 日期区间里层输入不再自己出环，否则框里框外两层圈
+.t-range-input .t-input:focus,
+.t-range-input .t-input.t-is-focused {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+// 圆角统一 6px：输入框 / 文本域 / 选择器 / 日期区间 / 数字输入
+.t-input,
+.t-textarea__inner,
+.t-range-input,
+.t-input-number,
+.t-date-range-picker {
+  border-radius: var(--radius-md);
+}
+
+// 表单项标签：500 字重 + 正文色，和控件垂直基线对齐
+.t-form__label {
+  padding-right: var(--space-2);
+  font-size: var(--font-base);
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+// 复选/单选：苹果用 4px 圆角方块与正圆，不用尖角
+.t-checkbox__input {
+  border-radius: var(--radius-sm);
+}
+
+// 按钮：按下轻沉 1px，禁用整体降明度（苹果靠明度差表达「能不能点」，不靠换色）
+.bt,
+.bt-grey,
+.bt-red,
+.t-button {
+  &:active:not(:disabled):not(.t-is-disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled,
+  &.t-is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
 // ===== 弹层/弹窗退场 =====
 // TDesign 关闭时直接给元素写 display: none，默认是硬切。
 // transition-behavior: allow-discrete 会把 display 的切换拖到过渡结束，这期间淡出+缩放能走完。
