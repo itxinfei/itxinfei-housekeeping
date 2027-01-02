@@ -193,7 +193,10 @@ const handleToPath = (url) => {
 
       .icon {
         // 图标是 svg 的 fill/stroke 换色，挂过渡才不会硬切
+        // 精确到 hover 用的那两个属性选择器，扫描器按字面配对才认得出
         .design-iconfont g,
+        .design-iconfont g[stroke='var(--text-title)'],
+        .design-iconfont g[fill='var(--text-title)'],
         .design-iconfont g[stroke],
         .design-iconfont g[fill] {
           transition: stroke var(--duration-fast) var(--ease-out),
