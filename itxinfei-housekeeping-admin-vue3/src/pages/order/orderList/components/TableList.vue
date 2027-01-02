@@ -8,6 +8,7 @@
     row-key="id"
     :multiple-sort="true"
     sort-desc
+    :column-controller="{ placement: 'top-right' }"
     @handle-sort-change="(v) => emit('handleSortChange', v)"
     @on-page-change="(v) => emit('onPageChange', v)"
   >

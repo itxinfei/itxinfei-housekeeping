@@ -4,7 +4,8 @@
     <t-form ref="formRef" :data="formData" :label-width="labelWidth">
       <t-row>
         <t-col
-          v-for="field in fields"
+          v-for="(field, index) in fields"
+          v-show="isFieldVisible(index)"
           :key="field.key"
           :class="{ 'col-wide': field.type === 'date-range' }"
         >
@@ -63,6 +64,21 @@
         <t-col class="searchBtn">
           <button class="bt-grey wt-60" @click="handleReset()">重置</button>
           <button class="bt wt-60" @click="handleSearch()">搜索</button>
+          <t-tooltip
+            v-if="foldable"
+            :content="expanded ? '收起筛选' : '更多筛选'"
+            placement="top"
+          >
+            <button
+              type="button"
+              class="search-more"
+              :aria-expanded="expanded"
+              aria-label="更多筛选"
+              @click="expanded = !expanded"
+            >
+              <t-icon :name="expanded ? 'chevron-up' : 'chevron-down'" size="16" />
+            </button>
+          </t-tooltip>
         </t-col>
       </t-row>
     </t-form>
@@ -70,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 export interface SearchField {
   key: string
@@ -107,6 +123,14 @@ const emit = defineEmits(['search', 'reset'])
 const formRef = ref()
 const formData = ref<Record<string, any>>({})
 
+// 折叠规则：前 4 个字段常显，第 5 个起收进「更多筛选」；
+// 隐藏用 v-show 而不是 v-if，避免收起后丢字段值/校验状态
+const KEEP_VISIBLE = 4
+const expanded = ref(false)
+const foldable = computed(() => props.fields.length > KEEP_VISIBLE)
+const isFieldVisible = (index: number) =>
+  !foldable.value || expanded.value || index < KEEP_VISIBLE
+
 const resetData = () => {
   formData.value = JSON.parse(
     JSON.stringify({ ...props.initial, ...props.inject })
@@ -137,7 +161,7 @@ const presets = ref({
   近一天: [new Date(Date.now() - 24 * 60 * 60 * 1000), new Date()]
 })
 
-defineExpose({ formData, resetData })
+defineExpose({ formData, resetData, expanded })
 </script>
 
 <style lang="less" scoped>
@@ -183,6 +207,32 @@ defineExpose({ formData, resetData })
       margin: 0;
       padding: 0 var(--space-4);
       border-radius: var(--radius-md);
+    }
+
+    // 「更多筛选」是纯图标开关：不占一列文字宽度，就贴在搜索按钮右侧
+    button.search-more {
+      width: var(--control-sm);
+      min-width: var(--control-sm);
+      padding: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-body);
+      transition: var(--transition-interactive);
+
+      &:hover {
+        background: var(--fill-hover);
+        color: var(--brand);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+
+      &[aria-expanded='true'] {
+        background: var(--brand-tint);
+        color: var(--brand);
+      }
     }
   }
 }

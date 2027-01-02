@@ -2175,6 +2175,26 @@ select {
   font-family: inherit;
 }
 
+// 表格「列配置」触发按钮：它是表格右上角的工具，不该做成第二个描边按钮，
+// 也不该占掉 64px 一条空白带（TDesign 默认 padding: 16px 0）
+.t-table .t-table__column-controller-trigger {
+  padding: var(--space-3) 0 0;
+
+  .t-button {
+    height: var(--control-sm);
+    padding: 0 var(--space-3);
+    border-color: transparent;
+    background: transparent;
+    color: var(--text-body);
+    transition: var(--transition-interactive);
+
+    &:hover {
+      background: var(--fill-hover);
+      color: var(--brand);
+    }
+  }
+}
+
 // 列表页表格：行高走 --row-height、分页右对齐（各页 TableList 不再重复声明）
 .t-table td {
   height: var(--row-height);

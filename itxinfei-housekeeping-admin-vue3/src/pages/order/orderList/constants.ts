@@ -5,14 +5,14 @@ export const COLUMNS: any[] = [
     title: '订单编号',
     align: 'left',
     fixed: 'left',
-    width: 200,
-    minWidth: '200px',
+    width: 180,
+    minWidth: '180px',
     colKey: 'id'
   },
-  { title: '服务名称', width: 150, minWidth: '150px', colKey: 'serveItemName' },
+  { title: '服务名称', width: 140, minWidth: '140px', colKey: 'serveItemName' },
   {
     title: '下单时间',
-    minWidth: '180px',
+    minWidth: '160px',
     colKey: 'createTime',
     sortType: 'all',
     cell: (h, { row }) =>
@@ -26,14 +26,14 @@ export const COLUMNS: any[] = [
   {
     title: '服务地址',
     colKey: 'serveAddress',
-    width: 200,
-    minWidth: '288px'
+    width: 220,
+    minWidth: '220px'
   },
   {
     title: '订单状态',
     colKey: 'ordersStatus',
-    width: 120,
-    minWidth: '120px',
+    width: 100,
+    minWidth: '100px',
     cell: (h, { row }) => {
       const statusList = {
         0: {
@@ -78,34 +78,34 @@ export const COLUMNS: any[] = [
   },
   {
     title: '预约时间',
-    minWidth: '180px',
+    minWidth: '160px',
     colKey: 'serveStartTime',
     sortType: 'all'
   },
-  { title: '客户姓名', width: 150, minWidth: '150px', colKey: 'contactsName' },
+  { title: '客户姓名', width: 96, minWidth: '96px', colKey: 'contactsName' },
   {
     title: '客户电话',
-    minWidth: '170px',
+    minWidth: '130px',
     sortType: 'all',
     colKey: 'contactsPhone'
   },
   {
     title: '订单金额（元）',
-    width: 150,
-    minWidth: '150px',
+    width: 140,
+    minWidth: '140px',
     colKey: 'totalAmount'
   },
   {
     title: '实付金额（元）',
-    width: 150,
-    minWidth: '150px',
+    width: 140,
+    minWidth: '140px',
     colKey: 'realPayAmount'
   },
   {
     title: '支付状态',
     colKey: 'payStatus',
-    width: 120,
-    minWidth: '120px',
+    width: 100,
+    minWidth: '100px',
     cell: (h, { row }) => {
       const statusList = {
         2: {
@@ -131,8 +131,8 @@ export const COLUMNS: any[] = [
   {
     title: '退款状态',
     colKey: 'refundStatus',
-    width: 120,
-    minWidth: '120px',
+    width: 100,
+    minWidth: '100px',
     cell: (h, { row }) => {
       const statusList = {
         2: {
@@ -168,8 +168,8 @@ export const COLUMNS: any[] = [
   {
     align: 'left',
     fixed: 'right',
-    width: 140,
-    minWidth: '140px',
+    width: 120,
+    minWidth: '120px',
     colKey: 'op',
     title: '操作'
   }
