@@ -1,10 +1,11 @@
 <!-- tab栏切换组件 -->
 <template>
   <div class="sw-box">
+    <span class="sw-pill" />
     <span
       v-for="(item, index) in data"
       :key="index"
-      :class="{ title: true, line: currentId == item.id }"
+      :class="{ title: true, line: activeIndex === index }"
       @click="changeId(item.id)"
       >{{ item.name
       }}<span v-if="item.value" class="value">{{ item.value }}</span></span
@@ -13,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import Type from './type'
 
 // 父组件传值
@@ -42,6 +43,14 @@ watch(
     currentId.value = val
   }
 )
+
+// 选中块是单独一层，靠 translate 滑过去，不再切换背景色（切换背景色是硬跳，没有"被吸住"的手感）
+const activeIndex = computed(() => {
+  const i = props.data.findIndex((item: Type) => item.id === currentId.value)
+  return i < 0 ? 0 : i
+})
+const pillWidth = computed(() => `calc((100% - 2 * var(--space-1)) / ${props.data.length || 1})`)
+const pillTransform = computed(() => `translateX(${activeIndex.value * 100}%)`)
 </script>
 <style lang="less" scoped>
 // tab栏
@@ -57,13 +66,30 @@ watch(
   border-radius: var(--radius-xs);
   padding-left: var(--space-1);
   padding-right: var(--space-1);
+  position: relative;
+
+  // 选中块：380ms 吸附位移（transitions.dev Magnetic slider 的时长）
+  .sw-pill {
+    position: absolute;
+    left: var(--space-1);
+    top: var(--space-1);
+    bottom: var(--space-1);
+    width: v-bind(pillWidth);
+    transform: v-bind(pillTransform);
+    border-radius: var(--radius-xs);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--duration-snap) var(--ease-smooth-out),
+      width var(--duration-snap) var(--ease-smooth-out);
+    pointer-events: none;
+  }
+
   .title {
     transition: var(--transition-interactive);
-    margin-right: 40px;
+    flex: 1 1 0;
     position: relative;
+    z-index: 1;
     cursor: pointer;
-    width: 98px;
-    margin-right: 0;
     color: var(--text-caption);
     font-size: var(--font-base);
     // 左右居中
@@ -75,11 +101,6 @@ watch(
     }
   }
   .line {
-    height: 28px;
-    line-height: 28px;
-    background: var(--color-white);
-    box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
-    border-radius: var(--radius-xs);
     font-weight: 500;
     color: var(--color-bk2);
   }

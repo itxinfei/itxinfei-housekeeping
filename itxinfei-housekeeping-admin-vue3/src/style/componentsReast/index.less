@@ -1735,9 +1735,10 @@ button {
   box-shadow: var(--shadow-card);
 }
 
-// 开关滑块按 Toggle 配方走 350ms；滑杆/轨道用带回弹的曲线，推起来有"被吸住"的手感
+// 开关滑块按 Toggle 配方走 350ms + 1.35 过冲曲线；滑杆/轨道用更冲的弹簧，推起来有"被吸住"的手感
 .t-switch__handle {
   transition-duration: var(--duration-toggle);
+  transition-timing-function: var(--ease-toggle);
 }
 
 .t-slider__button-wrapper,
@@ -2313,5 +2314,54 @@ body #nprogress .bar {
   .t-dropdown,
   .t-dialog__ctx {
     transition: none;
+  }
+}
+
+// 图片查看器打开：按 transitions.dev 的 Image open tilt 思路做 3D 掀开，
+// 只掀 5°，是"图片立起来"而不是整张飞出来。
+// 必须写在下面的弹窗关闭规则之前：两条选择器权重相同，后写的会盖掉前一条，
+// 顺序反了就会出现"关闭时播开启动画"这种倒放。
+.t-image-viewer__dialog .t-dialog {
+  animation: xf-image-in var(--duration-open) var(--ease-smooth-out);
+}
+
+@keyframes xf-image-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(5deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) scale(1);
+  }
+}
+
+// 弹窗关闭：TDesign 自带的 tDialogZoomOut 是 200ms + 缩到 0.01，关起来像"缩成一个点"。
+// 换成 150ms + 缩到 0.96，和入口对称，跟弹层退场同一套手感。
+.t-dialog-zoom__vue-leave-active .t-dialog {
+  animation-name: xf-dialog-out;
+  animation-duration: var(--duration-quick);
+  animation-timing-function: var(--ease-smooth-out);
+}
+
+.t-dialog-zoom__vue-leave-active .t-dialog__mask {
+  animation-duration: var(--duration-quick);
+}
+
+@keyframes xf-dialog-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-dialog-zoom__vue-leave-active .t-dialog,
+  .t-image-viewer__dialog .t-dialog {
+    animation: none;
   }
 }

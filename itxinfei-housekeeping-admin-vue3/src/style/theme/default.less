@@ -74,6 +74,10 @@
   // 带回弹的曲线，只给滑杆、开关这类"被推着走"的元素
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-toggle: 0.35s;
+  // 开关键位的回弹曲线，对齐 transitions.dev Toggle：1.35 的过冲，甩出去但不过头
+  --ease-toggle: cubic-bezier(0.34, 1.35, 0.64, 1);
+  // 分段控件/滑块的吸附位移，对齐 transitions.dev Magnetic slider（380ms）
+  --duration-snap: 0.38s;
   // 弹层/遮罩这类位移过渡统一走这一组
   --transition-surface: transform var(--duration-base) var(--ease-smooth-out),
     opacity var(--duration-base) var(--ease-smooth-out);
